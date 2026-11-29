@@ -178,13 +178,12 @@ controls.textSize:Pick(controls.textSize:GetValue() - 1)
 suite.check("back to Normal needs no reload", ns.db.textSize == "normal"
     and not controls.textSize.reload:IsShown())
 
--- The words are a drop-down now (the owner, 2026-10-23), picked from its menu.
-controls.textSize:GetScript("OnMouseDown")(controls.textSize)
-suite.check("Text size opens a menu of its three words", controls.textSize.menu:IsShown()
+-- Short word choices show every choice in a pick bar (the owner, 2026-11-29).
+suite.check("Text size shows its three words in a pick bar", controls.textSize.isPickBar
     and #controls.textSize.options == 3 and controls.textSize.options[3].text == "Larger")
-controls.textSize.entries[3]:GetScript("OnClick")()
-suite.check("a line of it picks Larger and closes it", ns.db.textSize == "larger"
-    and not controls.textSize.menu:IsShown() and controls.textSize.text:GetText() == "Larger")
+controls.textSize.segments[3]:GetScript("OnClick")(controls.textSize.segments[3])
+suite.check("a click on Larger picks it", ns.db.textSize == "larger"
+    and controls.textSize.text:GetText() == "Larger")
 controls.textSize:Pick(1)
 
 -- Every /bpet command has a button here.
