@@ -5,6 +5,9 @@
 local _, ns = ...
 
 ns.WHATS_NEW = {
+    { version = "1.21.0", lines = {
+        "Settings use switches in place of check boxes, and short lists show each choice side by side. Click anywhere on a row to flip its switch.",
+    } },
     { version = "1.20.0", lines = {
         "Colors has a third pick, Blue, the cool blue look from before. To turn it on: 1. Open the addon. 2. Click Settings. 3. Open the All Addons page. 4. Click Colors until it reads Blue. 5. Type /reload.",
     } },
@@ -14,8 +17,5 @@ ns.WHATS_NEW = {
         "The Pet tab has a Next Step line and an optional Pet Strip.",
         "The Skills card has a List and Grid switch.",
         "The Shard Tracker shows Soulstone time and holder.",
-    } },
-    { version = "1.18.0", lines = {
-        "The All Addons page in Settings has a Set Default button. Click Confirm and this addon's settings go back to how they started.",
     } },
 }
