@@ -379,7 +379,7 @@ function SettingsUI.WindowStyleControl(row, x)
         return Look and Look.Style() or "titanforged"
     end
 
-    local stepper = Widgets.CreateChoice(row, {
+    local stepper = Widgets.CreatePickBar(row, {
         min = 1, max = #STYLES, step = 1,
         format = function(value) return STYLE_LABELS[STYLES[value]] end,
         onChange = function(value)
@@ -496,12 +496,12 @@ function SettingsUI:BuildPages()
     local feedRow = pages:Row("pet", 1, L["Feed Warning:"],
         L["Warns you when your pet isn't happy. Only When Unhappy waits until it's unhappy."])
 
-    controls.feedWarning = Widgets.CreateCheckbox(feedRow, L["On"], function(checked)
+    controls.feedWarning = Widgets.CreateSwitch(feedRow, nil, function(checked)
         ns.db.feedWarning = checked
     end, true)
     controls.feedWarning:SetPoint("TOPLEFT", CONTROL_X, -2)
 
-    controls.feedWarnOnlyUnhappy = Widgets.CreateCheckbox(feedRow, L["Only When Unhappy"], function(checked)
+    controls.feedWarnOnlyUnhappy = Widgets.CreateSwitch(feedRow, L["Only When Unhappy"], function(checked)
         ns.db.feedWarnOnlyUnhappy = checked
         -- The Feed button by the quests follows the same line.
         if ns.Food then ns.Food:Update() end
@@ -518,15 +518,15 @@ function SettingsUI:BuildPages()
     local lowFoodRow = pages:Row("pet", 1, L["Low Food Warning:"],
         L.Format("Warns you in chat when you have fewer than %d food your pet will eat.", ns.Food.LOW_FOOD))
 
-    controls.lowFoodWarning = Widgets.CreateCheckbox(lowFoodRow, L["On"], function(checked)
+    controls.lowFoodWarning = Widgets.CreateSwitch(lowFoodRow, nil, function(checked)
         ns.db.lowFoodWarning = checked
     end, true)
     controls.lowFoodWarning:SetPoint("TOPLEFT", CONTROL_X, -2)
 
     local buffFoodRow = pages:Row("pet", 1, L["Never Feed Buff Food:"],
-        L["Food that gives a buff is always fed last. Tick this to never feed it."])
+        L["Food that gives a buff is always fed last. Turn this on to never feed it."])
 
-    controls.neverFeedBuffFood = Widgets.CreateCheckbox(buffFoodRow, L["On"], function(checked)
+    controls.neverFeedBuffFood = Widgets.CreateSwitch(buffFoodRow, nil, function(checked)
         ns.db.neverFeedBuffFood = checked
         if ns.Food then ns.Food:Update() end
     end, false)
@@ -537,7 +537,7 @@ function SettingsUI:BuildPages()
     local keepFoodRow = pages:Row("pet", 1, L["Food to Keep:"],
         L["Keeps this many pieces of food your pet eats. Butler mails the rest to your bank alt."])
 
-    controls.keepFood = Widgets.CreateCheckbox(keepFoodRow, L["On"], function(checked)
+    controls.keepFood = Widgets.CreateSwitch(keepFoodRow, nil, function(checked)
         ns.Food:SetKeep(checked)
     end, false)
     controls.keepFood:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -557,7 +557,7 @@ function SettingsUI:BuildPages()
     local quickFeedRow = pages:Row("pet", 1, L["Feed Button:"],
         L["A Feed button above your quests while your pet is hungry."])
 
-    controls.quickFeed = Widgets.CreateCheckbox(quickFeedRow, L["Show"], function(checked)
+    controls.quickFeed = Widgets.CreateSwitch(quickFeedRow, nil, function(checked)
         ns.db.quickFeed = checked
         if ns.Food then ns.Food:Update() end
         SettingsUI:LayPet()
@@ -567,7 +567,7 @@ function SettingsUI:BuildPages()
     -- On the game's pet frame, or free to drag: 1 or 2 on the choice.
     local PLACES = { L["On Pet Frame"], L["Free"] }
     local function PlaceChoice(row, onChange)
-        local choice = Widgets.CreateChoice(row, {
+        local choice = Widgets.CreatePickBar(row, {
             min = 1, max = 2, step = 1, value = 2,
             format = function(value) return PLACES[value] end,
             onChange = function(value) onChange(value == 1) end,
@@ -586,7 +586,7 @@ function SettingsUI:BuildPages()
     -- small strip. Off unless ticked; On Pet Frame is the first place.
     local stripRow = pages:Row("pet", 1, L["Pet Strip:"],
         L["Shows your pet's mood, food and experience in one small strip."])
-    controls.petStrip = Widgets.CreateCheckbox(stripRow, L["On"], function(checked)
+    controls.petStrip = Widgets.CreateSwitch(stripRow, nil, function(checked)
         ns.PetStrip:Set(checked)
         SettingsUI:LayPet()
     end, false)
@@ -602,7 +602,7 @@ function SettingsUI:BuildPages()
     local xpSection = pages:Section("pet", 1, L["PET XP BAR"])
 
     local xpBarRow = pages:Row("pet", 1, L["Pet XP Bar:"], nil)
-    controls.petXPBar = Widgets.CreateCheckbox(xpBarRow, L["On"], function(checked)
+    controls.petXPBar = Widgets.CreateSwitch(xpBarRow, nil, function(checked)
         ns.PetXPBar:Set(checked)
         SettingsUI:LayPet()
     end, false)
@@ -634,13 +634,13 @@ function SettingsUI:BuildPages()
     Range(xpHeightRow, controls.petXPBarHeight, L["6 to 32"])
 
     local xpWordsRow = pages:Row("pet", 1, L["Show Words:"], nil)
-    controls.petXPBarWords = Widgets.CreateCheckbox(xpWordsRow, L["On"], function(checked)
+    controls.petXPBarWords = Widgets.CreateSwitch(xpWordsRow, nil, function(checked)
         ns.PetXPBar:SetWords(checked)
     end, true)
     controls.petXPBarWords:SetPoint("TOPLEFT", CONTROL_X, -2)
 
     local xpCheerRow = pages:Row("pet", 1, L["Level-Up Cheer:"], nil)
-    controls.petXPBarCheer = Widgets.CreateCheckbox(xpCheerRow, L["On"], function(checked)
+    controls.petXPBarCheer = Widgets.CreateSwitch(xpCheerRow, nil, function(checked)
         ns.PetXPBar:SetCheer(checked)
     end, true)
     controls.petXPBarCheer:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -659,7 +659,7 @@ function SettingsUI:BuildPages()
     -- tamingTooltip, Shift is kept apart.
     local TooltipShift = ns.TooltipShift
     local shiftKey = ns.TamingTooltip.SHIFT_KEY
-    controls.tamingTooltip = Widgets.CreateChoice(tamingRow, {
+    controls.tamingTooltip = Widgets.CreatePickBar(tamingRow, {
         min = 0, max = 2, step = 1,
         format = function(value) return TooltipShift.NAMES[value] end,
         onChange = function(value)
@@ -676,7 +676,7 @@ function SettingsUI:BuildPages()
     local shardsRow = pages:Row("pet", 2, L["Soul Shards:"],
         L.Format("Shows your soul shards on the Pet tab and warns you at %d or fewer.", ns.SoulShards.LOW))
 
-    controls.soulShards = Widgets.CreateCheckbox(shardsRow, L["On"], function(checked)
+    controls.soulShards = Widgets.CreateSwitch(shardsRow, nil, function(checked)
         ns.SoulShards:Set(checked)
     end, false)
     controls.soulShards:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -684,7 +684,7 @@ function SettingsUI:BuildPages()
     local stonesRow = pages:Row("pet", 2, L["Stone Reminder:"],
         L["Tells you after a fight when you have no Healthstone, or your Soulstone isn't on anyone."])
 
-    controls.stoneReminder = Widgets.CreateCheckbox(stonesRow, L["On"], function(checked)
+    controls.stoneReminder = Widgets.CreateSwitch(stonesRow, nil, function(checked)
         ns.Stones:Set(checked)
     end, false)
     controls.stoneReminder:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -692,14 +692,14 @@ function SettingsUI:BuildPages()
     -- The Shard Tracker (UI/ShardTracker.lua): shards and stones on screen
     -- once Drain Soul is learned. Off unless ticked.
     local trackerRow = pages:Row("pet", 2, L["Shard Tracker:"], nil)
-    controls.shardTracker = Widgets.CreateCheckbox(trackerRow, L["On"], function(checked)
+    controls.shardTracker = Widgets.CreateSwitch(trackerRow, nil, function(checked)
         ns.ShardTracker:Set(checked)
         SettingsUI:LayPet()
     end, false)
     controls.shardTracker:SetPoint("TOPLEFT", CONTROL_X, -2)
 
     local trackerSizeRow = pages:Row("pet", 2, L["Tracker Size:"], nil)
-    controls.shardTrackerSize = Widgets.CreateChoice(trackerSizeRow, {
+    controls.shardTrackerSize = Widgets.CreatePickBar(trackerSizeRow, {
         min = 75, max = 125, step = 25, value = 100,
         format = function(percent) return ("%d%%"):format(percent) end,
         onChange = function(percent) ns.ShardTracker:SetSize(percent) end,
@@ -709,7 +709,7 @@ function SettingsUI:BuildPages()
 
     local trackerClicksRow = pages:Row("pet", 2, L["Click to Make Stones:"],
         L["Click a stone on the Shard Tracker to make it or use it."])
-    controls.shardTrackerClicks = Widgets.CreateCheckbox(trackerClicksRow, L["On"], function(checked)
+    controls.shardTrackerClicks = Widgets.CreateSwitch(trackerClicksRow, nil, function(checked)
         ns.ShardTracker:SetClicks(checked)
     end, false)
     controls.shardTrackerClicks:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -754,7 +754,7 @@ function SettingsUI:BuildPages()
 
     local arrowRow = pages:Row("compendium", 2, L["Beast Arrow:"],
         L["Points the way to a beast. Shift-click one in the compendium to aim it."])
-    controls.beastArrow = Widgets.CreateCheckbox(arrowRow, L["Show"], function(checked)
+    controls.beastArrow = Widgets.CreateSwitch(arrowRow, nil, function(checked)
         if ns.BeastArrow then ns.BeastArrow:SetOn(checked) end
     end, false)
     controls.beastArrow:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -768,7 +768,7 @@ function SettingsUI:BuildPages()
     -- TomTom's arrow instead of the dial, when TomTom is installed.
     local tomtomRow = pages:Row("compendium", 2, L["Use TomTom:"],
         L["With TomTom installed, its arrow shows the way instead."])
-    controls.useTomTom = Widgets.CreateCheckbox(tomtomRow, L["On"], function(checked)
+    controls.useTomTom = Widgets.CreateSwitch(tomtomRow, nil, function(checked)
         if ns.TomTom then ns.TomTom:SetOn(checked) end
     end, true)
     controls.useTomTom:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -777,7 +777,7 @@ function SettingsUI:BuildPages()
     -- unticked.
     local routeRow = pages:Row("compendium", 2, L["Guide Me:"],
         L["When the place is in another zone or across the sea, the arrow leads you there step by step."])
-    controls.arrowRoute = Widgets.CreateCheckbox(routeRow, L["On"], function(checked)
+    controls.arrowRoute = Widgets.CreateSwitch(routeRow, nil, function(checked)
         if ns.Travel then ns.Travel:SetOn(checked) end
     end, true)
     controls.arrowRoute:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -785,7 +785,7 @@ function SettingsUI:BuildPages()
     -- How big the whole arrow is drawn, 100% unless picked (the owner,
     -- 2026-10-26). The arrow keeps its spot.
     local arrowSizeRow = pages:Row("compendium", 2, L["Arrow Size:"], nil)
-    controls.arrowSize = Widgets.CreateChoice(arrowSizeRow, {
+    controls.arrowSize = Widgets.CreatePickBar(arrowSizeRow, {
         min = 50, max = 100, step = 25, value = 100,
         format = function(percent) return ("%d%%"):format(percent) end,
         onChange = function(percent)
@@ -850,7 +850,7 @@ function SettingsUI:BuildPages()
         end
         return 1
     end
-    controls.effects = Widgets.CreateChoice(effectsRow, {
+    controls.effects = Widgets.CreatePickBar(effectsRow, {
         min = 1, max = #Motion.LEVELS, step = 1, value = EffectIndex(),
         format = function(index) return effectNames[Motion.LEVELS[index]] end,
         onChange = function(index) Motion.SetLevel(Motion.LEVELS[index]) end,
@@ -861,7 +861,7 @@ function SettingsUI:BuildPages()
     -- Quiets every sound every Blackthornes addon plays (UI/SharedChoices.lua,
     -- a player asked, 2026-11-12). Off unless ticked; ticked in one is ticked in all.
     local muteRow = pages:Row("all", 1, L["Mute All Sounds:"], nil)
-    controls.muteSounds = Widgets.CreateCheckbox(muteRow, L["On"], function(checked)
+    controls.muteSounds = Widgets.CreateSwitch(muteRow, nil, function(checked)
         SettingsUI:SetMuteSounds(checked)
     end, false)
     controls.muteSounds:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -869,7 +869,7 @@ function SettingsUI:BuildPages()
     -- One minimap button for every Blackthornes addon (UI/SharedMinimap.lua,
     -- the owner, 2026-10-28): ticked unless unticked, the same in all five.
     local combineRow = pages:Row("all", 1, L["Combine Addon Buttons:"], nil)
-    controls.combineButtons = Widgets.CreateCheckbox(combineRow, L["On"], function(checked)
+    controls.combineButtons = Widgets.CreateSwitch(combineRow, nil, function(checked)
         if ns.SharedMinimap then ns.SharedMinimap.SetCombined(checked) end
     end, true)
     controls.combineButtons:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -878,7 +878,7 @@ function SettingsUI:BuildPages()
     -- owner, 2026-10-30): on unless unticked, the same in all five. Ticked
     -- or not, Settings opens again where it now belongs.
     local oneRow = pages:Row("all", 1, L["One Window:"], nil)
-    controls.oneWindow = Widgets.CreateCheckbox(oneRow, L["On"], function(checked)
+    controls.oneWindow = Widgets.CreateSwitch(oneRow, nil, function(checked)
         SettingsUI:SetOneWindow(checked)
     end, true)
     controls.oneWindow:SetPoint("TOPLEFT", CONTROL_X, -2)
@@ -912,7 +912,7 @@ function SettingsUI:BuildPages()
     -- addons the player does not have. Off here is off in all of them.
     local sistersRow = pages:Row("all", 1, L["Sister Addons:"],
         L["Says once in chat which Blackthornes addons you don't have."])
-    controls.sisters = Widgets.CreateCheckbox(sistersRow, L["On"], function(checked)
+    controls.sisters = Widgets.CreateSwitch(sistersRow, nil, function(checked)
         ns.SisterNote:SetOn(checked)
     end, true)
     controls.sisters:SetPoint("TOPLEFT", CONTROL_X, -2)

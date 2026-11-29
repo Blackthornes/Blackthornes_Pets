@@ -361,8 +361,7 @@ L["Low Food Warning:"] = "Warnung bei wenig Futter:"
 L["Warns you in chat when you have fewer than %d food your pet will eat."] =
     "Warnt dich im Chat, wenn du weniger als %d Futter hast, das dein Begleiter frisst."
 L["Never Feed Buff Food:"] = "Nie Buff-Essen füttern:"
-L["Food that gives a buff is always fed last. Tick this to never feed it."] =
-    "Essen mit einem Buff wird immer zuletzt verfüttert. Setz den Haken, damit es nie verfüttert wird."
+L["Food that gives a buff is always fed last. Turn this on to never feed it."] = "Essen mit einem Buff wird immer zuletzt verfüttert. Schalte das ein, damit es nie verfüttert wird."
 L["Food to Keep:"] = "Futter behalten:"
 L["Keeps this many pieces of food your pet eats. Butler mails the rest to your bank alt."] =
     "Behält so viele Stücke Futter, die dein Begleiter frisst. Butler schickt den Rest an deinen Bank-Twink."

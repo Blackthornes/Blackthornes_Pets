@@ -360,8 +360,7 @@ L["Low Food Warning:"] = "食物不足提醒："
 L["Warns you in chat when you have fewer than %d food your pet will eat."] =
     "宠物愿意吃的食物少于%d份时，在聊天框提醒你。"
 L["Never Feed Buff Food:"] = "不喂增益食物："
-L["Food that gives a buff is always fed last. Tick this to never feed it."] =
-    "带增益效果的食物总是最后才喂。勾选这里就永远不喂。"
+L["Food that gives a buff is always fed last. Turn this on to never feed it."] = "带增益效果的食物总是最后才喂。打开这里就永远不喂。"
 L["Food to Keep:"] = "保留食物："
 L["Keeps this many pieces of food your pet eats. Butler mails the rest to your bank alt."] =
     "保留这么多份宠物会吃的食物。Butler 会把多出的寄给你的银行角色。"
