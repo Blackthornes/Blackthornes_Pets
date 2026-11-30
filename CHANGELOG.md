@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.21.1
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Closing the beast arrow with the red X forgets the beast or trainer and takes off the map marker.
+- **Fix.** Taking Pets' waypoint off TomTom, or clearing it from TomTom's arrow, puts the arrow away for good.
+- **Fix.** A newer Blackthornes arrow puts this one away for good once it has shown.
+
 ## 1.21.0
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.

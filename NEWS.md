@@ -23,6 +23,13 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.21.1
+
+Fixes and changes:
+- Closing the beast arrow with the red X forgets the beast or trainer and takes off the map marker.
+- Taking Pets' waypoint off TomTom, or clearing it from TomTom's arrow, puts the arrow away for good.
+- A newer Blackthornes arrow puts this one away for good once it has shown.
+
 ## 1.21.0
 
 - Settings use switches in place of check boxes, and short lists show each choice side by side. Click anywhere on a row to flip its switch.
