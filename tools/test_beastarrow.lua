@@ -190,29 +190,106 @@ do
     ArrowUI:Draw(true)
     suite.check("drawn again, the same waypoint stays", TomTom.uid == uid and Count() == 1)
 
-    -- TomTom clears a waypoint on arrival (or the player removes it): the
-    -- dial comes back rather than leaving nothing pointing the way.
+    -- The player takes our waypoint off TomTom: the arrow is put away and
+    -- forgets the beast, never brought back as the pill (every arrow can
+    -- be put away, the owner 2026-11-29). The map marker laid with it
+    -- goes too.
     _G.TomTom.IsValidWaypoint = function(self, id) return points[id] ~= nil end
+    ns.SpotMarker:Show({ map = 37, x = fang.x, y = fang.y }, { name = "Mother Fang", arrow = Arrow })
+    local markerLaid = ns.SpotMarker.current ~= nil
     points[uid] = nil
     ArrowUI:Draw(true)
-    suite.check("a waypoint TomTom dropped brings the dial back", dial:IsShown() and Count() == 0)
+    suite.check("removed from TomTom: the arrow is put away", not Arrow.IsOn() and ns.charDB.arrowBeast == nil)
+    suite.check("and the pill does not come back", not dial:IsShown())
     ArrowUI:Draw(true)
-    suite.check("and it is not put back on TomTom for the same place", dial:IsShown() and Count() == 0)
-    _G.TomTom.IsValidWaypoint = nil
-    ns.HandleSlash("arrow off")
-    ns.HandleSlash("arrow on")
+    suite.check("and no new waypoint is added", Count() == 0 and TomTom.uid == nil)
+    suite.check("and its map marker is taken off", markerLaid and ns.SpotMarker.current == nil)
+    -- TomTom clears it on arrival: you're there, so the arrow is done too,
+    -- not the pill popping up in its place (2026-11-30).
+    Arrow:Follow(fang)
+    ArrowUI:Draw(true)
+    suite.check("aimed again: TomTom has it", Arrow.IsOn() and not dial:IsShown() and Count() == 1)
+    where = { map = 37, x = fang.x / 100 + 0.002, y = fang.y / 100 }
+    points[TomTom.uid] = nil
+    ArrowUI:Draw(true)
+    suite.check("removed by TomTom on arrival: the arrow is done", not Arrow.IsOn() and not dial:IsShown())
+    where = { map = 37, x = 0.45, y = 0.50 }
+    -- A stop on a trip cleared on arrival keeps the pill for the next step.
+    TomTom.uid, TomTom.key = { 37, 0.5, 0.5 }, nil
+    local stop = { mode = "point", name = "Mother Fang", yards = 8,
+        target = { map = 37, mx = 0.55, my = 0.50, zone = "Elwynn Forest" },
+        trip = { line = "Take the boat", point = { map = 37, mx = 0.5, my = 0.5 } } }
+    local taken = TomTom:Take(stop)
+    local hadUid = TomTom.uid
+    points[hadUid] = nil
+    local again, forgot = TomTom:Take(stop)
+    suite.check("a trip stop cleared on arrival is not forgotten", taken and not again and not forgot)
+    TomTom:Clear()
+    points = {}
+    TomTom.refused = nil
+    Arrow:Follow(fang)
     ArrowUI:Draw(true)
     uid = TomTom.uid
-    suite.check("turned off and on, TomTom is tried again", not dial:IsShown() and Count() == 1)
+    suite.check("aimed again, TomTom is tried again", not dial:IsShown() and Count() == 1)
 
+    -- Cleared from TomTom's arrow but left on its list ("Clear waypoint
+    -- from crazy arrow"): put away too, or it came back on TomTom's arrow
+    -- at the next reload or dungeon (2026-11-30).
+    do
+        local listeners = {}
+        _G.TomTom.RegisterCallback = function(owner, event, fn) listeners[event] = fn end
+        local addWaypoint = _G.TomTom.AddWaypoint
+        _G.TomTom.AddWaypoint = function(self, map, x, y, opts)
+            local id = addWaypoint(self, map, x, y, opts)
+            if opts and opts.crazy and listeners.ArrowTargetChanged then
+                listeners.ArrowTargetChanged("ArrowTargetChanged", id)
+            end
+            return id
+        end
+        TomTom.listening = nil
+        TomTom:Clear()
+        Arrow:Follow(fang)
+        ArrowUI:Draw(true)
+        suite.check("TomTom tells where its arrow points", listeners.ArrowTargetChanged ~= nil
+            and TomTom.onArrow == true and Count() == 1)
+        -- Another waypoint taking TomTom's arrow is not the player putting ours away.
+        listeners.ArrowTargetChanged("ArrowTargetChanged", { 1, 0.1, 0.1 })
+        ArrowUI:Draw(true)
+        suite.check("another waypoint on TomTom's arrow leaves ours", Arrow.IsOn() and Count() == 1)
+        listeners.ArrowTargetChanged("ArrowTargetChanged", TomTom.uid)
+        listeners.ArrowTargetChanged("ArrowTargetChanged", nil)
+        ArrowUI:Draw(true)
+        suite.check("cleared from TomTom's arrow: the arrow is put away", not Arrow.IsOn())
+        suite.check("and our waypoint leaves TomTom's list", Count() == 0)
+        ArrowUI:Draw(true)
+        suite.check("and it does not come back", Count() == 0 and not dial:IsShown())
+        _G.TomTom.AddWaypoint = addWaypoint
+        _G.TomTom.RegisterCallback = nil
+        TomTom.listening = nil
+    end
+    Arrow:Follow(fang)
+    ArrowUI:Draw(true)
     -- Another Blackthornes arrow aimed later: TomTom's goes too.
     local shared = _G.BlackthornesArrows
     shared.wants.Other, shared.claims.Other = true, 1e12
     ArrowUI:Draw(true)
     suite.check("another addon's arrow aimed later takes it away", Count() == 0)
+    -- Having shown, it is put away for good, not brought back when the
+    -- newer one goes (the owner, 2026-11-30).
+    suite.check("and this arrow is put away for good", not Arrow.IsOn() and ns.charDB.arrowBeast == nil
+        and shared.wants.Pets == nil)
     shared.wants.Other, shared.claims.Other = nil, nil
     ArrowUI:Draw(true)
-    suite.check("and it comes back once that one is put away", Count() == 1)
+    suite.check("and it does not come back once that one is put away", Count() == 0 and not Arrow.IsOn())
+    -- One that never showed yet (another arrow up at login) waits, then shows.
+    ArrowUI.shown = nil
+    shared.wants.Other, shared.claims.Other = true, 1e12
+    Arrow:Follow(fang)
+    ArrowUI:Draw(true)
+    suite.check("one that never showed waits behind the other", Arrow.IsOn() and Count() == 0)
+    shared.wants.Other, shared.claims.Other = nil, nil
+    ArrowUI:Draw(true)
+    suite.check("and shows once the other goes", Arrow.IsOn() and Count() == 1)
 
     ns.HandleSlash("arrow tomtom off")
     ArrowUI:Draw(true)
@@ -318,7 +395,10 @@ shared.wants.Farmer = true
 shared.claims.Farmer = clock
 ArrowUI:Draw(true)
 suite.check("another addon's arrow aimed later hides this one", not ArrowUI.frame:IsShown())
-suite.check("still wanting its turn", shared.wants.Pets == true and Arrow.IsOn())
+-- Having shown, it is put away for good, with the beast it tracked (the
+-- owner, 2026-11-30: a waiting arrow kept coming back).
+suite.check("and puts it away for good", shared.wants.Pets == nil and not Arrow.IsOn()
+    and ns.charDB.arrowBeast == nil)
 
 -- Aiming this one again brings it back on top.
 clock = clock + 5
@@ -328,14 +408,15 @@ suite.check("aiming this one brings it back", ArrowUI.frame:IsShown())
 ArrowUI.Wins(true)
 suite.check("over the other", shared.claims.Pets > shared.claims.Farmer)
 
--- Farmer's aimed again, then put away: this one comes back.
+-- Farmer's aimed again, then put away: this one does not come back.
 clock = clock + 5
 shared.claims.Farmer = clock
 ArrowUI:Draw(true)
 suite.check("hidden again", not ArrowUI.frame:IsShown())
 shared.wants.Farmer = nil
 ArrowUI:Refresh()
-suite.check("the other put away, this one shows", ArrowUI.frame:IsShown())
+suite.check("the other put away, this one does not come back", not ArrowUI.frame:IsShown() and not Arrow.IsOn())
+Arrow:Follow(fang)
 
 -- Turned off, it lets the others go.
 ns.HandleSlash("arrow off")
