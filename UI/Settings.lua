@@ -1199,6 +1199,8 @@ if ns.SharedChoices then
             if ns.TomTom then ns.TomTom:SetOn(value and true or false) end
         elseif choice == "arrowRoute" then
             if ns.Travel then ns.Travel:SetOn(value and true or false) end
+        elseif choice == "arrowTeleports" then
+            if ns.Travel and ns.Travel.SetTeleports then ns.Travel:SetTeleports(value and true or false) end
         elseif choice == "arrowSize" then
             if ns.BeastArrowUI then ns.BeastArrowUI:SetSize(value) end
         elseif choice == "muteSounds" then
