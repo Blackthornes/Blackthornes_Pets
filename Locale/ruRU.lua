@@ -461,6 +461,10 @@ L["Step %d of %d"] = "Шаг %d из %d"
 L["The arrow leads you step by step to places far away."] = "Стрелка ведет тебя шаг за шагом в дальние места."
 L["The arrow points straight at places far away."] = "Стрелка показывает прямо на дальние места."
 L["When the place is in another zone or across the sea, the arrow leads you there step by step."] = "Если место в другой зоне или за морем, стрелка ведет тебя туда шаг за шагом."
+L["Walk Around Danger:"] = "Обход опасности:"
+L["Walks go around zones far above your level and the other side's towns."] = "Пеший путь обходит зоны намного выше твоего уровня и города другой стороны."
+L["Goes around %s (level %d to %d)"] = "Обходит %s (уровень от %d до %d)"
+L["Goes around %s (other side's town)"] = "Обходит %s (город другой стороны)"
 
 -- The Skills card and the window's tabs.
 L["%d point"] = "%d очко"
