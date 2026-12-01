@@ -503,4 +503,19 @@ do
 end
 
 
+-- A beast with a zone but no spot: Show on Map lays "Somewhere in ZONE"
+-- and starts the arrow. Putting the arrow away takes that marker off too
+-- (it stayed until logout, 2026-12-01).
+do
+    local stalker = { id = 9001, name = "Plains Stalker", zone = "Westfall", min = 12, max = 13 }
+    ns.SpotMarker:Clear()
+    Arrow:SetOn(true)
+    C:Pin(stalker)
+    local laid = ns.SpotMarker.current
+    suite.check("no spot: the zone's marker is laid and the arrow follows",
+        laid ~= nil and laid.area == true and ns.charDB.arrowBeast == 9001)
+    Arrow:Clear()
+    suite.check("the arrow put away takes the zone's marker off", laid ~= nil and ns.SpotMarker.current == nil)
+end
+
 suite.done()
