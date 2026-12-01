@@ -5,17 +5,16 @@
 local _, ns = ...
 
 ns.WHATS_NEW = {
+    { version = "1.22.0", lines = {
+        "The arrow keeps the way you are on unless a new one is clearly quicker, takes the Deeprun Tram, and goes around zones far above your level and the other side's towns.",
+        "Boat and zeppelin steps tell you when the next one leaves, after your first ride. Walks over a zone line follow the roads and tunnels you have walked.",
+        "When you die, the arrow points to your body, and gold dots on the minimap show the walk ahead.",
+        "To change any of these: 1. Open Pets. 2. Click Settings. 3. Open the Compendium page. 4. Find Walk Around Danger:, Trail on Minimap: and Lead Me to My Body: next to Guide Me:.",
+    } },
     { version = "1.21.0", lines = {
         "Settings use switches in place of check boxes, and short lists show each choice side by side. Click anywhere on a row to flip its switch.",
     } },
     { version = "1.20.0", lines = {
         "Colors has a third pick, Blue, the cool blue look from before. To turn it on: 1. Open the addon. 2. Click Settings. 3. Open the All Addons page. 4. Click Colors until it reads Blue. 5. Type /reload.",
-    } },
-    { version = "1.19.0", lines = {
-        "A new My Pets tab lists every pet you own, out and in the stable.",
-        "The Compendium has Skills to Find and a Beast Sheet for each beast.",
-        "The Pet tab has a Next Step line and an optional Pet Strip.",
-        "The Skills card has a List and Grid switch.",
-        "The Shard Tracker shows Soulstone time and holder.",
     } },
 }
