@@ -58,6 +58,7 @@ Sections there:
 - My Pets (2026-11-26)
 - Vendor pop-ups on top (2026-11-28)
 - Every arrow can be put away
+- Steady routes (2026-12-01)
 
 ## Checking a change
 

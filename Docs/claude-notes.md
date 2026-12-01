@@ -1881,3 +1881,17 @@ arrow aimed later puts it away and cancels what it tracked, in the "not
 Wins" branch of `ArrowUI:Draw`, where before it waited hidden and came back
 when the newer one went. One that never showed yet (another arrow already
 up at login) still waits, hidden.
+
+## Steady routes (2026-12-01)
+
+Guided travel step 1 (the owner said build it, 2026-12-01, from the guided
+travel mockup). `Logic/Travel.lua` FILE_VERSION 3, the same file in all
+five. A plan worked out on the clock (every `REPLAN` seconds) keeps the way
+you are on unless the new one saves a tenth of the trip or 30 seconds
+(`Travel.SWITCH_SHARE`, `Travel.SWITCH_SECONDS`, `Travel.ClearlyFaster`).
+The kept way is costed from where you stand (`Travel.FromHere`: its first
+walk or the Hearthstone starts here, the rest as it was; each leg from
+`Search` carries its `cost`, and the plan keeps `legs`). A zone change, a
+landing, a new place or the first plan still plan fresh (`Travel.due`). No
+new words, no new saved keys. Tested in `tools/test_travelsteady.lua`, the
+same file in all five, which loads `Logic/Travel.lua` by itself.
