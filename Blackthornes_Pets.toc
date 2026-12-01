@@ -34,6 +34,7 @@ Data\Compendium.lua
 Data\ForeverBeasts.lua
 Data\Travel.lua
 Data\TravelZones.lua
+Data\TravelPaths.lua
 
 Logic\PetStatus.lua
 Logic\Food.lua
