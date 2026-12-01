@@ -193,6 +193,16 @@ do
     Bar.frame.StartMoving = function() moved = true end
     Bar.frame:GetScript("OnDragStart")(Bar.frame)
     suite.check("and can't be dragged off it", not moved)
+    -- A drag tried there keeps the spot Free remembers (it was saved over
+    -- with the pet frame's, 2026-12-01).
+    ns.db.petXPBarX, ns.db.petXPBarY = 300, 200
+    Bar.frame._left = 40
+    Bar.frame.GetBottom = function() return 560 end
+    Bar.frame:GetScript("OnDragStop")(Bar.frame)
+    suite.check("a drag tried on the pet frame keeps the Free spot",
+        ns.db.petXPBarX == 300 and ns.db.petXPBarY == 200, ns.db.petXPBarX)
+    ns.db.petXPBarX, ns.db.petXPBarY = nil, nil
+    Bar.frame._left, Bar.frame.GetBottom = nil, nil
     petFrame.rect = { 80, 500, 120, 50 }
     Bar:Refresh()
     point = Bar.frame._point

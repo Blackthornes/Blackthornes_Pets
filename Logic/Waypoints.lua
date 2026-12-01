@@ -345,7 +345,7 @@ function Waypoints:Show(place, what, opts)
         ns.Print(L.Format("head for %s.", zone))
         if marker and marker.Show then
             pcall(marker.Show, marker, { map = mapID, x = 50, y = 50 },
-                { icon = opts.icon, name = L.Format("Somewhere in %s", zone), area = true })
+                { icon = opts.icon, name = L.Format("Somewhere in %s", zone), area = true, arrow = opts.arrow })
         end
     end
 

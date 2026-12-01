@@ -293,6 +293,8 @@ function Bar:Build()
     frame:SetScript("OnDragStop", function(f)
         f:StopMovingOrSizing()
         if f.SetUserPlaced then pcall(f.SetUserPlaced, f, false) end
+        -- On the pet frame it never moved: the Free spot stays as saved.
+        if Bar:OnPetFrame() then return end
         Bar:SaveSpot()
     end)
     frame:SetScript("OnMouseUp", function(_, mouse)

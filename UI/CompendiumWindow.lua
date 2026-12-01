@@ -1480,7 +1480,11 @@ end
 function CompendiumUI:Refresh()
     if not (self.frame and self.frame:IsShown()) then return end
     local finding = self.view == "find" and ns.SkillsToFindUI ~= nil
-    for _, part in ipairs(self:AllBeastsParts()) do part:SetShown(not finding) end
+    for _, part in ipairs(self:AllBeastsParts()) do
+        -- A heading the Beast Sheet moved off the list stays off it.
+        local column = rawget(part, "column")
+        part:SetShown(not finding and not (column and column.shown == false))
+    end
     if finding then
         for _, row in ipairs(self.allRows or {}) do row:Hide() end
         self.empty:Hide()

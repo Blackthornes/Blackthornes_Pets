@@ -85,6 +85,17 @@ sheet.pin:GetScript("OnClick")(sheet.pin)
 suite.check("Show on Map pins the beast", pinned == fang)
 C.Pin = savedPin
 
+-- The list drawn again with the sheet open (a sort, a filter, a search, a
+-- level-up): Family and Where stay off it. They came back on top of Level
+-- and Teaches (2026-12-01).
+UI:SortBy("level")
+suite.check("a sort with the sheet open keeps Family and Where off the list",
+    sheet:IsShown() and not Column("family"):IsShown() and not Column("zone"):IsShown())
+suite.check("and the headings the list keeps still show",
+    Column("name"):IsShown() and Column("level"):IsShown() and Column("skills"):IsShown())
+UI:SortBy("level")
+UI:SortBy("level")
+
 -- Closing.
 sheet.close:GetScript("OnClick")(sheet.close)
 suite.check("the red gem closes it", not sheet:IsShown() and UI.picked == nil)
