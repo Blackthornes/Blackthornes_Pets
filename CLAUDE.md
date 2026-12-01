@@ -61,6 +61,7 @@ Sections there:
 - Steady routes (2026-12-01)
 - The tram and teleports on a trip (2026-12-01)
 - Walking around danger (2026-12-01)
+- The corpse run and the minimap trail (2026-12-01)
 
 ## Checking a change
 
