@@ -60,6 +60,7 @@ Sections there:
 - Every arrow can be put away
 - Steady routes (2026-12-01)
 - The tram and teleports on a trip (2026-12-01)
+- Walking around danger (2026-12-01)
 
 ## Checking a change
 

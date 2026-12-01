@@ -107,7 +107,7 @@ end
 --- purpose. tools/test_restoredefaults.lua clicks every control and fails
 --- if one writes a key missing here.
 SettingsUI.SETTING_KEYS = {
-    "arrowRoute", "beastArrow", "beastArrowSize", "feedWarnOnlyUnhappy",
+    "arrowDanger", "arrowRoute", "beastArrow", "beastArrowSize", "feedWarnOnlyUnhappy",
     "feedWarning", "keepFood", "keepFoodCount", "lowFoodWarning",
     "neverFeedBuffFood", "petXPBar", "petXPBarCheer", "petXPBarHeight",
     "petStrip", "petStripPlace", "petXPBarPlace", "petXPBarWidth", "petXPBarWords", "quickFeed",
@@ -782,6 +782,15 @@ function SettingsUI:BuildPages()
     end, true)
     controls.arrowRoute:SetPoint("TOPLEFT", CONTROL_X, -2)
 
+    -- Walks go around zones far above your level and the other side's
+    -- towns (Logic/Travel.lua), on unless switched off.
+    local dangerRow = pages:Row("compendium", 2, L["Walk Around Danger:"],
+        L["Walks go around zones far above your level and the other side's towns."])
+    controls.arrowDanger = Widgets.CreateSwitch(dangerRow, nil, function(checked)
+        if ns.Travel then ns.Travel:SetDanger(checked) end
+    end, true)
+    controls.arrowDanger:SetPoint("TOPLEFT", CONTROL_X, -2)
+
     -- How big the whole arrow is drawn, 100% unless picked (the owner,
     -- 2026-10-26). The arrow keeps its spot.
     local arrowSizeRow = pages:Row("compendium", 2, L["Arrow Size:"], nil)
@@ -977,6 +986,7 @@ function SettingsUI:Refresh()
     controls.beastArrow:SetChecked(ns.db.beastArrow == true)
     controls.useTomTom:SetChecked(ns.db.useTomTom ~= false)
     controls.arrowRoute:SetChecked(ns.db.arrowRoute ~= false)
+    controls.arrowDanger:SetChecked(ns.db.arrowDanger ~= false)
     controls.arrowSize:SetValue(ns.BeastArrowUI and ns.BeastArrowUI.Size() or 100, true)
     controls.textSize:Sync()
     if controls.lookFont then
@@ -1201,6 +1211,8 @@ if ns.SharedChoices then
             if ns.Travel then ns.Travel:SetOn(value and true or false) end
         elseif choice == "arrowTeleports" then
             if ns.Travel and ns.Travel.SetTeleports then ns.Travel:SetTeleports(value and true or false) end
+        elseif choice == "arrowDanger" then
+            if ns.Travel and ns.Travel.SetDanger then ns.Travel:SetDanger(value and true or false) end
         elseif choice == "arrowSize" then
             if ns.BeastArrowUI then ns.BeastArrowUI:SetSize(value) end
         elseif choice == "muteSounds" then

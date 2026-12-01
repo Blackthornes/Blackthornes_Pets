@@ -461,6 +461,10 @@ L["Step %d of %d"] = "Schritt %d von %d"
 L["The arrow leads you step by step to places far away."] = "Der Pfeil führt dich Schritt für Schritt zu fernen Orten."
 L["The arrow points straight at places far away."] = "Der Pfeil zeigt direkt auf ferne Orte."
 L["When the place is in another zone or across the sea, the arrow leads you there step by step."] = "Liegt der Ort in einem anderen Gebiet oder über dem Meer, führt dich der Pfeil Schritt für Schritt hin."
+L["Walk Around Danger:"] = "Gefahr umgehen:"
+L["Walks go around zones far above your level and the other side's towns."] = "Wege führen um Gebiete weit über deiner Stufe und um Städte der anderen Seite herum."
+L["Goes around %s (level %d to %d)"] = "Geht um %s herum (Stufe %d bis %d)"
+L["Goes around %s (other side's town)"] = "Geht um %s herum (Stadt der anderen Seite)"
 
 -- The Skills card and the window's tabs.
 L["%d point"] = "%d Punkt"

@@ -460,6 +460,10 @@ L["Step %d of %d"] = "第 %d 步，共 %d 步"
 L["The arrow leads you step by step to places far away."] = "箭头会一步一步带你去远处的地点。"
 L["The arrow points straight at places far away."] = "箭头会直接指向远处的地点。"
 L["When the place is in another zone or across the sea, the arrow leads you there step by step."] = "目的地在别的区域或海的另一边时，箭头会一步一步带你过去。"
+L["Walk Around Danger:"] = "绕开危险："
+L["Walks go around zones far above your level and the other side's towns."] = "步行会绕开远高于你等级的区域和对方阵营的城镇。"
+L["Goes around %s (level %d to %d)"] = "绕开%s（%d到%d级）"
+L["Goes around %s (other side's town)"] = "绕开%s（对方阵营的城镇）"
 
 -- The Skills card and the window's tabs.
 L["%d point"] = "%d点"
