@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.21.2
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Closing the beast arrow takes the "Somewhere in" map marker off the map.
+- **Fix.** Family and Where no longer show over the beast list when the Beast Sheet is open and the list is sorted, filtered or searched.
+- **Fix.** Dragging the Pet XP bar with Bar Place on On Pet Frame no longer changes the spot saved for Free.
+
 ## 1.21.1
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
