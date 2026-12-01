@@ -87,5 +87,6 @@ UI\MyPetsWindow.lua
 UI\BeastArrow.lua
 UI\TravelCard.lua
 UI\TravelMap.lua
+UI\TravelTrail.lua
 
 Probe\Probe.lua
