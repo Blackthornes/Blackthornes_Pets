@@ -62,6 +62,7 @@ Sections there:
 - The tram and teleports on a trip (2026-12-01)
 - Walking around danger (2026-12-01)
 - The corpse run and the minimap trail (2026-12-01)
+- Boat and zeppelin waits (2026-12-01)
 
 ## Checking a change
 
