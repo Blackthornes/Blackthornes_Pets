@@ -338,7 +338,8 @@ where = { map = 37, x = 0.45, y = 0.50 }
 local copy = {}
 for key, value in pairs(fang) do copy[key] = value end
 copy.forever = "seen"
-suite.check("a Forever spot says so", Arrow.Note({ exact = true }, copy) == "Seen on Forever")
+suite.check("a seen spot says so, without Forever", Arrow.Note({ exact = true }, copy) == "Seen by players",
+    Arrow.Note({ exact = true }, copy))
 
 --------------------------------------------------------------------------------
 -- No spot, inside, far

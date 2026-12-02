@@ -261,7 +261,7 @@ ns.db.compendium.foreverOnly, ns.db.compendium.raresOnly = true, false
 UI:SortBy("speed")
 local fastest = UI.lines[1]
 UI:SortBy("speed")
-suite.check("with Seen on Forever ticked, Speed turns round", ns.db.compendium.descending == true
+suite.check("with Seen by Players ticked, Speed turns round", ns.db.compendium.descending == true
     and UI.lines[1] ~= fastest and (UI.lines[1].speed or 0) > (fastest.speed or 0))
 ns.db.compendium.foreverOnly, ns.db.compendium.raresOnly = false, before
 UI:Refresh()
