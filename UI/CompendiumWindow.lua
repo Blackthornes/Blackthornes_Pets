@@ -349,8 +349,8 @@ function CompendiumUI:BuildBar()
         { key = "raresOnly", text = L["Rares Only"] },
         { key = "newSkills", text = L["Teaches Me Something New"],
           tip = L["Only beasts that teach a skill you don't have yet."] },
-        { key = "foreverOnly", text = L["Seen on Forever"],
-          tip = L["Only beasts known to live on WoW: Forever."] },
+        { key = "foreverOnly", text = L["Seen by Players"],
+          tip = L["Only beasts players have seen in the world."] },
     }
     self.ticks = {}
     local previous
@@ -758,10 +758,9 @@ function CompendiumUI:NameText(entry)
     local key = RANK_COLOR[entry.rank]
     if key then name = Colored(key, name) end
     -- One line a row (the owner, 2026-10-29): rare and elite are a tag
-    -- after the name, as Forever is.
+    -- after the name. No Forever tag (the owner, 2026-12-02).
     local rank = Compendium().RankText(entry)
     if rank then name = name .. "  " .. Colored(key or "muted", rank) end
-    if entry.forever then name = name .. "  " .. Colored("good", "Forever") end
     return name
 end
 
@@ -877,7 +876,7 @@ function CompendiumUI:ShowTooltip(row)
     local speed = C.SpeedText(entry)
     if speed then
         local key = entry.speed < USUAL_SPEED and "good" or entry.speed > USUAL_SPEED and "warn" or "text"
-        local text = entry.speedSeen and L.Format("Attack speed %s (seen on Forever)", speed)
+        local text = entry.speedSeen and L.Format("Attack speed %s (seen in game)", speed)
             or L.Format("Attack speed %s", speed)
         GameTooltip:AddLine(text, Theme.Unpack(key))
     end

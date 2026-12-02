@@ -2125,3 +2125,15 @@ come before any upload. A tag that exists is never moved. A tag pushed by
 hand still works. So never title a PR "Changelog for X.Y.Z", or merge
 one, before the owner's go-ahead. The same files are in all five addons; a
 fix belongs in all. Tested in `tools/test_release_tag.py`.
+
+## No Forever labels (2026-12-02)
+
+The owner, 2026-12-02: the addons are made for Forever, so nothing is
+tagged, labeled or sorted apart as "Forever" or "Forever's own". The
+Compendium row lost its green "Forever" tag. The filter "Seen on Forever"
+is now "Seen by Players" (key `foreverOnly` kept, never rename), and the
+tooltip lines read "Seen by players", "Tamed by players", "Found by
+players", "You tamed it" and "Attack speed %s (seen in game)".
+`tools/test_noforeverlabel.lua` fails on any quoted string in Core, UI or
+Logic that holds "Forever", outside comments and the About note. The same
+rule and test are in every addon.

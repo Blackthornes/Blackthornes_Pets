@@ -409,10 +409,10 @@ function Compendium.PlaceText(entry)
 end
 
 local WHY = {
-    seen = L["Seen on Forever"],
-    tamed = L["Tamed on Forever"],
-    found = L["Found on Forever"],
-    mine = L["You tamed it on Forever"],
+    seen = L["Seen by players"],
+    tamed = L["Tamed by players"],
+    found = L["Found by players"],
+    mine = L["You tamed it"],
 }
 function Compendium.ForeverText(entry) return entry.forever and WHY[entry.forever] end
 
