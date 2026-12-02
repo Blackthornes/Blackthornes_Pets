@@ -2,16 +2,21 @@
 -- The My Pets tab, between Pet and Compendium (the owner said build it from
 -- a mockup, 2026-11-26), for hunters only: a card for every pet you own,
 -- the one out and the ones in the stable, as each was last seen
--- (Logic/MyPets.lua). Each card has the pet's icon and level, its name and
--- family, Out Now or In the Stable, its loyalty, what it eats and its
--- attack speed, the skills it knows, and how many skill ranks it still has
--- to find by taming, with Show Them to open that list in the Compendium.
--- Under the cards, how many stable slots are used.
+-- (Logic/MyPets.lua).
+--
+-- The bold look (the owner said build it from a mockup, 2026-12-02): one
+-- stall a pet across the tab, split by thin posts. The pet out stands lit,
+-- as the game draws it; a stabled pet's picture sits in a round frame in a
+-- dim stall, since the game gives no model for it. Under each: its name,
+-- level and family, Out Now or In the Stable, the skills it knows as small
+-- icons, and how many it still has to find by taming, with Show Them to
+-- open that list in the Compendium. How many stable slots are used sits in
+-- the top line.
 --
 -- It is drawn when the tab opens and when the save changes (a pet out, the
 -- stable opened), never on a timer.
 
-local _, ns = ...
+local ADDON, ns = ...
 local L = ns.L
 
 local MyPetsUI = ns.NewModule("MyPetsUI")
@@ -24,13 +29,16 @@ local HEIGHT = ns.PetsTabs and ns.PetsTabs.HEIGHT or 586
 local PADDING = 18
 local HEADER = 44
 local FOOT = 40
+local EDGE_PAD = 11
+-- The slots line in the top line stops short of the gems at the right.
+local GEMS = 116
 local COLUMNS = 3
-local GAP = 12
-local CARD_HEIGHT = 236
-local ICON = 52
-local LINE = 18
-local CHIP_HEIGHT = 20
+local ICON = 18
+local FALLBACK = 84
+-- Where the words start under a stall's pet, from its bottom.
+local WORDS = 112
 local SHOW_WIDTH = 100
+local MEDIA = ([[Interface\AddOns\%s\Media\Frame\]]):format(ADDON)
 
 --------------------------------------------------------------------------------
 -- Construction
@@ -91,11 +99,13 @@ function MyPetsUI:Build()
     self.frame = frame
     if ns.PetsTabs then ns.PetsTabs:Attach(self, "mypets") end
     frame:HookScript("OnHide", function() if ns.PetsTabs then ns.PetsTabs:Closed(frame) end end)
+    frame:HookScript("OnHide", function() MyPetsUI:ReleaseModels() end)
     if ns.UI and ns.UI.WatchCover then ns.UI:WatchCover(frame) end
 
+    -- The stalls fill the tab under the top line, edge to edge.
     local area = CreateFrame("Frame", nil, frame)
-    area:SetPoint("TOPLEFT", PADDING, -(HEADER + 10))
-    area:SetPoint("BOTTOMRIGHT", -PADDING, FOOT)
+    area:SetPoint("TOPLEFT", EDGE_PAD, -HEADER)
+    area:SetPoint("BOTTOMRIGHT", -EDGE_PAD, EDGE_PAD)
     self.area = area
     self.cards = {}
 
@@ -113,119 +123,124 @@ function MyPetsUI:Build()
     version:SetText(ns.VersionLabel and ns.VersionLabel() or "")
     self.versionLabel = version
 
-    local footer = Theme.CreateLabel(frame, "small", "muted")
-    footer:SetPoint("BOTTOMLEFT", PADDING, 14)
-    footer:SetPoint("RIGHT", version, "LEFT", -12, 0)
+    -- How many stable slots are used, in the top line at the right.
+    local footer = Theme.CreateLabel(frame, "small", "muted", "RIGHT")
+    footer:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -GEMS, -18)
+    footer:SetPoint("LEFT", frame, "LEFT", 140, 0)
     self.footer = footer
+    version:Hide()
 
     frame:Hide()
     return frame
 end
 
---- One "Loyalty .... Faithful" line on a card.
-local function CardLine(card, label)
-    local line = CreateFrame("Frame", nil, card)
-    line:SetHeight(LINE)
-    line.label = Theme.CreateLabel(line, "small", "muted")
-    line.label:SetPoint("LEFT")
-    line.label:SetText(label)
-    line.value = Theme.CreateLabel(line, "small", "text", "RIGHT")
-    line.value:SetPoint("RIGHT")
-    line.value:SetPoint("LEFT", line.label, "RIGHT", 8, 0)
-    return line
-end
-
---- A card, built once and kept.
+--- A stall, built once and kept: the light, the pet's place and the words
+--- under it.
 function MyPetsUI:Card(index)
     local card = self.cards[index]
     if card then return card end
     card = CreateFrame("Frame", nil, self.area)
-    card:SetHeight(CARD_HEIGHT)
-    card.background = Theme.Fill(card, "glass")
-    Theme.Border(card, "border")
-    local edge = card:CreateTexture(nil, "OVERLAY")
-    edge:SetPoint("TOPLEFT")
-    edge:SetPoint("BOTTOMLEFT")
-    edge:SetWidth(3)
-    edge:SetColorTexture(Theme.Unpack("accentHi"))
-    card.edge = edge
+    card.background = Theme.Fill(card, "glassAlt")
 
-    local slot = CreateFrame("Frame", nil, card)
-    slot:SetSize(ICON, ICON)
-    slot:SetPoint("TOPLEFT", 14, -14)
-    Theme.Fill(slot, "well")
-    Theme.Border(slot, "metal")
-    card.icon = slot:CreateTexture(nil, "ARTWORK")
-    card.icon:SetPoint("TOPLEFT", 1, -1)
-    card.icon:SetPoint("BOTTOMRIGHT", -1, 1)
+    -- The light falls only on the pet out (FillCard).
+    local glow = card:CreateTexture(nil, "BACKGROUND", nil, 2)
+    glow:SetTexture(MEDIA .. "Glow")
+    pcall(glow.SetBlendMode, glow, "ADD")
+    glow:SetVertexColor(Theme.Unpack("accent"))
+    glow:SetSize(260, 240)
+    glow:SetPoint("CENTER", card, "TOP", 0, -130)
+    card.glow = glow
+    local cone = card:CreateTexture(nil, "BACKGROUND", nil, 3)
+    cone:SetPoint("TOP", card, "TOP", 0, 0)
+    cone:SetSize(170, 230)
+    Theme.SetGradientAlpha(cone, "VERTICAL", "accent", 0, 0.14)
+    pcall(cone.SetBlendMode, cone, "ADD")
+    if cone.SetVertexOffset then
+        pcall(cone.SetVertexOffset, cone, 1, 60, 0)
+        pcall(cone.SetVertexOffset, cone, 3, -60, 0)
+    end
+    card.cone = cone
+    local floor = card:CreateTexture(nil, "BACKGROUND", nil, 1)
+    floor:SetPoint("BOTTOMLEFT")
+    floor:SetPoint("BOTTOMRIGHT")
+    floor:SetHeight(WORDS + 40)
+    Theme.SetGradientAlpha(floor, "VERTICAL", "window", 0.95, 0)
+
+    -- A thin post on its right, between it and the next.
+    local post = card:CreateTexture(nil, "ARTWORK")
+    post:SetPoint("TOPRIGHT")
+    post:SetPoint("BOTTOMRIGHT")
+    post:SetWidth(2)
+    post:SetColorTexture(Theme.Unpack("metal", 0.45))
+    card.post = post
+
+    -- Where the pet stands: the model for the pet out, else its picture in
+    -- a round frame.
+    local stage = CreateFrame("Frame", nil, card)
+    stage:SetPoint("TOPLEFT", 8, -8)
+    stage:SetPoint("BOTTOMRIGHT", card, "BOTTOMRIGHT", -8, WORDS + 8)
+    card.stage = stage
+    local round = CreateFrame("Frame", nil, stage)
+    round:SetSize(FALLBACK, FALLBACK)
+    round:SetPoint("CENTER")
+    local ring = round:CreateTexture(nil, "ARTWORK")
+    ring:SetTexture(MEDIA .. "Portrait")
+    ring:SetAllPoints(round)
+    card.icon = round:CreateTexture(nil, "OVERLAY")
+    card.icon:SetPoint("TOPLEFT", 12, -12)
+    card.icon:SetPoint("BOTTOMRIGHT", -12, 12)
     if card.icon.SetTexCoord then card.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
-    local badge = CreateFrame("Frame", nil, slot)
-    badge:SetSize(24, 16)
-    badge:SetPoint("BOTTOMRIGHT", 6, -4)
-    Theme.Fill(badge, "window", nil, "ARTWORK")
-    Theme.Border(badge, "accent")
-    badge.label = Theme.CreateLabel(badge, "tiny", "text", "CENTER")
-    badge.label:SetPoint("CENTER")
-    card.badge = badge
+    card.round = round
 
-    card.name = Theme.CreateLabel(card, "large", "accentHi")
-    card.name:SetPoint("TOPLEFT", slot, "TOPRIGHT", 12, -2)
+    card.name = Theme.CreateLabel(card, "hero", "accentHi")
+    card.name:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 16, WORDS - 30)
     card.name:SetPoint("RIGHT", card, "RIGHT", -12, 0)
     card.family = Theme.CreateLabel(card, "small", "muted")
     card.family:SetPoint("TOPLEFT", card.name, "BOTTOMLEFT", 0, -4)
-
+    -- Out Now or In the Stable, after the family.
     local tag = CreateFrame("Frame", nil, card)
-    tag:SetHeight(20)
-    tag:SetPoint("TOPLEFT", slot, "BOTTOMLEFT", 0, -8)
-    tag.background = Theme.Fill(tag, "well")
-    Theme.Border(tag, "border")
-    tag.label = Theme.CreateLabel(tag, "small", "muted", "CENTER")
-    tag.label:SetPoint("CENTER")
+    tag:SetHeight(14)
+    tag:SetPoint("LEFT", card.family, "RIGHT", 8, 0)
+    tag.label = Theme.CreateLabel(tag, "small", "muted")
+    tag.label:SetPoint("LEFT")
     card.tag = tag
 
-    card.lines = {}
-    local y = -(14 + ICON + 8 + 20 + 10)
-    for i, label in ipairs({ L["Loyalty"], L["Eats"], L["Speed"] }) do
-        local line = CardLine(card, label)
-        line:SetPoint("TOPLEFT", 14, y - (i - 1) * LINE)
-        line:SetPoint("RIGHT", card, "RIGHT", -14, 0)
-        card.lines[i] = line
-    end
-    card.chipTop = y - 3 * LINE - 8
+    card.chipTop = -(WORDS - 30 + 0)
     card.chips = {}
 
-    local rule = card:CreateTexture(nil, "ARTWORK")
-    rule:SetHeight(1)
-    rule:SetPoint("BOTTOMLEFT", 14, 40)
-    rule:SetPoint("BOTTOMRIGHT", -14, 40)
-    rule:SetColorTexture(Theme.Unpack("border", 0.8))
-
-    card.find = Theme.CreateLabel(card, "small", "accent")
-    card.find:SetPoint("BOTTOMLEFT", 14, 14)
+    card.find = Theme.CreateLabel(card, "small", "text")
+    card.find:SetPoint("BOTTOMLEFT", 16, 18)
+    card.find:SetWordWrap(true)
     card.show = Widgets.CreateButton(card, L["Show Them"], function()
         MyPetsUI:ShowThem(rawget(card, "pet"))
     end, { primary = true, width = SHOW_WIDTH, height = 22 })
-    card.show:SetPoint("BOTTOMRIGHT", -14, 10)
+    card.show:SetPoint("BOTTOMRIGHT", -14, 14)
     card.find:SetPoint("RIGHT", card.show, "LEFT", -8, 0)
 
     self.cards[index] = card
     return card
 end
 
---- A skill chip: the skill's icon and "Bite 3".
+--- A skill's small icon under a stall, its name and rank on the hover.
 local function Chip(card, index)
     local chip = card.chips[index]
     if chip then return chip end
     chip = CreateFrame("Frame", nil, card)
-    chip:SetHeight(CHIP_HEIGHT)
+    chip:SetSize(ICON, ICON)
     Theme.Fill(chip, "well")
-    Theme.Border(chip, "border")
+    Theme.Border(chip, "metal")
     chip.icon = chip:CreateTexture(nil, "ARTWORK")
-    chip.icon:SetSize(CHIP_HEIGHT - 4, CHIP_HEIGHT - 4)
-    chip.icon:SetPoint("LEFT", 2, 0)
+    chip.icon:SetPoint("TOPLEFT", 1, -1)
+    chip.icon:SetPoint("BOTTOMRIGHT", -1, 1)
     if chip.icon.SetTexCoord then chip.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
-    chip.label = Theme.CreateLabel(chip, "small", "text")
-    chip.label:SetPoint("LEFT", chip.icon, "RIGHT", 4, 0)
+    chip:EnableMouse(true)
+    chip:SetScript("OnEnter", function(self)
+        if not (GameTooltip and self.text) then return end
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine(self.text, 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    chip:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
     card.chips[index] = chip
     return chip
 end
@@ -262,81 +277,107 @@ function MyPetsUI.SlotsText(used, total)
     return L.Format("%d of %d stable slots used. Visit a stable master to swap pets.", used, total)
 end
 
---- Lay a card's chips in rows across it, as many as fit in two rows.
+--- Lay a stall's skill icons in one row under its family line, as many as
+--- fit. Returns how many show.
 local function LayChips(card, skills, width)
-    local x, row, shown = 14, 0, 0
-    local room = width - 28
+    local room = width - 32
+    local fit = math.max(0, math.floor((room + 4) / (ICON + 4)))
+    local shown = 0
     for i, skill in ipairs(skills) do
         local chip = Chip(card, i)
-        local text = ("%s %d"):format(skill.name, skill.rank)
-        chip.label:SetText(text)
+        chip.text = L.Format("%s Rank %d", skill.name, skill.rank)
         chip.icon:SetTexture(ns.PetSkills and ns.PetSkills.Icon(skill.name, skill.rank) or nil)
-        local chipWidth = CHIP_HEIGHT + 10 + (Theme.TextWidth("small", text) or 0)
-        if x > 14 and x + chipWidth > 14 + room then
-            row, x = row + 1, 14
-        end
-        if row > 1 then
+        if i > fit then
             chip:Hide()
         else
-            chip:SetWidth(chipWidth)
             chip:ClearAllPoints()
-            chip:SetPoint("TOPLEFT", card, "TOPLEFT", x, card.chipTop - row * (CHIP_HEIGHT + 4))
+            chip:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 16 + (i - 1) * (ICON + 4), 48)
             chip:Show()
             shown = shown + 1
-            x = x + chipWidth + 6
         end
     end
     for i = #skills + 1, #card.chips do card.chips[i]:Hide() end
     return shown
 end
 
---- Fill a card from a saved pet.
+--- Fill a stall from a saved pet.
 function MyPetsUI:FillCard(card, pet, width)
     card.pet = pet
     local active = pet.active == true
-    card.background:SetColorTexture(Theme.Unpack(active and "glassActive" or "glass"))
-    card.edge:SetShown(active)
+    card.active = active
+    card.glow:SetAlpha(active and 0.22 or 0)
+    card.cone:SetShown(active)
+    card.background:SetColorTexture(Theme.Unpack(active and "glassAlt" or "window"))
     card.icon:SetTexture(pet.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-    card.badge.label:SetText(pet.level and tostring(pet.level) or "")
-    card.badge:SetShown(pet.level ~= nil)
+    card.icon:SetAlpha(active and 1 or 0.7)
     card.name:SetText(pet.name or "")
-    card.family:SetText(pet.family or "")
+    card.name:SetTextColor(Theme.Unpack(active and "accentHi" or "accent"))
+    local family = pet.family
+    if pet.level and family then
+        family = L.Format("Level %d %s", pet.level, family)
+    elseif pet.level then
+        family = L.Format("Level %s", pet.level)
+    end
+    card.family:SetText(family or "")
 
     local tagText = active and L["Out Now"] or L["In the Stable"]
     card.tag.label:SetText(tagText)
-    card.tag.label:SetTextColor(Theme.Unpack(active and "good" or "muted"))
-    Theme.SetBorderColor(card.tag, active and "good" or "border")
-    card.tag:SetWidth(math.ceil(Theme.TextWidth("small", tagText) or 0) + 20)
+    card.tag.label:SetTextColor(Theme.Unpack(active and "good" or "dim"))
+    card.tag:SetWidth(math.ceil(Theme.TextWidth("small", tagText) or 0) + 2)
 
-    local speed = pet.speed and ns.PetStatus and ns.PetStatus:SpeedText({ speed = pet.speed }) or nil
-    local values = {
-        pet.loyalty,
-        pet.foods and table.concat(pet.foods, ", ") or nil,
-        speed,
-    }
-    local y = -(14 + ICON + 8 + 20 + 10)
-    local at = 0
-    for i, line in ipairs(card.lines) do
-        if values[i] then
-            line.value:SetText(values[i])
-            line:ClearAllPoints()
-            line:SetPoint("TOPLEFT", card, "TOPLEFT", 14, y - at * LINE)
-            line:SetPoint("RIGHT", card, "RIGHT", -14, 0)
-            line:Show()
-            at = at + 1
-        else
-            line:Hide()
-        end
-    end
-    card.chipTop = y - at * LINE - 8
     LayChips(card, MyPetsUI.SkillList(pet), width)
 
     local found = ns.MyPets and ns.MyPets:ToFind(pet)
     local text, color, button = MyPetsUI.FindText(found)
     card.find:SetText(text)
-    card.find:SetTextColor(Theme.Unpack(color))
+    card.find:SetTextColor(Theme.Unpack(color == "accent" and "text" or "muted"))
     card.show:SetShown(button)
     card:Show()
+    self:Stage(card)
+end
+
+--- The pet out stands as the game draws it, while the tab shows; the
+--- others show their picture. The model is made once and set again only
+--- when the stall's pet changes.
+function MyPetsUI:Stage(card)
+    local shown = false
+    if card.active and self.frame and self.frame:IsShown() then
+        local model = rawget(card, "model")
+        if model == nil then
+            local ok, made = pcall(CreateFrame, "PlayerModel", nil, card.stage)
+            model = ok and made or false
+            if model then
+                model:SetAllPoints(card.stage)
+                pcall(model.SetKeepModelOnHide, model, false)
+                model:Hide()
+            end
+            card.model = model
+        end
+        if model then
+            if rawget(card, "modelFor") ~= card.pet then
+                card.modelFor = pcall(model.SetUnit, model, "pet") and card.pet or nil
+                if card.modelFor then pcall(model.SetRotation, model, 0.6) end
+            end
+            shown = rawget(card, "modelFor") ~= nil
+            model:SetShown(shown)
+        end
+    elseif rawget(card, "model") then
+        card.model:Hide()
+        card.modelFor = nil
+    end
+    card.round:SetShown(not shown)
+    card.modelShown = shown
+end
+
+--- The tab hid: every model is let go.
+function MyPetsUI:ReleaseModels()
+    for _, card in ipairs(self.cards or {}) do
+        if rawget(card, "model") then
+            pcall(card.model.ClearModel, card.model)
+            card.model:Hide()
+            card.modelFor = nil
+        end
+    end
 end
 
 --------------------------------------------------------------------------------
@@ -348,45 +389,45 @@ function MyPetsUI:Refresh()
     local pets = ns.MyPets and ns.MyPets:List() or {}
     self.pets = pets
     self.empty:SetShown(#pets == 0)
-    local rowsAll = math.ceil(#pets / COLUMNS)
-    self.offset = math.max(0, math.min(self.offset or 0, rowsAll - 1))
+    self.offset = math.max(0, math.min(self.offset or 0, #pets - COLUMNS))
     self:Draw()
     local used, total
     if ns.MyPets then used, total = ns.MyPets:Slots() end
     self.footer:SetText(MyPetsUI.SlotsText(used, total) or "")
 end
 
---- Lay the cards out, a row of three at a time, from row `offset` on.
+--- Lay the stalls out, three across, from pet `offset` on.
 function MyPetsUI:Draw()
     local pets = self.pets or {}
     local width = self.area:GetWidth()
-    if type(width) ~= "number" or width <= 0 then width = WIDTH - 2 * PADDING end
-    local height = self.area:GetHeight()
-    if type(height) ~= "number" or height <= 0 then height = HEIGHT - HEADER - 10 - FOOT end
-    local cardWidth = math.floor((width - (COLUMNS - 1) * GAP) / COLUMNS)
-    local rows = math.max(1, math.floor((height + GAP) / (CARD_HEIGHT + GAP)))
-    self.rowsShown = rows
-    local first = (self.offset or 0) * COLUMNS + 1
+    if type(width) ~= "number" or width <= 0 then width = WIDTH - 2 * EDGE_PAD end
+    local cardWidth = math.floor(width / COLUMNS)
+    self.rowsShown = 1
+    local first = (self.offset or 0) + 1
     local index = 0
-    for at = first, math.min(#pets, first + rows * COLUMNS - 1) do
+    for at = first, math.min(#pets, first + COLUMNS - 1) do
         index = index + 1
         local card = self:Card(index)
-        local column = (index - 1) % COLUMNS
-        local row = math.floor((index - 1) / COLUMNS)
         card:ClearAllPoints()
-        card:SetPoint("TOPLEFT", self.area, "TOPLEFT", column * (cardWidth + GAP), -row * (CARD_HEIGHT + GAP))
+        card:SetPoint("TOPLEFT", self.area, "TOPLEFT", (index - 1) * cardWidth, 0)
+        card:SetPoint("BOTTOMLEFT", self.area, "BOTTOMLEFT", (index - 1) * cardWidth, 0)
         card:SetWidth(cardWidth)
+        -- The last stall needs no post on its right.
+        card.post:SetShown(index < COLUMNS)
         self:FillCard(card, pets[at], cardWidth)
     end
     for i = index + 1, #self.cards do
-        self.cards[i].pet = nil
-        self.cards[i]:Hide()
+        local card = self.cards[i]
+        card.pet = nil
+        if rawget(card, "model") then card.model:Hide() end
+        card.modelFor = nil
+        card:Hide()
     end
 end
 
+--- The wheel moves the stalls along by one pet.
 function MyPetsUI:ScrollBy(steps)
-    local rowsAll = math.ceil(#(self.pets or {}) / COLUMNS)
-    local offset = math.max(0, math.min(rowsAll - (self.rowsShown or 1), (self.offset or 0) + steps))
+    local offset = math.max(0, math.min(#(self.pets or {}) - COLUMNS, (self.offset or 0) + steps))
     if offset == (self.offset or 0) then return end
     self.offset = offset
     self:Draw()

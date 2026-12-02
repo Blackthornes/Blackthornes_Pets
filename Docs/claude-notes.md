@@ -2162,3 +2162,64 @@ players", "You tamed it" and "Attack speed %s (seen in game)".
 `tools/test_noforeverlabel.lua` fails on any quoted string in Core, UI or
 Logic that holds "Forever", outside comments and the About note. The same
 rule and test are in every addon.
+
+## The bold look (2026-12-02)
+
+The owner said build it from a mockup (2026-12-02; mockups
+`Docs/mockups/pets-house-look/bold-*.png` in the project files). The Pet tab
+(`UI/MainWindow.lua`):
+
+- **The stall.** The left 300 pixels (`STALL`), the whole height under the
+  top line, our own light: a dark floor, the house glow (`Media/Frame/Glow`)
+  round the pet, a cone from the top (a texture narrowed with
+  `SetVertexOffset` in a pcall; a soft column where the client can't), a
+  shadow under its feet. The pet is a `PlayerModel` with `SetUnit("pet")`,
+  made the first time it is needed (`UI:Model`, false when the client
+  can't make one). `UI:DrawModel` sets it only while the tab shows and
+  only when `modelDrawn` was let go: by `UNIT_PET` (player) or
+  `UNIT_MODEL_CHANGED` (pet) through `UI:ModelChanged`, and as the window
+  hides (`UI:ReleaseModel`, which clears it). A drag turns it
+  (`StartTurn`/`StopTurn`, the only OnUpdate, and only while held). When
+  `SetUnit` raises or no model frame can be made, the pet's picture
+  (`SetPortraitTexture`) shows in the round ring (`Media/Frame/Portrait`).
+  A demon stands there the same way.
+- **Under the pet, no box, laid out from the bottom up** (`UI:ShowStall`):
+  training points (old chip's words, `trainingChip`, hover detail), the
+  experience bar (`STALL - 44` wide) with "Experience 92 / 1350 (6%)", mood
+  (a dot in its colour, the word, "125% damage") with loyalty's six
+  diamonds and word beside it when they fit (`loyaltyBeside`), else under
+  it; a warlock's soul shards where the mood would be; "Level 27 Cat"; the
+  name in `Theme.sizes.hero` (24, added for this).
+- **Right of the stall** (`UI.side`, `fullWidth` 464): Next Step with a 3 px
+  `accentHi` edge and no box; the food line (Feed at its right, the same
+  secure button; "47 in your bags, about 5 hours"; what it eats is on the
+  line's hover, `foodDiet`); damage a second in `hero` gold, a hit beside
+  it, then one small line of Health, Attack speed, Attack power, Armor and
+  resistances (`statLine`, wraps). One border line, then Skills.
+- **Skill tiles** (`UI:ShowTiles`): one tile a skill, the 44 px game icon,
+  a diamond for each rank (gold = known), the name under it (wraps).
+  `UI.TileState`: "now" gets a gold edge and glow, "later" a grey icon.
+  Hover is `UI.TileLines` (a hunter's from `UI.GridBoxLines`), click opens
+  the Compendium for a beast skill. The tiles are Grid on the List / Grid
+  switch; `skillsView` (never rename) now defaults to "grid" for new saves
+  only, so a saved "list" stays. A demon always has tiles
+  (`UI.DemonTiles`: known ranks, the book to buy now, the next one later)
+  and no switch. The key ("rank", "gold edge: can learn now") sits beside
+  the heading, or under it when a language runs too long (`keyUnder`).
+  The trainer line shows with the list only; Next Step names the trainer.
+- **Skills to find** (hunters, `UI.FindLineText`): "2 skills to find: Dash
+  and Prowl, from beasts you can tame" with Show Them
+  (`UI:ShowSkillsToFind`, the Compendium's Skills to Find).
+
+My Pets (`UI/MyPetsWindow.lua`): one stall a pet, three across, split by
+thin posts (`card.post`). The pet out is lit with its live model
+(`MyPetsUI:Stage`, set again only when the stall's pet changes, let go
+on hide by `ReleaseModels`); stabled pets show their icon in the round
+ring, unlit. Under each: name, "Level N Family" with Out Now / In the
+Stable, the skills as small icons (name and rank on hover), the find line
+and Show Them. The slots line moved into the top line at the right. The
+wheel moves the stalls along by one pet.
+
+Tested in `tools/test_mainwindow.lua` (the stall, the model only while
+shown, the fallback), `tools/test_skillsgrid.lua` (tiles, wrap, demon
+tiles, the key in every language), `tools/test_mypets.lua`.

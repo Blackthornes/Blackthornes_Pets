@@ -135,4 +135,24 @@ ns.db.skillsView = nil
 UI.Refresh = realRefresh
 _G.UnitClass = nil
 _G.IsPlayerSpell = nil
+-- The longest words: in every language the heading, the key and the
+-- switch fit on the Skills line side by side.
+for _, locale in ipairs({ "deDE", "frFR", "esES", "ruRU", "zhCN" }) do
+    local loaded = env.Load(locale)
+    _G.UnitClass = function() return "Hunter", "HUNTER" end
+    loaded.UI:Show()
+    local LUI, Theme = loaded.UI, loaded.Theme
+    local need = Theme.TextWidth("large", loaded.L["Skills"]) + 12 + LUI.gridKey._width + 12 + LUI.skillsSwitch._width
+    local plan2 = loaded.PetSkills:Plan({ Bite = 1 }, 12, 5)
+    LUI:ShowSkills(plan2, nil, -300)
+    if need <= LUI.fullWidth then
+        suite.check(locale .. ": the key sits beside the heading", LUI.keyUnder == false)
+    else
+        suite.check(locale .. ": too long, the key goes under the heading and fits there",
+            LUI.keyUnder == true and LUI.gridKey._width <= LUI.fullWidth
+                and LUI.tiles[1]._point[5] < -24 - 24, LUI.gridKey._width)
+    end
+    _G.UnitClass = nil
+end
+
 suite.done()

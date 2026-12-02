@@ -65,6 +65,7 @@ Sections there:
 - Boat and zeppelin waits (2026-12-01)
 - Learned paths (2026-12-01)
 - Tags from a merged release PR (2026-12-02)
+- The bold look (2026-12-02)
 
 ## Checking a change
 

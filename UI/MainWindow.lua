@@ -112,7 +112,8 @@ function UI:Build()
     Theme.Fill(frame, "window")
 
     -- The house frame (UI/Titanforged.lua): a gold rim with corner gems, the
-    -- paw in a round portrait, the name on a plate and a red close gem.
+    -- paw in a round portrait, the name in its top left corner and a red
+    -- close gem.
     if ns.Titanforged then
         local trim = ns.Titanforged:Dress(frame, {
             title = "Blackthornes Pets",
@@ -145,7 +146,12 @@ function UI:Build()
                 return not (fighting and feeding)
             end,
             onToggle = function(folded)
-                if folded then UI:PlaceFeedButton(nil) else UI:Refresh() end
+                if folded then
+                    UI:PlaceFeedButton(nil)
+                    UI:ReleaseModel()
+                else
+                    UI:Refresh()
+                end
             end,
         })
     end
@@ -478,7 +484,7 @@ function UI:BuildStall(body)
     stall:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", 0, 0)
     stall:SetWidth(STALL)
     LightStall(stall)
-    self.stall, self.hero = stall, stall
+    self.stall = stall
 
     -- The words under the pet sit on a dark fade, with no box.
     local info = CreateFrame("Frame", nil, stall)
@@ -622,7 +628,8 @@ function UI:BuildFood(side)
             GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
         end
         if UI.foodDiet then
-            GameTooltip:AddLine(L.Format("%s: %s", L["Eats"], UI.foodDiet), 0.9, 0.9, 0.9, true)
+            GameTooltip:AddLine(L["Eats"], Theme.Unpack("accent"))
+            GameTooltip:AddLine(UI.foodDiet, 0.9, 0.9, 0.9, true)
         end
         GameTooltip:Show()
     end)
@@ -1114,10 +1121,18 @@ function UI:ShowSkills(plan, trainer, top)
     self.skillsSwitch:SetShown(canGrid and true or false)
     local tiled = demon and any or (canGrid and UI.SkillsView() == "grid")
     self:PaintSkillsSwitch()
+    -- The key sits beside the heading; where a language's words run too
+    -- long for that, it goes on its own line under it.
     local key = self.gridKey
     key:SetShown(tiled and true or false)
     key:ClearAllPoints()
-    if canGrid then
+    local need = Theme.TextWidth("large", L["Skills"]) + 12 + (key:GetWidth() or 0)
+        + (canGrid and (12 + (self.skillsSwitch:GetWidth() or 0)) or 0)
+    self.keyUnder = tiled and need > self.fullWidth or false
+    if self.keyUnder then
+        key:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, y + 1)
+        y = y - CARD_HEAD
+    elseif canGrid then
         key:SetPoint("RIGHT", self.skillsSwitch, "LEFT", -12, 0)
     else
         key:SetPoint("RIGHT", self.skillsHeading, "RIGHT", 0, 0)

@@ -112,17 +112,22 @@ suite.check("the tab opens", Window.frame and Window.frame:IsShown())
 suite.check("a card for each pet", Window.cards[1]:IsShown() and Window.cards[2]:IsShown()
     and not (Window.cards[3] and Window.cards[3]:IsShown()))
 local first, second = Window.cards[1], Window.cards[2]
-suite.check("the pet out says Out Now", first.tag.label:GetText() == "Out Now" and first.edge:IsShown())
+suite.check("the pet out says Out Now", first.tag.label:GetText() == "Out Now" and first.active == true)
 suite.check("the stabled one In the Stable", second.tag.label:GetText() == "In the Stable"
-    and not second.edge:IsShown())
-suite.check("name, family and level", first.name:GetText() == "Cat" and first.family:GetText() == "Cat"
-    and first.badge.label:GetText() == "27")
-suite.check("its skills as chips", first.chips[1]:IsShown() and first.chips[1].label:GetText() == "Bite 3"
-    and first.chips[2].label:GetText() == "Claw 3")
+    and not second.active)
+suite.check("name, level and family", first.name:GetText() == "Cat" and first.family:GetText() == "Level 27 Cat",
+    first.family:GetText())
+suite.check("the pet out stands lit, as the game draws it", first.modelShown == true and not first.round:IsShown()
+    and first.cone:IsShown())
+suite.check("a stabled pet's picture sits in a round frame, unlit", second.modelShown == false
+    and second.round:IsShown() and not second.cone:IsShown())
+suite.check("a thin post between stalls", first.post:IsShown())
+suite.check("its skills as small icons", first.chips[1]:IsShown() and first.chips[1].text == "Bite Rank 3"
+    and first.chips[2].text == "Claw Rank 3", first.chips[1].text)
 suite.check("what it still has to find", first.find:GetText() == "1 skill to find" and first.show:IsShown())
 suite.check("a pet never out says so", second.find:GetText() == "Call it out once to see its skills."
     and not second.show:IsShown())
-suite.check("the slots under the cards", Window.footer:GetText() == "1 of 1 stable slot used. Visit a stable master to swap pets.",
+suite.check("the slots in the top line", Window.footer:GetText() == "1 of 1 stable slot used. Visit a stable master to swap pets.",
     Window.footer:GetText())
 suite.check("the Compendium makes way", not (ns.CompendiumUI.frame and ns.CompendiumUI.frame:IsShown()))
 
@@ -162,4 +167,16 @@ suite.check("no pets says how to see them", Window.empty:IsShown()
 
 ns.PetSkills.Known, ns.PetSkills.ToFind = realKnown, realToFind
 _G.C_StableInfo, _G.UnitGUID, _G.UnitCreatureFamily, _G.UnitAttackSpeed = nil, nil, nil, nil
+-- Hidden, the tab lets its models go.
+do
+    Tabs:Open("mypets")
+    local card = Window.cards[1]
+    local cleared = false
+    if rawget(card, "model") then card.model.ClearModel = function() cleared = true end end
+    local onHide = Window.frame:GetScript("OnHide")
+    Window.frame:Hide()
+    if onHide then onHide(Window.frame) end
+    suite.check("hidden, the stall's model is let go", cleared and rawget(card, "modelFor") == nil)
+end
+
 suite.done()
