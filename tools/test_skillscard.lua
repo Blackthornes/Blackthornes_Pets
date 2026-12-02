@@ -48,7 +48,7 @@ local height = UI:ShowSkills(plan, trainer, -300)
 local rows, heads = UI.skillRows, UI.skillHeads
 local left = UI.skillColumns[1]
 
-suite.check("two columns", #UI.skillColumns == 2 and left >= 220 and left <= math.floor((UI.fullWidth - 2) * 0.45), left)
+suite.check("two columns", #UI.skillColumns == 2 and left >= 180 and left <= math.floor((UI.fullWidth - 2) * 0.45), left)
 suite.check("the columns fill the card", UI.skillColumns[1] + UI.skillColumns[2] + 1 == UI.fullWidth - 2)
 suite.check("what the pet knows heads the left", heads.known:IsShown() and heads.known._point[4] == 1)
 suite.check("what it can learn heads the right, level with it",

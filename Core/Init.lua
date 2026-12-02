@@ -387,7 +387,7 @@ local DEFAULTS = {
 
     -- The Skills card for a hunter's pet: "list" or "grid" (the Skills
     -- Grid, 2026-11-26). Never rename it.
-    skillsView = "list",
+    skillsView = "grid",
 }
 
 -- Per character, because pets are: a hunter's stable and a warlock's demons

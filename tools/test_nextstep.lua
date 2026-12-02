@@ -142,7 +142,7 @@ found = PetSkills:ToFind({ Bite = 3, Claw = 3 }, 24, 2, 25, "Westfall")
 suite.check("a rank the hunter learned is taught, not found", In(found.now, "Bite", 4) == nil)
 _G.IsPlayerSpell = nil
 
--- On the Pet tab: the line sits under the top card, the cards move down.
+-- On the Pet tab: the line sits first right of the stall, the food under it.
 _G.UnitClass = function() return "Hunter", "HUNTER" end
 _G.UnitExists = function() return true end
 _G.UnitName = function() return "Shadowpaw" end
@@ -157,12 +157,13 @@ ns.Food.Latest = function() return Stacks(47) end
 ns.UI:Show()
 local UI = ns.UI
 suite.check("the line shows", UI.nextLine:IsShown())
-suite.check("under the top card", UI.nextLine._point[5] == -(88 + 10), UI.nextLine._point[5])
+suite.check("first in the lines right of the stall", UI.nextLine._point[2] == UI.side and UI.nextLine._point[5] == 0,
+    UI.nextLine._point[5])
 suite.check("saying the pet is hungry", UI.nextText:GetText() == "Shadowpaw is hungry.", UI.nextText:GetText())
 suite.check("with the secure Feed button over it", UI.nextFeedButton:IsShown()
     and UI.nextFeedButton:GetAttribute("type") == "macro")
 suite.check("and not the plain one", not UI.nextButton:IsShown())
-suite.check("the food card moves down", UI.foodCard._point[5] == -(88 + 10) - UI.nextExtra, UI.foodCard._point[5])
+suite.check("the food line moves down", UI.foodCard._point[5] == -UI.nextExtra, UI.foodCard._point[5])
 UI:PlaceFeedButton(nil, true)
 suite.check("combat starting takes the Feed button away", not UI.nextFeedButton:IsShown())
 

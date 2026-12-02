@@ -66,18 +66,17 @@ UI:Refresh()
 local rows = UI.rows
 suite.check("the empty line goes", not UI.emptyLabel:IsShown())
 suite.check("and the paw with it", not UI.emptyPaw:IsShown())
-suite.check("the top card names the pet", UI.nameLabel:GetText() == "Boar", UI.nameLabel:GetText())
+suite.check("the stall names the pet", UI.nameLabel:GetText() == "Boar", UI.nameLabel:GetText())
 suite.check("and its level under the name, the family being its name",
     rows.pet.value:GetText() == "Level 8", rows.pet.value:GetText())
-suite.check("so the level badge on its face rests", UI.levelLabel:GetText() == "8" and not UI.levelBadge:IsShown())
-suite.check("the mood chip says unhappy", UI.moodChip.label:GetText() == "Unhappy")
-suite.check("happiness says unhappy and the damage",
-    rows.happiness.value:GetText():find("Unhappy (75% damage)", 1, true), rows.happiness.value:GetText())
-local lit = 0
-for _, light in ipairs(UI.meters.happiness.lights) do
-    if light.shine:IsShown() then lit = lit + 1 end
-end
-suite.check("one happiness light is lit", lit == 1, lit)
+suite.check("the stall is the left part of the tab, the whole height",
+    UI.stall._width == 300 and UI.stall._point[1] == "BOTTOMLEFT" and UI.stall._point[2] == UI.body,
+    UI.stall._width)
+suite.check("the words sit on its floor", UI.info._point[1] == "BOTTOMRIGHT" or UI.info._point[1] == "BOTTOMLEFT")
+suite.check("mood says unhappy and the damage, with no box",
+    rows.happiness.value:GetText():find("Unhappy", 1, true)
+        and rows.happiness.value:GetText():find("75% damage", 1, true)
+        and not rows.happiness.value:GetText():find("(", 1, true), rows.happiness.value:GetText())
 suite.check("loyalty says it is falling",
     rows.loyalty.value:GetText():find("Rebellious, ", 1, true)
         and rows.loyalty.value:GetText():find("falling", 1, true), rows.loyalty.value:GetText())
@@ -87,61 +86,41 @@ suite.check("experience has the percent",
     rows.experience.value:GetText() == "92 / 1350 (6%)", rows.experience.value:GetText())
 local bar = UI.meters.experience.bar
 suite.check("and its bar is that far along", math.abs(bar:Fraction() - 92 / 1350) < 1e-9, bar:Fraction())
+suite.check("the bar is as wide as the stall's words", bar._width == 300 - 44, bar._width)
 suite.check("training points below zero are over",
     rows.training.value:GetText() == "5 training points over", rows.training.value:GetText())
 suite.check("with the whole count under the mouse",
     UI.trainingChip.detail:find("free (0 total, 5 spent)", 1, true), UI.trainingChip.detail)
-suite.check("and it lists what the pet eats",
-    rows.foods.value:GetText() == "Meat, Fish, Cheese, Bread, Fungus, Fruit", rows.foods.value:GetText())
-suite.check("a hunter's pet has the food card", UI.foodCard:IsShown())
-suite.check("beside the fight card", UI.fightCard._point[1] == "BOTTOMRIGHT"
-    and UI.fightCard._width == UI.cardWidth)
-
--- The chips sit under the family and level line, not over it.
-suite.check("the mood chip sits under the level line",
-    UI.moodChip._point[2] == rows.pet.value and UI.moodChip._point[3] == "BOTTOMLEFT", UI.moodChip._point[3])
-
--- The three bars sit in the top card, right of the name, centred as one
--- block, and the cards start right under the card.
-local blockTop = -(88 - 3 * 24) / 2
-suite.check("the experience bar is the first, in the top card",
-    UI.meters.experience._point[2] == UI.hero and UI.meters.experience._point[5] == blockTop,
-    UI.meters.experience._point[5])
-suite.check("the loyalty bar is the third",
-    UI.meters.loyalty._point[2] == UI.hero and UI.meters.loyalty._point[5] == blockTop - 48,
-    UI.meters.loyalty._point[5])
-suite.check("past the name and chips", UI.meters.experience._point[4] >= 12 + 64 + 14 + 200,
-    UI.meters.experience._point[4])
-suite.check("with a fine line between", UI.heroSplit:IsShown())
-suite.check("the name stops before the bars",
-    UI.nameLabel._point[1] == "RIGHT" and UI.nameLabel._point[3] == "LEFT"
-        and UI.nameLabel._point[4] < UI.meters.experience._point[4], UI.nameLabel._point[4])
-suite.check("the bar is its usual width", UI.meterBarWidth == 150, UI.meterBarWidth)
-suite.check("the cards start right under the top card and the Next Step line", UI.foodCard._point[1] == "TOPLEFT"
-    and UI.foodCard._point[5] == -(88 + 10) - (UI.nextExtra or 0), UI.foodCard._point[5])
-
--- Long words beside a bar take room from the bar, never below its least.
-local wasHappy = ns.PetStatus.HappinessText
-ns.PetStatus.HappinessText = function() return ("Very happy indeed "):rep(4) end
+suite.check("what the pet eats is under the food's hover", UI.foodDiet == "Meat, Fish, Cheese, Bread, Fungus, Fruit",
+    UI.foodDiet)
+suite.check("a hunter's pet has the food line", UI.foodCard:IsShown() and UI.foodCard._point[2] == UI.side)
+suite.check("how it fights comes under it", UI.fightCard._point[5] < UI.foodCard._point[5], UI.fightCard._point[5])
+-- The name, level line and mood stack upward from the bottom.
+suite.check("the level line is over the mood", rows.pet.value._point[5] > rows.happiness._point[5],
+    rows.pet.value._point[5])
+suite.check("and the name over the level line", UI.nameLabel._point[5] > rows.pet.value._point[5])
+-- Long loyalty words go under the mood rather than run into it.
+local wasLoyal = ns.PetStatus.LoyaltyText
+ns.PetStatus.LoyaltyText = function() return ("Very loyal indeed "):rep(4) end
 UI:Refresh()
-suite.check("a bar gives up room to long words", UI.meterBarWidth < 150 and UI.meterBarWidth >= 110,
-    UI.meterBarWidth)
-ns.PetStatus.HappinessText = wasHappy
+suite.check("long loyalty words take their own line", UI.loyaltyBeside == false
+    and rows.loyalty._point[5] < rows.happiness._point[5], rows.loyalty._point[5])
+ns.PetStatus.LoyaltyText = wasLoyal
 UI:Refresh()
-suite.check("and takes it back", UI.meterBarWidth == 150, UI.meterBarWidth)
 
--- A value that wraps onto two lines pushes the next row down past it.
+-- How it fights: one small line of the rest, which wraps.
 _G.UnitHealthMax = function() return 300 end
 _G.UnitAttackSpeed = function() return 2 end
 _G.UnitArmor = function() return 0, 450 end
 UI:Refresh()
-local healthY = rows.health._point[5]
-suite.check("one line a row", rows.speed._point[5] == healthY - 22, rows.speed._point[5])
-rows.health.value.GetStringHeight = function() return 28 end
+local stats = rows.stats.value:GetText()
+suite.check("health, speed and armor on one line", stats:find("Health", 1, true) and stats:find("300", 1, true)
+    and stats:find("Attack speed", 1, true) and stats:find("Armor", 1, true), stats)
+local before = UI.fightCard._height
+rows.stats.value.GetStringHeight = function() return 30 end
 UI:Refresh()
-suite.check("a wrapped value moves the next row down",
-    rows.speed._point[5] == healthY - 37, rows.speed._point[5])
-rows.health.value.GetStringHeight = nil
+suite.check("a wrapped line makes it taller", UI.fightCard._height == before - 14 + 30, UI.fightCard._height)
+rows.stats.value.GetStringHeight = nil
 _G.UnitHealthMax, _G.UnitAttackSpeed, _G.UnitArmor = nil, nil, nil
 
 -- A warlock's demon has none of the hunter rows: they hide and close up.
@@ -154,16 +133,13 @@ _G.C_PetInfo = { GetPetHappiness = function() return nil end,
     GetPetTrainingPoints = function() return 0, 0 end }
 UI:Refresh()
 suite.check("a demon is named", UI.nameLabel:GetText() == "Grel'zok", UI.nameLabel:GetText())
-suite.check("with its family under, the level on the badge",
-    rows.pet.value:GetText() == "Imp" and UI.levelBadge:IsShown() and UI.levelLabel:GetText() == "8",
-    rows.pet.value:GetText())
-suite.check("a demon has no bars, so no line and the name has the card",
-    not UI.heroSplit:IsShown() and UI.nameLabel._point[3] == "RIGHT")
-suite.check("a demon has no food card", not UI.foodCard:IsShown())
-suite.check("so its fight card is the whole width", UI.fightCard._point[1] == "BOTTOMRIGHT"
-    and UI.fightCard._width ~= UI.cardWidth)
-suite.check("and has no happiness row", not rows.happiness.value:IsShown())
-suite.check("or loyalty, experience or training rows",
+suite.check("with its level and family under",
+    rows.pet.value:GetText() == "Level 8 Imp", rows.pet.value:GetText())
+suite.check("a demon stands in the stall too", UI.body:IsShown() and UI.nameLabel:GetText() ~= "")
+suite.check("a demon has no food line", not UI.foodCard:IsShown())
+suite.check("so how it fights moves up", UI.fightCard._point[5] == -(UI.nextExtra or 0), UI.fightCard._point[5])
+suite.check("and has no mood", not rows.happiness.value:IsShown())
+suite.check("or loyalty, experience or training",
     not rows.loyalty.value:IsShown() and not rows.experience.value:IsShown()
         and not rows.training.value:IsShown())
 
@@ -174,17 +150,73 @@ getmetatable(secret).__tostring = function(self) return self end
 _G.UnitName = function() return secret end
 UI:Refresh()
 suite.check("a secret name reads as your pet",
-    UI.nameLabel:GetText() == "Your pet" and rows.pet.value:GetText() == "Imp",
+    UI.nameLabel:GetText() == "Your pet" and rows.pet.value:GetText() == "Level 8 Imp",
     UI.nameLabel:GetText())
 
 _G.UnitExists, _G.UnitName, _G.UnitCreatureFamily, _G.UnitLevel = nil, nil, nil, nil
 _G.GetPetExperience, _G.C_PetInfo = nil, nil
 
--- The bars start past the longest meter name.
-suite.check("short meter names keep the usual start", UI.MeterStart({ "Experience", "Loyalty" }) == 80,
-    UI.MeterStart({ "Experience", "Loyalty" }))
-local long = ("x"):rep(30)
-suite.check("a long meter name pushes the bars along",
-    UI.MeterStart({ "Experience", long }) >= ns.Theme.TextWidth("small", long) + 12)
+-- The pet in the stall: the game's model, touched only while the tab shows,
+-- drawn again only when the pet or its look changes, and the pet's picture
+-- in a round frame when the game gives no model.
+_G.UnitClass = function() return "Hunter", "HUNTER" end
+_G.UnitExists = function() return true end
+_G.UnitName = function() return "Cat" end
+_G.UnitCreatureFamily = function() return "Cat", 2 end
+_G.UnitLevel = function() return 27 end
+local sets, made = 0, 0
+local realCreate = _G.CreateFrame
+_G.CreateFrame = function(kind, name, parent)
+    local frame = realCreate(kind, name, parent)
+    if kind == "PlayerModel" then
+        made = made + 1
+        frame.SetUnit = function(self, unit) sets = sets + 1; self.unit = unit end
+        frame.ClearModel = function(self) self.cleared = true end
+    end
+    return frame
+end
+UI.model, UI.modelDrawn = nil, nil
+UI:Hide()
+UI:ModelChanged()
+suite.check("no model is made or set while the tab is hidden", made == 0 and sets == 0, sets)
+UI:Show()
+suite.check("shown, the pet is set on the model", made == 1 and sets == 1 and UI.model.unit == "pet", sets)
+suite.check("and the model shows, not the round picture", UI.model:IsShown() and not UI.fallback:IsShown())
+UI:Refresh()
+UI:Refresh()
+suite.check("a redraw of the tab leaves the model alone", sets == 1, sets)
+UI:ModelChanged()
+suite.check("a new pet or look sets it again", sets == 2, sets)
+local onHide = UI.frame:GetScript("OnHide")
+UI.frame:Hide()
+if onHide then onHide(UI.frame) end
+suite.check("hidden, the model is let go", UI.model.cleared == true and not UI.model:IsShown()
+    and UI.modelDrawn == nil)
+UI:ModelChanged()
+suite.check("and not touched again while hidden", sets == 2, sets)
+-- A drag turns it; nothing runs on OnUpdate once the button is let go.
+UI:Show()
+UI:StartTurn()
+suite.check("a drag turns the pet", UI.model:GetScript("OnUpdate") ~= nil)
+UI:StopTurn()
+suite.check("and stops when let go", UI.model:GetScript("OnUpdate") == nil)
+-- SetUnit raises (no model for this pet): the picture in its round frame.
+UI.model.SetUnit = function() error("no model") end
+local pictured
+_G.SetPortraitTexture = function(texture, unit) pictured = unit end
+UI:ModelChanged()
+suite.check("a model that can't be set falls back to the picture",
+    UI.fallback:IsShown() and not UI.model:IsShown() and pictured == "pet")
+-- A client that can't make a model frame at all: the picture too.
+_G.CreateFrame = function(kind, name, parent)
+    if kind == "PlayerModel" then error("no such frame") end
+    return realCreate(kind, name, parent)
+end
+UI.model, UI.modelDrawn = nil, nil
+UI:Refresh()
+suite.check("no model frame, still the picture", UI.model == false and UI.fallback:IsShown())
+_G.CreateFrame, _G.SetPortraitTexture = realCreate, nil
+_G.UnitExists, _G.UnitName, _G.UnitCreatureFamily, _G.UnitLevel, _G.UnitClass = nil, nil, nil, nil, nil
+UI.model, UI.modelDrawn = nil, nil
 
 suite.done()

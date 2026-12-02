@@ -85,6 +85,8 @@ Theme.BASE_SIZES = {
     normal = 12,
     large = 14,
     title = 16,
+    -- The pet's name in its stall and its damage a second (the bold look).
+    hero = 24,
 }
 
 -- Text size (Tradeskills' setting, asked for here 2026-10-09): Large and
