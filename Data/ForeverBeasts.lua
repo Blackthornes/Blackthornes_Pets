@@ -372,7 +372,7 @@ ForeverBeasts.SEEN = {
     ["Strigid Screecher"] = { zone = "Teldrassil", x = 38.1, y = 55.2, min = 7, max = 8 },
     ["Sunscale Lashtail"] = { zone = "The Barrens", x = 47.8, y = 26, min = 11, max = 13 },
     ["Sunscale Screecher"] = { zone = "The Barrens", x = 62.4, y = 25.9, min = 13, max = 15 },
-    ["Sunscale Scytheclaw"] = { zone = "The Barrens", x = 57, y = 51.6, min = 16, max = 18 },
+    ["Sunscale Scytheclaw"] = { zone = "The Barrens", x = 52.6, y = 46.4, min = 16, max = 18 },
     ["Surf Crawler"] = { zone = "Durotar", x = 58.9, y = 83.8, min = 7, max = 8 },
     ["Swamp Jaguar"] = { zone = "Swamp of Sorrows", x = 54.4, y = 45.6, min = 36, max = 37 },
     ["Swoop"] = { zone = "Mulgore", x = 56.7, y = 62.5, min = 7, max = 9 },
