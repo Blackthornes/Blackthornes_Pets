@@ -64,6 +64,7 @@ Sections there:
 - The corpse run and the minimap trail (2026-12-01)
 - Boat and zeppelin waits (2026-12-01)
 - Learned paths (2026-12-01)
+- Tags from a merged release PR (2026-12-02)
 
 ## Checking a change
 
