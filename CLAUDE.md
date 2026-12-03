@@ -96,6 +96,8 @@ before leaning on one.
 - **Writing for players.** Plain, warm, sixth grade. Short sentences, no
   hype, no filler, no em-dashes, no questions to the reader. deDE changes
   with the English, informal "du". `About.NOTE` is the owner's wording.
+  A hover says only what the player needs: no second sentence that
+  restates the first or says why (the owner, 2026-12-03).
 - **Plain prose everywhere** (the owner, 2026-11-21): notes, commits, PRs
   and replies as well as player words. Say plainly what you mean, with no
   stock figures of speech. Use a short word where one will do. Cut every
