@@ -174,7 +174,8 @@ function SkillsToFindUI:Row(index)
     row.check:SetPoint("CENTER", slot, "CENTER", 0, 0)
     row.check:SetText("\226\156\147")
 
-    row.heading = Theme.CreateLabel(row, "tiny", "accent")
+    -- Section names in Title Case, one size up from the lines.
+    row.heading = Theme.CreateLabel(row, "large", "accent")
     row.heading:SetPoint("LEFT", 12, 0)
     row.skill = Theme.CreateLabel(row, "normal", "text")
     row.skill:SetPoint("LEFT", SKILL_X, 0)
@@ -200,12 +201,19 @@ function SkillsToFindUI:Row(index)
         if not line or line.kind == "head" then return end
         self.background:SetColorTexture(Theme.Unpack("glassHover"))
         self.stripe:Show()
+        if line.first and line.beast and line.beast.name and GameTooltip then
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:AddLine(line.beast.name, 1, 1, 1)
+            GameTooltip:AddLine(L["Closest beast that teaches it."], 1, 1, 1, true)
+            GameTooltip:Show()
+        end
     end)
     row:SetScript("OnLeave", function(self)
         local line = rawget(self, "line")
         self.background:SetColorTexture(Theme.Unpack(rawget(self, "rest") or "glass"))
         self.stripe:Hide()
         if line and line.first then self.stripe:Show() end
+        if GameTooltip then GameTooltip:Hide() end
     end)
     self.rows[index] = row
     return row
@@ -226,9 +234,9 @@ function SkillsToFindUI.Lines(found)
                 beast = item.beast, level = item.level }
         end
     end
-    Section("now", L["YOU CAN TAME THESE NOW"], found.now or {})
-    Section("later", L["LATER"], found.later or {})
-    Section("done", L["DONE"], found.done or {})
+    Section("now", L["You Can Tame These Now"], found.now or {})
+    Section("later", L["Later"], found.later or {})
+    Section("done", L["Done"], found.done or {})
     for _, line in ipairs(lines) do
         if line.section == "now" then
             line.first = true
@@ -238,10 +246,9 @@ function SkillsToFindUI.Lines(found)
     return lines
 end
 
---- The summary over the list: "Shadowpaw has 6 of 9 skill ranks for level 23."
-function SkillsToFindUI.SummaryText(name, found, level)
-    return L.Format("%s has %d of %d skill ranks for level %d.", name or L["Your pet"], found.have or 0,
-        found.of or 0, level or 0)
+--- The line over the list, beside its bar: "Skill Ranks: 6 of 9".
+function SkillsToFindUI.SummaryText(_, found)
+    return L.Format("Skill Ranks: %d of %d", found.have or 0, found.of or 0)
 end
 
 local function Muted(text) return ("|c%s%s|r"):format(ns.COLORS.muted, text) end
@@ -292,9 +299,8 @@ function SkillsToFindUI:FillRow(row, line, y, band)
         row.beastSub:SetPoint("TOPLEFT", row.beast, "BOTTOMLEFT", 0, -2)
         row.beastSub:SetPoint("RIGHT", row, "LEFT", zoneX - 10, 0)
         local levelText = ns.Compendium.LevelText(beast)
-        local sub = levelText ~= "" and L.Format("Level %s", levelText) or ""
-        if line.first then sub = sub .. (sub ~= "" and ". " or "") .. L["Closest beast that teaches it."] end
-        row.beastSub:SetText(sub)
+        -- Only the level; "Closest beast that teaches it." waits on the hover.
+        row.beastSub:SetText(levelText ~= "" and L.Format("Level %s", levelText) or "")
         row.zone:ClearAllPoints()
         row.zone:SetPoint("LEFT", row, "LEFT", zoneX, 0)
         row.zone:SetPoint("RIGHT", row, "RIGHT", -(WAY_WIDTH + 16), 0)
