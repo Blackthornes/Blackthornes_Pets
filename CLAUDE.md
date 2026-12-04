@@ -189,7 +189,7 @@ Code:
 
 Over 800 lines, same rule: `UI/ShardTracker.lua`, `Logic/Travel.lua`, `Logic/Food.lua`.
 
-The same file lives in several addons: `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 2, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`. A fix to one belongs in all.
+The same file lives in several addons: `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 3, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`. A fix to one belongs in all.
 
 ## Running the tests (keep the output small)
 
