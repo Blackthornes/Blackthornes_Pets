@@ -58,10 +58,8 @@ pet.xp = 837
 Bar:Refresh()
 local s = PetXP:Session(PetXP:Read())
 suite.check("the session counts the gains", s.gained == 298 and s.kills == 2, s.gained)
-suite.check("below says the session", Bar.frame.belowLeft:GetText() == "This session +298 XP",
-    Bar.frame.belowLeft:GetText())
-suite.check("XP an hour", Bar.frame.belowRight:GetText() == "3,576 XP an hour",
-    Bar.frame.belowRight:GetText())
+suite.check("nothing waits under the bar", Bar.frame.belowLeft:GetText() == ""
+    and Bar.frame.belowRight:GetText() == "", Bar.frame.belowLeft:GetText())
 -- 513 to go at 3,576 an hour: 9 min.
 suite.check("time to level", Bar.frame.right:GetText() == "Level 19 in about 9 min",
     Bar.frame.right:GetText())
@@ -70,16 +68,20 @@ suite.check("the white mark where the session started", Bar.frame.bar.mark:IsSho
 
 -- The card.
 local lines = Bar:CardLines(PetXP:Read())
-suite.check("card header", lines.header == "ASHPAW, LEVEL 18", lines.header)
-suite.check("XP to level", lines.rows[1].left == "XP to level 19" and lines.rows[1].right == "513",
+suite.check("card header", lines.header == "Ashpaw, Level 18", lines.header)
+suite.check("XP to level", lines.rows[1].left == "XP to Level 19:" and lines.rows[1].right == "513",
     lines.rows[1].right)
-suite.check("kills to go", lines.rows[2].left == "About 4 more kills"
-    and lines.rows[2].sub == "of what you're fighting now" and lines.rows[2].right == "about 9 min",
-    lines.rows[2].left)
-suite.check("this session", lines.rows[3].sub == "5 min, 2 kills" and lines.rows[3].right == "+298 XP",
-    lines.rows[3].sub)
-suite.check("your level", lines.rows[4].sub == "Ashpaw can grow until level 20"
-    and lines.rows[4].right == "2 levels to go", lines.rows[4].right)
+suite.check("kills to go", lines.rows[2].left == "Kills Left:" and lines.rows[2].right == "about 4",
+    lines.rows[2].right)
+suite.check("this session", lines.rows[3].left == "This Session:" and lines.rows[3].right == "+298 XP in 5 min",
+    lines.rows[3].right)
+suite.check("XP an hour", lines.rows[4].left == "An Hour:" and lines.rows[4].right == "3,576 XP",
+    lines.rows[4].right)
+suite.check("your level", lines.rows[5].left == "Your Level:" and lines.rows[5].right == "2 levels to go",
+    lines.rows[5].right)
+local subs = false
+for _, row in ipairs(lines.rows) do if row.sub then subs = true end end
+suite.check("no grey second lines", not subs)
 suite.check("card foot", lines.foot == "Drag it anywhere. Right-click puts it back.")
 Bar:ShowCard()
 suite.check("the card shows", Bar.card and Bar.card:IsShown())
@@ -97,12 +99,12 @@ s = PetXP:Session(PetXP:Read())
 suite.check("gain across a level", s.gained == 298 + 513 + 100, s.gained)
 suite.check("the cheer fires", cheered and cheered.r.level == 19)
 local title, took = Bar:CheerText(PetXP:Read(), nil)
-suite.check("cheer title", title == "ASHPAW IS LEVEL 19", title)
+suite.check("cheer title", title == "Ashpaw is level 19", title)
 suite.check("no time for a level not started here", took == nil)
 title, took = Bar:CheerText(PetXP:Read(), 41 * 60)
 suite.check("took", took == "Took 41 min", took)
 Bar:Cheer(PetXP:Read(), 60)
-suite.check("the cheer shows its words", Bar.cheer and Bar.cheer.title:GetText() == "ASHPAW IS LEVEL 19")
+suite.check("the cheer shows its words", Bar.cheer and Bar.cheer.title:GetText() == "Ashpaw is level 19")
 ns.db.petXPBarCheer = false
 Bar.cheer.title:SetText("")
 Bar:Cheer(PetXP:Read(), 60)
@@ -112,7 +114,7 @@ ns.db.petXPBarCheer = nil
 -- Same level as you.
 pet.level = 20
 Bar:Refresh()
-suite.check("same level", Bar.frame.left:GetText() == "Level 20 · Same level as you",
+suite.check("same level", Bar.frame.left:GetText() == "Level 20",
     Bar.frame.left:GetText())
 lines = Bar:CardLines(PetXP:Read())
 suite.check("card at your level", lines.rows[#lines.rows].right == "Same level as you")

@@ -72,7 +72,6 @@ function FeedButton:Build()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         if FeedButton.eating then
             GameTooltip:AddLine(L.Format("%s is eating", FeedButton.petName or L["Your pet"]))
-            GameTooltip:AddLine(L["Your pet is still eating. Feeding now would waste food."], 0.7, 0.7, 0.7, true)
             GameTooltip:AddLine(L["Drag to move it. Right-click to put it back."], 0.5, 0.5, 0.5, true)
             GameTooltip:Show()
             return

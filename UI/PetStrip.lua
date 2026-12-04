@@ -198,7 +198,8 @@ function Strip:Words(status, stacks)
     end
     words.low = total < (ns.Food.LOW_FOOD or 10)
 
-    words.xpLevel = status.level and L.Format("Level %d", status.level) or ""
+    -- The face's badge shows the level; the bar keeps only the part done.
+    words.xpLevel = ""
     if status.xp and status.xpMax and status.xpMax > 0 then
         words.xpPart = math.max(0, math.min(1, status.xp / status.xpMax))
         words.xpPercent = ("%d%%"):format(math.floor(words.xpPart * 100))
@@ -329,7 +330,7 @@ function Strip:BuildFeed()
         if not (words and GameTooltip) then return end
         GameTooltip:SetOwner(owner, "ANCHOR_TOP")
         if Strip.eating then
-            GameTooltip:AddLine(L["Your pet is still eating. Feeding now would waste food."], 1, 1, 1, true)
+            GameTooltip:AddLine(L["Your pet is still eating."], 1, 1, 1, true)
         elseif words.stack then
             GameTooltip:AddLine(L.Format("Feed %s", ns.Food.ShownName(words.stack) or words.stack.name or ""))
         end
