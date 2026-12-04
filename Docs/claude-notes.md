@@ -2362,3 +2362,19 @@ Locations helpers, the game's AddOns options entry, the slash commands,
 - Tests reach rows through `env.SettingsRows(ns, addon, page)` and
   `env.SettingsControl(ns, addon, page, label)` in `tools/testenv.lua`.
   `tools/test_settingsscroll.lua` went with the old window.
+
+## Plainer Pets screens (2026-12-04)
+
+The owner approved these from before and after mockups. My Pets' top line
+is "Stable: 1 of 2" (`MyPetsUI.SlotsText` gives "1 of 2"), with the stable
+master line on its hover. The Beast Sheet's labels end in a colon and
+"Taming It Teaches" is a section name, one size up. A beast row's hover
+keeps only the Shift-click line as a how-to; the arrow button's hover is
+"Beast Arrow" and "Shift-click a beast to aim it." The Pet XP bar shows
+"Level N" over the left end and only the numbers on the bar; this session
+and an hour's XP are hover rows ("Label:" and value, no grey second
+lines). The level pop-up reads "Fang is level 31". The Pet Strip's bar
+keeps only the part done (the face's badge shows the level). Feed hovers
+keep one sentence. Skills to Find's top line is "Skill Ranks: 6 of 9",
+section names are Title Case, and "Closest beast that teaches it." sits on
+that row's hover.

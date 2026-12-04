@@ -137,7 +137,7 @@ local stabled = alt.pets.n2493004
 Window:ShowThem(stabled)
 suite.check("Show Them opens Skills to Find", ns.CompendiumUI.frame:IsShown() and ns.CompendiumUI.view == "find")
 suite.check("for that pet", ns.SkillsToFindUI.pet == stabled)
-suite.check("its name in the summary", ns.SkillsToFindUI.summary:GetText():find("^Cat has") ~= nil,
+suite.check("its ranks in the summary", ns.SkillsToFindUI.summary:GetText():find("^Skill Ranks: ") ~= nil,
     ns.SkillsToFindUI.summary:GetText())
 ns.CompendiumUI:ShowView("find")
 suite.check("the switch goes back to the pet out", ns.SkillsToFindUI.pet == nil)
