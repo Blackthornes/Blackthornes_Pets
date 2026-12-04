@@ -393,6 +393,15 @@ off for everyone else. The hover's make line is "Click to make one. Uses 1
 shard." `expirationTime` on Forever not yet seen in game. Tested in
 `tools/test_shardtracker.lua` and `tools/test_settings.lua`.
 
+Fixed 2026-12-04, both guarded in `tools/test_shardtracker.lua`. Switched
+off in a fight, the stone buttons stayed, unseen and still taking clicks:
+`Listen(false)` dropped PLAYER_REGEN_ENABLED before the buttons could be
+put away. The fight's end is now heard from the first button on, tracker
+on or off (`ShardTracker:WatchFightEnd`). And a dip left the Soulstone's
+time in the middle, over the holder's name: `Paint` keeps the words' place
+in `slot.countPoint` and `slot.countY`, and `Dip` moves from it and back
+(`ShardTracker:PlaceCount`).
+
 
 ## The Pet XP bar
 
@@ -1856,6 +1865,13 @@ clears `SkillsToFindUI.pet`, and a stabled pet called out since is read
 live. The small Feed button takes left clicks only, so the right-click that
 puts it back no longer feeds. Tested in `tools/test_mypetsgone.lua`,
 `tools/test_mypets.lua` and `tools/test_feedbutton.lua`. Not yet seen in game.
+
+Fixed 2026-12-04: with the pet put away its stall was empty. The save
+still marks it `active`, and `model:SetUnit("pet")` does not raise for a
+unit that is not there, so the model showed blank over the hidden
+picture. `MyPetsUI:Stage` now asks `UnitExists("pet")` first and shows
+the picture, and `MyPets:ReadOut` tells an open tab once when the pet
+goes (`MyPets.out`). Guarded in `tools/test_mypets.lua`.
 
 ## The note stack's own spot (2026-11-26)
 

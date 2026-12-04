@@ -413,12 +413,10 @@ function ShardTracker:Paint(slot, data, index)
     slot.count:SetText(text)
     slot.count:SetTextColor(textR, textG, textB)
     slot.count:SetAlpha(textAlpha)
-    slot.count:ClearAllPoints()
-    if subText then
-        slot.count:SetPoint("BOTTOMLEFT", slot.iconFrame, "RIGHT", 6, -2)
-    else
-        slot.count:SetPoint("LEFT", slot.iconFrame, "RIGHT", 6, 0)
-    end
+    -- Over the holder's name when there is one, else in the middle. A dip
+    -- moves it from this place and back to it.
+    slot.countPoint, slot.countY = subText and "BOTTOMLEFT" or "LEFT", subText and -2 or 0
+    self:PlaceCount(slot, 0)
     slot.sub:SetText(subText or "")
     slot.sub:SetShown(subText ~= nil)
 
@@ -451,6 +449,13 @@ function ShardTracker:Paint(slot, data, index)
     end
 end
 
+--- Put a slot's words at their place, `drop` lower (a dip's depth).
+function ShardTracker:PlaceCount(slot, drop)
+    slot.count:ClearAllPoints()
+    slot.count:SetPoint(rawget(slot, "countPoint") or "LEFT", slot.iconFrame, "RIGHT", 6,
+        (rawget(slot, "countY") or 0) + (drop or 0))
+end
+
 --- A count going up: it grows and settles, with a gold ring.
 function ShardTracker:Pop(slot)
     local Motion = ns.Motion
@@ -470,10 +475,8 @@ function ShardTracker:Dip(slot)
     local Motion = ns.Motion
     if Level() == "off" or not (Motion and Motion.Run) then return end
     Motion:Run(slot.count, "dip", 0.4, function(p)
-        local depth = -4 * math.sin(math.pi * p)
-        slot.count:ClearAllPoints()
-        slot.count:SetPoint("LEFT", slot.iconFrame, "RIGHT", 6, depth)
-    end, { ease = false })
+        ShardTracker:PlaceCount(slot, -4 * math.sin(math.pi * p))
+    end, { ease = false, done = function() ShardTracker:PlaceCount(slot, 0) end })
 end
 
 --- A slot that appeared slides in from below, once.
@@ -691,7 +694,18 @@ function ShardTracker:ButtonFor(index)
     button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
     button:Hide()
     frame.buttons[index] = button
+    self:WatchFightEnd()
     return button
+end
+
+--- Once a stone has a button, a fight's end is always heard, the tracker
+--- on or off: switched off in a fight, its buttons can only go then.
+function ShardTracker:WatchFightEnd()
+    if self.watchingFights then return end
+    self.watchingFights = true
+    ns.RegisterEvent(self, "PLAYER_REGEN_ENABLED", function()
+        if ShardTracker.buttonsWaiting then ShardTracker:UpdateButtons() end
+    end)
 end
 
 local ATTRIBUTES = { "type", "item", "spell", "macrotext" }
@@ -885,15 +899,12 @@ function ShardTracker:Listen(on)
             ns.RegisterEvent(self, event, Look)
         end
         ns.RegisterEvent(self, "UNIT_AURA", OnAura)
-        ns.RegisterEvent(self, "PLAYER_REGEN_ENABLED", function()
-            if ShardTracker.buttonsWaiting then ShardTracker:UpdateButtons() end
-        end)
     elseif not on and self.listening then
         self.listening = nil
         if ns.UnregisterEvent then
             for _, event in ipairs({ "BAG_UPDATE_DELAYED", "LEARNED_SPELL_IN_TAB", "SPELLS_CHANGED",
                 "GROUP_ROSTER_UPDATE", "PLAYER_ENTERING_WORLD", "PLAYER_EQUIPMENT_CHANGED",
-                "UNIT_AURA", "PLAYER_REGEN_ENABLED" }) do
+                "UNIT_AURA" }) do
                 ns.UnregisterEvent(self, event)
             end
         end
