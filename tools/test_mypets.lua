@@ -157,6 +157,21 @@ suite.check("called out, it is the pet out", ns.SkillsToFindUI.pet == nil)
 stabled.active = false
 ns.CompendiumUI:Hide()
 
+-- The pet put away: no model to draw, so its picture shows, never an
+-- empty stall. Called out again, it stands as the game draws it.
+do
+    Tabs:Open("mypets")
+    local stall = Window.cards[1]
+    suite.check("out, the pet stands in its stall", stall.active == true and stall.modelShown == true)
+    _G.UnitExists = function() return false end
+    MyPets:ReadOut()
+    suite.check("put away, its picture shows", stall.modelShown == false and stall.round:IsShown()
+        and not (rawget(stall, "model") and stall.model:IsShown()))
+    _G.UnitExists = function() return true end
+    MyPets:ReadOut()
+    suite.check("called out again, the model is back", stall.modelShown == true and not stall.round:IsShown())
+end
+
 -- No pets yet: the empty line.
 GUID = "Player-1-0000F00D"
 _G.UnitGUID = function(unit) return unit == "player" and GUID or nil end

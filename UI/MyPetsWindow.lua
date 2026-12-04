@@ -337,11 +337,17 @@ function MyPetsUI:FillCard(card, pet, width)
 end
 
 --- The pet out stands as the game draws it, while the tab shows; the
---- others show their picture. The model is made once and set again only
+--- others, and the pet out while it is put away, show their picture. The model is made once and set again only
 --- when the stall's pet changes.
 function MyPetsUI:Stage(card)
     local shown = false
-    if card.active and self.frame and self.frame:IsShown() then
+    -- Put away, the pet has no model to draw: its picture shows instead.
+    local out = false
+    if type(UnitExists) == "function" then
+        local ok, exists = pcall(UnitExists, "pet")
+        out = ok and exists == true
+    end
+    if card.active and out and self.frame and self.frame:IsShown() then
         local model = rawget(card, "model")
         if model == nil then
             local ok, made = pcall(CreateFrame, "PlayerModel", nil, card.stage)

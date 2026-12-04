@@ -291,6 +291,56 @@ suite.check("tracker on", ns.db.shardTracker == true and Tracker.frame:IsShown()
 ns.commands.tracker.fn("")
 suite.check("no word flips it", ns.db.shardTracker == false)
 
+-- Switched off in a fight, the stone buttons can't be put away until it
+-- ends. They go then, and take no more clicks.
+do
+    counts[5512] = 1
+    ns.commands.tracker.fn("on")
+    Tracker:SetClicks(true)
+    Tracker:Refresh()
+    local stone = Tracker.frame.buttons[2]
+    suite.check("a stone button before the fight", stone ~= nil and stone:IsShown())
+    _G.InCombatLockdown = function() return true end
+    ns.commands.tracker.fn("off")
+    suite.check("off in a fight, the tracker hides", not Tracker.frame:IsShown())
+    _G.InCombatLockdown = function() return false end
+    ns.eventFrame:GetScript("OnEvent")(ns.eventFrame, "PLAYER_REGEN_ENABLED")
+    suite.check("the fight over, its stone button is gone", not stone:IsShown()
+        and stone:GetAttribute("type") == nil and not Tracker.buttonsWaiting)
+end
+
+-- The Soulstone used: the count drops as the holder's name comes, and the
+-- words keep their place over the name once the count has dipped.
+do
+    ns.commands.tracker.fn("on")
+    buffs.party1 = nil
+    counts[5232] = 1
+    Tracker:Refresh()
+    counts[5232] = 0
+    buffs.party1 = { { spellId = 20707, sourceUnit = "player" } }
+    Tracker:Refresh()
+    local soul
+    for _, slot in ipairs(Tracker.frame.slots) do
+        if rawget(slot, "key") == "soul" then soul = slot end
+    end
+    suite.check("the holder's line shows", soul ~= nil and soul.sub:IsShown()
+        and soul.sub:GetText() == "On Ana Brightwood")
+    ns.Motion:FinishAll()
+    local point = soul.count._point
+    suite.check("after the dip the words still sit over the name", point and point[1] == "BOTTOMLEFT"
+        and point[5] == -2, point and (tostring(point[1]) .. " " .. tostring(point[5])))
+    buffs.party1 = nil
+    counts[5232] = 1
+    Tracker:Refresh()
+    counts[5232] = 0
+    Tracker:Refresh()
+    ns.Motion:FinishAll()
+    point = soul.count._point
+    suite.check("with no name under it, a dip ends in the middle", point and point[1] == "LEFT"
+        and point[5] == 0, point and (tostring(point[1]) .. " " .. tostring(point[5])))
+    ns.commands.tracker.fn("off")
+end
+
 -- The low warning and chip wait for Drain Soul too.
 known[1120] = nil
 ns.db.soulShards = true

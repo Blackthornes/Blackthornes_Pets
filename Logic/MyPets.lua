@@ -178,7 +178,15 @@ end
 function MyPets:ReadOut()
     local PetSkills = ns.PetSkills
     if not (PetSkills and PetSkills.IsHunter()) then return false end
-    if Read(_G.UnitExists, "pet") ~= true then return false end
+    if Read(_G.UnitExists, "pet") ~= true then
+        -- Put away just now: an open tab swaps its model for its picture.
+        if self.out then
+            self.out = false
+            self:Changed()
+        end
+        return false
+    end
+    self.out = true
     local name = Text(Read(_G.UnitName, "pet"))
     local family, familyID = Read(_G.UnitCreatureFamily, "pet")
     family = Text(family)
