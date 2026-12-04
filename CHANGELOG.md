@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.23.1
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** The Shard Tracker's stone buttons go away after a fight even when the tracker is off.
+- **Fix.** The Soulstone time stays inside its slot on the Shard Tracker.
+- **Fix.** My Pets shows the pet's picture when the pet is put away, not an empty stall.
+- **Fix.** On My Pets, a pet that is with you but not out says Put Away.
+
 ## 1.23.0
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
