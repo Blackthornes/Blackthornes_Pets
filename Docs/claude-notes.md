@@ -2356,6 +2356,9 @@ Locations helpers, the game's AddOns options entry, the slash commands,
 - `UI/OneSettings.lua` is FILE_VERSION 2 in all five: Sister Addons
   (`SisterNote:IsOn/SetOn`, `sisterNote`) moved to All Addons, What's New,
   and `OneSettings:Refresh()` was added.
+- FILE_VERSION 3: `Window:Open` shows the window before it picks a page,
+  so a page that skips a hidden window (Butler's lists) is drawn on the
+  first open.
 - Tests reach rows through `env.SettingsRows(ns, addon, page)` and
   `env.SettingsControl(ns, addon, page, label)` in `tools/testenv.lua`.
   `tools/test_settingsscroll.lua` went with the old window.
