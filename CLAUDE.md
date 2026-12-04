@@ -71,8 +71,9 @@ Sections there:
 
 Before every PR, follow `.claude/skills/verify/SKILL.md`: a bug fix starts
 with a test that fails the way the game failed; act the steps out in the
-fake game; run `python tools/check_house_rules.py` (player words, dark glass
-and color numbers outside Theme.lua, lines this change adds) and `python tools/checklist_for_change.py`
+fake game; run `python tools/check_house_rules.py` (player words, labels, dots,
+dark glass, colors, Settings switches, muted sounds and German lines, on
+lines this change adds) and `python tools/checklist_for_change.py`
 (the items in `Docs/change-checklist.md` this change touches). Every PR
 body ends with `Checked:` and `Not checked:` lines. After three failed
 rounds, stop and ask the owner. A miss a diff could have shown gets a
@@ -90,8 +91,7 @@ before leaning on one.
   stay readable, nothing is deleted. Ask the one test (`Alts.PlayerGUID()`
   in Equipment, `Errands:IsMe` in Butler, `Characters:Same` in Tradeskills,
   `Goals:IsOwner` in Farmer), and every errand refuses the character playing.
-- **Mute All Sounds.** Every `PlaySound` and `PlaySoundFile` asks
-  `ns.Muted()` first, new ones too. Saved as `muteSounds` and
+- **Mute All Sounds.** `check_house_rules.py` flags a new sound that skips `ns.Muted()`. Saved as `muteSounds` and
   `muteSoundsAt` (never rename). `/bpet mute [on|off]`. `UI/SharedChoices.lua`.
 - **Writing for players.** Plain, warm, sixth grade. Short sentences, no
   hype, no filler, no em-dashes, no questions to the reader. deDE changes
