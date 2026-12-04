@@ -75,6 +75,7 @@ UI\OneSettings.lua
 UI\Minimap.lua
 UI\TooltipShift.lua
 UI\PetsTabs.lua
+UI\SettingsOnePages.lua
 UI\Settings.lua
 UI\MainWindow.lua
 UI\FeedButton.lua

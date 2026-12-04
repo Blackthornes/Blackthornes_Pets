@@ -2318,3 +2318,21 @@ right end, with the hand-drawn scroll bar.
 - Tested in `tools/test_onesettings.lua`, which also checks that every row
   of the old Tooltips, Sounds and Sharing pages has a place on the new
   ones.
+
+### Pets' own pages (step 4, 2026-12-04)
+
+`UI/SettingsOnePages.lua` builds Pets' three pages in the one window:
+Pet, Compendium and Panels (`ns.OnePages.PAGES`,
+`ns.OnePages.Build(key, kit)`). It loads before `UI/Settings.lua`, whose
+Join passes `pages` and `page`. Words are the Pets word table's; the old
+Settings pages stay until step 5.
+
+- The Pet page shows by class, as the old one did: Feeding and Taming and
+  the Pet XP Bar for hunters, Warlock rows for warlocks.
+- Feed Warning (Off, On, Only When Unhappy) writes the old `feedWarning`
+  and `feedWarnOnlyUnhappy`, only the key that changes. Each "Spot on
+  Screen:" row greys out while its switch is off. No saved key changed
+  name.
+- Tested in `tools/test_onesettings.lua`: each page builds to its last
+  row, every old row has a place, and Feed Warning and Low Food Warning
+  write their keys.
