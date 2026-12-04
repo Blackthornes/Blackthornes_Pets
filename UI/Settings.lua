@@ -1305,5 +1305,7 @@ if ns.OneSettings and SettingsUI.WriteShared then
         restoreLabel = L["Pets Settings:"],
         restoreHover = L["Puts Pets' settings back to how they started. Your saved data stays."],
         open = function() SettingsUI:Show() end,
+        pages = ns.OnePages and ns.OnePages.PAGES,
+        page = function(pageKey, kit) if ns.OnePages then ns.OnePages.Build(pageKey, kit) end end,
     })
 end
