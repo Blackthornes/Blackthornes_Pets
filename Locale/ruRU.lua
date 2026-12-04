@@ -716,6 +716,7 @@ L["Skills to Find is for hunters' pets."] = "Навыки для поиска н
 L["My Pets"] = "Мои питомцы"
 L["Out Now"] = "Сейчас с тобой"
 L["In the Stable"] = "В стойле"
+L["Put Away"] = "Отозван"
 L["1 skill to find"] = "1 навык для поиска"
 L["%d skills to find"] = "Навыков для поиска: %d"
 L["Show Them"] = "Показать"

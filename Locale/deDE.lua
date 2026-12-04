@@ -716,6 +716,7 @@ L["Skills to Find is for hunters' pets."] = "Fähigkeiten finden ist für Beglei
 L["My Pets"] = "Meine Begleiter"
 L["Out Now"] = "Gerade draußen"
 L["In the Stable"] = "Im Stall"
+L["Put Away"] = "Weggeschickt"
 L["1 skill to find"] = "1 Fähigkeit zu finden"
 L["%d skills to find"] = "%d Fähigkeiten zu finden"
 L["Show Them"] = "Zeig sie mir"
