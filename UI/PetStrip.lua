@@ -318,6 +318,8 @@ function Strip:BuildFeed()
         width = self.FEED_WIDTH,
         height = self.FEED_HEIGHT,
     })
+    -- Buttons have no glow; Feed keeps one to say the pet is hungry.
+    if ns.Theme.Halo then ns.Theme.Halo(button, 5, 0, "accent") end
     button:SetFrameStrata("HIGH")
     button:RegisterForClicks("AnyUp", "AnyDown")
     button:SetAttribute("useOnKeyDown", false)
@@ -497,7 +499,7 @@ function Strip:PlaceFeed(beforeCombat)
         if button then
             button:Hide()
             button:SetAttribute("macrotext", nil)
-            if ns.Theme.SetHalo then ns.Theme.SetHalo(button, 0.12) end
+            if ns.Theme.SetHalo then ns.Theme.SetHalo(button, 0) end
         end
         self.feedKey = nil
         return
@@ -518,7 +520,7 @@ function Strip:PlaceFeed(beforeCombat)
     local macro = not left and ns.Food:FeedMacro(words.stack) or nil
     local feedLeft = (x + (self.feedX or 0)) * scale
     local feedBottom = (bottom + (self.HEIGHT - self.FEED_HEIGHT) / 2) * scale
-    local glow = (words.hungry and not left) and 0.6 or 0.12
+    local glow = (words.hungry and not left) and 0.6 or 0
     -- Only what moved is set again: the pet's look every few seconds
     -- changes nothing here most of the time.
     local key = table.concat({ tostring(macro), feedLeft, feedBottom, glow }, "\1")

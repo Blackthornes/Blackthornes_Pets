@@ -39,7 +39,8 @@ local function Compendium() return ns.CompendiumUI end
 -- The switch: All Beasts | Skills to Find
 --------------------------------------------------------------------------------
 
---- Two joined buttons, the picked one gold. `onPick(key)` on a click.
+--- Two joined buttons, the picked one bronze (the Bronze Plate look).
+--- `onPick(key)` on a click.
 function SkillsToFindUI.CreateSwitch(parent, onPick)
     local switch = CreateFrame("Frame", nil, parent)
     switch:SetHeight(24)
@@ -50,18 +51,25 @@ function SkillsToFindUI.CreateSwitch(parent, onPick)
         local width = math.max(90, math.ceil(Theme.TextWidth("small", spec.text) or 0) + 26)
         button:SetSize(width, 24)
         button:SetPoint("LEFT", switch, "LEFT", x, 0)
-        button.background = Theme.Fill(button, "glass")
-        Theme.Border(button, "metal")
+        button.background = Theme.Fill(button, "plateBottom")
+        Theme.Border(button, "border")
         button.label = Theme.CreateLabel(button, "small", "muted", "CENTER")
+        Theme.PlateLabel(button.label)
         button.label:SetPoint("CENTER")
         button.label:SetText(spec.text)
         button.key = spec.key
         button:SetScript("OnClick", function() onPick(spec.key) end)
         button:SetScript("OnEnter", function(self)
-            if switch.picked ~= self.key then self.background:SetColorTexture(Theme.Unpack("glassHover")) end
+            if switch.picked ~= self.key then
+                Theme.SetBorderColor(self, "accent")
+                self.label:SetTextColor(Theme.Unpack("accentHi"))
+            end
         end)
         button:SetScript("OnLeave", function(self)
-            if switch.picked ~= self.key then self.background:SetColorTexture(Theme.Unpack("glass")) end
+            if switch.picked ~= self.key then
+                Theme.SetBorderColor(self, "border")
+                self.label:SetTextColor(Theme.Unpack("muted"))
+            end
         end)
         switch.buttons[spec.key] = button
         x = x + width
@@ -72,8 +80,12 @@ function SkillsToFindUI.CreateSwitch(parent, onPick)
         self.picked = key
         for name, button in pairs(self.buttons) do
             local on = name == key
-            button.background:SetColorTexture(Theme.Unpack(on and "accent" or "glass"))
-            button.label:SetTextColor(Theme.Unpack(on and "ink" or "muted"))
+            Theme.PaintPlate(button.background, on, 0)
+            Theme.SetBorderColor(button, on and "metal" or "border")
+            if on and button.borderTextures and button.borderTextures[1] then
+                button.borderTextures[1]:SetColorTexture(Theme.Unpack("accent"))
+            end
+            button.label:SetTextColor(Theme.Unpack(on and "accentHi" or "muted"))
         end
     end
     switch:Pick("all")

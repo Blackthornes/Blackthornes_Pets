@@ -107,8 +107,8 @@ local realRefresh = UI.Refresh
 UI.Refresh = function(self) self:ShowSkills(plan, nil, -300) end
 UI.skillsSwitch.buttons.list:GetScript("OnClick")(UI.skillsSwitch.buttons.list)
 suite.check("a click on List is kept", ns.db.skillsView == "list")
-suite.check("List is solid gold with dark letters",
-    UI.skillsSwitch.buttons.list.label._color[1] == select(1, ns.Theme.Unpack("ink")))
+suite.check("List is a bronze plate with bright gold words",
+    UI.skillsSwitch.buttons.list.label._color[1] == select(1, ns.Theme.Unpack("accentHi")))
 suite.check("the tiles are put away", not UI.tiles[1]:IsShown() and not UI.gridKey:IsShown())
 suite.check("the list shows", UI.skillRows[1]:IsShown())
 UI.skillsSwitch.buttons.grid:GetScript("OnClick")(UI.skillsSwitch.buttons.grid)
