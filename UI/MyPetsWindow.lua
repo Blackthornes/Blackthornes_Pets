@@ -300,10 +300,20 @@ local function LayChips(card, skills, width)
     return shown
 end
 
+--- Is a pet out now? The save marks the pet that is with you, out or
+--- put away; only the game says which.
+local function PetOut()
+    if type(UnitExists) ~= "function" then return false end
+    local ok, exists = pcall(UnitExists, "pet")
+    return ok and exists == true
+end
+
 --- Fill a stall from a saved pet.
 function MyPetsUI:FillCard(card, pet, width)
     card.pet = pet
-    local active = pet.active == true
+    -- With you but put away: no light, and it says so.
+    local away = pet.active == true and not PetOut()
+    local active = pet.active == true and not away
     card.active = active
     card.glow:SetAlpha(active and 0.22 or 0)
     card.cone:SetShown(active)
@@ -320,7 +330,7 @@ function MyPetsUI:FillCard(card, pet, width)
     end
     card.family:SetText(family or "")
 
-    local tagText = active and L["Out Now"] or L["In the Stable"]
+    local tagText = active and L["Out Now"] or away and L["Put Away"] or L["In the Stable"]
     card.tag.label:SetText(tagText)
     card.tag.label:SetTextColor(Theme.Unpack(active and "good" or "dim"))
     card.tag:SetWidth(math.ceil(Theme.TextWidth("small", tagText) or 0) + 2)
@@ -342,12 +352,7 @@ end
 function MyPetsUI:Stage(card)
     local shown = false
     -- Put away, the pet has no model to draw: its picture shows instead.
-    local out = false
-    if type(UnitExists) == "function" then
-        local ok, exists = pcall(UnitExists, "pet")
-        out = ok and exists == true
-    end
-    if card.active and out and self.frame and self.frame:IsShown() then
+    if card.active and PetOut() and self.frame and self.frame:IsShown() then
         local model = rawget(card, "model")
         if model == nil then
             local ok, made = pcall(CreateFrame, "PlayerModel", nil, card.stage)

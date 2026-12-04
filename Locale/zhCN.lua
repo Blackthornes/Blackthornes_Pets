@@ -715,6 +715,7 @@ L["Skills to Find is for hunters' pets."] = "要找的技能只适用于猎人�
 L["My Pets"] = "我的宠物"
 L["Out Now"] = "正在身边"
 L["In the Stable"] = "在兽栏中"
+L["Put Away"] = "已解散"
 L["1 skill to find"] = "还有 1 个技能可找"
 L["%d skills to find"] = "还有 %d 个技能可找"
 L["Show Them"] = "显示"

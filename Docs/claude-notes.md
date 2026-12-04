@@ -1871,7 +1871,9 @@ still marks it `active`, and `model:SetUnit("pet")` does not raise for a
 unit that is not there, so the model showed blank over the hidden
 picture. `MyPetsUI:Stage` now asks `UnitExists("pet")` first and shows
 the picture, and `MyPets:ReadOut` tells an open tab once when the pet
-goes (`MyPets.out`). Guarded in `tools/test_mypets.lua`.
+goes (`MyPets.out`). Guarded in `tools/test_mypets.lua`. The pet with you
+but put away says "Put Away" (the owner's word, 2026-12-04) in an unlit
+stall; `pet.active` in the save is unchanged.
 
 ## The note stack's own spot (2026-11-26)
 

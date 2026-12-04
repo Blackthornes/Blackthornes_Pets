@@ -167,9 +167,12 @@ do
     MyPets:ReadOut()
     suite.check("put away, its picture shows", stall.modelShown == false and stall.round:IsShown()
         and not (rawget(stall, "model") and stall.model:IsShown()))
+    suite.check("and it says Put Away, unlit", stall.tag.label:GetText() == "Put Away"
+        and not stall.cone:IsShown(), stall.tag.label:GetText())
     _G.UnitExists = function() return true end
     MyPets:ReadOut()
     suite.check("called out again, the model is back", stall.modelShown == true and not stall.round:IsShown())
+    suite.check("and it says Out Now, lit", stall.tag.label:GetText() == "Out Now" and stall.cone:IsShown())
 end
 
 -- No pets yet: the empty line.
