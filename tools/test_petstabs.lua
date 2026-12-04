@@ -20,17 +20,24 @@ suite.check("the Compendium takes its place", Tabs:Current() == "compendium"
     and not ns.UI.frame:IsShown())
 suite.check("and wears the tabs too", ns.CompendiumUI.tabStrip ~= nil)
 
+-- The Settings tab opens the one Settings window on Pets (UI/OneSettings.lua);
+-- the Compendium stays up, its own tab still lit.
 Tabs:Open("settings")
-suite.check("Settings is a tab too", Tabs:Current() == "settings"
-    and not ns.CompendiumUI.frame:IsShown() and ns.SettingsUI.tabStrip ~= nil)
+suite.check("the Settings tab opens the one Settings window on Pets", ns.OneSettings:IsShown()
+    and ns.OneSettings.Window.addon == "pets")
+suite.check("and the Compendium stays, its tab lit", Tabs:Current() == "compendium"
+    and ns.CompendiumUI.tabStrip.selected == "compendium", tostring(ns.CompendiumUI.tabStrip.selected))
+ns.OneSettings:Hide()
 
--- One place for all three, top left corner on top left corner.
+-- One place for every tab, top left corner on top left corner.
 local spot = { left = 300, top = 700 }
-local frame = ns.SettingsUI.frame
+local frame = ns.CompendiumUI.frame
+local kept = { frame.GetLeft, frame.GetTop, frame.GetScale }
 frame.GetLeft = function() return spot.left end
 frame.GetTop = function() return spot.top end
 frame.GetScale = function() return 1 end
 Tabs:Open("pet")
+frame.GetLeft, frame.GetTop, frame.GetScale = kept[1], kept[2], kept[3]
 suite.check("a new tab opens where the last stood",
     ns.db.windowLeft == 300 and ns.db.windowTop == 700)
 local point = { ns.UI.frame:GetPoint(1) }
@@ -62,10 +69,7 @@ Tabs:Close()
 
 -- Opened another way (the minimap's right-click, Settings' Open button),
 -- a window still lights its own tab, not the one picked last on it.
-ns.SettingsUI.tabStrip:Select("pet")
-ns.SettingsUI:Show()
-suite.check("Settings opened on its own lights Settings", ns.SettingsUI.tabStrip.selected == "settings",
-    tostring(ns.SettingsUI.tabStrip.selected))
+ns.CompendiumUI.tabStrip:Select("pet")
 ns.CompendiumUI:Show()
 suite.check("and so does the Compendium", ns.CompendiumUI.tabStrip.selected == "compendium",
     tostring(ns.CompendiumUI.tabStrip.selected))
@@ -74,7 +78,7 @@ Tabs:Close()
 -- One size for every tab, so the window never jumps as they are clicked.
 local function SizeOf(window) return window.frame:GetWidth(), window.frame:GetHeight() end
 local sizes = {}
-for _, key in ipairs({ "pet", "compendium", "settings" }) do
+for _, key in ipairs({ "pet", "compendium" }) do
     Tabs:Open(key)
     sizes[key] = { SizeOf(Tabs.Owner(key)) }
 end
@@ -93,7 +97,7 @@ suite.check("at least the Compendium's", width >= Tabs.WIDTH and height >= Tabs.
 local rowsBefore = #ns.CompendiumUI.rows
 Tabs:Need("pet", nil, height + 3 * 34)
 suite.check("a taller Pet tab makes every tab taller",
-    ns.CompendiumUI.frame:GetHeight() == height + 3 * 34 and ns.SettingsUI.frame:GetHeight() == height + 3 * 34)
+    ns.CompendiumUI.frame:GetHeight() == height + 3 * 34)
 suite.check("and the Compendium shows more rows", #ns.CompendiumUI.rows == rowsBefore + 3,
     tostring(#ns.CompendiumUI.rows))
 Tabs:Need("pet", nil, nil)
@@ -101,6 +105,7 @@ suite.check("and they come back down with it", ns.CompendiumUI.frame:GetHeight()
     and #ns.CompendiumUI.rows == rowsBefore)
 
 -- One size grip: what it sets, every tab opens at.
+Tabs:Close()
 ns.db.windowScale = 120
 Tabs:Open("compendium")
 suite.check("one scale for every tab", math.abs(ns.CompendiumUI.frame:GetScale() - 1.2) < 0.001,

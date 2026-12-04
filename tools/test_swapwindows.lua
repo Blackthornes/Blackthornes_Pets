@@ -42,8 +42,7 @@ HidesLikeTheGame(hub.frame)
 local oneGem = Gem(hub.frame)
 suite.check("the one window has the split gem", oneGem and rawget(oneGem, "join") == false)
 UI:Build()
-SettingsUI:Build()
-for _, window in ipairs({ UI, Compendium, SettingsUI }) do
+for _, window in ipairs({ UI, Compendium }) do
     local gem = Gem(window.frame)
     suite.check("each tab's window has the join gem", gem and rawget(gem, "join") == true
         and rawget(gem, "swapKey") == "pets")
@@ -56,20 +55,19 @@ suite.check("split: the choice is off", not SW.On() and ns.db.oneWindow == false
 suite.check("the one window closed", not hub.frame:IsShown())
 suite.check("the Compendium opens on its own", not Tabs:Hosted() and Compendium.frame:IsShown()
     and Compendium.frame:GetParent() == UIParent)
-Tabs:Open("settings")
-SettingsUI:Refresh()
-suite.check("the One Window box reads unticked", SettingsUI.controls.oneWindow:GetChecked() == false)
+local box = env.SettingsControl(ns, "all", "panels", "All Addons in One Window:")
+suite.check("the One Window switch reads off", box and box:GetChecked() == false)
+ns.OneSettings:Hide()
 
 -- 3.
-suite.check("Settings is up on its own", Tabs:Current() == "settings" and SettingsUI.frame:GetParent() == UIParent)
-local settingsGem = Gem(SettingsUI.frame)
-settingsGem:GetScript("OnClick")(settingsGem)
+local compendiumGem = Gem(Compendium.frame)
+compendiumGem:GetScript("OnClick")(compendiumGem)
 suite.check("join: the choice is on", SW.On() and ns.db.oneWindow == true)
 suite.check("the one window opens on Pets", hub.frame:IsShown() and hub.current == hub.entries.pets)
-suite.check("still on Settings, inside it", Tabs:Hosted() and Tabs:Current() == "settings"
-    and SettingsUI.frame:GetParent() == hub.frame.area)
-SettingsUI:Refresh()
-suite.check("the One Window box reads ticked", SettingsUI.controls.oneWindow:GetChecked() == true)
+suite.check("still on the Compendium, inside it", Tabs:Hosted() and Tabs:Current() == "compendium"
+    and Compendium.frame:GetParent() == hub.frame.area)
+box = env.SettingsControl(ns, "all", "panels", "All Addons in One Window:")
+suite.check("the One Window switch reads on", box:GetChecked() == true)
 
 SW.SetOn(false)
 _G.BlackthornesWindow = nil

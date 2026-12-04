@@ -185,11 +185,11 @@ Code:
 - `UI/MainWindow.lua` 1630 lines, 63 KB: the Pet tab.
 - `UI/WhatsNew.lua` 1245 lines, 48 KB and `UI/SharedWindow.lua` 1082 lines, 43 KB: shared.
 - `UI/CompendiumWindow.lua` 970 lines, 39 KB: the Compendium tab.
-- `UI/Settings.lua` 911 lines, 39 KB: Settings pages.
+- `UI/SettingsOnePages.lua`: Pets' pages in the one Settings window; `UI/Settings.lua` keeps the saved keys, Set Default and slash commands.
 
-Over 800 lines, same rule: `UI/SettingsPages.lua`, `UI/ShardTracker.lua`, `Logic/Travel.lua`, `Logic/Food.lua`.
+Over 800 lines, same rule: `UI/ShardTracker.lua`, `Logic/Travel.lua`, `Logic/Food.lua`.
 
-The same file lives in several addons: `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 1, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `UI/SettingsPages.lua`, `Logic/Travel.lua`. A fix to one belongs in all.
+The same file lives in several addons: `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 2, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`. A fix to one belongs in all.
 
 ## Running the tests (keep the output small)
 

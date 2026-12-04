@@ -2280,7 +2280,7 @@ under them; the picked addon's pages in the middle; that page's rows on
 the right, one setting a row on dark glass, the control at the row's
 right end, with the hand-drawn scroll bar.
 
-- `UI/OneSettings.lua`, FILE_VERSION 1, is the same file in all five (a
+- `UI/OneSettings.lua`, FILE_VERSION 2, is the same file in all five (a
   fix to it belongs in all five). Every copy signs up in
   `_G.BlackthornesOneSettings`; the highest FILE_VERSION builds the window
   (the first loaded on a tie). `ns.OneSettings:Join(key, entry)`,
@@ -2336,3 +2336,26 @@ Settings pages stay until step 5.
 - Tested in `tools/test_onesettings.lua`: each page builds to its last
   row, every old row has a place, and Feed Warning and Low Food Warning
   write their keys.
+
+### The old pages out (step 5, 2026-12-04)
+
+The old Settings window and its pages are gone: `UI/SettingsPages.lua`
+(and its TOC line) and the page code in `UI/Settings.lua`. What stays in
+`UI/Settings.lua`: `SETTING_KEYS`, `CHAR_SETTING_KEYS`, `RestoreDefaults`
+(the "Pets Settings:" Set Default on All Addons, Panels), the Window
+Locations helpers, the game's AddOns options entry, the slash commands,
+`WriteShared` and the Join.
+
+- `SettingsUI:Show(pageKey)` opens the one window on Pets' pages (old
+  page names map through `SettingsUI.OLD_PAGES`: `general` is Panels,
+  `all` and `about` open All Addons). `Hide`, `IsShown`, `Toggle` and
+  `ShowAllAddons` ask the one window. `Refresh` calls
+  `OneSettings:Refresh()`, which reads the shown page again. The Pets
+  window's Settings tab, `/bpet settings` and the gear all land there.
+- The Feed button still hides while Settings is open (`UI.Covered`).
+- `UI/OneSettings.lua` is FILE_VERSION 2 in all five: Sister Addons
+  (`SisterNote:IsOn/SetOn`, `sisterNote`) moved to All Addons, What's New,
+  and `OneSettings:Refresh()` was added.
+- Tests reach rows through `env.SettingsRows(ns, addon, page)` and
+  `env.SettingsControl(ns, addon, page, label)` in `tools/testenv.lua`.
+  `tools/test_settingsscroll.lua` went with the old window.

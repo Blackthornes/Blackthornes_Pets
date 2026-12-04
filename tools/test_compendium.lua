@@ -326,8 +326,7 @@ suite.check("/bpet compendium with words searches", UI.search:GetText() == "vuld
 
 -- The settings page and the pets window open it too.
 ns.CompendiumUI:Hide()
-ns.SettingsUI:Show()
-ns.SettingsUI.controls.openCompendium:GetScript("OnClick")(ns.SettingsUI.controls.openCompendium)
+env.Click(env.SettingsControl(ns, "pets", "panels", "Pet Compendium:"))
 suite.check("Settings has a button for it", UI.frame:IsShown())
 ns.CompendiumUI:Hide()
 ns.UI:Show()

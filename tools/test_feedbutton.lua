@@ -88,8 +88,7 @@ suite.check("the setting turns it off", not button:IsShown())
 ns.db.quickFeed = true
 
 -- The settings page has the switch.
-ns.SettingsUI:Show()
-local box = ns.SettingsUI.controls.quickFeed
+local box = env.SettingsControl(ns, "pets", "pet", "Feed Button:")
 suite.check("the settings page shows it on", box:GetChecked())
 box:GetScript("OnClick")(box)
 suite.check("and unticking turns it off", ns.db.quickFeed == false and not button:IsShown())
