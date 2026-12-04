@@ -1308,14 +1308,14 @@ function UI:BuildSkillsSwitch(heading)
         local button = CreateFrame("Button", nil, switch)
         button:SetSize(SWITCH_WIDTH, SWITCH_HEIGHT)
         button:SetPoint("LEFT", switch, "LEFT", (index - 1) * SWITCH_WIDTH, 0)
-        button.background = Theme.Fill(button, "well")
+        button.background = Theme.Fill(button, "plateBottom")
         button.label = Theme.CreateLabel(button, "small", "muted")
+        Theme.PlateLabel(button.label)
         button.label:SetPoint("CENTER", 0, 0)
         button.label:SetText(view == "list" and L["List"] or L["Grid"])
         button.view = view
         button:SetScript("OnEnter", function(self)
             if UI.SkillsView() ~= self.view then
-                self.background:SetColorTexture(Theme.Unpack("glassHover"))
                 self.label:SetTextColor(Theme.Unpack("accentHi"))
             end
         end)
@@ -1334,15 +1334,16 @@ function UI:BuildSkillsSwitch(heading)
     self.skillsSwitch = switch
 end
 
---- The picked half is solid gold with dark letters; the other is dark.
+--- The picked half is a bronze plate with bright gold words; the other a
+--- plain dark plate (the Bronze Plate look).
 function UI:PaintSkillsSwitch()
     local switch = self.skillsSwitch
     if not switch then return end
     local view = UI.SkillsView()
     for key, button in pairs(switch.buttons) do
         local picked = key == view
-        button.background:SetColorTexture(Theme.Unpack(picked and "accent" or "well"))
-        button.label:SetTextColor(Theme.Unpack(picked and "ink" or "muted"))
+        Theme.PaintPlate(button.background, picked, 0)
+        button.label:SetTextColor(Theme.Unpack(picked and "accentHi" or "muted"))
     end
 end
 
