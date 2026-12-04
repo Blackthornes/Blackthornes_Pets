@@ -319,7 +319,9 @@ local text = table.concat(GameTooltip._lines, "\n")
 local first = UI.rows[1].entry
 suite.check("hovering a beast shows where and what it teaches",
     text:find(first.name, 1, true) and text:find(first.zone, 1, true), text)
-suite.check("and says a click shows more", text:find("Click to see more.", 1, true) ~= nil, text)
+suite.check("the hover keeps to what the player needs", not text:find("Click to see more.", 1, true)
+    and not text:find("Right-click for more.", 1, true) and not text:find("near the middle", 1, true), text)
+suite.check("the sheet's labels end in a colon", UI.sheet == nil or UI.sheet.speed.label:GetText() == "Speed:")
 
 ns.HandleSlash("compendium vuldren")
 suite.check("/bpet compendium with words searches", UI.search:GetText() == "vuldren")

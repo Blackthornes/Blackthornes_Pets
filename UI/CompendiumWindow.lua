@@ -310,9 +310,8 @@ function CompendiumUI:BuildArrowButton(parent, anchorY)
     arrow:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -PADDING, anchorY)
     arrow:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
-        GameTooltip:AddLine(L["Beast arrow"], Theme.Unpack("accent"))
-        GameTooltip:AddLine(L["Points the way to a beast. Shift-click one in the compendium to aim it."],
-            1, 1, 1, true)
+        GameTooltip:AddLine(L["Beast Arrow"], Theme.Unpack("accent"))
+        GameTooltip:AddLine(L["Shift-click a beast to aim it."], 1, 1, 1, true)
         GameTooltip:Show()
     end)
     arrow:HookScript("OnLeave", function() GameTooltip:Hide() end)
@@ -891,7 +890,7 @@ function CompendiumUI:ShowTooltip(row)
         GameTooltip:AddLine(L.Format("Also in %s", table.concat(entry.also, ", ")), 0.9, 0.9, 0.9, true)
     end
     if entry.spawns and entry.spawns > 1 and entry.x then
-        GameTooltip:AddLine(L.Format("Found in %d spots. This one is near the middle.", entry.spawns),
+        GameTooltip:AddLine(L.Format("Found in %d spots.", entry.spawns),
             0.7, 0.7, 0.7, true)
     end
     local respawn = C.RespawnText(entry)
@@ -902,7 +901,7 @@ function CompendiumUI:ShowTooltip(row)
     if #skills == 0 then
         GameTooltip:AddLine(L["Taming it teaches nothing new."], 0.9, 0.9, 0.9, true)
     else
-        GameTooltip:AddLine(L["Taming it teaches"], Theme.Unpack("accent"))
+        GameTooltip:AddLine(L["Taming It Teaches"], Theme.Unpack("accent"))
         for _, skill in ipairs(skills) do
             local known = ns.Taming:Knows(skill)
             local key = CompendiumUI.SkillColor(skill)
@@ -917,11 +916,10 @@ function CompendiumUI:ShowTooltip(row)
         GameTooltip:AddLine(forever, Theme.Unpack("good"))
     end
 
-    GameTooltip:AddLine(" ")
-    -- A click opens the Beast Sheet beside the list.
-    GameTooltip:AddLine(L["Click to see more."], 0.6, 0.6, 0.6, true)
-    if entry.zone then GameTooltip:AddLine(L["Shift-click to point the arrow at it."], 0.6, 0.6, 0.6, true) end
-    GameTooltip:AddLine(L["Right-click for more."], 0.6, 0.6, 0.6, true)
+    if entry.zone then
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine(L["Shift-click to point the arrow at it."], 0.6, 0.6, 0.6, true)
+    end
     GameTooltip:Show()
 end
 
@@ -1084,12 +1082,13 @@ function CompendiumUI:BuildSheet()
     map.caption:SetWordWrap(true)
     sheet.map = map
 
-    sheet.speed = SheetLine(sheet, L["Speed"])
-    sheet.eats = SheetLine(sheet, L["Eats"])
-    sheet.level = SheetLine(sheet, L["Level"])
+    sheet.speed = SheetLine(sheet, L["Speed:"])
+    sheet.eats = SheetLine(sheet, L["Eats:"])
+    sheet.level = SheetLine(sheet, L["Level:"])
 
-    sheet.teachHead = Theme.CreateLabel(sheet, "small", "muted")
-    sheet.teachHead:SetText(L["Taming it teaches"])
+    -- A section name, one size up from the lines.
+    sheet.teachHead = Theme.CreateLabel(sheet, "normal", "accent")
+    sheet.teachHead:SetText(L["Taming It Teaches"])
     sheet.tags, sheet.news = {}, {}
     sheet.nothing = Theme.CreateLabel(sheet, "small", "muted")
     sheet.nothing:SetText(L["Taming it teaches nothing new."])
@@ -1251,7 +1250,7 @@ function CompendiumUI:FillSheet(entry)
     y = y - 12
     sheet.teachHead:ClearAllPoints()
     sheet.teachHead:SetPoint("TOPLEFT", sheet, "TOPLEFT", SHEET_PAD, y)
-    y = y - 18
+    y = y - 20
     local skills = C:Skills(entry)
     sheet.nothing:SetShown(#skills == 0)
     sheet.teachHead:SetShown(#skills > 0)

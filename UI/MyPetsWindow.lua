@@ -123,11 +123,27 @@ function MyPetsUI:Build()
     version:SetText(ns.VersionLabel and ns.VersionLabel() or "")
     self.versionLabel = version
 
-    -- How many stable slots are used, in the top line at the right.
-    local footer = Theme.CreateLabel(frame, "small", "muted", "RIGHT")
+    -- How many stable slots are used, in the top line at the right:
+    -- "Stable: 1 of 2", with the stable master line on its hover.
+    local footer = Theme.CreateLabel(frame, "small", "text", "RIGHT")
     footer:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -GEMS, -18)
-    footer:SetPoint("LEFT", frame, "LEFT", 140, 0)
     self.footer = footer
+    local footerLabel = Theme.CreateLabel(frame, "small", "muted", "RIGHT")
+    footerLabel:SetPoint("RIGHT", footer, "LEFT", -4, 0)
+    self.footerLabel = footerLabel
+    local footerHover = CreateFrame("Frame", nil, frame)
+    footerHover:SetPoint("TOPLEFT", footerLabel, "TOPLEFT", -4, 4)
+    footerHover:SetPoint("BOTTOMRIGHT", footer, "BOTTOMRIGHT", 4, -4)
+    footerHover:EnableMouse(true)
+    footerHover:SetScript("OnEnter", function(hover)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(hover, "ANCHOR_BOTTOM")
+        GameTooltip:AddLine(L["Visit a stable master to swap pets."], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    footerHover:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    footerHover:Hide()
+    self.footerHover = footerHover
     version:Hide()
 
     frame:Hide()
@@ -269,12 +285,11 @@ function MyPetsUI.FindText(found)
     return L.Format("%d skills to find", count), "accent", true
 end
 
---- The line under the cards: "1 of 2 stable slots used. Visit a stable
---- master to swap pets." Nil before the stable was ever opened.
+--- The value after "Stable:" in the top line: "1 of 2". Nil before the
+--- stable was ever opened.
 function MyPetsUI.SlotsText(used, total)
     if not total then return nil end
-    if total == 1 then return L.Format("%d of 1 stable slot used. Visit a stable master to swap pets.", used) end
-    return L.Format("%d of %d stable slots used. Visit a stable master to swap pets.", used, total)
+    return L.Format("%d of %d", used or 0, total)
 end
 
 --- Lay a stall's skill icons in one row under its family line, as many as
@@ -404,7 +419,10 @@ function MyPetsUI:Refresh()
     self:Draw()
     local used, total
     if ns.MyPets then used, total = ns.MyPets:Slots() end
-    self.footer:SetText(MyPetsUI.SlotsText(used, total) or "")
+    local slots = MyPetsUI.SlotsText(used, total)
+    self.footer:SetText(slots or "")
+    self.footerLabel:SetText(slots and L["Stable:"] or "")
+    self.footerHover:SetShown(slots ~= nil)
 end
 
 --- Lay the stalls out, three across, from pet `offset` on.
