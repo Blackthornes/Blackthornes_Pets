@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.23.1
+
+Fixes and changes:
+- The Shard Tracker's stone buttons go away after a fight even when the tracker is off.
+- The Soulstone time stays inside its slot on the Shard Tracker.
+- My Pets shows the pet's picture when the pet is put away, not an empty stall.
+- On My Pets, a pet that is with you but not out says Put Away.
+
 ## 1.23.0
 
 ## 1.22.2
