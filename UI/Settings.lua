@@ -1026,6 +1026,11 @@ end
 
 --- Open Settings on the All Addons page (the one window's gear).
 function SettingsUI:ShowAllAddons()
+    -- The one Settings window holds the All Addons pages (2026-12-04).
+    if ns.OneSettings then
+        ns.OneSettings:Open("all")
+        return
+    end
     self:Show()
     if self.pages then self.pages:Show("all") end
 end
@@ -1217,7 +1222,7 @@ ns.commands.config = ns.commands.settings
 --------------------------------------------------------------------------------
 
 if ns.SharedChoices then
-    ns.SharedChoices:Join("Pets", function(choice, value)
+    local function WriteShared(choice, value)
         if not ns.db then return end
         if choice == "textSize" then
             if ns.Theme.TEXT_STEPS and ns.Theme.TEXT_STEPS[value] then ns.db.textSize = value end
@@ -1244,7 +1249,9 @@ if ns.SharedChoices then
             ns.db.muteSoundsAt = ns.SharedChoices.board.mute.at
         end
         if ns.SettingsUI and ns.SettingsUI.Refresh and ns.SettingsUI.frame and ns.SettingsUI.frame:IsShown() then pcall(ns.SettingsUI.Refresh, ns.SettingsUI) end
-    end, function()
+    end
+    SettingsUI.WriteShared = WriteShared
+    ns.SharedChoices:Join("Pets", WriteShared, function()
         if not ns.db then return nil end
         return ns.db.muteSounds == true, ns.db.muteSoundsAt
     end)
@@ -1262,4 +1269,41 @@ end)
 -- Kept folded through a /reload, its round button opens it (UI/FoldWindow.lua).
 if ns.FoldWindow and ns.FoldWindow.Opener then
     ns.FoldWindow:Opener("Settings", { open = function() SettingsUI:Show() end })
+end
+
+--------------------------------------------------------------------------------
+-- The one Settings window (UI/OneSettings.lua, 2026-12-04): Pets's
+-- rows on the All Addons pages, built with that window's kit. They write
+-- the same saved keys as the old pages.
+--------------------------------------------------------------------------------
+
+if ns.OneSettings and SettingsUI.WriteShared then
+    ns.OneSettings:Join("pets", {
+        name = "Pets",
+        order = 4,
+        icon = [[Interface\Icons\Ability_Hunter_BeastTaming]],
+        db = function() return ns.db end,
+        -- Pets keeps its window size and arrow size its own way.
+        get = function(choice)
+            if not ns.db then return nil end
+            if choice == "windowScale" then return ns.db.windowScale or 100 end
+            if choice == "arrowSize" then return ns.db.beastArrowSize or 100 end
+            return ns.db[choice]
+        end,
+        write = SettingsUI.WriteShared,
+        set = function(choice, value)
+            if not ns.db then return end
+            if choice == "windowScale" then
+                if ns.PetsTabs then ns.PetsTabs:SetScale(value) end
+            elseif choice == "oneWindow" then
+                SettingsUI:SetOneWindow(value == true)
+            elseif choice == "resetWindows" then
+                SettingsUI:ResetAllWindows()
+            end
+        end,
+        restore = function() SettingsUI:RestoreDefaults() end,
+        restoreLabel = L["Pets Settings:"],
+        restoreHover = L["Puts Pets' settings back to how they started. Your saved data stays."],
+        open = function() SettingsUI:Show() end,
+    })
 end
