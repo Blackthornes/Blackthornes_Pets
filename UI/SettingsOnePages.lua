@@ -29,7 +29,6 @@ end
 local function db() return ns.db end
 local function OnKey(key) return function() return db()[key] ~= false end end
 local function OffKey(key) return function() return db()[key] == true end end
-local function Lay() if ns.SettingsUI and ns.SettingsUI.LayPet then pcall(ns.SettingsUI.LayPet, ns.SettingsUI) end end
 
 local function Size(frame, fallback)
     local ok, width = pcall(frame.GetWidth, frame)
@@ -106,14 +105,12 @@ function Page.pet(kit)
         kit:Switch(L["Feed Button:"], L["Above your quests while your pet is hungry."], OnKey("quickFeed"), function(on)
             db().quickFeed = on
             if ns.Food then ns.Food:Update() end
-            Lay()
             kit:Sync()
         end)
         Spot(kit, function() return ns.FeedButton:OnPetFrame() end, function(on) ns.FeedButton:SetPlace(on) end,
             function() return db().quickFeed ~= false end)
         kit:Switch(L["Pet Strip:"], L["Mood, food and XP in one small strip."], OffKey("petStrip"), function(on)
             ns.PetStrip:Set(on)
-            Lay()
             kit:Sync()
         end)
         Spot(kit, function() return ns.PetStrip:OnPetFrame() end, function(on) ns.PetStrip:SetPlace(on) end,
@@ -131,7 +128,6 @@ function Page.pet(kit)
         local function BarOn() return db().petXPBar == true end
         kit:Switch(L["Pet XP Bar:"], nil, BarOn, function(on)
             ns.PetXPBar:Set(on)
-            Lay()
             kit:Sync()
         end)
         local barRows = {}
@@ -162,7 +158,6 @@ function Page.pet(kit)
         local function TrackerOn() return db().shardTracker == true end
         kit:Switch(L["Shard Tracker:"], nil, TrackerOn, function(on)
             ns.ShardTracker:Set(on)
-            Lay()
             kit:Sync()
         end)
         local sizeRow, size = kit:Pick(L["Size:"], nil, {

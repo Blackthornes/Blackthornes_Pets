@@ -1886,6 +1886,12 @@ end
 --- a layer above every window, so it is put away while either is up, or it
 --- would show through them and take their clicks.
 function UI.Covered()
+    -- The one Settings window (UI/OneSettings.lua) holds Settings now.
+    local One = ns.OneSettings
+    if One and One.IsShown then
+        local ok, shown = pcall(One.IsShown, One)
+        if ok and shown then return true end
+    end
     for _, window in ipairs({ ns.SettingsUI, ns.CompendiumUI }) do
         local frame = window and rawget(window, "frame")
         if frame then

@@ -146,13 +146,12 @@ suite.check("a pet without happiness is left alone", PetStatus:CheckFeed() == fa
 
 -- The settings page switches are the same saved values.
 ns.db.feedWarnOnlyUnhappy = false
-ns.SettingsUI:Show()
-local controls = ns.SettingsUI.controls
-suite.check("the settings page shows the warning on", controls.feedWarning:GetChecked())
-controls.feedWarning:GetScript("OnClick")(controls.feedWarning)
-suite.check("unticking it turns the warning off", ns.db.feedWarning == false)
-controls.feedWarnOnlyUnhappy:GetScript("OnClick")(controls.feedWarnOnlyUnhappy)
-suite.check("the unhappy box sets its switch", ns.db.feedWarnOnlyUnhappy == true)
+local feedWarning = env.SettingsControl(ns, "pets", "pet", "Feed Warning:")
+suite.check("the settings page shows the warning on", feedWarning:GetValue() == "on")
+feedWarning.choose("off")
+suite.check("Off turns the warning off", ns.db.feedWarning == false)
+feedWarning.choose("unhappy")
+suite.check("Only When Unhappy sets its switch", ns.db.feedWarnOnlyUnhappy == true and ns.db.feedWarning == true)
 
 -- The pet's fighting numbers for the window.
 _G.UnitExists = function() return true end

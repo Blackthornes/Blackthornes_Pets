@@ -187,6 +187,15 @@ end
 
 --- Open a tab. The tab showing already stays as it is.
 function PetsTabs:Open(key)
+    -- Settings is the one Settings window (UI/OneSettings.lua): it opens
+    -- on its own, and the tab showing stays lit.
+    if key == "settings" then
+        local current, shown = self:Current()
+        if ns.SettingsUI then ns.SettingsUI:Show() end
+        local strip = shown and rawget(shown, "tabStrip")
+        if strip and strip.Select and current then strip:Select(current) end
+        return
+    end
     local window = Owner(key)
     if window and window.Show then window:Show() end
     -- Each window keeps its own strip, so light the tab it now shows.

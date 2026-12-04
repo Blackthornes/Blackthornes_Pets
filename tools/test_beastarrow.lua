@@ -298,8 +298,7 @@ do
     ArrowUI:Draw(true)
     suite.check("and on: TomTom again", not dial:IsShown() and Count() == 1)
 
-    ns.SettingsUI:Show()
-    local box = ns.SettingsUI.controls.useTomTom
+    local box = env.SettingsControl(ns, "all", "arrows", "Use TomTom:")
     suite.check("Settings has the TomTom switch, ticked", box and box:GetChecked() == true)
     box:GetScript("OnClick")(box)
     suite.check("which unticks it", ns.db.useTomTom == false and Count() == 0)
@@ -434,12 +433,13 @@ UI.arrowButton:GetScript("OnEnter")(UI.arrowButton)
 tip = table.concat(GameTooltip._lines, "\n")
 suite.check("and says what it does", tip:find("Points the way to a beast", 1, true) ~= nil, tip)
 
-ns.SettingsUI:Show()
-suite.check("Settings has the switch", ns.SettingsUI.controls.beastArrow:GetChecked() == true)
-ns.SettingsUI.controls.beastArrow:GetScript("OnClick")(ns.SettingsUI.controls.beastArrow)
+local beastRows = env.SettingsRows(ns, "pets", "compendium")
+local beastSwitch = beastRows["Beast Arrow:"] and beastRows["Beast Arrow:"].control
+suite.check("Settings has the switch", beastSwitch and beastSwitch:GetChecked() == true)
+env.Click(beastSwitch)
 suite.check("which turns it off", not Arrow.IsOn())
 env.chat = {}
-suite.check("the check is typed only", ns.SettingsUI.controls.beastArrowCheck == nil)
+suite.check("the check is typed only", beastRows["Beast Arrow Check:"] == nil)
 ns.HandleSlash("arrow check")
 local text = env.ChatText()
 suite.check("/bpet arrow check runs", text:find("beast arrow check", 1, true) ~= nil

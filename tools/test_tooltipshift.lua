@@ -66,13 +66,11 @@ suite.check("Always shows the lines as before", Hover() == "added" and Has("Tami
 
 -- The Settings stepper.
 local SettingsUI = ns.SettingsUI
-SettingsUI:Show()
-local stepper = SettingsUI.controls.tamingTooltip
-suite.check("the row is a stepper showing Always", stepper.GetValue and stepper:GetValue() == Shift.ALWAYS
-    and stepper.text:GetText() == "Always", stepper.text and stepper.text:GetText())
-stepper:Pick(stepper:GetValue() - 1)
-suite.check("one step down is Shift, and it is kept", ns.db.tooltipShift and ns.db.tooltipShift[KEY] == true
-    and ns.db.tamingTooltip == true and stepper.text:GetText() == "Shift")
+local stepper = env.SettingsControl(ns, "pets", "pet", "Taming Skills:")
+suite.check("the row shows Always", stepper.GetValue and stepper:GetValue() == Shift.ALWAYS)
+stepper.choose(Shift.SHIFT)
+suite.check("Shift is kept", ns.db.tooltipShift and ns.db.tooltipShift[KEY] == true
+    and ns.db.tamingTooltip == true and stepper:GetValue() == Shift.SHIFT)
 
 -- Shift up: the lines wait, the hint goes on once.
 shiftDown = false
@@ -104,11 +102,10 @@ suite.check("another key redraws nothing", refreshed == 1)
 _G.C_TooltipInfo = savedInfo
 
 -- Off and back to Always.
-stepper:Pick(stepper:GetValue() - 1)
-suite.check("Off turns the line's own setting off", ns.db.tamingTooltip == false and stepper.text:GetText() == "Off")
+stepper.choose(Shift.OFF)
+suite.check("Off turns the line's own setting off", ns.db.tamingTooltip == false and stepper:GetValue() == Shift.OFF)
 suite.check("and nothing shows", Hover() == "quiet" and #tip._lines == 0)
-stepper:Pick(stepper:GetValue() + 1)
-stepper:Pick(stepper:GetValue() + 1)
+stepper.choose(Shift.ALWAYS)
 suite.check("Always turns it on again", ns.db.tamingTooltip == true and stepper:GetValue() == Shift.ALWAYS)
 suite.check("and Shift is no longer kept", ns.db.tooltipShift[KEY] == nil)
 shiftDown = false
@@ -120,9 +117,11 @@ suite.check("with nothing on Shift, Shift redraws nothing", refreshed == 0)
 -- The settings page shows what is saved.
 ns.db.tooltipShift = { [KEY] = true }
 SettingsUI:Refresh()
+env.SettingsRows(ns, "pets", "pet")
 suite.check("Refresh shows Shift from the save", stepper:GetValue() == Shift.SHIFT and ns.db.tamingTooltip == true)
 ns.db.tamingTooltip = false
 SettingsUI:Refresh()
+env.SettingsRows(ns, "pets", "pet")
 suite.check("and Off when the line is off", stepper:GetValue() == Shift.OFF
     and ns.db.tooltipShift[KEY] == true)
 

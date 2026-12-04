@@ -47,30 +47,10 @@ suite.check("the Compendium is in the same area", Compendium.frame:GetParent() =
 suite.check("and the Pet tab stepped aside", not UI.frame:IsShown())
 suite.check("the one window stays up", hub.frame:IsShown() and Tabs:Hosted())
 Tabs:Open("settings")
-suite.check("Settings is in the same area", SettingsUI.frame:GetParent() == area and Tabs:Current() == "settings")
-
--- Show Descriptions makes the pages taller: the one window grows to hold
--- them. On the client Settings fills the area, so its own size only says
--- how big the area is; the stand-in frame is made to answer the same way.
-do
-    local frame = SettingsUI.frame
-    local getW, getH = frame.GetWidth, frame.GetHeight
-    frame.GetWidth = function() return area:GetWidth() end
-    frame.GetHeight = function() return area:GetHeight() end
-    local before, oneBefore = area:GetHeight(), hub.frame:GetHeight()
-    SettingsUI.pages:ShowDescriptions(true)
-    local need = SettingsUI.pages.need
-    suite.check("descriptions on: the pages say how tall they are", type(need) == "table" and need[2] > before)
-    suite.check("Settings says what the pages need", Tabs.needs.settings and Tabs.needs.settings[2] == need[2])
-    -- The test's frames don't follow their anchors, so the area keeps its
-    -- old height; the one window around it is what grows.
-    -- Up to the screen's height; past that the pages scroll.
-    local room = ns.SharedWindow.Room(hub.frame) or math.huge
-    suite.check("and the one window grows to hold them",
-        hub.frame:GetHeight() - oneBefore >= need[2] - before or hub.frame:GetHeight() >= room)
-    SettingsUI.pages:ShowDescriptions(false)
-    frame.GetWidth, frame.GetHeight = getW, getH
-end
+suite.check("the Settings tab opens the one Settings window", ns.OneSettings:IsShown()
+    and ns.OneSettings.Window.addon == "pets")
+suite.check("and the Compendium stays in the area", Compendium.frame:GetParent() == area and Tabs:Current() == "compendium")
+ns.OneSettings:Hide()
 
 -- A window built for the first time hides itself before it is laid in
 -- (a player's report, 2026-10-30: picking another addon on the rail once
@@ -87,13 +67,13 @@ SW:Join({ key = "farmer", order = 1, name = "Farmer", db = function() return {} 
 SW.Pick("farmer")
 suite.check("swapping keeps the one window up", hub.frame:IsShown() and hub.current == hub.entries.farmer)
 suite.check("the other addon moved in", entered == 1)
-suite.check("Pets' pages went home, hidden", not Tabs:Hosted() and SettingsUI.frame:GetParent() == UIParent
-    and not SettingsUI.frame:IsShown() and not UI.frame:IsShown())
+suite.check("Pets' pages went home, hidden", not Tabs:Hosted() and Compendium.frame:GetParent() == UIParent
+    and not Compendium.frame:IsShown() and not UI.frame:IsShown())
 SW.Pick("pets")
 suite.check("back on Pets in the same window", hub.frame:IsShown() and hub.current == hub.entries.pets
     and Tabs:Hosted() and left == 1)
 suite.check("a Pets tab is in the area", (UI.frame:GetParent() == hub.frame.area and UI.frame:IsShown())
-    or (SettingsUI.frame:GetParent() == hub.frame.area and SettingsUI.frame:IsShown()))
+    or (Compendium.frame:GetParent() == hub.frame.area and Compendium.frame:IsShown()))
 hub.entries.farmer = nil
 
 -- 4.
@@ -103,33 +83,29 @@ local onHide = hub.frame:GetScript("OnHide")
 if onHide then onHide(hub.frame) end
 suite.check("closing it lets Pets go", not Tabs:Hosted() and hub.current == nil)
 suite.check("the pages are back on their own", UI.frame:GetParent() == UIParent
-    and Compendium.frame:GetParent() == UIParent and SettingsUI.frame:GetParent() == UIParent)
-suite.check("hidden", not UI.frame:IsShown() and not SettingsUI.frame:IsShown())
+    and Compendium.frame:GetParent() == UIParent)
+suite.check("hidden", not UI.frame:IsShown() and not Compendium.frame:IsShown())
 suite.check("with their rim", UI.trim:IsShown() and UI.sizeGrip:IsShown())
 
 -- 5.
 local other = {}
 SW:Join({ key = "butler", order = 2, name = "Butler", db = function() return other end })
-SettingsUI:Show()
-suite.check("Settings opens in the one window", Tabs:Hosted() and SettingsUI.frame:GetParent() == hub.frame.area)
 SettingsUI:SetOneWindow(false)
 local onHideAgain = hub.frame:GetScript("OnHide")
 if onHideAgain then onHideAgain(hub.frame) end
 suite.check("unticked in every save", ns.db.oneWindow == false and other.oneWindow == false)
-SettingsUI:Show()
-suite.check("Settings opens on its own again", not Tabs:Hosted() and SettingsUI.frame:GetParent() == UIParent
-    and SettingsUI.frame:IsShown())
 SettingsUI:SetOneWindow(true)
 suite.check("ticked again in every save", ns.db.oneWindow == true and other.oneWindow == true)
-suite.check("and Settings moves into the one window", Tabs:Hosted() and SettingsUI.frame:GetParent() == hub.frame.area)
+UI:Show()
+suite.check("and Pets opens in the one window", Tabs:Hosted() and UI.frame:GetParent() == hub.frame.area)
 
 -- 6. Window Position's Set Default while hosted leaves the window where it is
 -- (a player's report, 2026-10-31: it pulled the page out of the one window).
-rawset(SettingsUI.frame, "_point", nil)
+rawset(UI.frame, "_point", nil)
 ns.db.windowLeft, ns.db.windowTop = 5, 600
 SettingsUI:ResetPositions()
-suite.check("Set Default keeps Settings in the one window", Tabs:Hosted()
-    and SettingsUI.frame:GetParent() == hub.frame.area and rawget(SettingsUI.frame, "_point") == nil)
+suite.check("Set Default keeps Pets in the one window", Tabs:Hosted()
+    and UI.frame:GetParent() == hub.frame.area)
 suite.check("Set Default forgets the tabs' own place", ns.db.windowLeft == nil and ns.db.windowTop == nil)
 
 _G.BlackthornesWindow = nil

@@ -215,17 +215,13 @@ local function Fire(window, script)
     local fn = frame:GetScript(script)
     if fn then fn(frame) end
 end
--- Settings and the Compendium are tabs of one window now: opening either
--- puts the Pet tab away, and the Feed button goes with it.
+-- The one Settings window covers the Pet tab: the Feed button goes while
+-- it is open and comes back after.
 ns.SettingsUI:Show()
-Fire(ns.UI, "OnHide")
-suite.check("Settings open puts the Pet tab away", not UI.frame:IsShown())
-suite.check("and the Feed button with it", not UI.feedButton:IsShown())
-ns.PetsTabs:Open("pet")
-Fire(ns.UI, "OnShow")
+suite.check("Settings open puts the Feed button away", not UI.feedButton:IsShown())
+ns.SettingsUI:Hide()
 UI:Refresh()
-suite.check("the Pet tab takes Settings' place", not ns.SettingsUI.frame:IsShown())
-suite.check("and the Feed button comes back", UI.feedButton:IsShown())
+suite.check("and it comes back once Settings closes", UI.feedButton:IsShown())
 ns.CompendiumUI:Show()
 Fire(ns.UI, "OnHide")
 suite.check("so does the Compendium", not UI.feedButton:IsShown())
@@ -234,8 +230,7 @@ UI:Refresh()
 suite.check("and back again", UI.feedButton:IsShown())
 
 -- Settings.
-ns.SettingsUI:Show()
-local box = ns.SettingsUI.controls.lowFoodWarning
+local box = env.SettingsControl(ns, "pets", "pet", "Low Food Warning:")
 suite.check("the settings page shows the low food warning on", box:GetChecked())
 box:GetScript("OnClick")(box)
 suite.check("and unticking turns it off", ns.db.lowFoodWarning == false)
@@ -401,8 +396,7 @@ suite.check("the spell description is read too", Food:IsBuffFood(3662) == true)
 _G.C_Spell = nil
 
 -- Settings: the tick box.
-ns.SettingsUI:Show()
-local buffBox = ns.SettingsUI.controls.neverFeedBuffFood
+local buffBox = env.SettingsControl(ns, "pets", "pet", "Never Feed Buff Food:")
 suite.check("the tick box is there and off by default", buffBox and buffBox:GetChecked() == false)
 buffBox:GetScript("OnClick")(buffBox)
 suite.check("and ticking it turns it on", ns.db.neverFeedBuffFood == true)

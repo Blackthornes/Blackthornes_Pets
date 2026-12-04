@@ -11,7 +11,7 @@ for _, module in ipairs(ns.moduleOrder) do
 end
 
 local One = ns.OneSettings
-suite.check("the shared file loaded", One ~= nil and One.FILE_VERSION == 1)
+suite.check("the shared file loaded", One ~= nil and One.FILE_VERSION == 2)
 suite.check("Pets joined", One.hub.entries["pets"] ~= nil and One.hub.entries["pets"].name == "Pets")
 suite.check("this copy draws the window", One.Drawer().api == One)
 
@@ -114,32 +114,22 @@ for _, key in ipairs(keys) do
     for _, label in ipairs(rows) do onPage[key .. ":" .. label] = true end
 end
 
--- Nothing lost: every row of the old Pet, Compendium and Windows pages has
--- a place (the shared rows went to All Addons in step 1).
-local moved = {
-    ["Button Place:"] = "pet:Spot on Screen:", ["Strip Place:"] = "pet:Spot on Screen:",
-    ["Bar Place:"] = "pet:Spot on Screen:", ["Bar Width:"] = "pet:Width:", ["Bar Height:"] = "pet:Height:",
-    ["Show Words:"] = "pet:Words on the Bar:", ["Tracker Size:"] = "pet:Size:",
-    ["Pet Compendium:"] = "panels:Pet Compendium:", ["Window Size:"] = "all",
-    ["Use TomTom:"] = "all", ["Guide Me:"] = "all", ["Walk Around Danger:"] = "all",
-    ["Trail on Minimap:"] = "all", ["Lead Me to My Body:"] = "all", ["Arrow Size:"] = "all",
-}
-local oldPage = { pet = "pet", compendium = "compendium", general = "panels" }
+-- Step 5: the old pages are gone. The old ways in open the one window on
+-- the right page.
+suite.check("the old page builder is gone", ns.SettingsUI.pages == nil and ns.SettingsPages == nil)
+Window:Hide()
 ns.SettingsUI:Show()
-local seen = 0
-for old, new in pairs(oldPage) do
-    for _, row in ipairs(ns.SettingsUI.pages.pages[old].rows or {}) do
-        local label = row.labelText
-        if label then
-            seen = seen + 1
-            local goes = moved[label]
-            local ok = goes == "all" or (goes and onPage[goes]) or onPage[new .. ":" .. label]
-            suite.check("the old " .. old .. " row " .. label .. " has a place", ok == true)
-        end
-    end
-end
-suite.check("the old pages had their rows", seen > 25, seen)
+suite.check("Settings opens Pets' pages", ns.SettingsUI:IsShown() and Window.addon == "pets", tostring(Window.addon))
+ns.SettingsUI:Show("general")
+suite.check("the old Windows page opens Panels", Window.addon == "pets" and Window.page == "panels", tostring(Window.page))
+ns.SettingsUI:Show("about")
+suite.check("the old About page opens All Addons", Window.addon == "all", tostring(Window.addon))
 ns.SettingsUI:Hide()
+suite.check("Hide closes it", not ns.SettingsUI:IsShown())
+ns.HandleSlash("settings")
+suite.check("/bpet settings opens it", ns.SettingsUI:IsShown())
+ns.SettingsUI:Toggle()
+suite.check("Toggle closes it", not ns.SettingsUI:IsShown())
 
 -- Feed Warning folds two old switches into one choice and writes only the
 -- key that changes.
