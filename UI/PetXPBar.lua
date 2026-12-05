@@ -135,19 +135,15 @@ function Bar:Words(read)
     words.mark = s.startFraction
     words.name = NameOf(read)
 
-    if read.capped then
-        words.left = L.Format("Level %d · Same level as you", read.level)
-    else
-        words.left = L.Format("Level %d", read.level)
+    words.left = L.Format("Level %d", read.level)
+    if not read.capped then
         local minutes = PetXP:MinutesLeft(read)
         if minutes then
             words.right = L.Format("Level %d in about %d min", read.level + 1, minutes)
         end
     end
-    words.belowLeft = L.Format("This session +%s XP", Bar.Number(s.gained))
-    local perHour = PetXP:PerHour(read)
-    if perHour then words.belowRight = L.Format("%s XP an hour", Bar.Number(perHour)) end
-
+    -- With the words over it, the bar shows only the numbers; this session
+    -- and an hour's XP sit on the hover (CardLines).
     if self:ShowsWords() then
         words.onBar = numbers
     else
@@ -163,34 +159,30 @@ function Bar:CardLines(read)
     local name = NameOf(read)
     local rows = {}
     if not read.capped then
-        rows[#rows + 1] = { left = L.Format("XP to level %d", read.level + 1),
+        rows[#rows + 1] = { left = L.Format("XP to Level %d:", read.level + 1),
             right = Bar.Number(PetXP:ToGo(read)) }
         local kills = PetXP:KillsLeft(read)
         if kills then
-            local minutes = PetXP:MinutesLeft(read)
-            rows[#rows + 1] = {
-                left = kills == 1 and L["About 1 more kill"] or L.Format("About %d more kills", kills),
-                sub = L["of what you're fighting now"],
-                right = minutes and L.Format("about %d min", minutes) or nil,
-            }
+            rows[#rows + 1] = { left = L["Kills Left:"], right = L.Format("about %d", kills) }
         end
     end
     local minutes = PetXP.Minutes(PetXP:Seconds(read))
     rows[#rows + 1] = {
-        left = L["This session"],
-        sub = s.kills == 1 and L.Format("%d min, 1 kill", minutes)
-            or L.Format("%d min, %d kills", minutes, s.kills),
-        right = L.Format("+%s XP", Bar.Number(s.gained)),
+        left = L["This Session:"],
+        right = L.Format("+%s XP in %d min", Bar.Number(s.gained), minutes),
     }
+    local perHour = PetXP:PerHour(read)
+    if perHour then
+        rows[#rows + 1] = { left = L["An Hour:"], right = L.Format("%s XP", Bar.Number(perHour)) }
+    end
     local togo = math.max(0, (read.playerLevel or read.level) - read.level)
     rows[#rows + 1] = {
-        left = L["Your level"],
-        sub = L.Format("%s can grow until level %d", name, read.playerLevel or read.level),
+        left = L["Your Level:"],
         right = togo == 0 and L["Same level as you"]
             or (togo == 1 and L["1 level to go"] or L.Format("%d levels to go", togo)),
     }
     return {
-        header = L.Format("%s, LEVEL %d", name:upper(), read.level),
+        header = L.Format("%s, Level %d", name, read.level),
         rows = rows,
         foot = L["Drag it anywhere. Right-click puts it back."],
     }
@@ -315,7 +307,8 @@ function Bar:Layout()
     local width, height = self:DrawWidth(), self:Height()
     local words = self:ShowsWords() and self:WordsFit()
     local line = words and self.LINE or 0
-    frame:SetSize(width + 8, height + line * 2 + 8)
+    -- Words sit over the bar only; nothing waits under it.
+    frame:SetSize(width + 8, height + line + 8)
     local bar = frame.bar
     bar:ClearAllPoints()
     bar:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -(4 + line))
@@ -537,7 +530,7 @@ end
 
 --- The text a level-up cheer shows: title and, when known, how long it took.
 function Bar:CheerText(read, took)
-    local title = L.Format("%s IS LEVEL %d", NameOf(read):upper(), read.level)
+    local title = L.Format("%s is level %d", NameOf(read), read.level)
     local line = took and L.Format("Took %d min", ns.PetXP.Minutes(took)) or nil
     return title, line
 end

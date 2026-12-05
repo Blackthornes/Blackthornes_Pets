@@ -19,13 +19,13 @@ local found = {
 }
 local lines = Find.Lines(found)
 suite.check("a heading for what can be tamed now first", lines[1].kind == "head"
-    and lines[1].text == "YOU CAN TAME THESE NOW", lines[1].text)
+    and lines[1].text == "You Can Tame These Now", lines[1].text)
 suite.check("then its ranks", lines[2].name == "Bite" and lines[2].rank == 4 and lines[2].section == "now")
 suite.check("the first is marked closest", lines[2].first == true and not lines[3].first)
-suite.check("then later", lines[4].kind == "head" and lines[4].text == "LATER" and lines[5].rank == 5)
-suite.check("then done", lines[6].text == "DONE" and lines[7].section == "done" and #lines == 8, #lines)
+suite.check("then later", lines[4].kind == "head" and lines[4].text == "Later" and lines[5].rank == 5)
+suite.check("then done", lines[6].text == "Done" and lines[7].section == "done" and #lines == 8, #lines)
 suite.check("an empty section has no heading", #Find.Lines({ now = {}, later = {}, done = found.done }) == 3)
-suite.check("the summary", Find.SummaryText("Shadowpaw", found, 23) == "Shadowpaw has 6 of 9 skill ranks for level 23.",
+suite.check("the summary", Find.SummaryText("Shadowpaw", found, 23) == "Skill Ranks: 6 of 9",
     Find.SummaryText("Shadowpaw", found, 23))
 
 -- In the Compendium: a hunter with a level 23 cat out.
@@ -52,15 +52,20 @@ suite.check("and every beast row", (function()
     for _, row in ipairs(UI.allRows) do if row:IsShown() then return false end end
     return true
 end)())
-suite.check("the summary is shown", Find.summary:GetText() == "Shadowpaw has 6 of 9 skill ranks for level 23.",
+suite.check("the summary is shown", Find.summary:GetText() == "Skill Ranks: 6 of 9",
     Find.summary:GetText())
 suite.check("the hint is under it", UI.footer:GetText() == "Tame the beast, use the skill until you learn it, then teach it to your pet.")
 
 local rows = Find.rows
 suite.check("the first rank row names the skill", rows[2].skill:GetText() == "Bite Rank 4", rows[2].skill:GetText())
 suite.check("the beast", rows[2].beast:GetText() == "Coyote Packleader")
-suite.check("its level and that it is closest", rows[2].beastSub:GetText() == "Level 11-12. Closest beast that teaches it.",
+suite.check("its level and that it is closest", rows[2].beastSub:GetText() == "Level 11-12",
     rows[2].beastSub:GetText())
+rows[2]:GetScript("OnEnter")(rows[2])
+local closestTip = table.concat(GameTooltip._lines or {}, "\n")
+suite.check("the closest beast says so on its hover", closestTip:find("Closest beast that teaches it.", 1, true) ~= nil
+    and closestTip:find("Coyote Packleader", 1, true) ~= nil, closestTip)
+rows[2]:GetScript("OnLeave")(rows[2])
 suite.check("where it lives", rows[2].zone:GetText() == "Westfall")
 suite.check("with Show the Way", rows[2].way:IsShown())
 suite.check("the next beast is not called closest", rows[3].beastSub:GetText() == "Level 11-12", rows[3].beastSub:GetText())

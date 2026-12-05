@@ -1760,7 +1760,7 @@ function UI:BuildFeedButton()
     button:HookScript("OnEnter", function(owner)
         if not (UI.feedEating and GameTooltip) then return end
         GameTooltip:SetOwner(owner, "ANCHOR_TOP")
-        GameTooltip:AddLine(L["Your pet is still eating. Feeding now would waste food."], 1, 1, 1, true)
+        GameTooltip:AddLine(L["Your pet is still eating."], 1, 1, 1, true)
         GameTooltip:Show()
     end)
     button:HookScript("OnLeave", function()

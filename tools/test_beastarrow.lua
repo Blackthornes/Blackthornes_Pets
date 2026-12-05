@@ -431,7 +431,8 @@ UI.arrowButton:GetScript("OnClick")(UI.arrowButton)
 suite.check("which turns it on", Arrow.IsOn())
 UI.arrowButton:GetScript("OnEnter")(UI.arrowButton)
 tip = table.concat(GameTooltip._lines, "\n")
-suite.check("and says what it does", tip:find("Points the way to a beast", 1, true) ~= nil, tip)
+suite.check("and says what it does", tip:find("Beast Arrow", 1, true) ~= nil
+    and tip:find("Shift-click a beast to aim it.", 1, true) ~= nil, tip)
 
 local beastRows = env.SettingsRows(ns, "pets", "compendium")
 local beastSwitch = beastRows["Beast Arrow:"] and beastRows["Beast Arrow:"].control

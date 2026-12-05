@@ -99,9 +99,8 @@ suite.check("nothing to find", Window.FindText({ now = {} }) == "Has every skill
 suite.check("one to find", Window.FindText({ now = { {} } }) == "1 skill to find")
 local text, _, button = Window.FindText({ now = { {}, {} } })
 suite.check("two to find, with Show Them", text == "2 skills to find" and button == true)
-suite.check("one slot", Window.SlotsText(1, 1) == "1 of 1 stable slot used. Visit a stable master to swap pets.",
-    Window.SlotsText(1, 1))
-suite.check("more slots", Window.SlotsText(1, 2) == "1 of 2 stable slots used. Visit a stable master to swap pets.")
+suite.check("one slot", Window.SlotsText(1, 1) == "1 of 1", Window.SlotsText(1, 1))
+suite.check("more slots", Window.SlotsText(1, 2) == "1 of 2")
 suite.check("no stable yet, no line", Window.SlotsText(nil, nil) == nil)
 
 -- The tab.
@@ -127,8 +126,9 @@ suite.check("its skills as small icons", first.chips[1]:IsShown() and first.chip
 suite.check("what it still has to find", first.find:GetText() == "1 skill to find" and first.show:IsShown())
 suite.check("a pet never out says so", second.find:GetText() == "Call it out once to see its skills."
     and not second.show:IsShown())
-suite.check("the slots in the top line", Window.footer:GetText() == "1 of 1 stable slot used. Visit a stable master to swap pets.",
-    Window.footer:GetText())
+suite.check("the slots in the top line", Window.footerLabel:GetText() == "Stable:"
+    and Window.footer:GetText() == "1 of 1", Window.footer:GetText())
+suite.check("the stable master line waits on the hover", Window.footerHover:IsShown())
 suite.check("the Compendium makes way", not (ns.CompendiumUI.frame and ns.CompendiumUI.frame:IsShown()))
 
 -- Show Them on the stabled pet opens Skills to Find for it.
@@ -137,7 +137,7 @@ local stabled = alt.pets.n2493004
 Window:ShowThem(stabled)
 suite.check("Show Them opens Skills to Find", ns.CompendiumUI.frame:IsShown() and ns.CompendiumUI.view == "find")
 suite.check("for that pet", ns.SkillsToFindUI.pet == stabled)
-suite.check("its name in the summary", ns.SkillsToFindUI.summary:GetText():find("^Cat has") ~= nil,
+suite.check("its ranks in the summary", ns.SkillsToFindUI.summary:GetText():find("^Skill Ranks: ") ~= nil,
     ns.SkillsToFindUI.summary:GetText())
 ns.CompendiumUI:ShowView("find")
 suite.check("the switch goes back to the pet out", ns.SkillsToFindUI.pet == nil)

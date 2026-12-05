@@ -65,7 +65,7 @@ suite.check("its level on the badge", frame.face.badge.text:GetText() == "23")
 suite.check("its mood", frame.mood:GetText() == "Happy", frame.mood:GetText())
 suite.check("the food and how many", Plain(frame.food:GetText()) == "47 Haunch of Meat", frame.food:GetText())
 suite.check("no time until feeding says how long one lasts", not frame.lasts:IsShown())
-suite.check("the level and the part done", frame.xpLevel:GetText() == "Level 23"
+suite.check("the part done, with the level only on the badge", frame.xpLevel:GetText() == ""
     and frame.xpPercent:GetText() == "72%", frame.xpPercent:GetText())
 suite.check("see-through at rest, no Feed and no close gem",
     not Strip.hot and (Strip.feed == nil or not Strip.feed:IsShown()) and not frame.close:IsShown())
