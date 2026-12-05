@@ -115,7 +115,12 @@ _G.UnitArmor = function() return 0, 450 end
 UI:Refresh()
 local stats = rows.stats.value:GetText()
 suite.check("health, speed and armor on one line", stats:find("Health", 1, true) and stats:find("300", 1, true)
-    and stats:find("Attack speed", 1, true) and stats:find("Armor", 1, true), stats)
+    and stats:find("Attack Speed:", 1, true) and stats:find("Armor", 1, true), stats)
+suite.check("the fight lines are Label: Value", stats:find("Health:", 1, true) ~= nil
+    and UI.dpsCaption:GetText() == "Damage a Second:" and UI.hitCaption:GetText() == "Hit:", stats)
+suite.check("the find line names the skills after its label",
+    UI.FindLineText({ now = { { name = "Dash" }, { name = "Prowl" }, { name = "Dash" } } }):find("Skills to Find:|r Dash, Prowl$") ~= nil,
+    UI.FindLineText({ now = { { name = "Dash" }, { name = "Prowl" } } }))
 local before = UI.fightCard._height
 rows.stats.value.GetStringHeight = function() return 30 end
 UI:Refresh()

@@ -86,11 +86,11 @@ end
 -- the label and value of every one, so the tests and the food check can read
 -- what is shown.
 local FIGHT_ROWS = {
-    { key = "health", label = L["Health"] },
-    { key = "speed", label = L["Attack speed"] },
-    { key = "attackPower", label = L["Attack power"] },
-    { key = "armor", label = L["Armor"] },
-    { key = "resistances", label = L["Resistances"] },
+    { key = "health", label = L["Health:"] },
+    { key = "speed", label = L["Attack Speed:"] },
+    { key = "attackPower", label = L["Attack Power:"] },
+    { key = "armor", label = L["Armor:"] },
+    { key = "resistances", label = L["Resistances:"] },
 }
 
 --------------------------------------------------------------------------------
@@ -569,7 +569,7 @@ function UI:BuildStall(body)
     xp.bar = bar
     xp.label = Theme.CreateLabel(xp, "small", "muted")
     xp.label:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -5)
-    xp.label:SetText(L["Experience"])
+    xp.label:SetText(L["Experience:"])
     xp.value = Theme.CreateLabel(xp, "small", "muted")
     xp.value:SetPoint("LEFT", xp.label, "RIGHT", 4, 0)
     self.meters.experience, self.rows.experience = xp, xp
@@ -607,12 +607,13 @@ function UI:BuildFood(side)
     icon:SetPoint("BOTTOMRIGHT", -1, 1)
     -- The food's quality ring, as every addon's lists draw it.
     if ns.ItemLook then ns.ItemLook.Attach(icon) end
+    -- The food on one line; the count sits on the icon, as the game shows
+    -- it in bags, and how long it lasts waits on the hover.
     local foodName = Theme.CreateLabel(line, "normal", "text")
-    foodName:SetPoint("TOPLEFT", slot, "TOPRIGHT", 12, -1)
+    foodName:SetPoint("LEFT", slot, "RIGHT", 12, 0)
     foodName:SetPoint("RIGHT", line, "RIGHT", -(90 + 12), 0)
     local foodSub = Theme.CreateLabel(line, "small", "muted")
-    foodSub:SetPoint("TOPLEFT", foodName, "BOTTOMLEFT", 0, -4)
-    foodSub:SetPoint("RIGHT", line, "RIGHT", -(90 + 12), 0)
+    foodSub:Hide()
     self.foodIcon, self.foodName = icon, foodName
     self.rows.food = { value = foodSub }
 
@@ -627,6 +628,8 @@ function UI:BuildFood(side)
             if not (GameTooltip and UI.foodDiet) then return end
             GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
         end
+        local lasts = UI.rows.food and UI.rows.food.value:GetText()
+        if lasts and lasts ~= "" then GameTooltip:AddLine(lasts, 1, 1, 1, true) end
         if UI.foodDiet then
             GameTooltip:AddLine(L["Eats"], Theme.Unpack("accent"))
             GameTooltip:AddLine(UI.foodDiet, 0.9, 0.9, 0.9, true)
@@ -646,19 +649,20 @@ function UI:BuildFight(side)
     fight:SetHeight(48)
     self.fightCard = fight
 
+    -- "Damage a Second:" and "Hit:" in gold before their numbers; the big
+    -- number still leads.
+    local dpsCaption = Theme.CreateLabel(fight, "small", "accent")
+    dpsCaption:SetText(L["Damage a Second:"])
     local dps = Theme.CreateLabel(fight, "hero", "accentHi")
-    dps:SetPoint("TOPLEFT", 0, 0)
-    local dpsCaption = Theme.CreateLabel(fight, "small", "muted")
-    dpsCaption:SetText(L["damage a second"])
     local hit = Theme.CreateLabel(fight, "normal", "text")
-    local hitCaption = Theme.CreateLabel(fight, "small", "muted")
-    hitCaption:SetText(L["a hit"])
+    local hitCaption = Theme.CreateLabel(fight, "small", "accent")
+    hitCaption:SetText(L["Hit:"])
     self.dpsNumber, self.dpsCaption = dps, dpsCaption
     self.hitNumber, self.hitCaption = hit, hitCaption
     -- Kept under its old name too: the damage line as a whole.
     self.rows.damage = { value = hit }
 
-    local stats = Theme.CreateLabel(fight, "small", "muted")
+    local stats = Theme.CreateLabel(fight, "small", "accent")
     stats:SetWordWrap(true)
     self.statLine = stats
     self.rows.stats = { value = stats }
@@ -980,7 +984,6 @@ function UI:BuildSkills()
     self.skillsHeading = heading
     self:BuildSkillsSwitch(heading)
     self.tiles = {}
-    self:BuildGridKey(heading)
     self.skillHeads = {
         known = SkillHeading(card, L["YOUR PET KNOWS"], L["RANK"]),
         learn = SkillHeading(card, L["CAN LEARN NOW"], L["COST"]),
@@ -1121,23 +1124,6 @@ function UI:ShowSkills(plan, trainer, top)
     self.skillsSwitch:SetShown(canGrid and true or false)
     local tiled = demon and any or (canGrid and UI.SkillsView() == "grid")
     self:PaintSkillsSwitch()
-    -- The key sits beside the heading; where a language's words run too
-    -- long for that, it goes on its own line under it.
-    local key = self.gridKey
-    key:SetShown(tiled and true or false)
-    key:ClearAllPoints()
-    local need = Theme.TextWidth("large", L["Skills"]) + 12 + (key:GetWidth() or 0)
-        + (canGrid and (12 + (self.skillsSwitch:GetWidth() or 0)) or 0)
-    self.keyUnder = tiled and need > self.fullWidth or false
-    if self.keyUnder then
-        key:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, y + 1)
-        y = y - CARD_HEAD
-    elseif canGrid then
-        key:SetPoint("RIGHT", self.skillsSwitch, "LEFT", -12, 0)
-    else
-        key:SetPoint("RIGHT", self.skillsHeading, "RIGHT", 0, 0)
-    end
-
     local lines = {}
     for _, section in ipairs({ "known", "learn", "later" }) do
         lines[section] = (plan and not tiled) and UI.SkillLines(plan, section) or {}
@@ -1463,7 +1449,18 @@ function UI.TileLines(data)
     end
     pick = pick or (data.ranks or {})[#(data.ranks or {})]
     if not pick then return { data.name } end
-    return UI.GridBoxLines(data, pick)
+    -- The skill, its rank and when the next one can be learned: "Claw",
+    -- "Rank 3 of 8", "Can learn Rank 4 now".
+    local out = { data.name }
+    if (data.have or 0) > 0 then out[#out + 1] = L.Format("Rank %d of %d", data.have, #data.ranks) end
+    if pick.state == "now" then
+        out[#out + 1] = ("|c%s%s|r"):format(ns.COLORS.good, L.Format("Can learn Rank %d now", pick.rank))
+    elseif pick.state == "later" then
+        local box = UI.GridBoxLines(data, pick)
+        box[1] = L.Format("Rank %d", pick.rank)
+        for _, text in ipairs(box) do out[#out + 1] = text end
+    end
+    return out
 end
 
 --- Paint a tile in its state's look.
@@ -1548,31 +1545,6 @@ local function FillTile(tile, data)
     UI.PaintTile(tile, UI.TileState(data))
 end
 
---- The key at the right of the Skills heading: a diamond is a rank, a gold
---- edge can be learned now.
-function UI:BuildGridKey(heading)
-    local key = CreateFrame("Frame", nil, heading)
-    key:SetHeight(CARD_HEAD)
-    key:Hide()
-    local gem = Diamond(key, 6)
-    gem:SetColorTexture(Theme.Unpack("accentHi"))
-    gem:SetPoint("LEFT", 2, 0)
-    local rank = Theme.CreateLabel(key, "small", "muted")
-    rank:SetPoint("LEFT", gem, "RIGHT", 6, 0)
-    rank:SetText(L["rank"])
-    local edge = Theme.CreateLabel(key, "small", "accentHi")
-    edge:SetPoint("LEFT", rank, "RIGHT", 14, 0)
-    edge:SetText(L["gold edge:"])
-    local now = Theme.CreateLabel(key, "small", "muted")
-    now:SetPoint("LEFT", edge, "RIGHT", 4, 0)
-    now:SetText(L["can learn now"])
-    key:SetWidth(2 + 6 + 6 + math.ceil(Theme.TextWidth("small", L["rank"])) + 14
-        + math.ceil(Theme.TextWidth("small", L["gold edge:"])) + 4
-        + math.ceil(Theme.TextWidth("small", L["can learn now"])) + 2)
-    key.parts = { gem = gem, rank = rank, edge = edge, now = now }
-    self.gridKey = key
-end
-
 --- Lay the tiles out from `y`, as many a row as fit, or hide them when
 --- `list` is nil. A long name wraps under its tile. Returns where the card
 --- goes on.
@@ -1611,8 +1583,8 @@ function UI:ShowTiles(list, y)
     return at - rowTall - 4
 end
 
---- The words under a hunter's skills: how many it has to find by taming
---- and their names. Nil when there are none.
+--- The words under a hunter's skills: "Skills to Find: Dash, Prowl". Nil
+--- when there are none.
 function UI.FindLineText(found)
     local now = found and found.now or {}
     if #now == 0 then return nil end
@@ -1623,12 +1595,7 @@ function UI.FindLineText(found)
             names[#names + 1] = entry.name
         end
     end
-    local joined = names[#names]
-    if #names > 1 then
-        joined = L.Format("%s and %s", table.concat(names, ", ", 1, #names - 1), names[#names])
-    end
-    local count = #now == 1 and L["1 skill to find"] or L.Format("%d skills to find", #now)
-    return ("%s: |c%s%s|r"):format(count, ns.COLORS.muted, L.Format("%s, from beasts you can tame", joined))
+    return ("|c%s%s|r %s"):format(ns.COLORS.accent, L["Skills to Find:"], table.concat(names, ", "))
 end
 
 --- Lay the line under the skills at `y`, or hide it. Returns where the
@@ -2191,7 +2158,10 @@ function UI:ShowFood(status, top)
     if best then
         local icon = ItemIcon(best.itemID)
         if icon then self.foodIcon:SetTexture(icon) end
-        if ns.ItemLook then ns.ItemLook.SetItem(self.foodIcon, best.itemID) end
+        if ns.ItemLook then
+            ns.ItemLook.SetItem(self.foodIcon, best.itemID)
+            ns.ItemLook.SetCount(self.foodIcon, total)
+        end
         self.foodName:SetText(ns.Food.ShownName(best))
         local sub
         if hours and hours >= 0.1 then
@@ -2231,23 +2201,21 @@ function UI:ShowFight(stats, top)
     self.hitNumber:SetShown(hasHit)
     self.hitCaption:SetShown(hasHit)
     if hasHit then
-        local x = 0
+        self.hitCaption:ClearAllPoints()
         if hasDps then
             self.dpsNumber:SetText(("%.1f"):format(stats.dps))
+            self.dpsNumber:ClearAllPoints()
+            self.dpsNumber:SetPoint("TOPLEFT", fight, "TOPLEFT",
+                math.ceil(Theme.TextWidth("small", L["Damage a Second:"])) + 6, 0)
             self.dpsCaption:ClearAllPoints()
-            self.dpsCaption:SetPoint("BOTTOMLEFT", self.dpsNumber, "BOTTOMRIGHT", 5, 2)
-            x = math.ceil(Theme.TextWidth("hero", self.dpsNumber:GetText()) + 5
-                + Theme.TextWidth("small", L["damage a second"])) + 16
+            self.dpsCaption:SetPoint("BOTTOMRIGHT", self.dpsNumber, "BOTTOMLEFT", -6, 3)
+            self.hitCaption:SetPoint("BOTTOMLEFT", self.dpsNumber, "BOTTOMRIGHT", 16, 3)
+        else
+            self.hitCaption:SetPoint("TOPLEFT", fight, "TOPLEFT", 0, -6)
         end
         self.hitNumber:SetText(L.Format("%d to %d", stats.damageMin, stats.damageMax))
         self.hitNumber:ClearAllPoints()
-        if hasDps then
-            self.hitNumber:SetPoint("BOTTOMLEFT", self.dpsNumber, "BOTTOMLEFT", x, 1)
-        else
-            self.hitNumber:SetPoint("TOPLEFT", fight, "TOPLEFT", 0, -4)
-        end
-        self.hitCaption:ClearAllPoints()
-        self.hitCaption:SetPoint("BOTTOMLEFT", self.hitNumber, "BOTTOMRIGHT", 4, 1)
+        self.hitNumber:SetPoint("BOTTOMLEFT", self.hitCaption, "BOTTOMRIGHT", 4, -1)
         height = Theme.sizes.hero + 8
     end
 
@@ -2260,6 +2228,7 @@ function UI:ShowFight(stats, top)
             armor = PetStatus:ArmorText(stats),
             resistances = PetStatus:ResistanceText(stats),
         })[spec.key]
+        -- Each label in gold, its value in white (Label: Value).
         if value then parts[#parts + 1] = ("%s |c%s%s|r"):format(spec.label, ns.COLORS.text, value) end
     end
     local line = self.statLine
