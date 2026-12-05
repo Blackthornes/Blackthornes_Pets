@@ -78,7 +78,7 @@ suite.check("the tiles are the default", UI.SkillsView() == "grid")
 UI:ShowSkills(plan, nil, -300)
 suite.check("the switch shows for a hunter's pet", UI.skillsSwitch:IsShown())
 suite.check("the tiles show", UI.tiles[1] and UI.tiles[1]:IsShown())
-suite.check("and the key beside the heading", UI.gridKey:IsShown())
+suite.check("no key beside the heading", UI.gridKey == nil)
 suite.check("the list doesn't", not (UI.skillRows[1] and UI.skillRows[1]:IsShown()))
 suite.check("a tile for each skill", #UI.tiles >= #plan.grid and UI.tiles[#plan.grid]:IsShown())
 suite.check("the first tile is a family skill", UI.tiles[1].name:GetText() == plan.grid[1].name, UI.tiles[1].name:GetText())
@@ -92,8 +92,10 @@ local growl
 for _, tile in ipairs(UI.tiles) do if tile.data and tile.data.name == "Growl" then growl = tile end end
 suite.check("a skill it knows nothing of yet is grey", growl and (growl.data.have or 0) == 0
     and UI.TileState(growl.data) ~= "known")
-suite.check("the hover tells the rank it can get now", UI.TileLines(bite)[1] == "Bite Rank 2"
-    and UI.TileLines(bite)[2] == "You can get it now", UI.TileLines(bite)[1])
+local biteLines = UI.TileLines(bite)
+suite.check("the hover tells its rank and the one it can get now", biteLines[1] == "Bite"
+    and biteLines[2] == ("Rank 1 of %d"):format(#bite.ranks)
+    and biteLines[3]:find("Can learn Rank 2 now", 1, true), table.concat(biteLines, " / "))
 -- The tiles wrap onto a second row when they run past the width.
 local perRow = math.floor(UI.fullWidth / 58)
 local many = {}
@@ -109,7 +111,7 @@ UI.skillsSwitch.buttons.list:GetScript("OnClick")(UI.skillsSwitch.buttons.list)
 suite.check("a click on List is kept", ns.db.skillsView == "list")
 suite.check("List is a bronze plate with bright gold words",
     UI.skillsSwitch.buttons.list.label._color[1] == select(1, ns.Theme.Unpack("accentHi")))
-suite.check("the tiles are put away", not UI.tiles[1]:IsShown() and not UI.gridKey:IsShown())
+suite.check("the tiles are put away", not UI.tiles[1]:IsShown())
 suite.check("the list shows", UI.skillRows[1]:IsShown())
 UI.skillsSwitch.buttons.grid:GetScript("OnClick")(UI.skillsSwitch.buttons.grid)
 suite.check("and Grid brings the tiles back", ns.db.skillsView == "grid" and UI.tiles[1]:IsShown())
@@ -135,24 +137,4 @@ ns.db.skillsView = nil
 UI.Refresh = realRefresh
 _G.UnitClass = nil
 _G.IsPlayerSpell = nil
--- The longest words: in every language the heading, the key and the
--- switch fit on the Skills line side by side.
-for _, locale in ipairs({ "deDE", "frFR", "esES", "ruRU", "zhCN" }) do
-    local loaded = env.Load(locale)
-    _G.UnitClass = function() return "Hunter", "HUNTER" end
-    loaded.UI:Show()
-    local LUI, Theme = loaded.UI, loaded.Theme
-    local need = Theme.TextWidth("large", loaded.L["Skills"]) + 12 + LUI.gridKey._width + 12 + LUI.skillsSwitch._width
-    local plan2 = loaded.PetSkills:Plan({ Bite = 1 }, 12, 5)
-    LUI:ShowSkills(plan2, nil, -300)
-    if need <= LUI.fullWidth then
-        suite.check(locale .. ": the key sits beside the heading", LUI.keyUnder == false)
-    else
-        suite.check(locale .. ": too long, the key goes under the heading and fits there",
-            LUI.keyUnder == true and LUI.gridKey._width <= LUI.fullWidth
-                and LUI.tiles[1]._point[5] < -24 - 24, LUI.gridKey._width)
-    end
-    _G.UnitClass = nil
-end
-
 suite.done()

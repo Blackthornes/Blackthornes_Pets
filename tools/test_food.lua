@@ -176,8 +176,14 @@ Food:BagsChanged()
 local UI = ns.UI
 UI:Show()
 suite.check("the food card names the food", UI.foodName:GetText() == "Tough Jerky", UI.foodName:GetText())
-suite.check("and how many are in the bags and how long they last",
-    UI.rows.food.value:GetText() == "30 in your bags, about 33 hours", UI.rows.food.value:GetText())
+suite.check("how many are in the bags and how long they last, kept for the hover",
+    UI.rows.food.value:GetText() == "30 in your bags, about 33 hours" and not UI.rows.food.value:IsShown(),
+    UI.rows.food.value:GetText())
+suite.check("the count sits on the icon", ns.ItemLook.CountShown(UI.foodIcon) == 30, ns.ItemLook.CountShown(UI.foodIcon))
+UI.foodCard:GetScript("OnEnter")(UI.foodCard)
+local foodTip = table.concat(GameTooltip._lines or {}, "\n")
+suite.check("the hover says how long it lasts", foodTip:find("about 33 hours", 1, true) ~= nil, foodTip)
+UI.foodCard:GetScript("OnLeave")(UI.foodCard)
 suite.check("the Feed button is shown", UI.feedButton:IsShown())
 suite.check("on a layer above the window, which rises when clicked",
     UI.feedButton:GetFrameStrata() == "FULLSCREEN_DIALOG" and UI.frame:GetFrameStrata() == "DIALOG",
