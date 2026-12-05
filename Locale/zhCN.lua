@@ -369,6 +369,7 @@ L["Points the way to a beast. Shift-click one in the compendium to aim it."] =
     "给你指向一只野兽的路。在图鉴里按住 Shift 点击一只来指向它。"
 L["Stop Following:"] = "停止跟随："
 L["Use TomTom:"] = "使用 TomTom："
+L["Arrow:"] = "箭头："
 L["With TomTom installed, its arrow shows the way instead."] = "装了 TomTom 的话，就由它的箭头来指路。"
 L["Pets:"] = "Pets："
 L["Set Default"] = "恢复默认"

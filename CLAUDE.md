@@ -67,6 +67,7 @@ Sections there:
 - Tags from a merged release PR (2026-12-02)
 - The bold look (2026-12-02)
 - Bronze Plate buttons (2026-12-04)
+- The Polestar tab (2026-12-05)
 
 ## Checking a change
 
@@ -191,7 +192,7 @@ Code:
 
 Over 800 lines, same rule: `UI/ShardTracker.lua`, `Logic/Travel.lua`, `Logic/Food.lua`.
 
-The same file lives in several addons: `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 3, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`. A fix to one belongs in all.
+The same file lives in several addons: `Logic/Polestar.lua` (FILE_VERSION 1, the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 4, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`. A fix to one belongs in all.
 
 ## Running the tests (keep the output small)
 

@@ -53,6 +53,7 @@ Logic\Compendium.lua
 Logic\Travel.lua
 Logic\BeastArrow.lua
 Logic\TomTom.lua
+Logic\Polestar.lua
 
 UI\Theme.lua
 UI\ItemLook.lua

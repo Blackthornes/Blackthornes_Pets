@@ -370,6 +370,7 @@ L["Points the way to a beast. Shift-click one in the compendium to aim it."] =
     "Показывает путь к зверю. Нажми Shift и щёлкни по зверю в атласе, чтобы навести её."
 L["Stop Following:"] = "Перестать вести:"
 L["Use TomTom:"] = "Использовать TomTom:"
+L["Arrow:"] = "Стрелка:"
 L["With TomTom installed, its arrow shows the way instead."] = "Если TomTom установлен, путь показывает его стрелка."
 L["Pets:"] = "Pets:"
 L["Set Default"] = "По умолчанию"
