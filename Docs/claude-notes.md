@@ -2378,3 +2378,12 @@ keeps only the part done (the face's badge shows the level). Feed hovers
 keep one sentence. Skills to Find's top line is "Skill Ranks: 6 of 9",
 section names are Title Case, and "Closest beast that teaches it." sits on
 that row's hover.
+
+The Pet tab (same pass, approved 2026-12-04): the food is one line with its
+count on the icon (`ItemLook.SetCount`); how long it lasts, and any low or
+not-enough warning, sit on the food's hover (`rows.food.value` still holds
+the words, hidden). "Damage a Second:" and "Hit:" stand before their
+numbers in gold, and the stats line is Label: Value. The key beside the
+Skills heading is gone; a tile's hover says "Claw", "Rank 3 of 8" and, in
+green, "Can learn Rank 4 now". The line under the skills is
+"Skills to Find: Dash, Prowl".
