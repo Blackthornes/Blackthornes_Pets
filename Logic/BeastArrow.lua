@@ -92,6 +92,15 @@ function BeastArrow:SetOn(on)
     end
 end
 
+--- The pill showed "You're there" a moment (UI/BeastArrow.lua): the arrow
+--- puts itself away as its close gem does, the beast or trainer it tracked
+--- forgotten with its map marker (the owner, 2026-12-05).
+function BeastArrow:Arrived()
+    self:SetOn(false)
+    self:Clear()
+    return true
+end
+
 --- Something the arrow shows changed: work it out again on the next draw.
 function BeastArrow:Changed()
     self.listedAt = nil

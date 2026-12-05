@@ -1960,6 +1960,16 @@ Wins" branch of `ArrowUI:Draw`, where before it waited hidden and came back
 when the newer one went. One that never showed yet (another arrow already
 up at login) still waits, hidden.
 
+Put away on arrival (the owner, 2026-12-05: "Arrows in our addon should
+stay for a moment and put themselves away once the location is reached by
+default"). `ArrowUI:PutAwayOnArrival` (UI/BeastArrow.lua) times how long
+the pill has said "You're there" at the same place (`ArrowUI.ARRIVED_HOLD`,
+3 seconds; a gap of over a second between draws starts the count again),
+then calls `BeastArrow:Arrived()`: `SetOn(false)` and `Clear()`, as the
+close gem does, the beast or trainer and map marker forgotten. It works
+with TomTom's arrow too. No setting and no chat line. Tested in
+`tools/test_beastarrow.lua`.
+
 ## Steady routes (2026-12-01)
 
 Guided travel step 1 (the owner said build it, 2026-12-01, from the guided

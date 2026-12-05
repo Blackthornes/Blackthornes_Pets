@@ -248,6 +248,38 @@ end
 -- The close gem
 --------------------------------------------------------------------------------
 
+--- How long the pill shows "You're there" before it puts itself away,
+--- seconds (the owner, 2026-12-05: stay a moment, then go).
+ArrowUI.ARRIVED_HOLD = 3
+
+--- True when the arrow, there for ARRIVED_HOLD at the same place, put
+--- itself away (BeastArrow:Arrived).
+function ArrowUI:PutAwayOnArrival(state)
+    if state.mode ~= "arrived" then return false end
+    local target = type(state.target) == "table" and state.target or {}
+    local key = ("%s|%s|%s|%s"):format(tostring(target.name), tostring(target.zone),
+        tostring(target.x), tostring(target.y))
+    local now = Clock()
+    -- A new place, or not drawn for a while (the dial rests to every half
+    -- second at most): the moment starts now.
+    local seen = self.arrivedSeen
+    self.arrivedSeen = now
+    if self.arrivedKey ~= key or not self.arrivedAt or now < self.arrivedAt
+        or not seen or now - seen > 1 then
+        self.arrivedAt, self.arrivedKey = now, key
+        return false
+    end
+    if now - self.arrivedAt < ArrowUI.ARRIVED_HOLD then return false end
+    self.arrivedAt, self.arrivedKey = nil, nil
+    if not ns.BeastArrow:Arrived(state) then return false end
+    self.shown = nil
+    ArrowUI.Wins(false)
+    ns.TomTom:Clear()
+    if ns.TravelCard then ns.TravelCard:Hide() end
+    if self.frame then self.frame:Hide() end
+    return true
+end
+
 --- The close gem: the arrow off until turned on again.
 function ArrowUI:Close()
     -- Put away, it cancels the beast or trainer it tracked too (the owner,
@@ -391,6 +423,8 @@ function ArrowUI:Draw(force)
 
     local state = ns.BeastArrow:State(Clock())
     self.state = state
+    -- Not there (or hidden): the moment there starts again next time.
+    if state.mode ~= "arrived" then self.arrivedAt, self.arrivedKey = nil, nil end
 
     -- No beast picked: nothing to follow, so out of the way until one is.
     if state.mode == "off" or state.mode == "inside" or state.mode == "none" then
@@ -418,6 +452,9 @@ function ArrowUI:Draw(force)
         return
     end
     self.shown = true
+
+    -- There: the green check a moment, then the arrow puts itself away.
+    if self:PutAwayOnArrival(state) then return end
 
     -- The steps of a trip, beside the dial or TomTom's arrow alike.
     if ns.TravelCard then ns.TravelCard:Update(state) end
