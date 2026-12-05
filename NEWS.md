@@ -23,6 +23,13 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.24.0
+
+- Settings for all five addons open in one window. To open it: 1. Open Pets. 2. Click Settings.
+- Buttons are dark metal plates with gold words, and the main button is bronze. Feed glows only while your pet is hungry.
+- The Pet tab shows food on one line, with the count on the icon.
+- My Pets, the Compendium, the Pet XP bar and Skills to Find show fewer extra lines.
+
 ## 1.23.1
 
 Fixes and changes:

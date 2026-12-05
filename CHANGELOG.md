@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.24.0
+
+For WoW: Forever (interface 16001). A full restart is needed after updating.
+
+- **One Settings window.** Settings for all five Blackthornes addons open in one window. To open it: 1. Open Pets. 2. Click Settings. All Addons and Pets are in the left column.
+- **Bronze Plate buttons.** Buttons are dark metal plates with gold words. The main button is bronze. Feed glows only while your pet is hungry.
+- **See-through step box.** The grey lines in the step box are light parchment.
+- **Plainer Pet tab.** Food is one line with its count on the icon. Fight and stats lines read Label: Value. The Skills tiles have no key.
+- **Plainer Pets screens.** My Pets, the Compendium, the Pet XP bar, the Pet Strip and Skills to Find show fewer extra lines. Details sit on hovers.
+- **What's New and About.** Both windows have a cleaner top, and Show After Updates and Motion are switches.
 ## 1.23.1
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
