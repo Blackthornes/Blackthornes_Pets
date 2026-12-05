@@ -331,6 +331,30 @@ end
 where = { map = 37, x = fang.x / 100 + 0.002, y = fang.y / 100 }
 clock = clock + 5
 suite.check("close by is You're there", Arrow:State(clock).mode == "arrived")
+
+-- It stays a moment, then puts itself away with the beast it tracked
+-- (the owner, 2026-12-05).
+do
+    local wasBeast, wasPlace = ns.charDB.arrowBeast, ns.charDB.arrowPlace
+    ArrowUI:Draw(true)
+    suite.check("there, the pill shows its check", ArrowUI.frame:IsShown() and ArrowUI.check:IsShown())
+    for _ = 1, (ArrowUI.ARRIVED_HOLD - 1) * 2 do
+        clock = clock + 0.5
+        ArrowUI:Draw()
+    end
+    suite.check("and stays a moment", Arrow.IsOn() and ArrowUI.frame:IsShown())
+    clock = clock + 0.5
+    ArrowUI:Draw()
+    clock = clock + 0.5
+    ArrowUI:Draw()
+    suite.check("then puts itself away", not Arrow.IsOn() and not ArrowUI.frame:IsShown())
+    suite.check("and forgets the beast it tracked", ns.charDB.arrowBeast == nil and ns.charDB.arrowPlace == nil)
+    ArrowUI:Draw(true)
+    suite.check("it does not come back by itself", not Arrow.IsOn() and not ArrowUI.frame:IsShown())
+    ns.db.beastArrow = true
+    ns.charDB.arrowBeast, ns.charDB.arrowPlace = wasBeast, wasPlace
+    Arrow:Changed()
+end
 where = { map = 37, x = 0.45, y = 0.50 }
 
 -- Forever's spot wins and is named.
