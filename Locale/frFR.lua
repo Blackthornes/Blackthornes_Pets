@@ -19,7 +19,7 @@ local ok, locale = pcall(function() return GetLocale() end)
 if not (ok and locale == "frFR") then return end
 
 -- Core
-L["Saved for Claude, /reload to write it."] = "Gardé pour Claude, /reload pour l'écrire."
+L["Saved. /reload to write it."] = "Gardé, /reload pour l'écrire."
 L["module %s:%s failed"] = "le module %s:%s a échoué"
 L["show this list"] = "affiche cette liste"
 L["unknown command: %s"] = "commande inconnue : %s"

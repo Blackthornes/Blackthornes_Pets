@@ -224,7 +224,6 @@ Fixes and changes:
 - New Firestone slot for warlocks.
 - A cleaner look for the Shard Tracker.
 
-
 ## 1.7.3
 
 Fixes and changes:
@@ -432,8 +431,6 @@ Fixes and changes:
 - The Compendium's scroll bar can be dragged without moving the window.
 - Sort by Speed to see the fastest pets first. Click again for the slowest.
 
-Thanks Ezmode for the report!
-
 ## 0.13.0
 
 - Pets is in Deutsch on a German client.
@@ -446,8 +443,6 @@ Fixes and changes:
 
 - The Pet care key casts Mend Pet in a fight.
 - A key to dismiss your pet.
-
-Thanks Ezmode for the ideas!
 
 ## 0.11.0
 
@@ -473,13 +468,11 @@ Thanks Ezmode for the ideas!
 - You can pick a new window look that matches the game's own windows. The gold look is still the default.
 - The Feed button doesn't get in the way of other windows anymore, plus a few other fixes.
 
-Thanks Ezmode for the buff food idea!
-
 ## 0.8.0
 
 Hey everyone! A new Pets update just went up.
 
-You can see which version you have in the corner of the pets window and on the minimap button. Thanks Ezmode for the idea!
+You can see which version you have in the corner of the pets window and on the minimap button.
 
 Settings got a makeover. It has pages, a search box and bigger text if you want it. Pets also runs lighter now.
 
@@ -489,6 +482,6 @@ Restart the game fully after you update. Have fun!
 
 Hey everyone! A small Pets update just went up.
 
-If you use TomTom, the beast arrow now hands the beast's spot to TomTom so you only see one arrow on your screen. Thanks Ezmode for asking!
+If you use TomTom, the beast arrow now hands the beast's spot to TomTom so you only see one arrow on your screen.
 
 Restart the game fully after you update. Happy taming!
