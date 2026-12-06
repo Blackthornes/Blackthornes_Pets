@@ -569,6 +569,7 @@ L["Click to make one. Uses 1 shard."] = "Clique pour en créer une. Utilise 1 fr
 L["Click to Make Stones:"] = "Pierres en un clic :"
 L["Click a stone on the Shard Tracker to make it or use it."] = "Clique sur une pierre du suivi des fragments pour la créer ou l’utiliser."
 L["Shard tracker is back in its first spot."] = "Le suivi des fragments est revenu à sa place de départ."
+L["See-Through:"] = "Transparent :"
 L["Shard tracker: on."] = "Suivi des fragments : activé."
 L["Shard tracker: off."] = "Suivi des fragments : désactivé."
 L["show your soul shards and stones on screen (on, off, reset)"] = "affiche tes fragments d'âme et tes pierres à l'écran (on, off, reset)"

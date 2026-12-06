@@ -403,6 +403,25 @@ in `slot.countPoint` and `slot.countY`, and `Dip` moves from it and back
 (`ShardTracker:PlaceCount`).
 
 
+### Compact, with a plain edge and See-Through (2026-12-06)
+
+The owner asked for the tracker to be smaller, with the plain edge and round
+See-Through button of Farmer's Grind to 60 mini panel (Farmer PRs 741 and
+744). Built from a mockup he said yes to. `UI/ShardTracker.lua`:
+
+- 30 tall (was 50), slots 40 wide at least (was 74), 2 apart, 4 inside the
+  edge. Each icon sits in a thin `border` square that turns red while shards
+  run low; counts are white (`text`), 14 high.
+- `Theme.Fill(frame, "window", 0.88)`, `Theme.Border` and a soft
+  `Theme.Halo` replace the gold rim, the gold icon frames and the breathing
+  gold glow. The violet halo behind the shard stays.
+- The round button at the right end flips `shardTrackerSeeThrough` (never
+  rename; off unless clicked). See-through, the glass keeps `SEE_GLASS`
+  (0.3, Farmer's More) and comes back while `MouseIsOver` the bar, looked
+  for every 0.1 s by an OnUpdate set only while see-through.
+- Hover word "See-Through:" copied from Farmer's six locales.
+- Tests: `tools/test_shardtrackercompact.lua`.
+
 ## The Pet XP bar
 
 A player asked for a pet XP bar you can size, the owner said build it

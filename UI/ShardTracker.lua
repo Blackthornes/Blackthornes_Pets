@@ -1,13 +1,12 @@
 -- Blackthornes Pets -- UI/ShardTracker.lua
 -- The Shard Tracker (the owner said build it, 2026-11-06, from a mockup):
--- a small gold plaque on the screen with a warlock's soul shards and, once
+-- a small bar on the screen with a warlock's soul shards and, once
 -- each is learned, Healthstones, Firestones, Spellstones and Soulstones. Nothing shows
 -- until Drain Soul is known, since shards mean nothing before it.
 --
 -- The plaque itself is our own frame on UIParent with nothing the game
--- guards, so it can be dragged in a fight too. The house plaque's look
--- (gold rim and dark glass; no red gems, the owner, 2026-11-11), built
--- from UI/Plaque.lua's colours without changing that shared file.
+-- guards, so it can be dragged in a fight too. It wore the house plaque's
+-- gold rim until 2026-12-06 (no red gems, the owner, 2026-11-11).
 --
 -- The stones can be clicked (the owner said build it, 2026-11-11): with
 -- one in the bags a click uses it (a Healthstone), puts it on your target
@@ -37,6 +36,15 @@
 -- new player; a player who had the tracker on before it came keeps
 -- clicking (ClicksStart, once).
 --
+-- Compact, with a plain edge and a round See-Through button (the owner,
+-- 2026-12-06, from a mockup): the look of Farmer's Grind to 60 mini panel
+-- and Kills & Loot, not the gold rim. Slots sit close, each icon in a thin
+-- border (red while shards run low), the count beside it. The round button
+-- at the right end flips See-Through (shardTrackerSeeThrough, off unless
+-- clicked): the glass thins to SEE_GLASS of itself and comes back while
+-- the mouse is over the bar, looked for every LOOK seconds only while it
+-- is see-through and shown.
+--
 -- Saved, account wide, never rename them: shardTracker (off unless
 -- ticked), shardTrackerScale (75, 100 or 125; nil for 100), shardTrackerX
 -- and shardTrackerY (its bottom left on UIParent, nil for its first spot).
@@ -50,13 +58,23 @@ local ShardTracker = ns.NewModule("ShardTracker")
 ShardTracker.SIZES = { 75, 100, 125 }
 -- How long a burst of bag, spell and aura events waits before one look.
 ShardTracker.SETTLE = 0.3
-ShardTracker.RIM = 2
-ShardTracker.PAD = 10
-ShardTracker.HEIGHT = 50
-ShardTracker.SLOT = 74
-ShardTracker.ICON = 30
-ShardTracker.COUNT_SIZE = 20
+-- The plain edge, the room inside it, and the room between slots.
+ShardTracker.RIM = 1
+ShardTracker.PAD = 4
+ShardTracker.GAP = 2
+ShardTracker.HEIGHT = 30
+-- A slot's narrowest width; a long count or name grows it.
+ShardTracker.SLOT = 40
+ShardTracker.ICON = 22
+ShardTracker.COUNT_SIZE = 14
 ShardTracker.BREATHE = 1.6
+-- The round See-Through button at the right end.
+ShardTracker.ROUND = 14
+-- How much of the glass stays while see-through (Farmer's More), and how
+-- often the mouse is looked for then.
+ShardTracker.GLASS = 0.88
+ShardTracker.SEE_GLASS = 0.3
+ShardTracker.LOOK = 0.1
 -- Its first spot, from the top of the screen.
 ShardTracker.FIRST_Y = -150
 
@@ -68,7 +86,7 @@ ShardTracker.ORANGE = { 0.95, 0.6, 0.25 }
 -- Under this many seconds the Soulstone's time turns orange.
 ShardTracker.LOW_TIME = 300
 -- The small line under the Soulstone's time.
-ShardTracker.SUB_SIZE = 10
+ShardTracker.SUB_SIZE = 9
 
 -- Icons the client gives for each, these when it won't say.
 ShardTracker.KINDS = {
@@ -82,26 +100,11 @@ ShardTracker.KINDS = {
 }
 
 local GLOW_ART = ([[Interface\AddOns\%s\Media\Frame\Glow.tga]]):format(ADDON)
+local ROUND_ART = [[Interface\CharacterFrame\TempPortraitAlphaMask]]
 
 local function Level()
     local Motion = ns.Motion
     return Motion and Motion.Level and Motion.Level() or "full"
-end
-
-local function Gradient(texture, bottom, top)
-    if ns.Plaque and ns.Plaque.Gradient then
-        ns.Plaque.Gradient(texture, bottom, top)
-    else
-        texture:SetColorTexture(top[1], top[2], top[3], top[4] or 1)
-    end
-end
-
-local function Colors()
-    return ns.Plaque or {
-        RIM_TOP = { 0.98, 0.89, 0.60 }, RIM_MID = { 0.79, 0.57, 0.18 },
-        RIM_WAIST = { 0.54, 0.35, 0.09 }, RIM_FOOT = { 0.89, 0.72, 0.35 },
-        GLASS_TOP = { 0.157, 0.125, 0.086, 0.96 }, GLASS_FOOT = { 0.055, 0.043, 0.031, 0.96 },
-    }
 end
 
 local function ItemIcon(kind)
@@ -186,7 +189,6 @@ end
 
 function ShardTracker:Build()
     if self.frame then return self.frame end
-    local C = Colors()
     local RIM = self.RIM
 
     local frame = CreateFrame("Frame", "BlackthornesPetsShardTracker", UIParent)
@@ -198,35 +200,18 @@ function ShardTracker:Build()
     frame:EnableMouse(true)
     frame:Hide()
 
-    -- The soft gold glow round it, breathing on Full.
+    -- The plain edge and soft glow of Kills & Loot, not the gold rim.
+    local Theme = ns.Theme
     local glow = CreateFrame("Frame", nil, frame)
     glow:SetAllPoints(frame)
     glow:SetFrameLevel(math.max(0, (frame:GetFrameLevel() or 1) - 1))
-    if ns.Theme and ns.Theme.Halo then ns.Theme.Halo(glow, 7, 0.5, "accent") end
-    glow.breathe = Breathing(glow, 0.35, self.BREATHE)
+    if Theme.Halo then Theme.Halo(glow, 8, 0.08) end
     frame.glow = glow
+    frame.glass = Theme.Fill(frame, "window", self.GLASS)
+    Theme.Border(frame, "border")
 
-    local rimTop = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-    rimTop:SetPoint("TOPLEFT")
-    rimTop:SetPoint("TOPRIGHT")
-    rimTop:SetPoint("BOTTOM", frame, "CENTER")
-    Gradient(rimTop, C.RIM_MID, C.RIM_TOP)
-    local rimFoot = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-    rimFoot:SetPoint("BOTTOMLEFT")
-    rimFoot:SetPoint("BOTTOMRIGHT")
-    rimFoot:SetPoint("TOP", frame, "CENTER")
-    Gradient(rimFoot, C.RIM_FOOT, C.RIM_WAIST)
-
-    local glass = frame:CreateTexture(nil, "BACKGROUND", nil, 2)
-    glass:SetPoint("TOPLEFT", RIM, -RIM)
-    glass:SetPoint("BOTTOMRIGHT", -RIM, RIM)
-    Gradient(glass, C.GLASS_FOOT, C.GLASS_TOP)
-
-    local shine = frame:CreateTexture(nil, "BACKGROUND", nil, 3)
-    shine:SetPoint("TOPLEFT", glass, "TOPLEFT")
-    shine:SetPoint("TOPRIGHT", glass, "TOPRIGHT")
-    shine:SetHeight(1)
-    shine:SetColorTexture(1, 0.9, 0.63, 0.18)
+    frame.round = self:MakeRound(frame)
+    frame.round:SetPoint("RIGHT", frame, "RIGHT", -(RIM + self.PAD), 0)
 
     -- Dragging moves it, a fight or not: it has nothing the game guards.
     frame:RegisterForDrag("LeftButton")
@@ -243,47 +228,143 @@ function ShardTracker:Build()
     frame.slots = {}
     frame.buttons = {}
     self.frame = frame
+    self:PaintRound()
+    self:ApplySeeThrough()
     return frame
 end
 
---- One slot: icon in a small gold frame, a big count, and its glows.
+--------------------------------------------------------------------------------
+-- See-through
+--------------------------------------------------------------------------------
+
+--- Is it see-through? Off unless the round button was clicked.
+function ShardTracker:SeeThroughOn()
+    return ns.db ~= nil and ns.db.shardTrackerSeeThrough == true
+end
+
+--- The round button: flips See-Through on or off.
+function ShardTracker:FlipSeeThrough()
+    if not ns.db then return end
+    ns.db.shardTrackerSeeThrough = not self:SeeThroughOn()
+    self:PaintRound()
+    self:ApplySeeThrough()
+end
+
+--- The round button, half lit, like Farmer's Grind to 60 panel's.
+function ShardTracker:MakeRound(parent)
+    local Theme = ns.Theme
+    local size = self.ROUND
+    local round = CreateFrame("Button", nil, parent)
+    round:SetSize(size, size)
+    round.back = round:CreateTexture(nil, "ARTWORK")
+    round.back:SetAllPoints()
+    round.back:SetTexture(ROUND_ART)
+    round.back:SetVertexColor(Theme.Unpack("border"))
+    round.face = round:CreateTexture(nil, "ARTWORK", nil, 1)
+    round.face:SetPoint("CENTER")
+    round.face:SetSize(size - 3, size - 3)
+    round.face:SetTexture(ROUND_ART)
+    round.face:SetVertexColor(Theme.Unpack("glass"))
+    round.half = round:CreateTexture(nil, "ARTWORK", nil, 2)
+    round.half:SetPoint("LEFT", round.face, "LEFT", 0, 0)
+    round.half:SetSize((size - 3) / 2, size - 3)
+    round.half:SetTexture(ROUND_ART)
+    pcall(round.half.SetTexCoord, round.half, 0, 0.5, 0, 1)
+    round:SetScript("OnClick", function() ShardTracker:FlipSeeThrough() end)
+    round:SetScript("OnEnter", function(b)
+        b.back:SetVertexColor(Theme.Unpack("accent"))
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(b, "ANCHOR_TOP")
+        GameTooltip:AddLine(L["See-Through:"], Theme.Unpack("heading"))
+        GameTooltip:Show()
+    end)
+    round:SetScript("OnLeave", function(b)
+        b.back:SetVertexColor(Theme.Unpack("border"))
+        if GameTooltip then GameTooltip:Hide() end
+    end)
+    return round
+end
+
+function ShardTracker:PaintRound()
+    local round = self.frame and self.frame.round
+    if not round then return end
+    local on = self:SeeThroughOn()
+    round.half:SetVertexColor(ns.Theme.Unpack(on and "accentHi" or "accent"))
+    round.half:SetAlpha(on and 1 or 0.75)
+end
+
+--- Thin glass while see-through and the mouse is off the bar; full glass
+--- otherwise. Looks for the mouse only while see-through and shown.
+function ShardTracker:ApplySeeThrough()
+    local frame = self.frame
+    if not frame then return end
+    local see = self:SeeThroughOn()
+    if see then
+        if not rawget(frame, "looking") then
+            frame.looking = true
+            local waited = 0
+            frame:SetScript("OnUpdate", function(f, elapsed)
+                waited = waited + (elapsed or 0)
+                if waited < ShardTracker.LOOK then return end
+                waited = 0
+                ShardTracker:SetSolid(ShardTracker.MouseOn(f))
+            end)
+        end
+    elseif rawget(frame, "looking") then
+        frame.looking = nil
+        frame:SetScript("OnUpdate", nil)
+    end
+    frame.solid = nil
+    self:SetSolid(not see or self.MouseOn(frame))
+end
+
+--- Is the mouse over the bar?
+function ShardTracker.MouseOn(frame)
+    if type(MouseIsOver) ~= "function" then return false end
+    local ok, on = pcall(MouseIsOver, frame)
+    return ok and on == true
+end
+
+--- Full glass (`solid`) or thin. Only does work when it changes.
+function ShardTracker:SetSolid(solid)
+    local frame = self.frame
+    if not frame then return end
+    solid = solid and true or false
+    if rawget(frame, "solid") == solid then return end
+    frame.solid = solid
+    frame.glass:SetAlpha(solid and 1 or self.SEE_GLASS)
+    frame.glow:SetAlpha(solid and 1 or 0)
+end
+
+--- One slot: icon in a thin border, its count beside it, and its glows.
 function ShardTracker:MakeSlot(index)
     local frame = self.frame
-    local C = Colors()
     local slot = CreateFrame("Frame", nil, frame)
-    slot:SetSize(self.SLOT, self.HEIGHT - (self.RIM + 4) * 2)
+    slot:SetSize(self.SLOT, self.HEIGHT - (self.RIM + 2) * 2)
     slot:EnableMouse(true)
-
-    local back = slot:CreateTexture(nil, "BACKGROUND", nil, 4)
-    back:SetAllPoints(slot)
-    slot.back = back
-    local edge = slot:CreateTexture(nil, "BORDER", nil, 0)
-    edge:SetPoint("BOTTOMLEFT")
-    edge:SetPoint("BOTTOMRIGHT")
-    edge:SetHeight(1)
-    slot.edge = edge
 
     -- The violet halo behind the shard, and the gold ring a rise flashes.
     local halo = slot:CreateTexture(nil, "BORDER", nil, 1)
     halo:SetTexture(GLOW_ART)
     pcall(halo.SetBlendMode, halo, "ADD")
-    halo:SetSize(self.ICON + 22, self.ICON + 22)
+    halo:SetSize(self.ICON + 14, self.ICON + 14)
     halo:SetAlpha(0)
     slot.halo = halo
     slot.haloBreathe = Breathing(halo, 0.4, self.BREATHE * 1.25)
 
+    -- The thin border round the icon: `border`, red while shards run low.
     local frameTex = slot:CreateTexture(nil, "BORDER", nil, 2)
-    frameTex:SetSize(self.ICON + 4, self.ICON + 4)
-    frameTex:SetPoint("LEFT", slot, "LEFT", 4, 0)
-    Gradient(frameTex, C.RIM_WAIST, C.RIM_TOP)
+    frameTex:SetSize(self.ICON, self.ICON)
+    frameTex:SetPoint("LEFT", slot, "LEFT", 0, 0)
+    frameTex:SetColorTexture(ns.Theme.Unpack("border"))
     halo:SetPoint("CENTER", frameTex, "CENTER")
     local well = slot:CreateTexture(nil, "BORDER", nil, 3)
-    well:SetPoint("TOPLEFT", frameTex, "TOPLEFT", 2, -2)
-    well:SetPoint("BOTTOMRIGHT", frameTex, "BOTTOMRIGHT", -2, 2)
-    well:SetColorTexture(0.105, 0.078, 0.051, 1)
+    well:SetPoint("TOPLEFT", frameTex, "TOPLEFT", 1, -1)
+    well:SetPoint("BOTTOMRIGHT", frameTex, "BOTTOMRIGHT", -1, 1)
+    well:SetColorTexture(ns.Theme.Unpack("glassAlt"))
     local icon = slot:CreateTexture(nil, "ARTWORK")
-    icon:SetPoint("TOPLEFT", well, "TOPLEFT", 1, -1)
-    icon:SetPoint("BOTTOMRIGHT", well, "BOTTOMRIGHT", -1, 1)
+    icon:SetPoint("TOPLEFT", well, "TOPLEFT")
+    icon:SetPoint("BOTTOMRIGHT", well, "BOTTOMRIGHT")
     pcall(icon.SetTexCoord, icon, 0.08, 0.92, 0.08, 0.92)
     slot.icon, slot.iconFrame = icon, frameTex
 
@@ -299,7 +380,7 @@ function ShardTracker:MakeSlot(index)
     local count = slot:CreateFontString(nil, "OVERLAY")
     slot.count = count
     self:SetCountSize(slot, 1)
-    count:SetPoint("LEFT", frameTex, "RIGHT", 6, 0)
+    count:SetPoint("LEFT", frameTex, "RIGHT", 5, 0)
     count:SetShadowOffset(1, -1)
     count:SetShadowColor(0, 0, 0, 1)
 
@@ -317,11 +398,11 @@ function ShardTracker:MakeSlot(index)
     local dotGlow = slot:CreateTexture(nil, "OVERLAY", nil, 2)
     dotGlow:SetTexture(GLOW_ART)
     pcall(dotGlow.SetBlendMode, dotGlow, "ADD")
-    dotGlow:SetSize(14, 14)
-    dotGlow:SetPoint("CENTER", slot, "TOPRIGHT", -6, -6)
+    dotGlow:SetSize(10, 10)
+    dotGlow:SetPoint("CENTER", frameTex, "TOPRIGHT", -1, -1)
     dotGlow:SetVertexColor(1, 0.85, 0.4)
     local dot = slot:CreateTexture(nil, "OVERLAY", nil, 3)
-    dot:SetSize(5, 5)
+    dot:SetSize(4, 4)
     dot:SetPoint("CENTER", dotGlow, "CENTER")
     dot:SetColorTexture(1, 0.88, 0.5, 1)
     slot.dot, slot.dotGlow = dot, dotGlow
@@ -375,6 +456,12 @@ local function TextWidth(text)
     return most
 end
 
+--- A slot's width for words this wide: icon, room, words, room.
+function ShardTracker.SlotWidth(words)
+    local self = ShardTracker
+    return math.max(self.SLOT, math.ceil(self.ICON + 5 + (words or 0) + 6))
+end
+
 --- Paint one slot for what it holds now; animate what changed.
 function ShardTracker:Paint(slot, data, index)
     local kind
@@ -383,21 +470,20 @@ function ShardTracker:Paint(slot, data, index)
     slot.data = data
     slot.kind = kind
 
-    slot.back:SetColorTexture(ns.Theme.Unpack(index % 2 == 1 and "glass" or "glassAlt", 0.9))
     slot.icon:SetTexture(ItemIcon(kind))
     pcall(slot.icon.SetDesaturated, slot.icon, data.empty and true or false)
 
-    local textR, textG, textB = unpack(self.GOLD)
+    local textR, textG, textB = ns.Theme.Unpack("text")
     local textAlpha = 1
     if data.low then
         textR, textG, textB = unpack(self.RED)
-        slot.edge:SetColorTexture(self.RED[1], self.RED[2], self.RED[3], 0.9)
-    elseif data.empty then
-        textR, textG, textB = ns.Theme.Unpack("muted")
-        textAlpha = 0.6
-        slot.edge:SetColorTexture(ns.Theme.Unpack("border", 0.6))
+        slot.iconFrame:SetColorTexture(self.RED[1], self.RED[2], self.RED[3], 1)
     else
-        slot.edge:SetColorTexture(ns.Theme.Unpack("border", 0.6))
+        if data.empty then
+            textR, textG, textB = ns.Theme.Unpack("muted")
+            textAlpha = 0.6
+        end
+        slot.iconFrame:SetColorTexture(ns.Theme.Unpack("border"))
     end
     local text = CountText(data.count)
     local subText
@@ -415,14 +501,14 @@ function ShardTracker:Paint(slot, data, index)
     slot.count:SetAlpha(textAlpha)
     -- Over the holder's name when there is one, else in the middle. A dip
     -- moves it from this place and back to it.
-    slot.countPoint, slot.countY = subText and "BOTTOMLEFT" or "LEFT", subText and -2 or 0
+    slot.countPoint, slot.countY = subText and "BOTTOMLEFT" or "LEFT", subText and -1 or 0
     self:PlaceCount(slot, 0)
     slot.sub:SetText(subText or "")
     slot.sub:SetShown(subText ~= nil)
 
     -- Wide enough for its words, never cut: a whole name grows the slot.
     local words = math.max(TextWidth(slot.count), subText and TextWidth(slot.sub) or 0)
-    slot:SetWidth(math.max(self.SLOT, math.ceil(4 + self.ICON + 4 + 6 + words + 8)))
+    slot:SetWidth(self.SlotWidth(words))
 
     -- The halo: violet behind the shard, red when shards run low.
     local level = Level()
@@ -452,7 +538,7 @@ end
 --- Put a slot's words at their place, `drop` lower (a dip's depth).
 function ShardTracker:PlaceCount(slot, drop)
     slot.count:ClearAllPoints()
-    slot.count:SetPoint(rawget(slot, "countPoint") or "LEFT", slot.iconFrame, "RIGHT", 6,
+    slot.count:SetPoint(rawget(slot, "countPoint") or "LEFT", slot.iconFrame, "RIGHT", 5,
         (rawget(slot, "countY") or 0) + (drop or 0))
 end
 
@@ -510,6 +596,7 @@ function ShardTracker:Refresh()
     local RIM, PAD = self.RIM, self.PAD
     local x = RIM + PAD
     for index, data in ipairs(slots) do
+        if index > 1 then x = x + self.GAP end
         local slot = frame.slots[index] or self:MakeSlot(index)
         local fresh = not rawget(slot, "placed") or rawget(slot, "key") ~= data.key
         -- A wider slot before it (a holder's name) moves it along.
@@ -532,7 +619,7 @@ function ShardTracker:Refresh()
         frame.slots[index].placed = nil
         frame.slots[index].data = nil
     end
-    frame:SetWidth(x + RIM + PAD)
+    frame:SetWidth(x + self:TailWidth())
 
     if not frame:IsShown() then
         self:ApplyScale()
@@ -543,6 +630,11 @@ function ShardTracker:Refresh()
     self:UpdateButtons()
     self:Tick(slots)
     return true
+end
+
+--- The bar's width after its last slot: room, the round button, the edge.
+function ShardTracker:TailWidth()
+    return self.PAD + self.ROUND + self.PAD + self.RIM
 end
 
 --- While the Soulstone's time shows, look again when its minute turns
@@ -562,13 +654,10 @@ function ShardTracker:Tick(slots)
     end)
 end
 
---- The gold glow round it: breathing on Full, still on Subtle and Off.
+--- The soft glow round it, held still like Kills & Loot's.
 function ShardTracker:Glow()
     local glow = self.frame and self.frame.glow
-    if not glow then return end
-    glow:Show()
-    local breathe = rawget(glow, "breathe")
-    if breathe then pcall(Level() == "full" and breathe.Play or breathe.Stop, breathe) end
+    if glow then glow:Show() end
 end
 
 --- One look a moment after a burst of events.

@@ -60,7 +60,9 @@ slots = Tracker:Slots()
 suite.check("Healthstone joins once learned", Keys(slots) == "shards,health", Keys(slots))
 suite.check("none in the bags is empty", slots[2].count == 0 and slots[2].empty == true)
 Tracker:Refresh()
-suite.check("the frame grows for it", Tracker.frame:GetWidth() == 2 * Tracker.SLOT + (Tracker.RIM + Tracker.PAD) * 2)
+local function Lead() return Tracker.RIM + Tracker.PAD end
+suite.check("the frame grows for it", Tracker.frame:GetWidth()
+    == Lead() + 2 * Tracker.SLOT + Tracker.GAP + Tracker:TailWidth(), tostring(Tracker.frame:GetWidth()))
 
 counts[5512] = 1
 slots = Tracker:Slots()
@@ -102,7 +104,8 @@ suite.check("over the whole name", soul.sub:IsShown() and soul.sub:GetText() == 
 local wide = soul:GetWidth()
 suite.check("the slot grows to fit the name", wide > Tracker.SLOT, tostring(wide))
 suite.check("and so does the plaque", Tracker.frame:GetWidth()
-    == 2 * Tracker.SLOT + soul:GetWidth() + (Tracker.RIM + Tracker.PAD) * 2, tostring(Tracker.frame:GetWidth()))
+    == Lead() + 2 * Tracker.SLOT + soul:GetWidth() + 2 * Tracker.GAP + Tracker:TailWidth(),
+    tostring(Tracker.frame:GetWidth()))
 suite.check("one timer for the next minute", #timers == 1 and timers[1].wait > 39 and timers[1].wait < 41,
     #timers .. " " .. tostring(timers[1] and timers[1].wait))
 Tracker:Refresh()
@@ -135,7 +138,7 @@ Tracker:Refresh()
 suite.check("the slot says Ready", soul.count:GetText() == "Ready" and not soul.sub:IsShown(),
     soul.count:GetText())
 suite.check("and shrinks back to fit Ready", soul:GetWidth() < wide
-    and soul:GetWidth() >= 4 + Tracker.ICON + 4 + 6 + soul.count:GetStringWidth(), tostring(soul:GetWidth()))
+    and soul:GetWidth() >= Tracker.ICON + 5 + soul.count:GetStringWidth(), tostring(soul:GetWidth()))
 counts[5232] = 0
 slots = Tracker:Slots()
 suite.check("none in the bags is not ready", not slots[3].ready and slots[3].empty)
@@ -328,7 +331,7 @@ do
     ns.Motion:FinishAll()
     local point = soul.count._point
     suite.check("after the dip the words still sit over the name", point and point[1] == "BOTTOMLEFT"
-        and point[5] == -2, point and (tostring(point[1]) .. " " .. tostring(point[5])))
+        and point[5] == -1, point and (tostring(point[1]) .. " " .. tostring(point[5])))
     buffs.party1 = nil
     counts[5232] = 1
     Tracker:Refresh()
