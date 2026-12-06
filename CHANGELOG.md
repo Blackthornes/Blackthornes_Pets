@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.26.0
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Shard Tracker.** The bar is shorter, with the soft glow and plain edge of Kills & Loot in place of the gold rim. Each shard icon sits in a thin border that turns red when shards run low.
+- **See-Through.** A round button at the right end of the Shard Tracker turns See-Through on. The glass comes back while the mouse is over the bar. It starts off.
+
 ## 1.25.1
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
