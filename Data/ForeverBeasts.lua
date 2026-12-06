@@ -61,6 +61,7 @@ ForeverBeasts.SEEN = {
     ["Cliff Lurker"] = { zone = "Loch Modan", x = 46.9, y = 75.4, min = 14, max = 14 },
     ["Cloud Serpent"] = { zone = "Thousand Needles", x = 37.7, y = 53.9, min = 25, max = 26 },
     ["Corrupted Bloodtalon Scythemaw"] = { zone = "Durotar", x = 42.2, y = 19.6, min = 10, max = 11 },
+    ["Corrupted Dreadmaw Crocolisk"] = { zone = "The Barrens", x = 64.3, y = 7.4, min = 12, max = 12 },
     ["Corrupted Mottled Boar"] = { zone = "Durotar", x = 42.8, y = 22.7, min = 10, max = 11 },
     ["Corrupted Scorpid"] = { zone = "Durotar", x = 35, y = 28.7, min = 10, max = 10 },
     ["Corrupted Surf Crawler"] = { zone = "Durotar", x = 60, y = 17.9, min = 10, max = 11 },

@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.25.1
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** The beast arrow puts itself away about 3 seconds after you arrive when TomTom or Polestar shows the way.
+- **Fix.** With Polestar picked and not installed, TomTom gets the place.
+
 ## 1.25.0
 
 For WoW: Forever (interface 16001). A full restart is needed after updating.
