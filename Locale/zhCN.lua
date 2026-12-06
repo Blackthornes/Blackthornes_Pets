@@ -568,6 +568,7 @@ L["Click to make one. Uses 1 shard."] = "点击制造一个。消耗1个碎片�
 L["Click to Make Stones:"] = "点击制造石头："
 L["Click a stone on the Shard Tracker to make it or use it."] = "点击碎片显示上的石头来制造或使用它。"
 L["Shard tracker is back in its first spot."] = "碎片显示已回到原来的位置。"
+L["See-Through:"] = "半透明："
 L["Shard tracker: on."] = "碎片显示：开。"
 L["Shard tracker: off."] = "碎片显示：关。"
 L["show your soul shards and stones on screen (on, off, reset)"] = "在屏幕上显示你的灵魂碎片和石头（on, off, reset）"

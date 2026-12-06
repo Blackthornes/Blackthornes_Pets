@@ -569,6 +569,7 @@ L["Click to make one. Uses 1 shard."] = "Haz clic para crear una. Usa 1 fragment
 L["Click to Make Stones:"] = "Crear piedras con clic:"
 L["Click a stone on the Shard Tracker to make it or use it."] = "Haz clic en una piedra del contador de fragmentos para crearla o usarla."
 L["Shard tracker is back in its first spot."] = "El contador de fragmentos volvió a su lugar de inicio."
+L["See-Through:"] = "Transparente:"
 L["Shard tracker: on."] = "Contador de fragmentos: activado."
 L["Shard tracker: off."] = "Contador de fragmentos: desactivado."
 L["show your soul shards and stones on screen (on, off, reset)"] = "muestra tus fragmentos de alma y tus piedras en pantalla (on, off, reset)"

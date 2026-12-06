@@ -569,6 +569,7 @@ L["Click to make one. Uses 1 shard."] = "Klicke, um einen herzustellen. Kostet 1
 L["Click to Make Stones:"] = "Steine per Klick:"
 L["Click a stone on the Shard Tracker to make it or use it."] = "Klicke auf einen Stein in der Splitteranzeige, um ihn herzustellen oder zu benutzen."
 L["Shard tracker is back in its first spot."] = "Die Splitteranzeige ist wieder an ihrem ersten Platz."
+L["See-Through:"] = "Durchsichtig:"
 L["Shard tracker: on."] = "Splitteranzeige: an."
 L["Shard tracker: off."] = "Splitteranzeige: aus."
 L["show your soul shards and stones on screen (on, off, reset)"] = "zeigt deine Seelensplitter und Steine auf dem Bildschirm (on, off, reset)"
