@@ -26,7 +26,7 @@ from pathlib import Path
 
 LEARN_PET_SPELL = 36     # the spell effect that teaches the pet a spell
 STARTS_WITH = "2"        # SkillLineAbility.AcquireMethod: the demon has it from the start
-DEMONS = ("Imp", "Voidwalker", "Succubus", "Felhunter")
+DEMONS = ("Imp", "Voidwalker", "Succubus", "Incubus", "Felhunter")
 
 
 def read_csv(folder, name):
@@ -62,10 +62,17 @@ def main():
         for line, title in line_names.items():
             if title == "Pet - " + demon:
                 demon_of_line[line] = demon
+    # A family with a demon's own name is that demon, even on another
+    # demon's skill line: the Incubus uses the Succubus's line and skills.
+    same_line = {}
     for r in read_csv(folder, "CreatureFamily"):
         for key in ("SkillLine_0", "SkillLine_1"):
             demon = demon_of_line.get(r.get(key, ""))
             if demon:
+                own = r.get("Name_lang", "")
+                if own in DEMONS and own != demon:
+                    same_line[own] = demon
+                    demon = own
                 families[demon].add(int(r["ID"]))
 
     # Every demon spell: (demon, name, rank) and whether the demon starts with it.
@@ -112,6 +119,9 @@ def main():
             continue
         out[demon_name][name][rank] = row
 
+    for own, demon in same_line.items():
+        out[own] = out[demon]
+
     lines = [
         "-- Blackthornes Pets -- Data/DemonBooks.lua",
         "-- Every rank of every warlock demon's skills and the grimoire that",
@@ -123,7 +133,8 @@ def main():
         "-- DEMONS[demon] = { families = { family id, ... }, skills = { [skill] =",
         "-- { [rank] = { spell (the demon's), book (the grimoire's item ID), level",
         "-- (the warlock's), cost (copper), free (the demon starts with it) } } } }.",
-        "-- The Incubus shares the Succubus's skills.",
+        "-- The Incubus has the same skills as the Succubus: the game's",
+        "-- tables put both on the Succubus's skill line.",
         "-- SPELLS[demon spell] = { skill, rank }.",
         "",
         "local _, ns = ...",
@@ -133,7 +144,7 @@ def main():
         "",
         "DemonBooks.DEMONS = {",
     ]
-    spell_lines = []
+    spell_lines, seen = [], set()
     for demon_name in sorted(out, key=lambda d: DEMONS.index(d)):
         lines.append("    [%s] = { families = { %s }, skills = {" % (
             lua_string(demon_name), ", ".join(str(f) for f in sorted(families[demon_name]))))
@@ -146,7 +157,9 @@ def main():
                 else:
                     lines.append("            [%d] = { spell = %d, book = %d, level = %d, cost = %d }," % (
                         rank, row["spell"], row["book"], row["level"], row["cost"]))
-                spell_lines.append((row["spell"], name, rank))
+                if row["spell"] not in seen:
+                    seen.add(row["spell"])
+                    spell_lines.append((row["spell"], name, rank))
             lines.append("        },")
         lines.append("    } },")
     lines.append("}")
@@ -156,7 +169,7 @@ def main():
         lines.append("    [%d] = { %s, %d }," % (spell, lua_string(name), rank))
     lines.append("}")
     (repo / "Data" / "DemonBooks.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("wrote %d skills, %d ranks" % (sum(len(v) for v in out.values()), len(spell_lines)))
+    print("wrote %d demons, %d ranks" % (len(out), len(spell_lines)))
 
 
 if __name__ == "__main__":

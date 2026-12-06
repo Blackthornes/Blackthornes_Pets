@@ -841,6 +841,7 @@ UI.DEMON_NAMES = {
     Imp = L["Imp"],
     Voidwalker = L["Voidwalker"],
     Succubus = L["Succubus"],
+    Incubus = L["Incubus"],
     Felhunter = L["Felhunter"],
 }
 

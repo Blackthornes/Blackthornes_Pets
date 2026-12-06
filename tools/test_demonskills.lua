@@ -9,8 +9,43 @@ local ns = env.Load()
 local DemonSkills, Data = ns.DemonSkills, ns.DemonBooksData
 
 -- The data.
-suite.check("the four demons are there", Data.DEMONS.Imp and Data.DEMONS.Voidwalker
-    and Data.DEMONS.Succubus and Data.DEMONS.Felhunter)
+suite.check("the five demons are there", Data.DEMONS.Imp and Data.DEMONS.Voidwalker
+    and Data.DEMONS.Succubus and Data.DEMONS.Incubus and Data.DEMONS.Felhunter)
+
+-- The Incubus is its own demon (family 302), with the Succubus's skills:
+-- the game's tables put both on the Succubus's skill line.
+local function SameSkills(a, b)
+    for skill, ranks in pairs(a.skills) do
+        local other = b.skills[skill]
+        if not other then return false end
+        for rank, row in pairs(ranks) do
+            local twin = other[rank]
+            if not twin or twin.spell ~= row.spell or twin.book ~= row.book then return false end
+        end
+    end
+    for skill in pairs(b.skills) do
+        if not a.skills[skill] then return false end
+    end
+    return true
+end
+suite.check("the Incubus has the Succubus's skills", Data.DEMONS.Incubus
+    and SameSkills(Data.DEMONS.Incubus, Data.DEMONS.Succubus))
+local function HasFamily(entry, id)
+    for _, family in ipairs(entry and entry.families or {}) do
+        if family == id then return true end
+    end
+    return false
+end
+suite.check("family 302 is the Incubus, not the Succubus",
+    HasFamily(Data.DEMONS.Incubus, 302) and not HasFamily(Data.DEMONS.Succubus, 302))
+_G.UnitExists = function() return true end
+_G.UnitCreatureFamily = function() return "Incubus", 302 end
+suite.check("an Incubus out is the Incubus", DemonSkills.DemonOut() == "Incubus", DemonSkills.DemonOut())
+_G.UnitCreatureFamily = function() return "Succubus", 17 end
+suite.check("a Succubus out is still the Succubus", DemonSkills.DemonOut() == "Succubus")
+_G.UnitCreatureFamily = function() return "Incubus" end
+suite.check("an Incubus is known by name too", DemonSkills.DemonOut() == "Incubus", DemonSkills.DemonOut())
+_G.UnitExists, _G.UnitCreatureFamily = nil, nil
 local broken
 for demon, entry in pairs(Data.DEMONS) do
     for skill, ranks in pairs(entry.skills) do
@@ -120,9 +155,12 @@ suite.check("a later book names its level", lines[1] and lines[1].value:find(tos
 -- Demons still to come show as dim chips with the level they open at.
 local locked = DemonSkills.Locked({ "Imp", "Voidwalker" })
 suite.check("the demons not had yet are the rest, in order",
-    #locked == 2 and locked[1].name == "Succubus" and locked[1].level == 20
-        and locked[2].name == "Felhunter" and locked[2].level == 30)
-suite.check("a warlock with every demon has none to come", #DemonSkills.Locked({ "Imp", "Voidwalker", "Succubus", "Felhunter" }) == 0)
+    #locked == 3 and locked[1].name == "Succubus" and locked[1].level == 20
+        and locked[2].name == "Incubus" and locked[2].level == 20
+        and locked[3].name == "Felhunter" and locked[3].level == 30)
+suite.check("a warlock with every demon has none to come",
+    #DemonSkills.Locked({ "Imp", "Voidwalker", "Succubus", "Incubus", "Felhunter" }) == 0)
+suite.check("an Incubus chip names it", (UI.LockedChipText("Incubus", 20)) == "Incubus at level 20")
 local text, tip = UI.LockedChipText("Succubus", 20)
 suite.check("a dim chip names the demon and its level", text == "Succubus at level 20", text)
 suite.check("and its hover says where it comes from", tip == "Your trainer has a quest for it at level 20.", tip)
@@ -133,7 +171,7 @@ plan = DemonSkills:Plan("Imp", {}, 14)
 plan.demons, plan.locked = { "Imp" }, DemonSkills.Locked({ "Imp" })
 UI:ShowDemonChips(plan, -30)
 local chips = UI.demonChips
-suite.check("one demon and three to come make four chips", chips[4] and chips[4]:IsShown() and UI.demonChipRow:IsShown())
+suite.check("one demon and four to come make five chips", chips[5] and chips[5]:IsShown() and UI.demonChipRow:IsShown())
 suite.check("the one had is picked", chips[1].picked and not chips[1].tip)
 suite.check("a dim chip says its level", chips[2].label:GetText() == "Voidwalker at level 10", chips[2].label:GetText())
 suite.check("and carries its hover", chips[2].tip == "Your trainer has a quest for it at level 10.")
@@ -141,9 +179,10 @@ UI:PickDemon(nil)
 local picked = UI.demonPick
 chips[3]:GetScript("OnClick")(chips[3])
 suite.check("a click on a dim chip picks nothing", UI.demonPick == picked)
-plan.demons, plan.locked = { "Imp", "Voidwalker", "Succubus", "Felhunter" }, {}
+plan.demons, plan.locked = { "Imp", "Voidwalker", "Succubus", "Incubus", "Felhunter" }, {}
 UI:ShowDemonChips(plan, -30)
-suite.check("with every demon there are no dim chips", not chips[2].tip and not chips[4].tip)
+suite.check("with every demon there are no dim chips", not chips[2].tip and not chips[5].tip)
+suite.check("the Incubus has its own chip", chips[4].label:GetText() == "Incubus", chips[4].label:GetText())
 _G.UnitClass = nil
 
 suite.done()
