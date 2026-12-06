@@ -355,6 +355,37 @@ do
     ns.charDB.arrowBeast, ns.charDB.arrowPlace = wasBeast, wasPlace
     Arrow:Changed()
 end
+
+-- There with TomTom showing the place: the pill is hidden, so only the
+-- driver draws, a little over a second apart. The moment still ends.
+do
+    local wasBeast, wasPlace = ns.charDB.arrowBeast, ns.charDB.arrowPlace
+    local points = {}
+    _G.TomTom = {
+        AddWaypoint = function() local id = {} points[id] = true return id end,
+        RemoveWaypoint = function(_, id) points[id] = nil end,
+        IsValidWaypoint = function(_, id) return points[id] ~= nil end,
+    }
+    ns.TomTom:Clear()
+    ArrowUI:Refresh()
+    suite.check("there with TomTom: its arrow has the place, the pill hides",
+        ArrowUI.state.mode == "arrived" and not ArrowUI.frame:IsShown() and ns.TomTom.uid ~= nil)
+    clock = clock + 1.016
+    ArrowUI:Refresh()
+    suite.check("and it stays a moment", Arrow.IsOn())
+    for _ = 1, 4 do
+        clock = clock + 1.016
+        if Arrow.IsOn() and not ArrowUI.frame:IsShown() then ArrowUI:Refresh() end
+    end
+    suite.check("then puts itself away, drawn only once a second", not Arrow.IsOn())
+    suite.check("with the beast it tracked and TomTom's waypoint",
+        ns.charDB.arrowBeast == nil and ns.TomTom.uid == nil and next(points) == nil)
+    _G.TomTom = nil
+    ns.TomTom:Clear()
+    ns.db.beastArrow = true
+    ns.charDB.arrowBeast, ns.charDB.arrowPlace = wasBeast, wasPlace
+    Arrow:Changed()
+end
 where = { map = 37, x = 0.45, y = 0.50 }
 
 -- Forever's spot wins and is named.
