@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.25.0
+
+For WoW: Forever (interface 16001). A full restart is needed after updating.
+
+- **Polestar.** Pets can hand its arrow to Polestar. To turn it on: 1. Open Pets. 2. Click Settings. 3. Open All Addons, then Every Arrow. 4. Pick Polestar in Arrow:. The row shows only when Polestar is installed.
+- **Arrow.** The beast arrow shows "You're there" for about 3 seconds after you arrive, then puts itself away with its map marker.
+
 ## 1.24.0
 
 For WoW: Forever (interface 16001). A full restart is needed after updating.
