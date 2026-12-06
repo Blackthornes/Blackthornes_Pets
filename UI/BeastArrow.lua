@@ -252,6 +252,11 @@ end
 --- seconds (the owner, 2026-12-05: stay a moment, then go).
 ArrowUI.ARRIVED_HOLD = 3
 
+--- Draws this far apart or less count as one stay there. While TomTom or
+--- Polestar shows the place the pill is hidden and only the driver draws,
+--- a little over a second apart, so this is longer than its wait.
+ArrowUI.ARRIVED_GAP = 2.5
+
 --- True when the arrow, there for ARRIVED_HOLD at the same place, put
 --- itself away (BeastArrow:Arrived).
 function ArrowUI:PutAwayOnArrival(state)
@@ -260,12 +265,12 @@ function ArrowUI:PutAwayOnArrival(state)
     local key = ("%s|%s|%s|%s"):format(tostring(target.name), tostring(target.zone),
         tostring(target.x), tostring(target.y))
     local now = Clock()
-    -- A new place, or not drawn for a while (the dial rests to every half
-    -- second at most): the moment starts now.
+    -- A new place, or not drawn for a while (ARRIVED_GAP): the moment
+    -- starts now.
     local seen = self.arrivedSeen
     self.arrivedSeen = now
     if self.arrivedKey ~= key or not self.arrivedAt or now < self.arrivedAt
-        or not seen or now - seen > 1 then
+        or not seen or now - seen > ArrowUI.ARRIVED_GAP then
         self.arrivedAt, self.arrivedKey = now, key
         return false
     end

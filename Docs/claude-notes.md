@@ -1964,7 +1964,10 @@ Put away on arrival (the owner, 2026-12-05: "Arrows in our addon should
 stay for a moment and put themselves away once the location is reached by
 default"). `ArrowUI:PutAwayOnArrival` (UI/BeastArrow.lua) times how long
 the pill has said "You're there" at the same place (`ArrowUI.ARRIVED_HOLD`,
-3 seconds; a gap of over a second between draws starts the count again),
+3 seconds; a gap of over `ArrowUI.ARRIVED_GAP`, 2.5 seconds, between draws
+starts the count again; it was 1 second until 2026-12-06, which the driver's
+once-a-second draws always passed while TomTom or Polestar showed the place
+and the pill was hidden, so the arrow never put itself away),
 then calls `BeastArrow:Arrived()`: `SetOn(false)` and `Clear()`, as the
 close gem does, the beast or trainer and map marker forgotten. It works
 with TomTom's arrow too. No setting and no chat line. Tested in
@@ -2421,7 +2424,11 @@ in all.
   keeps the old rule: TomTom when installed and `useTomTom` is not false.
   Polestar is never picked by default. `useTomTom` stays (never rename) and
   in step: `TomTomLink.IsOn` reads `arrowBy` once it is set, and
-  `TomTom:SetOn` (the slash command) moves `arrowBy` too.
+  `TomTom:SetOn` (the slash command) moves `arrowBy` too. Polestar picked
+  but not installed falls back to the old rule in `TomTomLink.IsOn` as it
+  does in `PolestarLink.ArrowBy` (since 2026-12-06; before, the pick read
+  TomTom while our pill showed). `Logic/TomTom.lua` is each addon's own:
+  the same fix belongs in every addon's copy.
 - With Polestar picked, each arrow driver calls `ns.Polestar:Take(state)`
   in place of `ns.TomTom:Take(state)` (same returns: shown, put away) and
   `ns.Polestar:Clear()` in place of `ns.TomTom:Clear()`. The place goes to

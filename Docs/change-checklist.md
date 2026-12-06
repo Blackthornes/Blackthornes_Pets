@@ -136,3 +136,13 @@ Check: `local x, y = thing and Call()` keeps only the first value, so `y` is
   always nil. Declare the locals, then `if thing then x, y = Call() end`.
 Why: The trip line never drew on the world map: y was nil and the draw
   raised inside its pcall, in all five addons (2026-11-20).
+
+## An arrow's timer, or which arrow shows the place
+Lines: PutAwayOnArrival|ARRIVED_HOLD|ARRIVED_GAP|arrivedAt|arrowBy|useTomTom
+Check: Act it out three ways: our pill showing, TomTom holding the place,
+  and Polestar holding it. While another arrow holds the place the pill is
+  hidden and only the driver draws, a little over a second apart. Whatever
+  reads `arrowBy` must agree with `PolestarLink.ArrowBy`.
+Why: The arrow never put itself away on arrival with TomTom or Polestar,
+  and the Arrow pick read TomTom while our pill showed (2026-12-06), with
+  every test green.
