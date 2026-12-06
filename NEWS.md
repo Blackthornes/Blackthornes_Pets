@@ -23,6 +23,12 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.25.1
+
+Fixes and changes:
+- The beast arrow puts itself away about 3 seconds after you arrive when TomTom or Polestar shows the way.
+- With Polestar picked and not installed, TomTom gets the place.
+
 ## 1.25.0
 
 - Pets can hand its arrow to Polestar. To turn it on: 1. Open Pets. 2. Click Settings. 3. Open All Addons, then Every Arrow. 4. Pick Polestar in Arrow:. The row shows only when Polestar is installed.
