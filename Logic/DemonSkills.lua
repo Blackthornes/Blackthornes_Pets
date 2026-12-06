@@ -31,6 +31,7 @@ DemonSkills.ORDER = {
     { name = "Imp", summon = 688, level = 1 },
     { name = "Voidwalker", summon = 697, level = 10 },
     { name = "Succubus", summon = 712, level = 20 },
+    { name = "Incubus", summon = 713, level = 20 },
     { name = "Felhunter", summon = 691, level = 30 },
 }
 -- How long after a vendor's window opens its list is read, so it has

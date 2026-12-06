@@ -322,6 +322,15 @@ that trainer's window). Saved, never rename them: `demonSkills` (per
 character, what each demon was last seen to know), `demonTrainers` and
 `demonBookPrices` (account wide). Tested in `tools/test_demonskills.lua`.
 
+The Incubus (2026-12-06, the owner asked after a player did) is its own
+demon: family 302, Summon Incubus 713, level 20, its own chip and
+`L["Incubus"]`. The game's tables put families 17 (Succubus) and 302
+(Incubus) both on skill line 205 "Pet - Succubus", so the Incubus has the
+very same skills, ranks and grimoires. `make_demon_books.py` names a demon
+by its family when the family carries a demon's own name and copies the
+skills; `SPELLS` keeps each spell once. Before this, an Incubus out was read
+as the Succubus.
+
 
 ## Soul shards
 

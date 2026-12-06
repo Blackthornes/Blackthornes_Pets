@@ -40,9 +40,9 @@ FeedKey.CALL_PET = 883
 FeedKey.REVIVE_PET = 982
 FeedKey.MEND_PET = 136
 FeedKey.DISMISS_PET = 2641
--- Summon Imp, Voidwalker, Succubus and Felhunter, the first known one used
+-- Summon Imp, Voidwalker, Succubus, Incubus and Felhunter, the first known one used
 -- until the warlock summons one (kept per character in lastDemon).
-FeedKey.DEMONS = { 688, 697, 712, 691 }
+FeedKey.DEMONS = { 688, 697, 712, 713, 691 }
 
 local function InCombat()
     if type(InCombatLockdown) ~= "function" then return false end
@@ -149,7 +149,7 @@ function FeedKey:Demon()
 end
 
 local DEMON_NAMES = { [688] = "Summon Imp", [697] = "Summon Voidwalker",
-    [712] = "Summon Succubus", [691] = "Summon Felhunter" }
+    [712] = "Summon Succubus", [713] = "Summon Incubus", [691] = "Summon Felhunter" }
 
 --- The key's macro for this pet and these bags, and what it is set to do
 --- with no pet out ("call", "revive", "summon" or nil); third, whether it
