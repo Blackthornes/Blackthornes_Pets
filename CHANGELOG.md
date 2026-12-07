@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.1
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Take Me There.** Show the Way buttons now say Take Me There. The Compendium's Arrow button reads Beast Arrow.
+- **Fix.** Butler holds your pet's food while the pet is dead, put away or not called yet.
+- **Fix.** Set Default turns off See-Through on the Shard Tracker.
+- **Fix.** A new stone on the Shard Tracker can be clicked right where it shows.
+
 ## 1.27.0
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.

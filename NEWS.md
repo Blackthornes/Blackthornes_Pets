@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.27.1
+
+Fixes and changes:
+- Buttons that start an arrow say Take Me There.
+- Butler holds your pet's food while the pet is dead, put away or not called yet.
+- Set Default turns off See-Through on the Shard Tracker.
+- A new stone on the Shard Tracker can be clicked right where it shows.
+
 ## 1.27.0
 
 - Warlocks see the Incubus on the Skills card, with its own chip, skills and demon books.
