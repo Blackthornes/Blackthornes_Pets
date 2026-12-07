@@ -688,7 +688,7 @@ function UI:BuildNextStep()
     edge:SetColorTexture(Theme.Unpack("accentHi"))
     line.edge = edge
 
-    local button = Widgets.CreateButton(line, L["Show the Way"], function() UI:DoNextStep() end,
+    local button = Widgets.CreateButton(line, L["Take Me There"], function() UI:DoNextStep() end,
         { primary = true, width = 100, height = 22 })
     button:SetPoint("RIGHT", 0, 0)
 
@@ -1000,7 +1000,7 @@ function UI:BuildSkills()
     local foot = CreateFrame("Frame", nil, card)
     foot:SetHeight(SKILL_FOOT)
     Theme.Fill(foot, "glass")
-    local way = Widgets.CreateButton(foot, L["Show the Way"], function() UI:ShowTheWayToTrainer() end,
+    local way = Widgets.CreateButton(foot, L["Take Me There"], function() UI:ShowTheWayToTrainer() end,
         { primary = true, width = 100, height = 22 })
     way:SetPoint("RIGHT", -8, 0)
     -- A fine line between the two columns.
