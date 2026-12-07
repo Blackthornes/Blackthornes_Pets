@@ -168,8 +168,8 @@ L["can't pin %s%s: %s"] = "无法标记%s%s：%s"
 L["that"] = "那个"
 
 -- The arrow's window
-L["beast arrow off. The Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."] =
-    "野兽箭头已关闭。点宠物图鉴里的箭头按钮、输入 /bpet arrow 或在设置里都能找回它。"
+L["beast arrow off. The Beast Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."] =
+    "野兽箭头已关闭。点宠物图鉴里的野兽箭头按钮、输入 /bpet arrow 或在设置里都能找回它。"
 L["Beast arrow"] = "野兽箭头"
 L["Can't see you here"] = "这里看不到你的位置"
 L["The game won't say where you are"] = "游戏没有说你在哪里"

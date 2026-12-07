@@ -169,8 +169,8 @@ L["can't pin %s%s: %s"] = "no se puede marcar %s%s: %s"
 L["that"] = "eso"
 
 -- The arrow's window
-L["beast arrow off. The Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."] =
-    "flecha de bestia desactivada. El botón Flecha del Compendio de mascotas, /bpet arrow o la Configuración la traen de vuelta."
+L["beast arrow off. The Beast Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."] =
+    "flecha de bestia desactivada. El botón Flecha de bestia del Compendio de mascotas, /bpet arrow o la Configuración la traen de vuelta."
 L["Beast arrow"] = "Flecha de bestia"
 L["Can't see you here"] = "Aquí no se ve dónde estás"
 L["The game won't say where you are"] = "El juego no dice dónde estás"
