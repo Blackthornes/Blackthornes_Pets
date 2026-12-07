@@ -281,7 +281,7 @@ function SkillsToFindUI:FillRow(row, line, y, band)
         return height
     end
 
-    local skillText = L.Format("%s Rank %d", line.name, line.rank)
+    local skillText = L.Format("%s Rank %d", ns.Taming:ShownName(line.name), line.rank)
     row.skill:SetText(done and Muted(skillText) or skillText)
     row.icon:SetTexture(ns.PetSkills.Icon(line.name, line.rank))
     if not done then

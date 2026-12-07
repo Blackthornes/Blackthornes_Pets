@@ -271,7 +271,9 @@ end
 function DemonSkills.BookName(skill)
     local name = skill.book and Read(_G.C_Item and _G.C_Item.GetItemNameByID, skill.book)
     if type(name) == "string" and name ~= "" then return name end
-    return ("Grimoire of %s (Rank %d)"):format(skill.name, skill.rank)
+    -- Not loaded yet: ask the game for it, so the next look finds its name.
+    if skill.book then Read(_G.C_Item and _G.C_Item.RequestLoadItemDataByID, skill.book) end
+    return ns.L.Format("%s (Rank %d)", ns.Taming:ShownName(skill.name), skill.rank)
 end
 
 --------------------------------------------------------------------------------

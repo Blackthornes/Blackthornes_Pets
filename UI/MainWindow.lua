@@ -1047,6 +1047,12 @@ function UI.IsBeastSkill(name)
     return UI.beastSkillNames[name] == true
 end
 
+--- A skill's name as the player's game writes it; the English name stays
+--- the key for icons, tags and lookups.
+function UI.SkillName(name)
+    return ns.Taming and ns.Taming.ShownName and ns.Taming:ShownName(name) or name
+end
+
 --- The words on a demon's skill line.
 function UI.DemonSkillLines(plan, section)
     local muted = ns.COLORS.muted
@@ -1054,10 +1060,10 @@ function UI.DemonSkillLines(plan, section)
     for _, skill in ipairs(plan[section] or {}) do
         local label, value
         if section == "known" then
-            label, value = skill.name, L.Format("Rank %d", skill.rank)
+            label, value = UI.SkillName(skill.name), L.Format("Rank %d", skill.rank)
         else
             local name = section == "learn" and ns.DemonSkills.BookName(skill)
-                or L.Format("%s (Rank %d)", skill.name, skill.rank)
+                or L.Format("%s (Rank %d)", UI.SkillName(skill.name), skill.rank)
             label = ("%s |c%s\194\183 %s|r"):format(name, muted, L["Demon trainer"])
             if section == "learn" then
                 value = skill.cost and UI.Money(skill.cost) or ""
@@ -1078,11 +1084,11 @@ function UI.SkillLines(plan, section)
     local muted = ns.COLORS.muted
     local out = {}
     for _, skill in ipairs(plan[section] or {}) do
-        local name = L.Format("%s Rank %d", skill.name, skill.rank)
+        local name = L.Format("%s Rank %d", UI.SkillName(skill.name), skill.rank)
         local label, value = name, nil
         if section == "known" then
             value = L.Format("Rank %d", skill.rank)
-            label = skill.name
+            label = UI.SkillName(skill.name)
         elseif section == "learn" then
             local from = skill.from == "hunter" and L["from your Beast Training"] or L["from a pet trainer"]
             label = ("%s |c%s\194\183 %s|r"):format(name, muted, from)
@@ -1337,7 +1343,7 @@ end
 --- The words on a box's hover: the skill and rank, then how it stands,
 --- its pet level, its cost and who teaches it.
 function UI.GridBoxLines(row, box)
-    local out = { L.Format("%s Rank %d", row.name, box.rank) }
+    local out = { L.Format("%s Rank %d", UI.SkillName(row.name), box.rank) }
     if box.state == "known" then
         out[#out + 1] = L["Your pet knows it"]
     elseif box.state == "now" then
@@ -1427,14 +1433,14 @@ end
 --- demon's: what it knows, the book to buy and the next one later.
 function UI.TileLines(data)
     if data.demon then
-        local out = { data.name }
+        local out = { UI.SkillName(data.name) }
         if data.have > 0 then out[#out + 1] = L.Format("Rank %d", data.have) end
         if data.learn then
             local cost = data.learn.cost and (" " .. UI.Money(data.learn.cost)) or ""
             out[#out + 1] = ns.DemonSkills.BookName(data.learn) .. cost
         end
         if data.later and data.later.level then
-            out[#out + 1] = ("%s: %s"):format(L.Format("%s (Rank %d)", data.later.name, data.later.rank),
+            out[#out + 1] = ("%s: %s"):format(L.Format("%s (Rank %d)", UI.SkillName(data.later.name), data.later.rank),
                 L.Format("Level %d", data.later.level))
         end
         return out
@@ -1449,10 +1455,10 @@ function UI.TileLines(data)
         end
     end
     pick = pick or (data.ranks or {})[#(data.ranks or {})]
-    if not pick then return { data.name } end
+    if not pick then return { UI.SkillName(data.name) } end
     -- The skill, its rank and when the next one can be learned: "Claw",
     -- "Rank 3 of 8", "Can learn Rank 4 now".
-    local out = { data.name }
+    local out = { UI.SkillName(data.name) }
     if (data.have or 0) > 0 then out[#out + 1] = L.Format("Rank %d of %d", data.have, #data.ranks) end
     if pick.state == "now" then
         out[#out + 1] = ("|c%s%s|r"):format(ns.COLORS.good, L.Format("Can learn Rank %d now", pick.rank))
@@ -1526,7 +1532,7 @@ local function FillTile(tile, data)
     tile.data = data
     tile.beast = not data.demon and UI.IsBeastSkill(data.name) and data.name or nil
     tile.icon:SetTexture(ns.PetSkills and ns.PetSkills.Icon(data.name, math.max(data.have or 0, 1)) or nil)
-    tile.name:SetText(data.name)
+    tile.name:SetText(UI.SkillName(data.name))
     local ranks = data.ranks or {}
     local span = #ranks * TILE_GEM_STEP - (TILE_GEM_STEP - TILE_GEM)
     local start = math.floor((TILE_PITCH - span) / 2)
