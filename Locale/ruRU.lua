@@ -169,8 +169,8 @@ L["can't pin %s%s: %s"] = "не удалось отметить %s%s: %s"
 L["that"] = "это"
 
 -- The arrow's window
-L["beast arrow off. The Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."] =
-    "стрелка к зверю выключена. Вернуть её можно кнопкой «Стрелка» в атласе питомцев, командой /bpet arrow или в настройках."
+L["beast arrow off. The Beast Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."] =
+    "стрелка к зверю выключена. Вернуть её можно кнопкой «Стрелка к зверю» в атласе питомцев, командой /bpet arrow или в настройках."
 L["Beast arrow"] = "Стрелка к зверю"
 L["Can't see you here"] = "Здесь тебя не видно"
 L["The game won't say where you are"] = "Игра не говорит, где ты"

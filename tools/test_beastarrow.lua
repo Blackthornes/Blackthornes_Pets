@@ -482,6 +482,9 @@ suite.check("turned off, it stops wanting", shared.wants.Pets == nil and not Arr
 --------------------------------------------------------------------------------
 
 suite.check("the compendium has an Arrow button", UI.arrowButton ~= nil)
+-- It turns the arrow on and off, so it is named for the arrow, and the
+-- chat line that sends the player to it names it the same way.
+suite.check("named Beast Arrow", UI.arrowButton.label:GetText() == "Beast Arrow", UI.arrowButton.label:GetText())
 UI.arrowButton:GetScript("OnClick")(UI.arrowButton)
 suite.check("which turns it on", Arrow.IsOn())
 UI.arrowButton:GetScript("OnEnter")(UI.arrowButton)
@@ -508,6 +511,8 @@ ns.SettingsUI:Hide()
 
 ns.HandleSlash("arrow on")
 ArrowUI:Close()
+suite.check("the close gem's chat line names the button as it reads",
+    env.ChatText():find("The " .. UI.arrowButton.label:GetText() .. " button", 1, true) ~= nil)
 suite.check("the red gem turns it off", not Arrow.IsOn())
 
 -- The dial only moves and closes: no click, no tooltip.

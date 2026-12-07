@@ -291,7 +291,7 @@ function ArrowUI:Close()
     -- 2026-11-30), so nothing brings it back but the player.
     ns.BeastArrow:SetOn(false)
     ns.BeastArrow:Clear()
-    ns.Print(L["beast arrow off. The Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."])
+    ns.Print(L["beast arrow off. The Beast Arrow button in the Pet Compendium, /bpet arrow or Settings brings it back."])
 end
 
 --------------------------------------------------------------------------------

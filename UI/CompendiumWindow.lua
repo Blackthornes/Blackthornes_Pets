@@ -304,9 +304,11 @@ end
 --- The beast arrow's switch, at the right end of the filter row: lit green
 --- while it is up.
 function CompendiumUI:BuildArrowButton(parent, anchorY)
-    local arrow = Widgets.CreateButton(parent, L["Take Me There"], function()
+    -- Named for the arrow, not Take Me There: it turns the arrow on and
+    -- off and picks no beast, and the close gem's chat line names it.
+    local arrow = Widgets.CreateButton(parent, L["Beast Arrow"], function()
         if ns.BeastArrow then ns.HandleSlash(ns.BeastArrow.IsOn() and "arrow off" or "arrow on") end
-    end, { width = math.max(60, Theme.TextWidth("small", L["Take Me There"]) + 24), height = 20 })
+    end, { width = math.max(60, Theme.TextWidth("small", L["Beast Arrow"]) + 24), height = 20 })
     arrow:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -PADDING, anchorY)
     arrow:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")

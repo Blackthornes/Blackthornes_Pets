@@ -11,6 +11,9 @@
 -- which keeps its own scan between bag events. Butler's Logic/Sisters.lua
 -- makes the call; if it changes, change that file too.
 --
+-- With no pet out, the answer is for the pet last seen out (My Pets), so
+-- its food is held while it is dead or put away (2026-12-07).
+--
 -- With Food to Keep ticked, `keepAll` is the number kept, `keep` how many
 -- of this item stay and `extra` how many Butler may mail to its bank alt.
 
@@ -54,7 +57,7 @@ function Butler.Hours(stacks)
 end
 
 --- The pet and its food, read once: nil when there is no hunter pet that
---- eats. Kept while the bags are unchanged and the clock has not moved on.
+--- eats. With none out, the pet last seen out stands in. Kept while the bags are unchanged and the clock has not moved on.
 function Butler:Reading()
     local now, bags = Now(), ns.Food.bagsSeen or 0
     local kept = self.kept
@@ -64,6 +67,16 @@ function Butler:Reading()
 
     local reading
     local status = ns.PetStatus:Read()
+    -- No pet out (dead, put away, not called yet): its food is still its
+    -- food, so answer for the pet My Pets last saw out. Without this
+    -- Butler heard nothing and offered the food to sell or mail.
+    if not status.exists and (status.class == nil or status.class == "HUNTER") then
+        local last = ns.MyPets and ns.MyPets:LastOut()
+        if last and type(last.foods) == "table" and last.foods[1] then
+            status = { class = status.class, exists = true, name = last.name,
+                level = last.level, foods = last.foods }
+        end
+    end
     if status.exists and status.foods and (status.class == nil or status.class == "HUNTER") then
         local stacks = ns.Food:Latest(status)
         local eats, carried = ns.PetFood.Eats(status.foods), {}

@@ -59,7 +59,8 @@ end
 -- Pets Settings: Set Default (the owner said build it, 2026-11-23)
 --------------------------------------------------------------------------------
 
---- Every saved key a Settings control writes, and only those. Data, window
+--- Every saved key a Settings control writes, and only those (and the
+--- Shard Tracker's own See-Through button, a setting kept on the bar). Data, window
 --- spots and the ALL ADDONS choices the five addons share are left out on
 --- purpose. tools/test_restoredefaults.lua clicks every control and fails
 --- if one writes a key missing here.
@@ -68,7 +69,8 @@ SettingsUI.SETTING_KEYS = {
     "feedWarning", "keepFood", "keepFoodCount", "lowFoodWarning",
     "neverFeedBuffFood", "petXPBar", "petXPBarCheer", "petXPBarHeight",
     "petStrip", "petStripPlace", "petXPBarPlace", "petXPBarWidth", "petXPBarWords", "quickFeed",
-    "settingsDescriptions", "shardTracker", "shardTrackerClicks", "shardTrackerScale", "skillsView",
+    "settingsDescriptions", "shardTracker", "shardTrackerClicks", "shardTrackerScale",
+    "shardTrackerSeeThrough", "skillsView",
     "soulShards",
     "stoneReminder", "tamingTooltip", "tooltipShift", "useTomTom", "windowScale",
 }
