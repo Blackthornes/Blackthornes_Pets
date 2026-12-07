@@ -101,7 +101,7 @@ function NextStep.Pick(input)
                     text = L.Format("%s Rank %d costs %s.", skill.name, skill.rank,
                         ns.UI and ns.UI.Money and ns.UI.Money(skill.cost) or tostring(skill.cost)),
                     sub = trainer,
-                    button = trainer and L["Show the Way"] or nil,
+                    button = trainer and L["Take Me There"] or nil,
                     trainer = trainer and input.trainer or nil,
                 }
             end
@@ -127,7 +127,7 @@ function NextStep.Pick(input)
                     kind = "train",
                     text = text,
                     sub = trainer,
-                    button = trainer and L["Show the Way"] or nil,
+                    button = trainer and L["Take Me There"] or nil,
                     trainer = trainer and input.trainer or nil,
                 }
             end
@@ -142,7 +142,7 @@ function NextStep.Pick(input)
             kind = "find",
             text = L.Format("%s Rank %d is ready to learn.", first.name, first.rank),
             sub = NextStep.BeastLine(first.beast),
-            button = L["Show the Way"],
+            button = L["Take Me There"],
             beast = first.beast,
         }
     end

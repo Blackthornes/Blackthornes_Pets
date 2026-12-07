@@ -182,7 +182,7 @@ function SkillsToFindUI:Row(index)
     row.beast = Theme.CreateLabel(row, "normal", "text")
     row.beastSub = Theme.CreateLabel(row, "tiny", "muted")
     row.zone = Theme.CreateLabel(row, "normal", "text")
-    row.way = Widgets.CreateButton(row, L["Show the Way"], function()
+    row.way = Widgets.CreateButton(row, L["Take Me There"], function()
         local entry = rawget(row, "line") and row.line.beast
         local window = Compendium()
         if entry and window and window.AimArrow then window:AimArrow(entry) end

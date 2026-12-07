@@ -304,9 +304,9 @@ end
 --- The beast arrow's switch, at the right end of the filter row: lit green
 --- while it is up.
 function CompendiumUI:BuildArrowButton(parent, anchorY)
-    local arrow = Widgets.CreateButton(parent, L["Arrow"], function()
+    local arrow = Widgets.CreateButton(parent, L["Take Me There"], function()
         if ns.BeastArrow then ns.HandleSlash(ns.BeastArrow.IsOn() and "arrow off" or "arrow on") end
-    end, { width = 60, height = 20 })
+    end, { width = math.max(60, Theme.TextWidth("small", L["Take Me There"]) + 24), height = 20 })
     arrow:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -PADDING, anchorY)
     arrow:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -820,7 +820,7 @@ function CompendiumUI:OpenMenu(entry)
     local where = entry.zone ~= nil
     ns.RowMenu:Open({
         { text = L["Show on Map"], disabled = not where, run = function() ns.Compendium:Pin(entry) end },
-        { text = L["Show the Way"], disabled = not where, run = function() CompendiumUI:AimArrow(entry) end },
+        { text = L["Take Me There"], disabled = not where, run = function() CompendiumUI:AimArrow(entry) end },
     }, { title = entry.name })
 end
 
@@ -1095,7 +1095,7 @@ function CompendiumUI:BuildSheet()
     sheet.nothing:SetWidth(inner)
     sheet.nothing:SetWordWrap(true)
 
-    sheet.way = Widgets.CreateButton(sheet, L["Show the Way"], function()
+    sheet.way = Widgets.CreateButton(sheet, L["Take Me There"], function()
         if CompendiumUI.picked and CompendiumUI.picked.zone then CompendiumUI:AimArrow(CompendiumUI.picked) end
     end, { primary = true, width = 100, height = 24 })
     sheet.pin = Widgets.CreateButton(sheet, L["Show on Map"], function()

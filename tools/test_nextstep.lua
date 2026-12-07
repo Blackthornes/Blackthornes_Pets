@@ -63,7 +63,7 @@ step = NextStep.Pick({ status = With(), stacks = Stacks(40), plan = plan, traine
 suite.check("an affordable trainer skill", step.kind == "train"
     and step.text == "Great Stamina Rank 3 costs 15 points. You have 23.", step.text)
 suite.check("names the trainer", step.sub == "Karrina Mekenda in Stormwind City teaches it.", step.sub)
-suite.check("with Show the Way to them", step.button == "Show the Way" and step.trainer == trainer)
+suite.check("with Show the Way to them", step.button == "Take Me There" and step.trainer == trainer)
 step = NextStep.Pick({ status = With({ trainingFree = 10 }), stacks = Stacks(40), plan = plan,
     trainer = trainer, find = find })
 suite.check("one it can't afford is passed over", step.kind == "find", step.kind)
@@ -80,7 +80,7 @@ step = NextStep.Pick({ status = With({ trainingFree = 0 }), stacks = Stacks(40),
     trainer = trainer, find = find })
 suite.check("a skill to find", step.kind == "find" and step.text == "Bite Rank 4 is ready to learn.", step.text)
 suite.check("names the beast and where", step.sub == "A Coyote Packleader in Westfall teaches it.", step.sub)
-suite.check("with Show the Way to the beast", step.button == "Show the Way" and step.beast == beast)
+suite.check("with Show the Way to the beast", step.button == "Take Me There" and step.beast == beast)
 suite.check("a rare goes by its name alone",
     NextStep.BeastLine({ name = "Snarler", zone = "Feralas", rank = "rare" }) == "Snarler in Feralas teaches it.")
 
