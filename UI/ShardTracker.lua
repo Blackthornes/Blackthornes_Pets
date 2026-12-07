@@ -170,11 +170,13 @@ function ShardTracker:Slots()
     end
     if Stones and Stones.Knows(Stones.SOUL_SPELLS) then
         local count = Stones:SoulstoneCount()
-        local onSomeone = Stones:SoulstoneOnSomeone()
+        -- One walk over the group says who has it, for how long and
+        -- their name: in a raid each walk reads every member's buffs.
+        local onSomeone, unit, ends = Stones:SoulstoneLook()
         local data = { key = "soul", count = count, empty = count == 0, onSomeone = onSomeone }
         if onSomeone then
-            data.left = Stones:SoulstoneLeft()
-            data.holder = Stones:SoulstoneHolderName()
+            data.left = Stones.LeftOf(ends)
+            data.holder = Stones.NameOf(unit)
         elseif onSomeone == false and type(count) == "number" and count > 0 then
             data.ready = true
         end
@@ -661,6 +663,24 @@ function ShardTracker:Glow()
 end
 
 --- One look a moment after a burst of events.
+--- The group's buffs changed. In a raid they change all the time, and a
+--- look reads every member's, so a burst of them waits GROUP_SETTLE seconds
+--- as one. The warlock's own buffs and bags still look at once (Soon).
+ShardTracker.GROUP_SETTLE = 2
+
+function ShardTracker:SoonGroup()
+    if self.groupPending then return end
+    if not (C_Timer and C_Timer.After) then
+        self:Soon()
+        return
+    end
+    self.groupPending = true
+    C_Timer.After(self.GROUP_SETTLE, function()
+        ShardTracker.groupPending = nil
+        ShardTracker:Soon()
+    end)
+end
+
 function ShardTracker:Soon()
     if self.pending then return end
     if not (C_Timer and C_Timer.After) then
@@ -985,8 +1005,10 @@ end
 local function OnAura(_, _, unit)
     if type(unit) ~= "string" then return end
     if not (ShardTracker.frame and ShardTracker.frame:IsShown()) then return end
-    if unit == "player" or unit:find("^party%d") or unit:find("^raid%d") then
+    if unit == "player" then
         ShardTracker:Soon()
+    elseif unit:find("^party%d") or unit:find("^raid%d") then
+        ShardTracker:SoonGroup()
     end
 end
 
