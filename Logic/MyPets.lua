@@ -239,6 +239,15 @@ end
 -- What the tab reads
 --------------------------------------------------------------------------------
 
+--- The pet that was out when last seen, for when none is out now (dead,
+--- put away, not called yet), or nil. Read only.
+function MyPets:LastOut()
+    local record = self:Record(false)
+    if not record then return nil end
+    local _, pet = Out(record.pets)
+    return pet
+end
+
 --- This character's pets as last seen: the one out first, then by stable
 --- slot, then by name. Gone pets are left out.
 function MyPets:List()

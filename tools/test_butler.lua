@@ -161,6 +161,43 @@ local ok, answer = pcall(Butler.Advise, Butler, 117)
 suite.check("an error is nil and never raised", ok and answer == nil)
 ns.PetStatus.Read = read
 
+-- The pet is not out (dead, put away, not called yet): its food is still
+-- its food, from what My Pets last saw of the pet that was out. Butler
+-- once heard nothing then, and offered the food to sell or mail.
+clock = clock + 5
+ns.db.keepFood = false
+_G.UnitGUID = function(unit) return unit == "player" and "Player-1-0000BEEF" or nil end
+ns.db.myPets = { ["Player-1-0000BEEF"] = { pets = {
+    ["p:Boar:Boar"] = { name = "Boar", family = "Boar", level = 9, active = true, foods = { "Meat", "Bread" } },
+    ["p:Owl:Owl"] = { name = "Owl", family = "Owl", level = 30, active = false, foods = { "Meat" } },
+} } }
+local out = Butler:Advise(117)
+clock = clock + 5
+_G.UnitExists = function() return false end
+_G.C_PetInfo.GetPetFoodTypes = function() return nil end
+local away = Butler:Advise(117)
+suite.check("with the pet not out, its food is still its food",
+    away ~= nil and away.eats == true and away.count == out.count and away.hours == out.hours,
+    away and away.count)
+suite.check("and food it won't eat is still not", Butler:Advise(4536) ~= nil and Butler:Advise(4536).eats == false)
+suite.check("and what is not food is nil", Butler:Advise(2589) == nil)
+-- A pet marked gone is no pet.
+clock = clock + 5
+ns.db.myPets["Player-1-0000BEEF"].pets["p:Boar:Boar"].gone = true
+suite.check("a pet that is gone holds no food", Butler:Advise(117) == nil)
+ns.db.myPets["Player-1-0000BEEF"].pets["p:Boar:Boar"].gone = nil
+-- Not sure who is playing: nothing is said.
+clock = clock + 5
+_G.UnitGUID = function() return nil end
+suite.check("no readable character, no answer", Butler:Advise(117) == nil)
+-- A warlock with no demon out has no pet food.
+clock = clock + 5
+_G.UnitGUID = function(unit) return unit == "player" and "Player-1-0000BEEF" or nil end
+_G.UnitClass = function() return "Warlock", "WARLOCK" end
+suite.check("a warlock's saved record holds no food", Butler:Advise(117) == nil)
+_G.UnitGUID = nil
+ns.db.myPets = nil
+
 _G.C_Container, _G.C_Item, _G.C_PetInfo, _G.C_TooltipInfo = nil, nil, nil, nil
 _G.UnitExists, _G.UnitName, _G.UnitLevel, _G.UnitClass, _G.GetTime = nil, nil, nil, nil, nil
 
