@@ -167,7 +167,7 @@ ForeverBeasts.SEEN = {
     ["Giant Wetlands Crocolisk"] = { zone = "Wetlands", x = 17.7, y = 26.2, min = 25, max = 26 },
     ["Githyiss the Vile"] = { zone = "Teldrassil", x = 56.7, y = 26.2, min = 5, max = 5 },
     ["Glassweb Spider"] = { zone = "Searing Gorge", x = 65.8, y = 52.8, min = 43, max = 45 },
-    ["Gorefang"] = { zone = "Silverpine Forest", x = 50.7, y = 19.3, min = 13, max = 13 },
+    ["Gorefang"] = { zone = "Silverpine Forest", x = 46.8, y = 18, min = 13, max = 13 },
     ["Goretusk"] = { zone = "Westfall", x = 41.3, y = 32.3, min = 14, max = 15 },
     ["Gray Bear"] = { zone = "Hillsbrad Foothills", x = 66.7, y = 36.1, min = 21, max = 22 },
     ["Gray Forest Wolf"] = { zone = "Elwynn Forest", x = 61.4, y = 71.3, min = 7, max = 8 },
