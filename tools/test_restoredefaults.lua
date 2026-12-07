@@ -181,9 +181,14 @@ end
 -- The Shard Tracker's round See-Through button is a setting too, though
 -- it is not on a Settings page: Set Default once left it see-through.
 ns.db.shardTrackerSeeThrough = true
+-- Use Teleports: sits with the other arrow switches on Every Arrow, and
+-- Set Default once left it off while it put the rest back.
+ns.db.arrowTeleports = false
 button:GetScript("OnClick")(button)
 suite.check("See-Through is back to how it started", ns.db.shardTrackerSeeThrough ~= true,
     tostring(ns.db.shardTrackerSeeThrough))
+suite.check("Use Teleports is back to how it started", ns.db.arrowTeleports == nil,
+    tostring(ns.db.arrowTeleports))
 for _, key in ipairs(SettingsUI.SETTING_KEYS) do
     if Flat(ns.db[key]) ~= Flat(ns.DEFAULTS[key]) then
         suite.check("back to how it started: " .. key, false, tostring(ns.db[key]))

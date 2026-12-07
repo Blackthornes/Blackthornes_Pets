@@ -251,7 +251,14 @@ end
 --- hides its time (a dungeon hides buffs).
 function Stones:SoulstoneLeft()
     local unit, ends = self:SoulstoneHolder()
-    if not unit or type(ends) ~= "number" or ends <= 0 then return nil end
+    if not unit then return nil end
+    return Stones.LeftOf(ends)
+end
+
+--- Seconds left until `ends` (GetTime's clock), or nil when the game gave
+--- no end or it has passed.
+function Stones.LeftOf(ends)
+    if type(ends) ~= "number" or ends <= 0 then return nil end
     if type(GetTime) ~= "function" then return nil end
     local ok, now = pcall(GetTime)
     now = ok and Plain(now) or nil
@@ -264,10 +271,18 @@ end
 --- Is the Soulstone on anyone? True, false, or nil when it was seen on
 --- nobody and someone's buffs could not be read.
 function Stones:SoulstoneOnSomeone()
+    return (self:SoulstoneLook())
+end
+
+--- One walk over the group for the Soulstone: true with the unit that has
+--- it and its end time, false when it is on nobody, or nil when it was seen
+--- on nobody and someone's buffs could not be read. In a raid every walk
+--- reads each member's buffs, so the Shard Tracker takes all three from one.
+function Stones:SoulstoneLook()
     local unsure = false
     for _, unit in ipairs(self.Units()) do
-        local has = self:HasSoulstone(unit)
-        if has then return true end
+        local has, ends = self:HasSoulstone(unit)
+        if has then return true, unit, ends end
         if has == nil then unsure = true end
     end
     if unsure then return nil end
@@ -276,7 +291,11 @@ end
 
 --- The whole name of whoever carries the Soulstone, or nil.
 function Stones:SoulstoneHolderName()
-    local unit = self:SoulstoneHolder()
+    return Stones.NameOf(self:SoulstoneHolder())
+end
+
+--- The whole name of `unit`, or nil.
+function Stones.NameOf(unit)
     if not unit then return nil end
     local fn = _G.GetUnitName
     if type(fn) == "function" then
