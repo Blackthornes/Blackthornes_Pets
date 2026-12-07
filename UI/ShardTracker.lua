@@ -799,6 +799,18 @@ end
 
 local ATTRIBUTES = { "type", "item", "spell", "macrotext" }
 
+--- Where a slot rests on screen: its left and bottom. Worked out from the
+--- bar, not read off the slot, since a slot sliding in is drawn 8 lower
+--- for a moment and its button was once laid there.
+function ShardTracker:SlotSpot(slot)
+    local frame = self.frame
+    local ok, left, bottom = pcall(function()
+        return frame:GetLeft() + slot.x, frame:GetBottom() + (frame:GetHeight() - slot:GetHeight()) / 2
+    end)
+    if ok and type(left) == "number" and type(bottom) == "number" then return left, bottom end
+    return slot:GetLeft(), slot:GetBottom()
+end
+
 --- Set each stone's button for what a click does now, and lay it over its
 --- slot. Out of combat only; in a fight it waits, and a button whose slot
 --- may have moved goes see-through until then.
@@ -810,7 +822,7 @@ function ShardTracker:UpdateButtons()
         for _, button in pairs(frame.buttons) do
             local slot = frame.slots[button.index or 0]
             local spot = slot and slot:IsShown() and frame:IsShown()
-                and { slot:GetLeft(), slot:GetBottom() }
+                and { self:SlotSpot(slot) }
             local was = rawget(button, "spot")
             if not (spot and was and spot[1] == was[1] and spot[2] == was[2]) then
                 pcall(button.SetAlpha, button, 0)
@@ -833,7 +845,7 @@ function ShardTracker:UpdateButtons()
             button:SetFrameLevel((frame:GetFrameLevel() or 1) + 20)
             button:SetSize(slot:GetWidth(), slot:GetHeight())
             button:ClearAllPoints()
-            local left, bottom = slot:GetLeft(), slot:GetBottom()
+            local left, bottom = self:SlotSpot(slot)
             if type(left) == "number" and type(bottom) == "number" then
                 button:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
             else

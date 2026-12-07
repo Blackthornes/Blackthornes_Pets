@@ -227,7 +227,10 @@ _G.BlackthornesPets.Butler:Advise(itemID)  -- a table, or nil; never raises; rea
 `Logic/Butler.lua` answers for the character playing and the pet it has
 out, nil when there is no hunter pet that eats (no pet, a warlock, a client
 that names no diet), when the item is not in `Data/PetFood.lua`, or on any
-error. Otherwise:
+error. With no pet out (dead, put away, not called yet) it answers for
+the pet My Pets last saw out (`MyPets:LastOut()`, its kept `foods` and
+level), since 2026-12-07: Butler once heard nothing then and offered the
+pet's food to sell or mail. Otherwise:
 
 - `eats`: true when the pet eats the item (its diet, and not 30 or more
   levels below the pet); false for pet food of another diet or too low.
