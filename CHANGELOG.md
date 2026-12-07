@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.0
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Incubus.** Warlocks see the Incubus on the Skills card with its own chip, skills and demon books. The pet key can summon it.
+- **Fix.** An Incubus out is no longer shown as the Succubus.
+
 ## 1.26.0
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
