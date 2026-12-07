@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.27.2
+
+Fixes and changes:
+- The beast arrow puts itself away when you open the pet trainer's window.
+- The Shard Tracker does less work in raids.
+- Set Default turns Use Teleports back on.
+- Pet and demon skill names show in your game's language.
+
 ## 1.27.1
 
 Fixes and changes:

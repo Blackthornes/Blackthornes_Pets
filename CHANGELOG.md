@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.2
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** The beast arrow puts itself away when you open the pet trainer's window.
+- **Fix.** The Shard Tracker does less work in raids.
+- **Fix.** Set Default turns Use Teleports back on.
+- **Fix.** Pet and demon skill names show in your game's language.
+
 ## 1.27.1
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
