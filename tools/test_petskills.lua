@@ -112,6 +112,21 @@ suite.check("another trainer's window keeps it", ns.charDB.arrowPlace ~= nil)
 _G.UnitGUID = function(unit) if unit == "npc" then return "Creature-0-1-2-3-3620-0001" end end
 ns.BeastArrow:OnTrainer()
 suite.check("that trainer's window puts it away", ns.charDB.arrowPlace == nil)
+
+-- The arrow followed a beast before Show the Way sent it to the trainer:
+-- at his window it once swung back to that beast. It puts itself away
+-- instead, as it does when you walk up to him.
+local beastBefore
+for _, entry in ipairs(ns.Compendium:All()) do
+    if entry.zone and entry.x and tonumber(entry.id) then beastBefore = entry break end
+end
+ns.BeastArrow:Follow(beastBefore)
+ns.BeastArrow:FollowPlace(followed)
+suite.check("the trainer takes over from the beast", (ns.BeastArrow:Beast() or {}).place == true)
+ns.BeastArrow:OnTrainer()
+local after = ns.BeastArrow:Beast()
+suite.check("his window does not bring the beast back", after == nil, after and after.name)
+suite.check("and the arrow is put away", not ns.BeastArrow.IsOn())
 _G.UnitGUID = nil
 suite.check("a place with no zone is not followed", ns.BeastArrow:FollowPlace({ name = "x" }) == false)
 
