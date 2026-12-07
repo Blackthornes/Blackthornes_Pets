@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.27.0
+
+- Warlocks see the Incubus on the Skills card, with its own chip, skills and demon books.
+- The pet key can summon the Incubus.
+
+Fixes and changes:
+- An Incubus out is no longer shown as the Succubus.
+
 ## 1.26.0
 
 - The Shard Tracker is shorter, with a plain edge and a soft glow. Each shard icon turns red when shards run low.
