@@ -42,7 +42,55 @@ end
 
 --- "Bite (Rank 3)", the way the game writes it.
 function Taming.Label(skill)
-    return L.Format("%s (Rank %d)", skill.name, skill.rank)
+    return L.Format("%s (Rank %d)", Taming:ShownName(skill.name), skill.rank)
+end
+
+local spellOf
+
+--- One spell of a skill, by the data's English name: the pet's or demon's
+--- spell for its lowest rank in the taming, trainer or grimoire data.
+local function SpellOf(english)
+    if not spellOf then
+        spellOf = {}
+        local function Keep(name, rank, spell)
+            if type(name) ~= "string" or type(rank) ~= "number" or type(spell) ~= "number" then return end
+            local had = spellOf[name]
+            if not had or rank < had.rank then spellOf[name] = { rank = rank, spell = spell } end
+        end
+        for spell, skill in pairs(ns.BeastSkills and ns.BeastSkills.SKILLS or {}) do
+            Keep(skill.name, skill.rank, spell)
+        end
+        for name, ranks in pairs(ns.PetTrainingData and ns.PetTrainingData.SKILLS or {}) do
+            for rank, row in pairs(ranks) do
+                if type(row) == "table" then Keep(name, rank, row.spell or row.teach) end
+            end
+        end
+        for _, demon in pairs(ns.DemonBooksData and ns.DemonBooksData.DEMONS or {}) do
+            for name, ranks in pairs(type(demon) == "table" and demon.skills or {}) do
+                for rank, row in pairs(ranks) do
+                    if type(row) == "table" then Keep(name, rank, row.spell) end
+                end
+            end
+        end
+    end
+    local found = spellOf[english]
+    return found and found.spell
+end
+
+--- A skill's name as the player's game writes it ("Beißen" for "Bite" on a
+--- German client): the client's name for one of its spells, read once. The
+--- English name until the game names the spell. Only for showing: the
+--- English name stays the key everywhere else.
+function Taming:ShownName(english)
+    if type(english) ~= "string" then return english end
+    local kept = self.shownNames and self.shownNames[english]
+    if kept then return kept end
+    local spell = SpellOf(english)
+    local name = spell and Call("C_Spell.GetSpellName", spell)
+    if type(name) ~= "string" or name == "" then return english end
+    self.shownNames = self.shownNames or {}
+    self.shownNames[english] = name
+    return name
 end
 
 local function Key(name, rank)

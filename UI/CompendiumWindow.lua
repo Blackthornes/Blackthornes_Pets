@@ -604,7 +604,7 @@ function CompendiumUI:LayTags(row, skills)
     end
     local places, x, line = {}, 0, 1
     for i, skill in ipairs(skills) do
-        local text = ("%s %d"):format(skill.name, skill.rank)
+        local text = ("%s %d"):format(ns.Taming:ShownName(skill.name), skill.rank)
         local icon = ns.PetSkills and ns.PetSkills.Icon(skill.name, skill.rank)
         local width = (icon and (2 + TAG_ICON + 4) or 6) + TagTextWidth(text) + 6
         if x > 0 and x + width > column.width then
@@ -746,7 +746,7 @@ local Compendium = function() return ns.Compendium end
 function CompendiumUI.SkillText(skills)
     local parts = {}
     for i, skill in ipairs(skills) do
-        local text = ("%s %d"):format(skill.name, skill.rank)
+        local text = ("%s %d"):format(ns.Taming:ShownName(skill.name), skill.rank)
         local key = CompendiumUI.SkillColor(skill)
         if key ~= "text" then text = Colored(key, text) end
         parts[i] = text
@@ -1272,7 +1272,7 @@ function CompendiumUI:FillSheet(entry)
             sheet.news[i] = Theme.CreateLabel(sheet, "small", "accentHi")
             sheet.news[i]:SetText(L["New for you"])
         end
-        local text = ("%s %d"):format(skill.name, skill.rank)
+        local text = ("%s %d"):format(ns.Taming:ShownName(skill.name), skill.rank)
         local icon = ns.PetSkills and ns.PetSkills.Icon(skill.name, skill.rank)
         local color = CompendiumUI.SkillColor(skill)
         tag.label:SetText(text)
