@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.3
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Shriekling Fledgling and Shriekling Matriarch show as Birds of Prey.
+- **Fix.** Skill names on the My Pets tab, the Next Step line and the Compendium search use your game's language.
+
 ## 1.27.2
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
