@@ -286,8 +286,10 @@ function Compendium:Matches(entry, text)
     for _, zone in ipairs(entry.also or {}) do
         if plain(zone) then return true end
     end
+    -- A skill by the data's English name, or by the name its tags show on
+    -- the player's client.
     for _, skill in ipairs(self:Skills(entry)) do
-        if plain(skill.name) then return true end
+        if plain(skill.name) or plain(ns.Taming:ShownName(skill.name)) then return true end
     end
     return false
 end

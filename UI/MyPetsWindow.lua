@@ -300,7 +300,7 @@ local function LayChips(card, skills, width)
     local shown = 0
     for i, skill in ipairs(skills) do
         local chip = Chip(card, i)
-        chip.text = L.Format("%s Rank %d", skill.name, skill.rank)
+        chip.text = L.Format("%s Rank %d", ns.Taming:ShownName(skill.name), skill.rank)
         chip.icon:SetTexture(ns.PetSkills and ns.PetSkills.Icon(skill.name, skill.rank) or nil)
         if i > fit then
             chip:Hide()

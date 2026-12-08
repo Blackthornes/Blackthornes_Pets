@@ -80,6 +80,54 @@ local boxLines = UI.GridBoxLines({ name = "Bite" }, { rank = 2, state = "known" 
 suite.check("a grid box's hover is in German", boxLines and boxLines[1]:find("Beißen", 1, true) ~= nil,
     boxLines and boxLines[1])
 
+-- The My Pets tab: a skill icon's hover under a stall.
+local MyPetsUI = ns.MyPetsUI
+MyPetsUI:Build()
+local stall = MyPetsUI:Card(1)
+MyPetsUI:FillCard(stall, { name = "Cat", family = "Cat", level = 20, known = { Bite = 2 } }, 260)
+local chipText = stall.chips[1] and stall.chips[1].text
+suite.check("a My Pets skill icon's hover is in German", chipText and chipText:find("Beißen", 1, true) ~= nil,
+    tostring(chipText))
+
+-- The Next Step line under the pet.
+local NextStep = ns.NextStep
+local pet = { exists = true, name = "Shadowpaw", level = 23, happiness = 3, foods = { "Meat" }, trainingFree = 23 }
+local food = { { name = "Haunch of Meat", itemID = 2287, count = 30, effect = "full", bag = 0, slot = 1 } }
+local step = NextStep.Pick({ status = pet, stacks = food,
+    plan = { known = {}, learn = { { name = "Bite", rank = 2, cost = 4, from = "hunter" } }, later = {} } })
+suite.check("a rank to train on the Next Step line is in German", step and step.text:find("Beißen", 1, true) ~= nil,
+    step and step.text)
+local beast = { name = "Coyote Packleader", zone = "Westfall", min = 11, max = 12, x = 40, y = 50 }
+step = NextStep.Pick({ status = pet, stacks = food, plan = { known = {}, learn = {}, later = {} },
+    find = { now = { { name = "Bite", rank = 4, beast = beast } }, later = {}, done = {} } })
+suite.check("a rank to find by taming is in German", step and step.text:find("Beißen", 1, true) ~= nil,
+    step and step.text)
+local imp = { exists = true, name = "Imp", level = 20 }
+step = NextStep.Pick({ status = imp, stacks = {}, money = 100000,
+    plan = { kind = "demon", known = {}, learn = { { name = "Firebolt", rank = 2, cost = 100 } }, later = {} } })
+suite.check("a demon's rank to buy is in German", step and step.text:find("Feuerblitz", 1, true) ~= nil,
+    step and step.text)
+
+-- The Compendium's search finds a skill by the name its tags show.
+local Compendium = ns.Compendium
+local found
+for _, entry in ipairs(Compendium:All()) do
+    for _, skill in ipairs(Compendium:Skills(entry)) do
+        if skill.name == "Bite" then found = entry break end
+    end
+    if found then break end
+end
+suite.check("a beast that teaches Bite", found ~= nil)
+suite.check("searching the English name still finds it", found and Compendium:Matches(found, "bite"))
+suite.check("searching the German name finds it too", found and Compendium:Matches(found, "beißen"))
+-- A click on a skill tile searches by the name the player sees.
+local realShowSearch = ns.CompendiumUI.ShowSearch
+local searched
+ns.CompendiumUI.ShowSearch = function(_, text) searched = text end
+UI:ShowBeastsFor("Bite")
+ns.CompendiumUI.ShowSearch = realShowSearch
+suite.check("a skill tile's click searches the German name", searched == "Beißen", tostring(searched))
+
 _G.C_Spell.GetSpellName = oldGetSpellName
 _G.C_Item.GetItemNameByID, _G.C_Item.RequestLoadItemDataByID = oldItemName, oldRequest
 Taming.shownNames = nil

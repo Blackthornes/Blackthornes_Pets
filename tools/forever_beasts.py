@@ -88,10 +88,13 @@ FOUND = [
          zone="Zephras Isle", x=48, y=85.4, skills=[("Bite", 2)]),
     dict(id=254588, name="Windsong Crawler", family="Crab", min=8, max=9, zone="Zephras Isle",
          x=43.9, y=55, skills=[("Claw", 2)]),
-    dict(id=253282, name="Shriekling Fledgling", family="Raptor", min=8, max=9,
+    # Birds of Prey in game (a player found it, 2026-12-08); a source typed
+    # them as Raptors and gave the Matriarch Savage Rend, which only Raptors
+    # learn, so it has no skill until one is seen.
+    dict(id=253282, name="Shriekling Fledgling", family="Bird of Prey", min=8, max=9,
          zone="Zephras Isle", x=53, y=64.8, skills=[("Cower", 1)]),
-    dict(id=253283, name="Shriekling Matriarch", family="Raptor", min=9, max=9,
-         zone="Zephras Isle", x=51.4, y=66.2, skills=[("Savage Rend", 1)]),
+    dict(id=253283, name="Shriekling Matriarch", family="Bird of Prey", min=9, max=9,
+         zone="Zephras Isle", x=51.4, y=66.2),
     dict(id=259388, name="Mystmane", family="Bear", min=13, max=13, rank="rare",
          zone="Zephras Isle", x=56.7, y=38.8, skills=[("Swipe", 1)]),
     dict(id=256108, name="Shadowgale Shrieker", family="Bird of Prey", min=10, max=10,
@@ -531,6 +534,39 @@ def merge_found(found, new):
     return found
 
 
+# The client's name for a family where Classic's data names it otherwise.
+FAMILY_NAMES = {"Bird of Prey": "Owl"}
+
+
+def learnable():
+    """skill name -> the family names that can learn it, or None when every
+    family can (Data/PetTraining.lua, Data/Compendium.lua)."""
+    lua = new_lua()
+    lua.execute("ns = {}")
+    for file in ("Compendium.lua", "PetTraining.lua"):
+        run_file(lua, os.path.join(ROOT, "Data", file))
+    data = lua.eval("ns")
+    families = data.CompendiumData.FAMILIES
+    out = {}
+    for name in data.PetTrainingData.SKILLS:
+        row = data.PetTrainingData.SKILLS[name]
+        if row.all:
+            out[name] = None
+            continue
+        fams = row.families or {}
+        out[name] = {families[int(fams[i])][1] for i in fams if families[int(fams[i])]}
+    return out
+
+
+def can_learn(family, skill, table):
+    """Can a beast of this family learn this skill? True when the family or
+    the skill is not known here, so nothing is dropped on a guess."""
+    if not family or skill not in table:
+        return True
+    fams = table[skill]
+    return fams is None or FAMILY_NAMES.get(family, family) in fams
+
+
 def skills_lua(skills):
     return "{ " + ", ".join(f"{{ name = {lua_string(n)}, rank = {r} }}" for n, r in skills) + " }"
 
@@ -591,6 +627,12 @@ def render(seen, tamed, found=None):
             f = dict(f, skills=list(f.get("skills", [])) + found.pop(f["id"])["skills"])
         rows.append(f)
     rows += [found[k] for k in sorted(found)]
+    # A skill the beast's family can't learn is a typing slip: left out.
+    table = learnable()
+    for i, f in enumerate(rows):
+        keep = [sk for sk in f.get("skills", []) if can_learn(f.get("family"), sk[0], table)]
+        if len(keep) != len(f.get("skills", [])):
+            rows[i] = dict(f, skills=keep)
     w("ForeverBeasts.FOUND = {")
     for f in rows:
         parts = []

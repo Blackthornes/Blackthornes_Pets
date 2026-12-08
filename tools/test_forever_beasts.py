@@ -73,15 +73,43 @@ ns.DB:RegisterItem({ sources = {
 
     def test_added_rows_are_written_and_merged_into_typed_ones(self):
         typed = next(f for f in fb.FOUND if f.get("id") and f.get("skills"))
-        found = fb.merge_found({}, {typed["id"]: {"id": typed["id"], "skills": [("Swipe", 5)]},
+        # Cower, which every family learns, so the row's family keeps it.
+        found = fb.merge_found({}, {typed["id"]: {"id": typed["id"], "skills": [("Cower", 3)]},
                                     1151: {"id": 1151, "name": "Saltwater Crocolisk",
                                            "skills": [("Dismember", 2)]}})
         text = fb.render({}, {}, found)
         self.assertIn('{ id = 1151, name = "Saltwater Crocolisk", skills = '
                       '{ { name = "Dismember", rank = 2 } } },', text)
         line = next(l for l in text.splitlines() if f"id = {typed['id']}," in l)
-        self.assertIn('{ name = "Swipe", rank = 5 }', line)
+        self.assertIn('{ name = "Cower", rank = 3 }', line)
         self.assertEqual(text.count(f"id = {typed['id']},"), 1)
+
+
+class FamilyTest(unittest.TestCase):
+    def test_shrieklings_are_birds_of_prey(self):
+        # A player found both are Birds of Prey in game, not Raptors.
+        text = fb.render({}, {}, {})
+        for npc_id in (253282, 253283):
+            line = next(l for l in text.splitlines() if f"id = {npc_id}," in l)
+            self.assertIn('family = "Bird of Prey"', line)
+
+    def test_no_row_lists_a_skill_its_family_cant_learn(self):
+        table = fb.learnable()
+        for f in fb.FOUND:
+            for name, _ in f.get("skills", []):
+                self.assertTrue(fb.can_learn(f.get("family"), name, table), (f["name"], name))
+
+    def test_a_skill_the_family_cant_learn_is_left_out(self):
+        found = {990010: {"id": 990010, "name": "Test Owl", "family": "Bird of Prey",
+                          "skills": [("Savage Rend", 1), ("Cower", 1)]}}
+        text = fb.render({}, {}, found)
+        line = next(l for l in text.splitlines() if "id = 990010," in l)
+        self.assertNotIn("Savage Rend", line)
+        self.assertIn('{ name = "Cower", rank = 1 }', line)
+        table = fb.learnable()
+        self.assertTrue(fb.can_learn("Bird of Prey", "Mine!", table))
+        self.assertFalse(fb.can_learn("Bird of Prey", "Savage Rend", table))
+        self.assertTrue(fb.can_learn("Raptor", "Savage Rend", table))
 
 
 if __name__ == "__main__":
