@@ -29,6 +29,11 @@ local function Plain(text)
     return (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
 end
 
+-- A skill's name as the player's game writes it (Logic/Taming.lua).
+local function Shown(name)
+    return ns.Taming and ns.Taming.ShownName and ns.Taming:ShownName(name) or name
+end
+
 --- "A Coyote Packleader in Westfall teaches it." A rare goes by its name
 --- alone.
 function NextStep.BeastLine(beast)
@@ -98,7 +103,7 @@ function NextStep.Pick(input)
                 local trainer = TrainerLine(input.trainer)
                 return {
                     kind = "train",
-                    text = L.Format("%s Rank %d costs %s.", skill.name, skill.rank,
+                    text = L.Format("%s Rank %d costs %s.", Shown(skill.name), skill.rank,
                         ns.UI and ns.UI.Money and ns.UI.Money(skill.cost) or tostring(skill.cost)),
                     sub = trainer,
                     button = trainer and L["Take Me There"] or nil,
@@ -117,8 +122,8 @@ function NextStep.Pick(input)
         for _, skill in ipairs(plan.learn or {}) do
             if skill.cost and free and skill.cost <= free then
                 local text = skill.cost == 1
-                    and L.Format("%s Rank %d costs 1 point. You have %d.", skill.name, skill.rank, free)
-                    or L.Format("%s Rank %d costs %d points. You have %d.", skill.name, skill.rank, skill.cost, free)
+                    and L.Format("%s Rank %d costs 1 point. You have %d.", Shown(skill.name), skill.rank, free)
+                    or L.Format("%s Rank %d costs %d points. You have %d.", Shown(skill.name), skill.rank, skill.cost, free)
                 if skill.from == "hunter" then
                     return { kind = "train", text = text, sub = L["Open Beast Training to teach it."] }
                 end
@@ -140,7 +145,7 @@ function NextStep.Pick(input)
     if first then
         return {
             kind = "find",
-            text = L.Format("%s Rank %d is ready to learn.", first.name, first.rank),
+            text = L.Format("%s Rank %d is ready to learn.", Shown(first.name), first.rank),
             sub = NextStep.BeastLine(first.beast),
             button = L["Take Me There"],
             beast = first.beast,

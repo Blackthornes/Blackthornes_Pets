@@ -1710,7 +1710,7 @@ end
 function UI:ShowBeastsFor(name)
     local window = ns.CompendiumUI
     if not (window and window.ShowSearch) then return end
-    window:ShowSearch(name)
+    window:ShowSearch(UI.SkillName(name))
 end
 
 --- The Feed button. It is a secure action button, because casting Feed Pet
