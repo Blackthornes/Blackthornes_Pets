@@ -2517,6 +2517,16 @@ undo: it lives on its own branch and PR, not on main, until he says.
   `CreateTabStrip`; later `SharedWindow.AddSwap` and `FoldWindow.Add`).
   Each wrapper asks `Glass.On()` as it runs, so with the look off the house
   function runs as before.
+- A window or panel on its own on the screen (parented to UIParent) gets
+  its glass body when its flat `window` fill is made. The fill stays in the
+  house code but paints nothing; its alpha and shown state go to the body
+  (`Glass.Follow`), so Kills & Loot's See-Through still fades it. Its square
+  `Theme.Border` lines go out. Panel gems (`Widgets.CreatePanelGems`) and
+  Farmer's lock gem turn into glass gems.
+- See-through palette keys (rows, hovers, borders, button faces) are mixed
+  toward the glass body's middle with a raised alpha (`Tint`), so house code
+  that paints a key's red, green and blue solid gets a dark grey, never
+  solid white.
 - Only a real main button (`CreateButton` with `primary`, which marks its
   face `glassMain`) is solid gold. Anything else painted "on" through
   `PaintPlate` (a switch, a picked chip) takes a gold tint so its light

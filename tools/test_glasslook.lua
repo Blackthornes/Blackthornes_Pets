@@ -76,8 +76,11 @@ do
     local Glass, Theme = ns.GlassLook, ns.Theme
     check("glass with Blackthornes UI loaded", Glass.On() == true)
     check("the window is see-through glass", Theme.colors.window[4] == 0.95, Theme.colors.window[4])
-    local _, _, _, a = Theme.Unpack("glassAlt", 1)
-    check("a row's own alpha counts", math.abs(a - 0.022) < 1e-6, a)
+    local rr, rg, rb, a = Theme.Unpack("glassAlt", 1)
+    check("a row's own alpha counts", a > 0 and a < 0.5, a)
+    check("a row painted solid is dark, not white", rr < 0.2 and rg < 0.2 and rb < 0.2, rr)
+    local hr = Theme.Unpack("rowHover")
+    check("a hover painted solid is dark, not white", hr < 0.3, hr)
     local _, _, _, half = Theme.Unpack("panel", 0.5)
     check("a caller's alpha is folded in", math.abs(half - 0.45) < 1e-6, half)
     local r, g, b, t = Theme.Unpack("text")
