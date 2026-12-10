@@ -63,7 +63,7 @@ do
     check("a caller's alpha stays", a == 0.5, a)
     local _, _, _, full = Theme.Unpack("window")
     check("no alpha asked is whole", full == 1, full)
-    local trim = ns.Titanforged:Dress(Window(ns), { title = "Pets", close = function() end })
+    local trim = ns.Titanforged:Dress(Window(ns), { title = "Window", close = function() end })
     check("the house frame", type(trim) == "table" and not rawget(trim, "glass"))
     local face = env.Stub()
     Theme.PaintPlate(face, false, 0, false)
@@ -84,7 +84,7 @@ do
     check("values are near white", r > 0.9 and g > 0.9 and b > 0.9 and t == 1)
     local closed = false
     local frame = Window(ns)
-    local trim = ns.Titanforged:Dress(frame, { title = "Pets", close = function() closed = true end })
+    local trim = ns.Titanforged:Dress(frame, { title = "Window", close = function() closed = true end })
     check("the glass frame", type(trim) == "table" and rawget(trim, "glass") == true)
     check("the frame keeps its trim", rawget(frame, "titan") == trim)
     check("a name in the corner", trim.plate and trim.plate.label ~= nil)
@@ -103,7 +103,7 @@ do
     local face = main and main.background
     check("the main button is solid gold", face and face.glassMain == true
         and face.plateTop[1] > 0.9 and face.plateBottom[3] < 0.5 and face.plateAlpha[1] == 1)
-    local portrait = ns.Titanforged:Dress(Window(ns), { title = "Pets", portrait = true })
+    local portrait = ns.Titanforged:Dress(Window(ns), { title = "Window", portrait = true })
     check("a window that wore the portrait keeps its corner clear",
         portrait.plate and portrait.plate:IsShown() == false)
 end

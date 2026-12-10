@@ -1,4 +1,4 @@
--- Blackthornes Pets -- UI/GlassLook.lua
+-- Blackthornes -- UI/GlassLook.lua
 -- The glass look: Blackthornes UI's smoked glass with a gold accent, worn by
 -- this addon's windows while Blackthornes UI is loaded (the owner,
 -- 2026-12-10, step two of the Blackthornes UI design). Without Blackthornes
