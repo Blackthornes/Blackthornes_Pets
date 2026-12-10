@@ -23,6 +23,13 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.27.5
+
+Fixes and changes:
+- The Pets window keeps its border after you turn off One Window.
+- With Farmer on, middle-click the minimap button to bring back Kills & Loot.
+- Trips keep the right spot for where your Hearthstone lands.
+
 ## 1.27.4
 
 Fixes and changes:
