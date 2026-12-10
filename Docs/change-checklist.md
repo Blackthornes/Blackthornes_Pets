@@ -146,3 +146,11 @@ Check: Act it out three ways: our pill showing, TomTom holding the place,
 Why: The arrow never put itself away on arrival with TomTom or Polestar,
   and the Arrow pick read TomTom while our pill showed (2026-12-06), with
   every test green.
+
+## Hiding pieces to show again later
+Lines: bareRim|Bare\(
+Check: Run the hide step twice in a row, then the show step: every piece
+  comes back. A second hide must keep the first list, not a new empty one
+  of pieces it finds hidden already.
+Why: A tab shown again inside the one window kept no rim pieces, so Pets'
+  own window came back without its rim (2026-12-10), with every test green.

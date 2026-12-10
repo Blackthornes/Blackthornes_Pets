@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.5
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** The Pets window keeps its border after you turn off One Window.
+- **Fix.** With Farmer on, a middle-click on the minimap button brings back Kills & Loot, and the hover says so.
+- **Fix.** Trips keep the right spot for where your Hearthstone lands, even after a Hearthstone into the zone you were already in.
+
 ## 1.27.4
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
