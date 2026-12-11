@@ -87,6 +87,34 @@ PetStatus:CheckFeed()
 happiness = 2
 suite.check("fed and let slip, it warns again", PetStatus:CheckFeed() == true)
 
+-- A pet that dies loses happiness, and the game still names it as the pet
+-- while it lies dead. A player saw "Boar is content. Feed it." the moment
+-- the pet died, and feeding it failed. A dead pet is never warned about,
+-- and the feed button and strip don't call it hungry; once it is brought
+-- back alive and still hungry, it is warned about then.
+happiness = 3
+PetStatus:CheckFeed()
+local dead = true
+_G.UnitIsDead = function(unit) return unit == "pet" and dead end
+happiness = 2
+local before = #shown
+status = PetStatus:Read()
+suite.check("reads a dead pet as dead", status.exists and status.dead == true)
+suite.check("a dead pet gets no feed warning", PetStatus:CheckFeed() == false and #shown == before)
+suite.check("a dead pet is not hungry to the feed button", ns.FeedButton:Hungry(status) == false)
+happiness = 1
+suite.check("nor when it drops further while dead", PetStatus:CheckFeed() == false and #shown == before)
+dead = false
+suite.check("brought back alive and still hungry, it warns", PetStatus:CheckFeed() == true
+    and shown[#shown] == "Boar is unhappy. Feed it.", shown[#shown])
+_G.UnitIsDead = function() error("secret") end
+suite.check("an unreadable death reads as alive", PetStatus:Read().dead == nil)
+_G.UnitIsDead = nil
+happiness = 3
+PetStatus:CheckFeed()
+happiness = 2
+PetStatus:CheckFeed()
+
 -- Another pet called out while the last one was being warned about gets its
 -- own warning, even at the same happiness.
 _G.UnitName = function() return "Wolf" end

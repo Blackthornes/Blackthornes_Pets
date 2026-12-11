@@ -198,9 +198,10 @@ function FeedButton:ResetSpot()
     if self.button and self.button:IsShown() then self:Place() end
 end
 
---- Whether the pet needs feeding: below the feed warning's line.
+--- Whether the pet needs feeding: alive and below the feed warning's line.
 function FeedButton:Hungry(status)
-    local level = status and status.exists and status.happiness
+    if not (status and status.exists) or status.dead then return false end
+    local level = status.happiness
     return level ~= nil and level < ns.PetStatus:WarnBelow()
 end
 

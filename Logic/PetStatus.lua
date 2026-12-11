@@ -93,6 +93,9 @@ function PetStatus:Read()
     if not status.exists then return status end
 
     status.name = Text(Call("UnitName", "pet"))
+    -- A pet that has just died is still the pet until it is brought back,
+    -- and dying costs it happiness. Nil when the client won't say.
+    if Call("UnitIsDead", "pet") == true then status.dead = true end
     status.family = Text(Call("UnitCreatureFamily", "pet"))
     status.level = Number(Call("UnitLevel", "pet"))
     status.healthMax = Number(Call("UnitHealthMax", "pet"))
@@ -344,7 +347,7 @@ end
 function PetStatus:CheckFeed(status)
     if not (ns.db and ns.db.feedWarning) then return false end
     status = status or self:Read()
-    local level = status.exists and status.happiness
+    local level = status.exists and not status.dead and status.happiness
     if not level then return false end
 
     -- Another pet called out starts afresh: a warning about the last one
