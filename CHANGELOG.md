@@ -4,6 +4,12 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.6
+
+For WoW: Forever (interface 16001). A full restart is needed after updating.
+
+- **Fix.** A dead pet no longer gets a "Feed it" warning, and the Feed button stays hidden until it's back.
+
 ## 1.27.5
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
