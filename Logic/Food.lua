@@ -50,23 +50,24 @@ local LOW_FOOD = 10
 Food.LOW_FOOD = LOW_FOOD
 
 -- How much a food does for the pet, by how many levels it is below the pet.
--- The classic rule: within 10 levels it does its full good, then half, then
--- little, and from 30 levels below the pet will not eat it at all.
+-- Within 10 levels it does its full good, then half, then little. Forever
+-- still feeds a pet food 30 or more levels below it (a level 50 cat ate
+-- level 5 fish), so that food counts as little, never refused.
 local EFFECTS = {
     { below = 10, key = "full", label = L["full"] },
     { below = 20, key = "half", label = L["half"] },
     { below = 30, key = "low", label = L["little"] },
 }
 
---- How well food of `itemLevel` feeds a pet of `petLevel`: "full", "half",
---- "low", or "refused". Unknown levels count as full; the client would say.
+--- How well food of `itemLevel` feeds a pet of `petLevel`: "full", "half"
+--- or "low". Unknown levels count as full; the client would say.
 function Food:Effect(itemLevel, petLevel)
     if type(itemLevel) ~= "number" or type(petLevel) ~= "number" then return "full" end
     local gap = petLevel - itemLevel
     for _, effect in ipairs(EFFECTS) do
         if gap < effect.below then return effect.key end
     end
-    return "refused"
+    return "low"
 end
 
 function Food:EffectLabel(key)

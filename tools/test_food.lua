@@ -11,7 +11,10 @@ local Food = ns.Food
 suite.check("within 10 levels feeds fully", Food:Effect(5, 14) == "full")
 suite.check("10 to 19 below does half", Food:Effect(5, 15) == "half")
 suite.check("20 to 29 below does little", Food:Effect(5, 34) == "low")
-suite.check("30 below is refused", Food:Effect(5, 35) == "refused")
+-- Forever feeds a pet food 30 or more levels below it (a cat ate level 5
+-- fish at level 50), so that food still counts, as doing little.
+suite.check("30 below still does little", Food:Effect(5, 35) == "low")
+suite.check("45 below still does little", Food:Effect(5, 50) == "low")
 suite.check("food above the pet is fine", Food:Effect(25, 9) == "full")
 suite.check("an unknown level counts as full", Food:Effect(nil, 9) == "full")
 
@@ -76,12 +79,37 @@ _G.C_Spell = nil
 suite.check("without the spell name it falls back on English",
     Food:FeedMacro(stacks[1]) == "/stopmacro [nopet][@pet,dead][combat]\n/cast Feed Pet\n/use 0 3")
 
--- A pet level 40 turns its nose up at level 5 food and does little with 15.
+-- A pet level 40 still eats level 5 food, and all of it does little.
 _G.UnitLevel = function() return 40 end
 stacks = Food:Scan()
-suite.check("too low food is refused", #stacks == 1 and stacks[1].name == "Haunch of Meat")
-suite.check("and the rest is marked little", stacks[1].effect == "low")
+suite.check("low level food is still found", #stacks == 3, #stacks)
+suite.check("and all of it is marked little", (function()
+    for _, stack in ipairs(stacks) do if stack.effect ~= "low" then return false end end
+    return true
+end)())
 _G.UnitLevel = function() return 9 end
+
+-- A level 50 cat with only level 5 fish in its bags. The game feeds it, so
+-- the fish is found and there is no "no food" pop-up.
+do
+    local savedBags = {}
+    for bag, slots in pairs(bags) do savedBags[bag] = slots end
+    for bag in pairs(savedBags) do bags[bag] = nil end
+    ITEMS[6291] = { "Raw Brilliant Smallfish", 5 }
+    ITEMS[6303] = { "Raw Slitherskin Mackerel", 5 }
+    bags[0] = { [1] = { itemID = 6291, stackCount = 12 }, [2] = { itemID = 6303, stackCount = 8 } }
+    _G.UnitLevel = function() return 50 end
+    _G.UnitName = function() return "Cat" end
+    _G.C_PetInfo.GetPetFoodTypes = function() return { "Meat", "Fish" } end
+    stacks = Food:Scan()
+    suite.check("a level 50 cat finds its level 5 fish", #stacks == 2, #stacks)
+    suite.check("and counts every fish", Food:Count(stacks) == 20, Food:Count(stacks))
+    for bag in pairs(bags) do bags[bag] = nil end
+    for bag, slots in pairs(savedBags) do bags[bag] = slots end
+    _G.UnitLevel = function() return 9 end
+    _G.UnitName = function() return "Boar" end
+    _G.C_PetInfo.GetPetFoodTypes = function() return { "Meat", "Fish", "Bread" } end
+end
 
 -- The low food warning.
 local status = ns.PetStatus:Read()
