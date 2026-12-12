@@ -21,6 +21,39 @@ local Taming = ns.NewModule("Taming")
 
 local function Plain(value) return ns.PetStatus.Plain(value) end
 
+--------------------------------------------------------------------------------
+-- One name for one skill
+--
+-- Data/BeastSkills.lua is Classic's list and names a spell as Classic did;
+-- Data/PetTraining.lua is this client's and names it as the game does now
+-- ("Screech" there is "Demoralizing Screech" here). Two names made one skill
+-- two: it showed twice on a beast, and Skills to Find never found a beast
+-- for it. So the client's name is laid over Classic's as the files load.
+-- OLD_NAMES keeps Classic's name readable, since tames and Beast Training
+-- notes saved before this hold it. A name the client still uses for another
+-- skill is never taken for an old one.
+--------------------------------------------------------------------------------
+
+Taming.OLD_NAMES = {}
+
+do
+    local training = ns.PetTrainingData or {}
+    local spells, skills = training.SPELLS or {}, training.SKILLS or {}
+    for spell, skill in pairs(ns.BeastSkills and ns.BeastSkills.SKILLS or {}) do
+        local row = spells[spell]
+        local name = type(row) == "table" and row[1]
+        if type(name) == "string" and name ~= "" and name ~= skill.name then
+            if not skills[skill.name] then Taming.OLD_NAMES[skill.name] = name end
+            skill.name = name
+        end
+    end
+end
+
+--- A skill's name as the data has it now, for one saved under Classic's.
+local function NameNow(name)
+    return Taming.OLD_NAMES[name] or name
+end
+
 local function Resolve(path)
     local value = _G
     for part in path:gmatch("[^.]+") do
@@ -159,7 +192,7 @@ end
 --- German one), or the name itself when nothing matches.
 function Taming:EnglishName(name)
     if type(name) ~= "string" then return name end
-    return self:SkillNames()[name] or name
+    return NameNow(self:SkillNames()[name] or name)
 end
 
 --- The Classic skill of this name and rank, for the spell a hunter learns.
@@ -186,7 +219,7 @@ function Taming:SkillsFor(npcID)
         for _, skill in ipairs(tamed.skills) do
             local classic = ClassicSkill(skill.name, skill.rank)
             out[#out + 1] = {
-                name = skill.name, rank = skill.rank,
+                name = type(skill.name) == "string" and NameNow(skill.name) or skill.name, rank = skill.rank,
                 teach = classic and classic.teach, seen = true,
             }
         end
@@ -254,7 +287,7 @@ function Taming:Knows(skill)
     if record then
         for key in pairs(record.known) do
             local knownName, knownRank = key:match("^(.-)#(%d+)$")
-            if knownName == name and tonumber(knownRank) >= rank then return true end
+            if knownName and NameNow(knownName) == name and tonumber(knownRank) >= rank then return true end
         end
     end
 

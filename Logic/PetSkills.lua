@@ -464,19 +464,40 @@ function PetSkills.ZonesAway(from, to)
     return PetSkills.FAR
 end
 
---- The closest beast that teaches a rank, or nil. One the hunter can tame
---- now comes first, then one on the map (not only inside a dungeon), then
---- the fewest zones away, then the lowest level. `here` is the zone you are
---- in, `hunterLevel` your level.
+local familyOfName
+
+--- Can a beast's own family learn the skill, by the client's list? Classic's
+--- taming list gives a few beasts a skill their family can't learn now (an
+--- owl with a carrion bird's). True when it can or nothing says.
+function PetSkills.BeastCan(skill, entry)
+    if type(skill) ~= "table" or skill.all then return true end
+    if not familyOfName then
+        familyOfName = {}
+        for id, family in pairs(ns.CompendiumData and ns.CompendiumData.FAMILIES or {}) do
+            if type(family) == "table" and family[1] then familyOfName[family[1]] = id end
+        end
+    end
+    local id = entry and entry.family and familyOfName[entry.family]
+    if not id then return true end
+    return PetSkills.FamilyCan(skill, id)
+end
+
+--- The closest beast that teaches a rank, or nil. One whose own family can
+--- learn the skill comes first, then one the hunter can tame now, then one
+--- on the map (not only inside a dungeon), then the fewest zones away, then
+--- the lowest level. `here` is the zone you are in, `hunterLevel` your
+--- level.
 function PetSkills:ClosestBeast(name, rank, here, hunterLevel)
     local list = PetSkills.BeastIndex()[name .. "#" .. tostring(rank)]
     if not list then return nil end
+    local skill = Data().SKILLS[name]
     local best, bestKey
     for _, entry in ipairs(list) do
+        local odd = PetSkills.BeastCan(skill, entry) and 0 or 1
         local tame = (hunterLevel and entry.min and entry.min > hunterLevel) and 1 or 0
         local inside = (entry.x and entry.y) and 0 or 1
         local away = PetSkills.ZonesAway(here, entry.zone)
-        local key = { tame, inside, away, entry.min or 999, entry.name or "" }
+        local key = { odd, tame, inside, away, entry.min or 999, entry.name or "" }
         local better = not bestKey
         if bestKey then
             for i = 1, #key do

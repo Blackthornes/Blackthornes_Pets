@@ -39,6 +39,13 @@ suite.check("it says so", step.text == "Shadowpaw is hungry.", step.text)
 suite.check("and how much food is there", step.sub == "47 Haunch of Meat in your bags.", step.sub)
 suite.check("with Feed", step.button == "Feed" and step.stack and step.stack.itemID == 2287)
 
+-- A dead pet can't eat: the line moves on to the next thing, as the Feed
+-- button and the chat note already do.
+step = NextStep.Pick({ status = With({ happiness = 2, dead = true }), stacks = Stacks(47), plan = plan,
+    trainer = trainer, find = find })
+suite.check("a dead pet is not told to eat", step == nil or step.kind ~= "feed", step and step.kind)
+suite.check("the next thing shows instead", step and step.kind == "train", step and step.kind)
+
 -- Hungry with no food: the low food line instead.
 step = NextStep.Pick({ status = With({ happiness = 2 }), stacks = Stacks(0), plan = plan })
 suite.check("hungry with no food says the food is gone", step.kind == "food" and step.text == "You have 0 pet food left.",
