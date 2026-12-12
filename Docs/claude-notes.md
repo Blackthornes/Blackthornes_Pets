@@ -1896,7 +1896,7 @@ Claw to one crocolisk, families the client says can't learn them:
 `PetSkills:ClosestBeast` picks a beast whose own family can learn the skill
 first (`PetSkills.BeastCan`), and falls back on the others. Whether those
 owls and bats still teach it on Forever is not known. Tested in
-`tools/test_skillnames.lua`.
+`tools/test_oneskillname.lua`.
 
 ## My Pets (2026-11-26)
 

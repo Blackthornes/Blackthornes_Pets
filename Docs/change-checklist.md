@@ -205,7 +205,7 @@ Files: ^Data/(BeastSkills|PetTraining)\.lua$
 Lines: skill\.name|EnglishName
 Check: A skill has one name everywhere. The client's training list names
   it; Classic's taming list follows (`Taming.OLD_NAMES` keeps a saved old
-  name readable). `tools/test_skillnames.lua` fails when a spell has two.
+  name readable). `tools/test_oneskillname.lua` fails when a spell has two.
 Why: "Screech" in one list was "Demoralizing Screech" in the other, so the
   skill showed twice on a beast and Skills to Find never found a beast for
   it (2026-12-12).
