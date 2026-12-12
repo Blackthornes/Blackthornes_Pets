@@ -65,10 +65,11 @@ function NextStep.Pick(input)
     local stacks = input.stacks or {}
     local Food = ns.Food
 
-    -- 1. Hungry, with food to give.
+    -- 1. Hungry, with food to give. A dead pet can't eat, and its Feed
+    -- button would do nothing.
     local below = ns.PetStatus and ns.PetStatus:WarnBelow() or 3
     local best = stacks[1]
-    if status.happiness and status.happiness < below and best then
+    if not status.dead and status.happiness and status.happiness < below and best then
         return {
             kind = "feed",
             text = L.Format("%s is hungry.", name),
