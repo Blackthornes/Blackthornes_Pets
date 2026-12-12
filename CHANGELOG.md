@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.8
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** A dead pet is no longer told to eat on the Pet tab or the Pet Strip.
+- **Fix.** Demoralizing Screech shows once on a beast, not twice.
+- **Fix.** Skills to Find names a beast whose family can learn the skill.
+- **Fix.** The Pet tab's Feed buttons work after you first open Pets in a fight.
+
 ## 1.27.7
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
