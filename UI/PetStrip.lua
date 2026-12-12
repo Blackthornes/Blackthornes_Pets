@@ -205,6 +205,7 @@ function Strip:Words(status, stacks)
         words.xpPercent = ("%d%%"):format(math.floor(words.xpPart * 100))
     end
     words.stack = best
+    words.dead = status.dead == true
     return words
 end
 
@@ -414,10 +415,10 @@ end
 
 --- What the right end makes room for: Feed while the pet is hungry or the
 --- mouse is on the strip, out of a fight and with food to give; the close
---- gem under the mouse.
+--- gem under the mouse. A dead pet can't eat, so it gets no Feed.
 function Strip:FeedRoom()
     local words = self.words
-    local feed = words ~= nil and words.stack ~= nil and not InCombat()
+    local feed = words ~= nil and words.stack ~= nil and not words.dead and not InCombat()
         and (self.hot == true or words.hungry == true)
     return { feed = feed, close = self.hot == true }
 end

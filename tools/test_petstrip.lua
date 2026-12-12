@@ -174,6 +174,23 @@ pet.exists = true
 Refresh()
 suite.check("the pet back, the strip back", frame:IsShown())
 
+-- A dead pet can't eat: no Feed under the mouse, nor for its low mood.
+saved.UnitIsDead = rawget(_G, "UnitIsDead")
+_G.UnitIsDead = function(unit) return unit == "pet" and pet.dead == true end
+pet.dead, happiness = true, 2
+ns.PetStatus:Update()
+frame:GetScript("OnEnter")(frame)
+suite.check("a dead pet gets no Feed under the mouse", not Strip.feed:IsShown())
+suite.check("the close gem still shows", frame.close:IsShown())
+frame:GetScript("OnLeave")(frame)
+suite.check("nor at rest, however hungry", not Strip.feed:IsShown())
+pet.dead = nil
+ns.PetStatus:Update()
+suite.check("alive again and hungry, Feed is back", Strip.feed:IsShown())
+happiness = 3
+ns.PetStatus:Update()
+_G.UnitIsDead = saved.UnitIsDead
+
 -- On Pet Frame, under the game's frame; Free drags and keeps its spot.
 do
     local petFrame = { shown = true }
