@@ -4,6 +4,12 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.7
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Food far below your pet's level counts as food again. The Feed button and the low food line find it.
+
 ## 1.27.6
 
 For WoW: Forever (interface 16001). A full restart is needed after updating.
