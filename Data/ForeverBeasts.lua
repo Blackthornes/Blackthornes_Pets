@@ -86,7 +86,7 @@ ForeverBeasts.SEEN = {
     ["Deadly Cleft Scorpid"] = { zone = "Uldaman" },
     ["Deadmire"] = { zone = "Dustwallow Marsh", x = 47, y = 59.4, min = 45, max = 45 },
     ["Death Flayer"] = { zone = "Durotar", x = 35.8, y = 50.8, min = 11, max = 11 },
-    ["Deathlash Scorpid"] = { zone = "Burning Steppes", x = 74.2, y = 66.8, min = 54, max = 55 },
+    ["Deathlash Scorpid"] = { zone = "Burning Steppes", x = 58.4, y = 29.8, min = 54, max = 55 },
     ["Deathstrike Tarantula"] = { zone = "Swamp of Sorrows", x = 73.3, y = 77, min = 40, max = 41 },
     ["Deepmoss Creeper"] = { zone = "Stonetalon Mountains", x = 53.1, y = 75.5, min = 16, max = 17 },
     ["Deepmoss Venomspitter"] = { zone = "Stonetalon Mountains", x = 52.5, y = 74.7, min = 17, max = 18 },
