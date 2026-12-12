@@ -317,6 +317,38 @@ function env.KeepRegions()
     end
 end
 
+-- What the game refuses on a secure frame in a fight.
+local PROTECTED = { "Show", "Hide", "SetShown", "SetPoint", "ClearAllPoints", "SetAllPoints", "SetAttribute",
+    "SetSize", "SetWidth", "SetHeight", "SetScale", "SetParent", "SetFrameStrata", "SetFrameLevel" }
+
+--- From now on a frame made from a secure template is guarded as the game
+--- guards it: while InCombatLockdown answers true, a call that shows, hides,
+--- places, sizes or points it does nothing and is written to env.blocked as
+--- "Name:Method". Opt in, after env.Load, so the other suites keep the plain
+--- stubs; a button made before the call is not guarded.
+function env.GuardSecure()
+    env.blocked = {}
+    local make = _G.CreateFrame
+    _G.CreateFrame = function(kind, name, parent, template, ...)
+        local frame = make(kind, name, parent, template, ...)
+        if type(template) ~= "string" or not template:find("Secure", 1, true) then return frame end
+        for _, method in ipairs(PROTECTED) do
+            local real = frame[method]
+            if type(real) == "function" then
+                rawset(frame, method, function(self, ...)
+                    local lock = rawget(_G, "InCombatLockdown")
+                    if type(lock) == "function" and lock() == true then
+                        env.blocked[#env.blocked + 1] = (name or "a secure frame") .. ":" .. method
+                        return
+                    end
+                    return real(self, ...)
+                end)
+            end
+        end
+        return frame
+    end
+end
+
 --- Click a switch the way the player does.
 function env.Click(control)
     local click = control and control:GetScript("OnClick")

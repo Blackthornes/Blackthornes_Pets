@@ -68,6 +68,19 @@ suite.check("at 30, a beast for rank 2", line and line.rank == 2 and line.beast 
 line = Line(60)
 suite.check("at 60, a beast for rank 4", line and line.rank == 4 and line.beast ~= nil, line and line.rank)
 
+-- Classic's list also gives the skill to a few owls and bats, families the
+-- client says can't learn it now. A beast of a family that can comes first.
+line = Line(50)
+suite.check("at 50, rank 3 is found on a carrion bird, not an owl",
+    line and line.rank == 3 and line.beast and line.beast.family == "Carrion Bird",
+    line and line.beast and (line.beast.name .. ", " .. tostring(line.beast.family)))
+local snapper = Compendium:Get(4343)
+local claw = PetSkills:ClosestBeast("Claw", 5, snapper.zone, 60)
+suite.check("a crocolisk is not the first pick for Claw, which crocolisks can't learn",
+    claw and claw ~= snapper and claw.family ~= "Crocolisk", claw and claw.name)
+suite.check("a beast whose family can't learn it still counts when it is the only one",
+    Line(60).beast.family ~= nil)
+
 -- What was saved under Classic's name still counts.
 suite.check("the old name reads as the new one", Taming:EnglishName("Screech") == "Demoralizing Screech",
     Taming:EnglishName("Screech"))

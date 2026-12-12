@@ -14,6 +14,13 @@ local UI = ns.NewModule("UI")
 local Theme = ns.Theme
 local Widgets = ns.Widgets
 
+--- Is the game holding secure frames still (a fight)?
+local function InCombat()
+    if type(InCombatLockdown) ~= "function" then return false end
+    local ok, locked = pcall(InCombatLockdown)
+    return ok and locked == true
+end
+
 local PADDING = 18
 -- From the window's top to the gold rule under the header row.
 local HEADER = 44
@@ -700,19 +707,8 @@ function UI:BuildNextStep()
 
     self.nextLine, self.nextButton = line, button
     self.nextText, self.nextSub, self.nextTextX = text, sub, textX
-
-    -- Feed: a secure button over the line's own, as the food card's is.
-    local feed = Widgets.CreateButton(UIParent, L["Feed"], nil, {
-        name = "BlackthornesPetsNextFeedButton",
-        template = "SecureActionButtonTemplate",
-        primary = true,
-        width = 90,
-        height = 22,
-    })
-    feed:SetFrameStrata("FULLSCREEN_DIALOG")
-    feed:RegisterForClicks("AnyUp", "AnyDown")
-    feed:Hide()
-    self.nextFeedButton = feed
+    -- Feed is a secure button over the line's own, as the food card's is:
+    -- BuildFeedButtons makes both.
 end
 
 --- What the line should say now, from what the tab already read.
@@ -1713,24 +1709,48 @@ function UI:ShowBeastsFor(name)
     window:ShowSearch(UI.SkillName(name))
 end
 
---- The Feed button. It is a secure action button, because casting Feed Pet
---- is protected, and it belongs to UIParent rather than to this window: a
---- window holding a secure button cannot be closed or moved in combat. It is
+--- The Feed buttons: the food card's, and the Next Step line's over that
+--- line's own. Each is a secure action button, because casting Feed Pet is
+--- protected, and belongs to UIParent rather than to this window: a window
+--- holding a secure button cannot be closed or moved in combat. They are
 --- anchored over the window only while out of combat, and let go of as
 --- combat starts, which PLAYER_REGEN_DISABLED fires just before.
+---
+--- The game lets nothing size, place or point a secure button in combat, so
+--- a window first opened in a fight has none yet: they are made when the
+--- fight ends (PLAYER_REGEN_ENABLED) or at the next draw out of one.
 function UI:BuildFeedButton()
-    local button = Widgets.CreateButton(UIParent, L["Feed"], nil, {
-        name = "BlackthornesPetsFeedButton",
-        template = "SecureActionButtonTemplate",
-        primary = true,
-        width = 90,
-        height = 22,
-    })
-    -- A layer above the window's own. On the same layer, the window rises
-    -- over the button whenever it is opened or clicked, since the game
-    -- brings a toplevel window to the front.
-    button:SetFrameStrata("FULLSCREEN_DIALOG")
-    button:RegisterForClicks("AnyUp", "AnyDown")
+    self:BuildFeedButtons()
+    ns.RegisterEvent(self, "PLAYER_REGEN_DISABLED", function() UI:PlaceFeedButton(nil, true) end)
+    ns.RegisterEvent(self, "PLAYER_REGEN_ENABLED", function()
+        if UI.feedButton or not (UI.frame and UI.frame:IsShown()) then return end
+        pcall(UI.Refresh, UI)
+    end)
+end
+
+--- Make both Feed buttons, once, out of combat. True when they are there.
+function UI:BuildFeedButtons()
+    if self.feedButton then return true end
+    if InCombat() then return false end
+
+    local function Make(name)
+        local button = Widgets.CreateButton(UIParent, L["Feed"], nil, {
+            name = name,
+            template = "SecureActionButtonTemplate",
+            primary = true,
+            width = 90,
+            height = 22,
+        })
+        -- A layer above the window's own. On the same layer, the window
+        -- rises over the button whenever it is opened or clicked, since the
+        -- game brings a toplevel window to the front.
+        button:SetFrameStrata("FULLSCREEN_DIALOG")
+        button:RegisterForClicks("AnyUp", "AnyDown")
+        button:Hide()
+        return button
+    end
+
+    local button = Make("BlackthornesPetsFeedButton")
     button:HookScript("OnEnter", function(owner)
         if not (UI.feedEating and GameTooltip) then return end
         GameTooltip:SetOwner(owner, "ANCHOR_TOP")
@@ -1740,10 +1760,9 @@ function UI:BuildFeedButton()
     button:HookScript("OnLeave", function()
         if UI.feedEating and GameTooltip then GameTooltip:Hide() end
     end)
-    button:Hide()
+    self.nextFeedButton = Make("BlackthornesPetsNextFeedButton")
     self.feedButton = button
-
-    ns.RegisterEvent(self, "PLAYER_REGEN_DISABLED", function() UI:PlaceFeedButton(nil, true) end)
+    return true
 end
 
 -- The pet's speed, damage and the rest move with buffs, which come in
@@ -1771,19 +1790,15 @@ function UI:WatchStats()
     end
 end
 
-local function InCombat()
-    if type(InCombatLockdown) ~= "function" then return false end
-    local ok, locked = pcall(InCombatLockdown)
-    return ok and locked == true
-end
-
 --- Point the Feed button at a stack of food and put it over the window, or,
 --- with no stack, take it away. Does nothing in combat, when the game will
 --- not allow it, unless `beforeCombat` says combat is only about to start.
 function UI:PlaceFeedButton(stack, beforeCombat)
-    local button = self.feedButton
-    if not button then return end
     if InCombat() and not beforeCombat then return end
+    -- None yet (the window was first opened in a fight): made now, unless
+    -- a fight is about to start.
+    if not self.feedButton and (beforeCombat or not self:BuildFeedButtons()) then return end
+    local button = self.feedButton
 
     local folded = ns.FoldWindow and ns.FoldWindow:IsFolded(self.frame)
     local open = self.frame and self.frame:IsShown() and not UI.Covered() and not folded

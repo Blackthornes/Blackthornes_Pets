@@ -182,3 +182,30 @@ Why: The glass look added the bar's room to every clamp inset set, but
   the game's GetClampRectInsets answered with the bar in it. Butler reads
   the insets and sets them back, so each visit to Butler moved the one
   window's highest spot one bar further down (2026-12-10).
+
+## A secure button
+Lines: Secure[A-Za-z]*Template
+Check: A secure button is made, sized, placed, shown and hidden only out of
+  a fight. A window that can first open in a fight makes it when the fight
+  ends. `env.GuardSecure()` in the fake game refuses such a call in a fight
+  and lists it in `env.blocked`; act the first open in a fight out with it.
+Why: The Pets window first opened in a fight built its two Feed buttons
+  there. The game refuses each call, so they had no size until a reload
+  (2026-12-12).
+
+## A dead pet
+Lines: happiness|[Hh]ungry|FeedMacro
+Check: A dead pet (`status.dead`) can't eat: nothing tells the player to
+  feed it and no Feed button shows for it.
+Why: The Feed button and the chat note skipped a dead pet, but the Next
+  Step line and the Pet Strip still offered Feed (2026-12-12).
+
+## A skill's name
+Files: ^Data/(BeastSkills|PetTraining)\.lua$
+Lines: skill\.name|EnglishName
+Check: A skill has one name everywhere. The client's training list names
+  it; Classic's taming list follows (`Taming.OLD_NAMES` keeps a saved old
+  name readable). `tools/test_skillnames.lua` fails when a spell has two.
+Why: "Screech" in one list was "Demoralizing Screech" in the other, so the
+  skill showed twice on a beast and Skills to Find never found a beast for
+  it (2026-12-12).

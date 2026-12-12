@@ -1803,12 +1803,26 @@ Compendium's Skills to Find view: `PetSkills:ToFind(known, level, family,
 hunterLevel, here)` lists ranks no trainer teaches and no free rank, that
 the pet lacks and the hunter has not learned (those go to Beast Training),
 as `now` (a beast you can tame now), `later` and `done`, with `have` of
-`of` ranks for its level. `ClosestBeast` picks one you can tame now, on the
+`of` ranks for its level. `ClosestBeast` picks one whose own family can
+learn the skill (see "Skills to Find"), then one you can tame now, on the
 map, fewest zones away by Guide Me's zone borders (`ZonesAway`,
 `Travel.ZonePath`; another continent counts `PetSkills.FAR`), then the
 lowest level. `CurrentToFind` keeps its answer until the pet, its skills, a
 level, the zone or the Compendium's list change, or a spell is learned.
 Tested in `tools/test_nextstep.lua`. Not yet seen in game.
+
+A dead pet (2026-12-12): the hungry step is skipped for a dead pet
+(`status.dead`), and the Pet Strip shows no Feed for one; its Feed button
+would do nothing. The line moves on to the next thing.
+
+The two secure Feed buttons are made out of a fight only (2026-12-12): the
+game lets nothing size, place or point a secure button in combat, so a
+window first opened in a fight has none until the fight ends
+(`UI:BuildFeedButtons`, asked again on PLAYER_REGEN_ENABLED while the
+window is up and by `PlaceFeedButton` at the next draw out of a fight).
+`env.GuardSecure()` in `tools/testenv.lua` refuses such calls in a fight;
+`tools/test_feedinfight.lua` opens the window first in one. Not seen in
+game.
 
 ## The Pet Strip (2026-11-26)
 
@@ -1868,6 +1882,21 @@ a rank opens All Beasts searching for the skill; the wheel scrolls. It draws
 when it opens, when a pet is called and when a spell is learned or a level
 gained, never on a timer. `CompendiumUI:ShowSearch` always opens All Beasts.
 Tested in `tools/test_skillstofind.lua`. Not yet seen in game.
+
+One name for one skill (2026-12-12): Classic's taming list
+(`Data/BeastSkills.lua`) named spells 24423, 24577, 24578 and 24579
+"Screech"; the client's training list (`Data/PetTraining.lua`) names them
+"Demoralizing Screech". With two names the skill showed twice on three
+beasts and Skills to Find never found a beast for it. `Logic/Taming.lua`
+lays the client's name over Classic's as the files load, and
+`Taming.OLD_NAMES` keeps the old one readable in saved tames
+(`tamedBeasts`) and Beast Training notes (`beastTraining.known`); nothing
+saved is rewritten. Classic also gives the skill to a few owls and bats, and
+Claw to one crocolisk, families the client says can't learn them:
+`PetSkills:ClosestBeast` picks a beast whose own family can learn the skill
+first (`PetSkills.BeastCan`), and falls back on the others. Whether those
+owls and bats still teach it on Forever is not known. Tested in
+`tools/test_skillnames.lua`.
 
 ## My Pets (2026-11-26)
 
