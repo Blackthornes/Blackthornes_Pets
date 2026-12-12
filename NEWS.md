@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.27.8
+
+Fixes and changes:
+- A dead pet is no longer told to eat on the Pet tab or the Pet Strip.
+- Demoralizing Screech shows once on a beast, not twice.
+- Skills to Find names a beast whose family can learn the skill.
+- The Pet tab's Feed buttons work after you first open Pets in a fight.
+
 ## 1.27.7
 
 Fixes and changes:
