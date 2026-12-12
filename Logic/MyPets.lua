@@ -16,21 +16,29 @@ local _, ns = ...
 
 local MyPets = ns.NewModule("MyPets")
 
+--- A value the game hides (a secret one, in a dungeon) as nil: touching one
+--- raises, and none may reach the save.
+local function Plain(value)
+    local plain = ns.PetStatus and ns.PetStatus.Plain
+    if not plain then return nil end
+    return plain(value)
+end
+
 local function Read(fn, ...)
     if type(fn) ~= "function" then return nil end
     local ok, a, b, c = pcall(fn, ...)
     if not ok then return nil end
-    return a, b, c
+    return Plain(a), Plain(b), Plain(c)
 end
 
 local function Text(value)
-    if type(value) ~= "string" then return nil end
-    local plain = ns.PetStatus and ns.PetStatus.Plain and ns.PetStatus.Plain(value) or value
-    if type(plain) ~= "string" or plain == "" then return nil end
-    return plain
+    value = Plain(value)
+    if type(value) ~= "string" or value == "" then return nil end
+    return value
 end
 
 local function Number(value)
+    value = Plain(value)
     if type(value) ~= "number" or value ~= value then return nil end
     return value
 end
