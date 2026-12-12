@@ -209,3 +209,11 @@ Check: A skill has one name everywhere. The client's training list names
 Why: "Screech" in one list was "Demoralizing Screech" in the other, so the
   skill showed twice on a beast and Skills to Find never found a beast for
   it (2026-12-12).
+
+## Something of Blackthornes UI's read as a frame shows
+Lines: rawget\(_G, Glass\.BAR\)|BlackthornesUIBar
+Check: Blackthornes UI loads after the five, so its bar is not built when
+  a panel open at login is. What is read from the bar is read again once
+  the world comes in, and when the bar shows, hides or changes size.
+Why: Panels open at login were built before the bar, so nothing held them
+  below it until they were closed and opened again (2026-12-12).
