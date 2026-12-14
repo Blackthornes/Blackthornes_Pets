@@ -210,6 +210,34 @@ Why: "Screech" in one list was "Demoralizing Screech" in the other, so the
   skill showed twice on a beast and Skills to Find never found a beast for
   it (2026-12-12).
 
+## A skill's name on screen
+Lines: skill\.name|entry\.name|self\.beast|SkillName|ShownName
+Check: Every skill name a player reads goes through `UI.SkillName` (or
+  `Taming:ShownName`); the English name stays only as a key. A new screen
+  with skill names is drawn in `tools/test_skillnamesweep.lua`, which fails
+  on any English name.
+Why: Each fix checked only its own screen, so the next one was missed: the
+  "Skills to Find:" line, the list rows' hovers and /bpet tamed were still
+  English after two passes (2026-12-14).
+
+## A setting on the All Addons pages
+Lines: OneSettings\.WriteAll\(|SETTING_KEYS|Shared\.CHOICES
+Check: A choice Pets keeps in its own save is in `SettingsUI.SETTING_KEYS`,
+  so Set Default puts it back, or in the kept list of
+  `tools/test_restoredefaults.lua` when it is shared by all five on purpose.
+  A row that shows only with another addon installed is clicked there too.
+Why: The "Arrow:" pick shows only with TomTom or Polestar, so the test never
+  clicked it and Set Default left it while it put useTomTom back
+  (2026-12-14).
+
+## The pet with you, out or put away
+Lines: \.active\b
+Check: `pet.active` means the pet with the hunter, out or put away. Read it
+  live only while a pet is out (`UnitExists("pet")`); else use what was
+  saved.
+Why: Show Them on a put-away pet opened an empty Skills to Find while its
+  card counted skills from the save (2026-12-14).
+
 ## Something of Blackthornes UI's read as a frame shows
 Lines: rawget\(_G, Glass\.BAR\)|BlackthornesUIBar
 Check: Blackthornes UI loads after the five, so its bar is not built when

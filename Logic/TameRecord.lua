@@ -341,7 +341,8 @@ function TameRecord:Lines()
         local record = store[id]
         local spells = {}
         for i, skill in ipairs(record.skills or {}) do
-            spells[i] = ("%s %d [%d]"):format(skill.name, skill.rank, skill.spell or 0)
+            -- Kept by the data's English name, shown as the game names it.
+            spells[i] = ("%s %d [%d]"):format(ns.Taming:ShownName(skill.name), skill.rank, skill.spell or 0)
         end
         local where = ""
         if record.zone then

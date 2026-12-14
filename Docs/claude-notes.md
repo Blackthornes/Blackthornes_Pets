@@ -280,6 +280,19 @@ cost, families, which a trainer teaches) and the pet trainers, written by
 `tools/make_pet_training.py` from the Forever client's game tables and
 Classic data; never edit it by hand. Tested in `tools/test_petskills.lua`.
 
+Skill names in the player's language: every skill name a player reads goes
+through `UI.SkillName` (`Taming:ShownName`, the client's name for the
+spell); the data's English name stays the key for icons and lookups. Three
+passes found a screen still showing the key (My Pets hovers and Next Step,
+2026-12-08; the "Skills to Find:" line, the list rows' hovers and `/bpet
+tamed`, 2026-12-14). `tools/test_skillnamesweep.lua` guards every screen at
+once: its client names each skill in capitals ("BITE~"), it keeps every
+text, hover and chat line written while the Pet tab (list and grid), My
+Pets, the Compendium (rows, Beast Sheet, search, Skills to Find), the
+taming hover, `/bpet taming` and `/bpet tamed` and a warlock's Skills card
+are drawn and every hover is opened, and fails on any English name. A new
+screen with skill names is drawn there too.
+
 Pet, Compendium and Settings are one window with hanging tabs
 (`UI/PetsTabs.lua`). Each is still its own window underneath, but they
 share one size and one size grip (the owner, 2026-10-23: the window jumped
@@ -1682,6 +1695,14 @@ One Window, sister note). `tools/test_restoredefaults.lua` clicks every
 Settings control twice and fails if one writes a key that is in neither
 list nor its kept list: a new setting must join the list.
 
+Fixed 2026-12-14 (a bug pass): Set Default put `useTomTom` and the other
+Every Arrow rows back but left the "Arrow:" pick (`arrowBy`), which wins
+over `useTomTom`, so the arrow stayed Blackthornes'. `arrowBy` is in
+`SETTING_KEYS` now. The pick shows only with TomTom or Polestar installed,
+so the test never clicked it: it now fakes both and clicks the All Addons
+pages too (What's New's two switches, off in all when off in any, are in
+its kept list).
+
 ## The step box (Your Way There, 2026-11-24)
 
 The owner said build it, from the mockup `Docs/mockups/way-there-step-box.html`
@@ -1850,10 +1871,17 @@ the strip never anchors it, so the strip drags even in a fight. It holds
 while the pet eats like the other Feed buttons.
 
 "About N hours" is the player's own feeding: each feed start
-(`Food:EatingChanged` calls `PetStrip:NoteFed`) teaches the gap since the
-last feed of the same pet this session, 25 s to 2 h, as a running average
-kept per character in `petFeedGap` (`{ avg, n }`, never rename); it shows
-after `GAP_FEEDS` (3) and times every piece of food the pet will eat.
+(`Food:EatingChanged` calls `PetStrip:NoteFed`). Feeds under `GAP_MIN`
+(3 minutes) apart are one sitting: an Unhappy pet eats a few pieces in a
+row. The time from one sitting to the next (same pet, this session, up to
+2 h), shared by the sitting's pieces, is how long one piece lasts, kept as
+a running average per character in `petFeedGap` (`{ avg, n, by =
+"sitting" }`, never rename); it shows after `GAP_FEEDS` (3) and times every
+piece of food the pet will eat. Until 2026-12-14 each top-up piece counted
+as a whole feed (GAP_MIN was 25 s, the pet eats for 20 s), so 47 pieces
+said "About 24 minutes". An average without `by` was learned that way: it
+is not shown, and the next sitting starts it over. Tested in
+`tools/test_feedtopup.lua`.
 
 Off unless ticked: "Pet Strip:" (with its description) and "Strip
 Place:" (On Pet Frame first, then Free) under FEEDING on the Pet page,
@@ -1928,6 +1956,12 @@ write. `MyPets:ToFind(pet)` runs `PetSkills:ToFind` on the saved skills
 Skills to Find for that pet (`CompendiumUI:ShowView("find", nil, pet)`,
 `SkillsToFindUI.pet`); the switch goes back to the pet out. No new setting.
 Tested in `tools/test_mypets.lua`. Not yet seen in game.
+
+Fixed 2026-12-14 (a bug pass): `pet.active` means the pet with you, out or
+put away. Show Them on a put-away pet passed nothing, so Skills to Find
+asked to call the pet while its card counted skills from the save. Now
+only a pet really out (`UnitExists("pet")`) is read live, in Show Them and
+in `SkillsToFindUI:Refresh`. Tested in `tools/test_showthemaway.lua`.
 
 Fixed 2026-11-28 (a bug pass; the owner said build): a pet let go or given
 a new name away from the stable stayed on the tab as a second pet, and the

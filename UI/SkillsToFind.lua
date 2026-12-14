@@ -318,15 +318,23 @@ end
 -- Drawing
 --------------------------------------------------------------------------------
 
+--- True while a pet is out.
+local function PetOut()
+    if type(UnitExists) ~= "function" then return false end
+    local ok, exists = pcall(UnitExists, "pet")
+    return ok and exists == true
+end
+
 --- Work the list out again and draw it.
 function SkillsToFindUI:Refresh()
     if not (self.panel and self.panel:IsShown()) then return end
     local PetSkills = ns.PetSkills
     local found, status, level
-    -- A stabled pet picked on My Pets (Show Them), as it was last seen.
+    -- A pet picked on My Pets (Show Them), as it was last seen: stabled,
+    -- or with you but put away.
     local pet = self.pet
     -- Called out since, it is the pet out: read live, not as last seen.
-    if pet and pet.active == true then
+    if pet and pet.active == true and PetOut() then
         pet = nil
         self.pet = nil
     end
