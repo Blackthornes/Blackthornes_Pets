@@ -20,8 +20,10 @@
 -- Saved, account wide, never rename them: petStrip (off unless ticked),
 -- petStripPlace (nil for On Pet Frame, "free" for Free), petStripX /
 -- petStripY (its bottom left on UIParent while Free). Per character:
--- petFeedGap (`{ avg = seconds, n = feeds }`, how long one feed lasts, from
--- the player's own feeding, for "About 5 hours").
+-- petFeedGap (`{ avg = seconds, n = feeds, by = "sitting" }`, how long one
+-- piece of food lasts, from the player's own feeding, for "About 5 hours";
+-- one without `by` was learned before top ups were told apart, so it is not
+-- shown and the next sitting starts it over).
 
 local ADDON, ns = ...
 local L = ns.L
@@ -45,10 +47,13 @@ Strip.FRAME_GAP = 4
 Strip.FIRST_Y = -260
 -- How long the mouse may be off both the strip and Feed before it rests.
 Strip.LEAVE_WAIT = 0.15
--- How long one feed lasts: feeds this far apart or more say nothing (a
--- logout, a pet left in the stable), feeds this close are one feed's top up.
+-- How long one piece of food lasts: feeds this far apart or more say
+-- nothing (a logout, a pet left in the stable). Feeds closer than GAP_MIN
+-- are one sitting: the pet ate a few pieces to be happy again, so the time
+-- to the next sitting is shared among them. A piece lasts 15 minutes or
+-- more, and the pet eats for 20 s, so 3 minutes holds a sitting.
 Strip.GAP_MAX = 2 * 60 * 60
-Strip.GAP_MIN = 25
+Strip.GAP_MIN = 3 * 60
 -- Feeds seen before "About N hours" shows.
 Strip.GAP_FEEDS = 3
 
@@ -126,29 +131,38 @@ end
 -- How long the food lasts
 --------------------------------------------------------------------------------
 
---- A feed just started (Food:EatingChanged). The time since the last one,
---- for the same pet in this session, teaches how long one feed lasts.
+--- A feed just started (Food:EatingChanged). Feeds close together are one
+--- sitting; the time from one sitting to the next, for the same pet in this
+--- session, shared by the pieces eaten, teaches how long one piece lasts.
 function Strip:NoteFed(petName)
     local now = Now()
     local last, lastPet = self.lastFed, self.lastFedPet
     self.lastFed, self.lastFedPet = now, petName
-    if not (last and ns.charDB) or lastPet ~= petName then return end
-    local gap = now - last
-    if gap < self.GAP_MIN or gap > self.GAP_MAX then return end
+    -- Another piece in the same sitting: counted, nothing learned yet.
+    if last and lastPet == petName and now - last >= 0 and now - last < self.GAP_MIN then
+        self.sittingFeeds = (self.sittingFeeds or 1) + 1
+        return
+    end
+    local start, feeds = self.sittingAt, self.sittingFeeds or 1
+    self.sittingAt, self.sittingFeeds = now, 1
+    if not (last and start and ns.charDB) or lastPet ~= petName then return end
+    if now - last > self.GAP_MAX then return end
+    local gap = (now - start) / math.max(1, feeds)
     local saved = ns.charDB.petFeedGap
-    if type(saved) ~= "table" or type(saved.avg) ~= "number" then
-        saved = { avg = gap, n = 1 }
+    if type(saved) ~= "table" or type(saved.avg) ~= "number" or saved.by ~= "sitting" then
+        saved = { avg = gap, n = 1, by = "sitting" }
     else
         -- The newest feeds count most, so a change of food or habit shows.
-        saved = { avg = saved.avg * 0.8 + gap * 0.2, n = math.min((tonumber(saved.n) or 0) + 1, 99) }
+        saved = { avg = saved.avg * 0.8 + gap * 0.2, n = math.min((tonumber(saved.n) or 0) + 1, 99),
+            by = "sitting" }
     end
     ns.charDB.petFeedGap = saved
 end
 
---- Seconds one feed lasts, once enough feeds were seen, or nil.
+--- Seconds one piece of food lasts, once enough sittings were seen, or nil.
 function Strip:FeedLasts()
     local saved = ns.charDB and ns.charDB.petFeedGap
-    if type(saved) ~= "table" or type(saved.avg) ~= "number" then return nil end
+    if type(saved) ~= "table" or type(saved.avg) ~= "number" or saved.by ~= "sitting" then return nil end
     if (tonumber(saved.n) or 0) < self.GAP_FEEDS then return nil end
     return saved.avg
 end
