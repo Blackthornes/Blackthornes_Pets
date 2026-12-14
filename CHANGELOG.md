@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.9
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Set Default puts the "Arrow:" pick back.
+- **Fix.** Show Them on My Pets works for a pet that is put away.
+- **Fix.** Skill names show in your game's language on the Skills card, its hovers and /bpet tamed.
+- **Fix.** The Pet Strip's time to the next meal is right after your pet eats several pieces in a row.
+
 ## 1.27.8
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
