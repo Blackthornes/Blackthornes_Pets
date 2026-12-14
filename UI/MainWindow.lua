@@ -909,7 +909,7 @@ local function CreateSkillRow(card)
         edge:Show()
         if self.beast and GameTooltip then
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:AddLine(self.beast, Theme.Unpack("accent"))
+            GameTooltip:AddLine(UI.SkillName(self.beast), Theme.Unpack("accent"))
             GameTooltip:AddLine(L["Click to see the beasts that teach it."], 0.9, 0.9, 0.9, true)
             GameTooltip:Show()
         end
@@ -1595,7 +1595,7 @@ function UI.FindLineText(found)
     for _, entry in ipairs(now) do
         if not seen[entry.name] then
             seen[entry.name] = true
-            names[#names + 1] = entry.name
+            names[#names + 1] = UI.SkillName(entry.name)
         end
     end
     return ("|c%s%s|r %s"):format(ns.COLORS.accent, L["Skills to Find:"], table.concat(names, ", "))
