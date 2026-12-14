@@ -15,17 +15,32 @@ for _, module in ipairs(ns.moduleOrder) do
     if module.OnEnable then module:OnEnable() end
 end
 
+-- TomTom and Polestar are installed, so every row that waits for them
+-- shows. The "Arrow:" pick shows only then, and Set Default once missed it
+-- (its key, arrowBy, stayed while useTomTom went back).
+_G.TomTom = { AddWaypoint = function() return {} end, RemoveWaypoint = function() end }
+_G.Polestar = {
+    Lookup = { RegisterPlanner = function() end, Guide = function() return nil end },
+    API = { version = 1, ReplaceSteps = function() return true end },
+}
+
 -- Every control on Pets' pages of the one Settings window, and the ones
--- inside a row's holder too.
+-- inside a row's holder too. The All Addons pages as well: a row there
+-- that Pets keeps in its own save (the Every Arrow rows) is a Pets setting
+-- too, unless it is one of the shared choices kept below.
 local controls = {}
-for _, page in ipairs(ns.OneSettings.hub.entries["pets"].pages) do
-    local _, rows = env.SettingsRows(ns, "pets", page.key)
+local function Collect(addonKey, pageKey)
+    local _, rows = env.SettingsRows(ns, addonKey, pageKey)
     for index, row in ipairs(rows) do
         for depth, frame in ipairs(env.Descendants(row.frame)) do
-            controls[("%s %02d %s %02d"):format(page.key, index, tostring(row.label), depth)] = frame
+            controls[("%s %s %02d %s %02d"):format(addonKey, pageKey, index, tostring(row.label), depth)] = frame
         end
     end
 end
+for _, page in ipairs(ns.OneSettings.hub.entries["pets"].pages) do Collect("pets", page.key) end
+for _, page in ipairs(ns.OneSettings.ALL_PAGES) do Collect("all", page.key) end
+local arrowPick = env.SettingsControl(ns, "all", "arrows", "Arrow:")
+suite.check("the Arrow pick shows with TomTom and Polestar", arrowPick ~= nil)
 
 --------------------------------------------------------------------------------
 -- Poke every control and see which saved keys it writes.
@@ -131,6 +146,8 @@ local KEPT = {
     effectsLevel = true, muteSounds = true, muteSoundsAt = true, minimapButton = true,
     minimapButtonAt = true, oneWindow = true, oneWindowAt = true,
     oneWindowPick = true, lookChoices = true, sisterNote = true,
+    -- What's New's two switches: off in every addon when off in any.
+    whatsNewPopup = true, whatsNewMotion = true,
     point = true, relativePoint = true, x = true, y = true,
 }
 
@@ -184,11 +201,18 @@ ns.db.shardTrackerSeeThrough = true
 -- Use Teleports: sits with the other arrow switches on Every Arrow, and
 -- Set Default once left it off while it put the rest back.
 ns.db.arrowTeleports = false
+-- The Arrow pick: Blackthornes picked over TomTom. Set Default once put
+-- useTomTom back but left this, so the arrow stayed ours.
+ns.Polestar:SetBy("ours")
+suite.check("the Blackthornes arrow is picked", ns.db.arrowBy == "ours" and ns.Polestar.ArrowBy() == "ours")
 button:GetScript("OnClick")(button)
 suite.check("See-Through is back to how it started", ns.db.shardTrackerSeeThrough ~= true,
     tostring(ns.db.shardTrackerSeeThrough))
 suite.check("Use Teleports is back to how it started", ns.db.arrowTeleports == nil,
     tostring(ns.db.arrowTeleports))
+suite.check("the Arrow pick is back to how it started: TomTom's arrow", ns.db.arrowBy == nil
+    and ns.Polestar.ArrowBy() == "tomtom" and ns.TomTom.IsOn() == true,
+    tostring(ns.db.arrowBy) .. " " .. tostring(ns.Polestar.ArrowBy()))
 for _, key in ipairs(SettingsUI.SETTING_KEYS) do
     if Flat(ns.db[key]) ~= Flat(ns.DEFAULTS[key]) then
         suite.check("back to how it started: " .. key, false, tostring(ns.db[key]))
@@ -228,5 +252,8 @@ ns.Print = print_
 suite.check("chat says it once after the reload", #said == 1
     and said[1] == "Every Pets setting is back to how it started.", table.concat(said, " | "))
 suite.check("and forgets it said so", ns.db.settingsRestored == nil)
+
+-- Suites share one Lua state: TomTom and Polestar go again.
+_G.TomTom, _G.Polestar = nil, nil
 
 suite.done()

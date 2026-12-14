@@ -65,7 +65,7 @@ end
 --- purpose. tools/test_restoredefaults.lua clicks every control and fails
 --- if one writes a key missing here.
 SettingsUI.SETTING_KEYS = {
-    "arrowCorpse", "arrowDanger", "arrowRoute", "arrowTeleports", "arrowTrail", "beastArrow", "beastArrowSize",
+    "arrowBy", "arrowCorpse", "arrowDanger", "arrowRoute", "arrowTeleports", "arrowTrail", "beastArrow", "beastArrowSize",
     "feedWarnOnlyUnhappy",
     "feedWarning", "keepFood", "keepFoodCount", "lowFoodWarning",
     "neverFeedBuffFood", "petXPBar", "petXPBarCheer", "petXPBarHeight",
