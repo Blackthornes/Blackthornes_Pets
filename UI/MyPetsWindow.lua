@@ -462,12 +462,14 @@ function MyPetsUI:ScrollBy(steps)
     self:Draw()
 end
 
---- Show Them: the Compendium's Skills to Find, for this pet.
+--- Show Them: the Compendium's Skills to Find, for this pet. The pet out
+--- is read live; any other, put away with you too, as it was last seen.
 function MyPetsUI:ShowThem(pet)
     local window = ns.CompendiumUI
     if not (pet and window) then return end
     window:Show()
-    window:ShowView("find", nil, not pet.active and pet or nil)
+    local out = pet.active == true and PetOut()
+    window:ShowView("find", nil, not out and pet or nil)
 end
 
 --- The window took the size every tab shares (UI/PetsTabs.lua).
