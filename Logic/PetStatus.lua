@@ -389,9 +389,27 @@ function PetStatus:Update()
     end
 end
 
-local function OnPetEvent(self, _, unit)
+--- The pet is read once for a burst of events: calling a pet sends
+--- UNIT_PET, PET_UI_UPDATE, UNIT_HAPPINESS and more in the same moment.
+function PetStatus:UpdateSoon()
+    if self.updateDue then return end
+    if not (C_Timer and type(C_Timer.After) == "function") then return self:Update() end
+    self.updateDue = true
+    local ok = pcall(C_Timer.After, 0, function()
+        PetStatus.updateDue = nil
+        PetStatus:Update()
+    end)
+    if not ok then
+        self.updateDue = nil
+        self:Update()
+    end
+end
+
+local function OnPetEvent(self, event, unit)
     if unit and unit ~= "pet" and unit ~= "player" then return end
-    self:Update()
+    -- A fight starting is read at once, before the game locks the buttons.
+    if event == "PLAYER_REGEN_DISABLED" then return self:Update() end
+    self:UpdateSoon()
 end
 
 function PetStatus:OnEnable()

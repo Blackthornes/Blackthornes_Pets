@@ -177,27 +177,31 @@ function Stones.SpellName(id)
     return nil
 end
 
--- One buff on a unit, as a plain table, or nil past the last one. The
--- second return is true when the game would not let the buffs be read (a
--- call that raised, as in a dungeon): then nil is not "no more buffs".
+-- One field of a buff, or nil when the game made it secret.
+local function Field(aura, key) return Plain(aura[key]) end
+
+-- One buff on a unit: true and its spell, caster and end time, or false past
+-- the last one. The second return is true when the game would not let the
+-- buffs be read (a call that raised, as in a dungeon): then false is not
+-- "no more buffs". No table or function is made per buff: a raid check
+-- reads some 1,600 of them.
 local function AuraAt(unit, index)
     if C_UnitAuras and type(C_UnitAuras.GetAuraDataByIndex) == "function" then
         local ok, aura = pcall(C_UnitAuras.GetAuraDataByIndex, unit, index, "HELPFUL")
-        if not ok then return nil, true end
-        if type(aura) ~= "table" then return nil end
-        local okId, id = pcall(function() return Plain(aura.spellId) end)
-        local okFrom, from = pcall(function() return Plain(aura.sourceUnit) end)
-        local okEnds, ends = pcall(function() return Plain(aura.expirationTime) end)
-        return { spellId = okId and id or nil, source = okFrom and from or nil,
-            ends = okEnds and ends or nil }
+        if not ok then return false, true end
+        if type(aura) ~= "table" then return false end
+        local okId, id = pcall(Field, aura, "spellId")
+        local okFrom, from = pcall(Field, aura, "sourceUnit")
+        local okEnds, ends = pcall(Field, aura, "expirationTime")
+        return true, false, okId and id or nil, okFrom and from or nil, okEnds and ends or nil
     end
     if type(_G.UnitBuff) == "function" then
         local ok, name, _, _, _, _, ends, source, _, _, id = pcall(_G.UnitBuff, unit, index)
-        if not ok then return nil, true end
-        if Plain(name) == nil then return nil end
-        return { spellId = Plain(id), source = Plain(source), ends = Plain(ends) }
+        if not ok then return false, true end
+        if Plain(name) == nil then return false end
+        return true, false, Plain(id), Plain(source), Plain(ends)
     end
-    return nil
+    return false
 end
 
 -- Does this unit carry the warlock's own Soulstone? True, false, or nil
@@ -207,15 +211,15 @@ end
 function Stones:HasSoulstone(unit)
     local unsure = false
     for index = 1, self.MOST_AURAS do
-        local aura, hidden = AuraAt(unit, index)
-        if not aura then
+        local found, hidden, spellId, source, ends = AuraAt(unit, index)
+        if not found then
             if hidden then return nil end
             break
         end
-        if aura.spellId == nil then
+        if spellId == nil then
             unsure = true
-        elseif self.SOUL_BUFFS[aura.spellId] and (aura.source == nil or aura.source == "player") then
-            return true, aura.ends
+        elseif self.SOUL_BUFFS[spellId] and (source == nil or source == "player") then
+            return true, ends
         end
     end
     if unsure then return nil end

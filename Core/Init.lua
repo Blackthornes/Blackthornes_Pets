@@ -225,8 +225,22 @@ local function Register(owner, event, fn, ownUnitsWanted)
         pcall(eventFrame.RegisterEvent, eventFrame, event)
     end
 
-    list[#list + 1] = { owner = owner, fn = fn }
+    list[#list + 1] = { owner = owner, fn = fn, own = ownUnitsWanted or nil }
     return true
+end
+
+-- Ask for the player's and the pet's alone once every handler of the event
+-- wants only those two, whatever order they came in.
+local function Filter(event)
+    local list = handlers[event]
+    if not list or ownUnitsOnly[event] then return end
+    for i = 1, #list do
+        if not list[i].own then return end
+    end
+    if type(eventFrame.RegisterUnitEvent) == "function"
+        and pcall(eventFrame.RegisterUnitEvent, eventFrame, event, "player", "pet") then
+        ownUnitsOnly[event] = true
+    end
 end
 
 function ns.RegisterEvent(owner, event, fn)
@@ -241,14 +255,15 @@ end
 --- themselves, so a client without unit filtering, or a later handler that
 --- wants every unit, behaves exactly as before.
 function ns.RegisterPetEvent(owner, event, fn)
-    local fresh = handlers[event] == nil
     if not Register(owner, event, fn, true) then return false end
-    if fresh and type(eventFrame.RegisterUnitEvent) == "function"
-        and pcall(eventFrame.RegisterUnitEvent, eventFrame, event, "player", "pet") then
-        ownUnitsOnly[event] = true
-    end
+    Filter(event)
     return true
 end
+
+--- The shared files ask for the player's own UNIT_ events this way. Here it
+--- is the player and the pet, which Pets' own handlers want anyway; the
+--- handler still checks the unit.
+ns.RegisterPlayerEvent = ns.RegisterPetEvent
 
 function ns.UnregisterEvent(owner, event)
     local list = handlers[event]
@@ -264,6 +279,9 @@ function ns.UnregisterEvent(owner, event)
         handlers[event] = nil
         ownUnitsOnly[event] = nil
         pcall(eventFrame.UnregisterEvent, eventFrame, event)
+    else
+        -- The last handler for every unit may have gone: filter again.
+        Filter(event)
     end
     return true
 end
