@@ -1977,6 +1977,14 @@ live. The small Feed button takes left clicks only, so the right-click that
 puts it back no longer feeds. Tested in `tools/test_mypetsgone.lua`,
 `tools/test_mypets.lua` and `tools/test_feedbutton.lua`. Not yet seen in game.
 
+Fixed 2026-12-15 (a bug hunt): a fresh tame takes its family's name, so a
+new cat out in the world matched a stabled "Cat" by name and family and
+wrote its level and skills over that one's. Away from the stable master a
+stabled pet is never matched (`Find(..., away)`); the new pet gets its own
+`p:` record. At the stable a pet first seen out gets its number only from a
+`p:` record (`FindUnnumbered`), never from a numbered twin. Nothing is
+deleted. Tested in `tools/test_mypetstwins.lua`. Not yet seen in game.
+
 Fixed 2026-12-04: with the pet put away its stall was empty. The save
 still marks it `active`, and `model:SetUnit("pet")` does not raise for a
 unit that is not there, so the model showed blank over the hidden

@@ -81,17 +81,42 @@ local function Now()
 end
 
 --- The saved pet with this name and family, and its key, or nil. Two pets
---- can share both: `out` picks the one that was out, never one hidden.
-local function Find(pets, name, family, out)
+--- can share both (a fresh tame takes its family's name): `out` picks the
+--- one that was out, never one hidden. `away` (not at the stable master)
+--- skips a pet in the stable, which can't be called out from there.
+local function Find(pets, name, family, out, away)
     local foundKey, found
     for key, pet in pairs(pets) do
         if pet.name == name and pet.family == family then
             if not out then return key, pet end
             if pet.active == true and not pet.gone then return key, pet end
-            if not found or (found.gone and not pet.gone) then foundKey, found = key, pet end
+            local stabled = pet.active ~= true and not pet.gone
+            if not (away and stabled) and (not found or (found.gone and not pet.gone)) then
+                foundKey, found = key, pet
+            end
         end
     end
     return foundKey, found
+end
+
+--- The pet seen out before the stable gave its number (a `p:` key) with
+--- this name and family, and its key, or nil. The one with the same
+--- `active` comes first: two pets can share a name and family.
+local function FindUnnumbered(pets, name, family, active)
+    local foundKey, found
+    for key, pet in pairs(pets) do
+        if key:sub(1, 2) == "p:" and pet.name == name and pet.family == family then
+            if (pet.active == true) == (active == true) then return key, pet end
+            foundKey, found = foundKey or key, found or pet
+        end
+    end
+    return foundKey, found
+end
+
+--- True when the stable master's window is open.
+local function AtStable()
+    local fn = Stable("IsAtStableMaster")
+    return fn ~= nil and Read(fn) == true
 end
 
 --- The saved pet that was out when last seen, and its key, or nil.
@@ -127,8 +152,8 @@ local function Note(record, info, active, seen)
     local pet = record.pets[key]
     -- A pet first seen out (no number yet) gets its number now.
     if not pet then
-        local oldKey, old = Find(record.pets, name, family)
-        if old and oldKey:sub(1, 2) == "p:" then
+        local oldKey, old = FindUnnumbered(record.pets, name, family, active)
+        if old then
             record.pets[oldKey] = nil
             pet = old
         end
@@ -166,8 +191,7 @@ function MyPets:ReadStable()
         if type(info) == "table" then Note(record, info, false, seen) end
     end
     -- Only the open stable lists every pet, so only then is one gone.
-    local atStable = Stable("IsAtStableMaster")
-    if atStable and Read(atStable) == true then
+    if AtStable() then
         for key, pet in pairs(record.pets) do
             if not seen[key] then pet.gone = true end
         end
@@ -201,7 +225,7 @@ function MyPets:ReadOut()
     if not (name and family) then return false end
     local record = self:Record(true)
     if not record then return false end
-    local key, pet = Find(record.pets, name, family, true)
+    local key, pet = Find(record.pets, name, family, true, not AtStable())
     if not pet then
         -- A pet never seen before is out, away from the stable (there the
         -- stable's own list names it first). A hunter carries one pet, so
