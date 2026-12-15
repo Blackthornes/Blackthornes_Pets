@@ -39,6 +39,18 @@ suite.check("it says so", step.text == "Shadowpaw is hungry.", step.text)
 suite.check("and how much food is there", step.sub == "47 Haunch of Meat in your bags.", step.sub)
 suite.check("with Feed", step.button == "Feed" and step.stack and step.stack.itemID == 2287)
 
+-- The food in three stacks (5, 20 and 20): the line counts all 45, as the
+-- Feed plaque does, and leaves out another food. Found by the bug hunt on
+-- 2026-12-15 (it said 5).
+local split = {
+    { name = "Haunch of Meat", itemID = 2287, count = 5, effect = "full", bag = 0, slot = 1 },
+    { name = "Haunch of Meat", itemID = 2287, count = 20, effect = "full", bag = 0, slot = 2 },
+    { name = "Haunch of Meat", itemID = 2287, count = 20, effect = "full", bag = 0, slot = 3 },
+    { name = "Tough Jerky", itemID = 117, count = 9, effect = "full", bag = 0, slot = 4 },
+}
+step = NextStep.Pick({ status = With({ happiness = 2 }), stacks = split, plan = plan })
+suite.check("every stack of the food is counted", step.sub == "45 Haunch of Meat in your bags.", step.sub)
+
 -- A dead pet can't eat: the line moves on to the next thing, as the Feed
 -- button and the chat note already do.
 step = NextStep.Pick({ status = With({ happiness = 2, dead = true }), stacks = Stacks(47), plan = plan,
@@ -147,6 +159,17 @@ suite.check("another continent is far", PetSkills.ZonesAway("Westfall", "Durotar
 _G.IsPlayerSpell = function(id) return id == ns.PetTrainingData.SKILLS["Bite"][4].teach end
 found = PetSkills:ToFind({ Bite = 3, Claw = 3 }, 24, 2, 25, "Westfall")
 suite.check("a rank the hunter learned is taught, not found", In(found.now, "Bite", 4) == nil)
+-- A later rank the hunter learned is taught at its level too, not found
+-- (the bug hunt, 2026-12-15: Bite 5 stayed under Later with a beast).
+_G.IsPlayerSpell = function(id)
+    local bite = ns.PetTrainingData.SKILLS["Bite"]
+    return id == bite[4].teach or id == bite[5].teach
+end
+PetSkills:Forget()
+found = PetSkills:ToFind({ Bite = 3, Claw = 3 }, 24, 2, 25, "Westfall")
+suite.check("a later rank the hunter learned is not one to find", In(found.later, "Bite", 5) == nil)
+suite.check("a later rank the hunter lacks still is", In(found.later, "Claw", 5) ~= nil
+    or In(found.later, "Claw", 4) ~= nil or In(found.now, "Claw", 4) ~= nil)
 _G.IsPlayerSpell = nil
 
 -- On the Pet tab: the line sits first right of the stall, the food under it.

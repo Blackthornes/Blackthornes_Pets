@@ -552,7 +552,7 @@ function PetSkills:ToFind(known, level, family, hunterLevel, here)
                         out.later[#out.later + 1] = { name = name, rank = best, level = beast.min, beast = beast }
                     end
                 end
-                if nextRank and (have > 0 or best) then
+                if nextRank and (have > 0 or best) and not HunterKnows(name, nextRank) then
                     local beast = self:ClosestBeast(name, nextRank, here, nil)
                     if beast then
                         local at = math.max(skill[nextRank].level, beast.min or 0)
