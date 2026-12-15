@@ -70,10 +70,16 @@ function NextStep.Pick(input)
     local below = ns.PetStatus and ns.PetStatus:WarnBelow() or 3
     local best = stacks[1]
     if not status.dead and status.happiness and status.happiness < below and best then
+        -- Every stack of that food, as the Feed plaque counts them.
+        local carried = 0
+        for _, stack in ipairs(stacks) do
+            if stack.itemID == best.itemID then carried = carried + (tonumber(stack.count) or 0) end
+        end
         return {
             kind = "feed",
             text = L.Format("%s is hungry.", name),
-            sub = L.Format("%d %s in your bags.", best.count or 0, Plain(Food.ShownName(best))),
+            sub = L.Format("%d %s in your bags.", math.max(carried, tonumber(best.count) or 0),
+                Plain(Food.ShownName(best))),
             button = L["Feed"],
             stack = best,
         }

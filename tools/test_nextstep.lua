@@ -39,6 +39,18 @@ suite.check("it says so", step.text == "Shadowpaw is hungry.", step.text)
 suite.check("and how much food is there", step.sub == "47 Haunch of Meat in your bags.", step.sub)
 suite.check("with Feed", step.button == "Feed" and step.stack and step.stack.itemID == 2287)
 
+-- The food in three stacks (5, 20 and 20): the line counts all 45, as the
+-- Feed plaque does, and leaves out another food. Found by the bug hunt on
+-- 2026-12-15 (it said 5).
+local split = {
+    { name = "Haunch of Meat", itemID = 2287, count = 5, effect = "full", bag = 0, slot = 1 },
+    { name = "Haunch of Meat", itemID = 2287, count = 20, effect = "full", bag = 0, slot = 2 },
+    { name = "Haunch of Meat", itemID = 2287, count = 20, effect = "full", bag = 0, slot = 3 },
+    { name = "Tough Jerky", itemID = 117, count = 9, effect = "full", bag = 0, slot = 4 },
+}
+step = NextStep.Pick({ status = With({ happiness = 2 }), stacks = split, plan = plan })
+suite.check("every stack of the food is counted", step.sub == "45 Haunch of Meat in your bags.", step.sub)
+
 -- A dead pet can't eat: the line moves on to the next thing, as the Feed
 -- button and the chat note already do.
 step = NextStep.Pick({ status = With({ happiness = 2, dead = true }), stacks = Stacks(47), plan = plan,
