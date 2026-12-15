@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.27.11
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Pets no longer reacts to spells cast by other players nearby.
+- **Fix.** The Soulstone reminder check uses less memory.
+- **Fix.** Calling your pet reads it once, not once for each event.
+- **Fix.** Windows with buttons the game guards in a fight wait for the fight to end before they move below Blackthornes UI's bar.
+
 ## 1.27.10
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.

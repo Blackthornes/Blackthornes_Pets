@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.27.11
+
+Fixes and changes:
+- Pets no longer reacts to spells cast by other players nearby.
+- The Soulstone reminder check uses less memory.
+- Calling your pet reads it once, not once for each event.
+- Windows with buttons the game guards in a fight wait for the fight to end before they move below Blackthornes UI's bar.
+
 ## 1.27.10
 
 Fixes and changes:
