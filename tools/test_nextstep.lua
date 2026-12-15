@@ -159,6 +159,17 @@ suite.check("another continent is far", PetSkills.ZonesAway("Westfall", "Durotar
 _G.IsPlayerSpell = function(id) return id == ns.PetTrainingData.SKILLS["Bite"][4].teach end
 found = PetSkills:ToFind({ Bite = 3, Claw = 3 }, 24, 2, 25, "Westfall")
 suite.check("a rank the hunter learned is taught, not found", In(found.now, "Bite", 4) == nil)
+-- A later rank the hunter learned is taught at its level too, not found
+-- (the bug hunt, 2026-12-15: Bite 5 stayed under Later with a beast).
+_G.IsPlayerSpell = function(id)
+    local bite = ns.PetTrainingData.SKILLS["Bite"]
+    return id == bite[4].teach or id == bite[5].teach
+end
+PetSkills:Forget()
+found = PetSkills:ToFind({ Bite = 3, Claw = 3 }, 24, 2, 25, "Westfall")
+suite.check("a later rank the hunter learned is not one to find", In(found.later, "Bite", 5) == nil)
+suite.check("a later rank the hunter lacks still is", In(found.later, "Claw", 5) ~= nil
+    or In(found.later, "Claw", 4) ~= nil or In(found.now, "Claw", 4) ~= nil)
 _G.IsPlayerSpell = nil
 
 -- On the Pet tab: the line sits first right of the stall, the food under it.

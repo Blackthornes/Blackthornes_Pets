@@ -1926,6 +1926,11 @@ first (`PetSkills.BeastCan`), and falls back on the others. Whether those
 owls and bats still teach it on Forever is not known. Tested in
 `tools/test_oneskillname.lua`.
 
+Fixed 2026-12-15 (a bug hunt): Later listed the next rank with a beast to
+tame even when the hunter had already learned it. Now a later rank the
+hunter knows is left out, as one for now already was (it is taught at
+Beast Training). Tested in `tools/test_nextstep.lua`.
+
 ## My Pets (2026-11-26)
 
 The owner said build it from the mockup `Docs/mockups/pets-improve-2-my-pets.html`
