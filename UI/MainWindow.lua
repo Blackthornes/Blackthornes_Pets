@@ -2443,6 +2443,7 @@ end
 -- No key is set for the player. It does what /bpet on its own does, so
 -- with the one window on it opens or closes this addon's tab.
 _G.BINDING_HEADER_BLACKTHORNESPETS = "Blackthornes Pets"
+_G.BINDING_CATEGORY_BLACKTHORNESPETS = _G.BINDING_HEADER_BLACKTHORNESPETS
 _G.BINDING_NAME_BLACKTHORNESPETS_TOGGLE = L["Open or close the window"]
 
 function UI:Toggle()
