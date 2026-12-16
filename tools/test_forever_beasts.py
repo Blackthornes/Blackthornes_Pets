@@ -112,5 +112,27 @@ class FamilyTest(unittest.TestCase):
         self.assertTrue(fb.can_learn("Raptor", "Savage Rend", table))
 
 
+class NotTaughtTest(unittest.TestCase):
+    # A tamed Galestrider has no Dust Cloud: the beast only uses it in a
+    # fight (a player, 2026-11-27). Rank 1 needs pet level 12, and the
+    # Galestriders are 5 to 9.
+    GALESTRIDERS = (251661, 251707)
+
+    def test_galestriders_teach_no_dust_cloud(self):
+        text = fb.render({}, {}, {})
+        for npc_id in self.GALESTRIDERS:
+            line = next(l for l in text.splitlines() if f"id = {npc_id}," in l)
+            self.assertNotIn("Dust Cloud", line)
+
+    def test_a_shipped_or_taught_row_cannot_bring_it_back(self):
+        found = {npc_id: {"id": npc_id, "skills": [("Dust Cloud", 1), ("Cower", 1)]}
+                 for npc_id in self.GALESTRIDERS}
+        text = fb.render({}, {}, found)
+        for npc_id in self.GALESTRIDERS:
+            line = next(l for l in text.splitlines() if f"id = {npc_id}," in l)
+            self.assertNotIn("Dust Cloud", line)
+            self.assertIn('{ name = "Cower", rank = 1 }', line)
+
+
 if __name__ == "__main__":
     unittest.main()

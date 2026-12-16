@@ -80,10 +80,12 @@ FOUND = [
          x=60.2, y=33.7, skills=[("Claw", 2)]),
     dict(id=251245, name="Prideclaw", family="Cat", min=5, max=6, zone="Zephras Isle",
          x=54.6, y=61.5, skills=[("Cower", 1)]),
+    # A source gave both Galestriders Dust Cloud 1. They use it in a fight,
+    # but a tamed one does not teach it (a player, 2026-11-27): see NOT_TAUGHT.
     dict(id=251661, name="Galestrider", family="Tallstrider", min=5, max=6, zone="Zephras Isle",
-         x=39.4, y=50.8, skills=[("Dust Cloud", 1)]),
+         x=39.4, y=50.8),
     dict(id=251707, name="Ornery Galestrider", family="Tallstrider", min=8, max=9,
-         zone="Zephras Isle", x=60.1, y=63.6, skills=[("Dust Cloud", 1)]),
+         zone="Zephras Isle", x=60.1, y=63.6),
     dict(id=256492, name="Fernfeather", family="Tallstrider", min=10, max=10, rank="rare",
          zone="Zephras Isle", x=48, y=85.4, skills=[("Bite", 2)]),
     dict(id=254588, name="Windsong Crawler", family="Crab", min=8, max=9, zone="Zephras Isle",
@@ -281,6 +283,14 @@ FOUND = [
 ]
 
 RANKS = {"rare", "rareelite", "elite"}
+
+# Skills a beast uses in a fight but does not teach when tamed, seen in game.
+# Left out of every FOUND row, so the shipped file or `--taught` can't bring
+# them back. creature id -> {(skill, rank), ...}
+NOT_TAUGHT = {
+    251661: {("Dust Cloud", 1)},   # Galestrider (a player, 2026-11-27)
+    251707: {("Dust Cloud", 1)},   # Ornery Galestrider, the same beast at 8 to 9
+}
 
 
 def lua_string(s):
@@ -627,10 +637,13 @@ def render(seen, tamed, found=None):
             f = dict(f, skills=list(f.get("skills", [])) + found.pop(f["id"])["skills"])
         rows.append(f)
     rows += [found[k] for k in sorted(found)]
-    # A skill the beast's family can't learn is a typing slip: left out.
+    # A skill the beast's family can't learn is a typing slip: left out. So
+    # is one seen in game not to be taught (NOT_TAUGHT).
     table = learnable()
     for i, f in enumerate(rows):
-        keep = [sk for sk in f.get("skills", []) if can_learn(f.get("family"), sk[0], table)]
+        never = NOT_TAUGHT.get(f.get("id"), set())
+        keep = [sk for sk in f.get("skills", [])
+                if can_learn(f.get("family"), sk[0], table) and tuple(sk) not in never]
         if len(keep) != len(f.get("skills", [])):
             rows[i] = dict(f, skills=keep)
     w("ForeverBeasts.FOUND = {")
