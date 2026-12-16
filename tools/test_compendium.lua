@@ -103,6 +103,11 @@ suite.check("a beast Classic never let you tame is in the list, with its spot",
     and ravasaur.forever == "found" and Teaches(6508, "Savage Rend5"))
 suite.check("a rare a typed find already named gets the new rank too",
     Teaches(263348, "Dust Cloud3"))
+-- Issue 279: a tamed Galestrider has no Dust Cloud; the beast only uses it
+-- in a fight.
+suite.check("Galestriders teach no Dust Cloud",
+    not Teaches(251661, "Dust Cloud1") and not Teaches(251707, "Dust Cloud1"))
+suite.check("Galestriders are still in the list", C:Get(251661) ~= nil and C:Get(251707) ~= nil)
 
 -- This account's own tame wins over everything else.
 ns.db.tamedBeasts = { [471] = { name = "Mother Fang", level = 11, zone = "Elwynn Forest", x = 63, y = 49,

@@ -47,6 +47,11 @@ out; a beast Classic lacks needs a name from Farmer's name lists and a
 one-family skill, its spot from Farmer's harvest. Those rows are read back
 from the shipped file, so a fold-in without `--taught` keeps them. Tested in
 `tools/test_forever_beasts.py` and `tools/test_compendium.lua`.
+Some typed rows came from pages that list what a beast uses in a fight, not
+what it teaches. `NOT_TAUGHT` in the tool holds skills a player saw a tame
+come without, and every FOUND row drops them, shipped or `--taught` (issue
+279, 2026-12-16: Dust Cloud 1 on both Galestriders; rank 1 needs pet level
+12 and they are 5 to 9). Add a beast there only when a tame showed it.
 Never hand-edit either data file. Tame records now also keep `family`,
 `zone`, `x`, `y` and `speed` (added fields; nothing renamed). The Speed
 column (a player asked, the owner agreed 2026-10-11) is Classic's
