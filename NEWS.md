@@ -23,6 +23,16 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.28.0
+
+- With Blackthornes UI, buttons, switches and gems take its new look.
+
+Fixes and changes:
+- With Polestar picked under Arrow:, Take Me There no longer opens a place already checked off.
+- My Pets keeps a new tame apart from a stabled pet with the same name and family.
+- Next Step counts every stack of your pet's food.
+- Skills to Find leaves off a later rank you already know.
+
 ## 1.27.11
 
 Fixes and changes:

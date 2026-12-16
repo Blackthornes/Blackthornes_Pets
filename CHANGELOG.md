@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.28.0
+
+For WoW: Forever (interface 16001). A full restart is needed after updating.
+
+- **Blackthornes UI look:** With Blackthornes UI, buttons, switches and gems take its new look.
+- **Fix.** With Polestar picked under Arrow:, Take Me There no longer opens a place already checked off.
+- **Fix.** My Pets keeps a new tame apart from a stabled pet with the same name and family.
+- **Fix.** Next Step counts every stack of your pet's food.
+- **Fix.** Skills to Find leaves off a later rank you already know.
+
 ## 1.27.11
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
