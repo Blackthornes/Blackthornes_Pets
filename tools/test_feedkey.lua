@@ -34,7 +34,7 @@ local xml = handle:read("*a")
 handle:close()
 suite.check("Bindings.xml binds the same click",
     xml:find('name="' .. FeedKey.BINDING .. '"', 1, true)
-        and xml:find('header="BLACKTHORNESPETS"', 1, true) and xml:find('category="ADDONS"', 1, true))
+        and xml:find('category="BINDING_CATEGORY_BLACKTHORNESPETS"', 1, true))
 
 local happiness = 3
 _G.UnitClass = function() return "Hunter", "HUNTER" end

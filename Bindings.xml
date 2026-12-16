@@ -1,10 +1,10 @@
-<!-- Blackthornes Pets: key bindings, under Options, Keybindings, AddOns.
+<!-- Blackthornes Pets: key bindings, in their own section of Options, Keybindings.
      Names are set in UI/FeedKey.lua. The client loads this file by itself;
      it is not listed in the TOC. -->
 <Bindings>
-    <Binding name="BLACKTHORNESPETS_TOGGLE" header="BLACKTHORNESPETS" category="ADDONS">
+    <Binding name="BLACKTHORNESPETS_TOGGLE" category="BINDING_CATEGORY_BLACKTHORNESPETS">
         if BlackthornesPets and BlackthornesPets.UI then BlackthornesPets.UI:Toggle() end
     </Binding>
-    <Binding name="CLICK BlackthornesPetsFeedKey:LeftButton" category="ADDONS"/>
-    <Binding name="CLICK BlackthornesPetsDismissKey:LeftButton" category="ADDONS"/>
+    <Binding name="CLICK BlackthornesPetsFeedKey:LeftButton" category="BINDING_CATEGORY_BLACKTHORNESPETS"/>
+    <Binding name="CLICK BlackthornesPetsDismissKey:LeftButton" category="BINDING_CATEGORY_BLACKTHORNESPETS"/>
 </Bindings>

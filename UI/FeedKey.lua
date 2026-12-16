@@ -33,6 +33,7 @@ FeedKey.DISMISS_BINDING = "CLICK " .. FeedKey.DISMISS_BUTTON .. ":LeftButton"
 -- Names for Bindings.xml, shown under Options, Keybindings, AddOns. The
 -- button keeps its old name, so a key already bound stays bound.
 _G.BINDING_HEADER_BLACKTHORNESPETS = "Blackthornes Pets"
+_G.BINDING_CATEGORY_BLACKTHORNESPETS = _G.BINDING_HEADER_BLACKTHORNESPETS
 _G["BINDING_NAME_" .. FeedKey.BINDING] = L["Pet care (call, revive, feed or mend)"]
 _G["BINDING_NAME_" .. FeedKey.DISMISS_BINDING] = L["Dismiss pet"]
 

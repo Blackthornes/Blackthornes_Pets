@@ -2754,3 +2754,16 @@ that merge in each of the five.
   below the bar; the picked hanging tab is solid; `GemRoom` clears all
   three gems. Butler's `tools/test_glassbags.lua` and Equipment's
   `tools/test_glasssettings.lua` check their windows.
+
+## Key Bindings sections (2026-12-16)
+
+The game's Key Bindings page (a retail engine) makes one titled section per
+binding `category`, titled with `_G[category]`, and draws a `header="..."`
+line as a blank spacer, never as words. So with every addon on
+`category="ADDONS"`, five rows read "Open or close the window" with no name
+over them (a player's report). Each Blackthornes addon's Bindings.xml now puts
+every key in `category="BINDING_CATEGORY_BLACKTHORNESPETS"`, with no `header`, and the
+Lua sets `_G.BINDING_CATEGORY_BLACKTHORNESPETS` to the addon's name beside
+`BINDING_HEADER_BLACKTHORNESPETS` (kept). A new key takes the same category.
+`tools/test_keysections.lua` builds the page as the client does and checks
+it. The same in all five addons; Blackthornes UI has no keys.
