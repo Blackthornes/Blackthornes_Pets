@@ -1221,9 +1221,7 @@ as they stood there before 2026-11-16. Read the one you are about to lean on.
 
 ### No red gems on a rim's ends
 
-The owner (2026-11-22, on the Farmer unlock placard mockup): "Get rid of
-the red circles on the left and right of the windows. Never use them again
-in any addon." The gold plaque (`UI/Plaque.lua`, the same file in Farmer,
+The owner (2026-11-22, on the Farmer unlock placard mockup): no red circles on a window's left and right ends, in any addon. The gold plaque (`UI/Plaque.lua`, the same file in Farmer,
 Pets, Equipment and Tradeskills) lost its two end gems that day; its
 `button.gems` stays as an empty list. The red close gem (the X) and the
 house frame's corner gems are not end gems and stay. Tested in
@@ -1232,10 +1230,7 @@ the same.
 
 ### No title plate across a window's top
 
-The owner (2026-12-02, on the Zone Board): "I don't like the title bar
-... that diamond shaped title. I'm not even sure that is needed. The kills
-and loot panel doesn't have it and looks better. ... it just makes the
-windows look bigger with no real value", and the same for every window
+The owner (2026-12-02, on the Zone Board): the diamond title plate was not needed; the Kills & Loot panel looks better without one, and the same for every window
 with that bar. He picked "Take it off everywhere". `Titanforged:Dress`
 (`UI/Titanforged.lua`) no longer draws the pointed plate: `title` is now
 plain gold words in the top left corner, as Kills & Loot names itself,
@@ -1318,8 +1313,7 @@ same.
 
 ### The owner's standing rules (all the addons)
 
-- **Every list is dark glass** (the owner, 2026-10-12: "keep this as the
-  standard across all Blackthornes addons", after Farmer's Kills & Loot
+- **Every list is dark glass** (the owner, 2026-10-12, after Farmer's Kills & Loot
   panel was given the look of Tradeskills' queue). Rows or lines take
   `glass` and `glassAlt` in turn, by place, with a 1 px `border` line
   (alpha 0.6) under each; under the mouse `glassHover` and a gold edge,
@@ -1328,7 +1322,7 @@ same.
   list, a panel's lines or cards. A gradient fades through
   `Theme.LightGradient` or is hidden, never with SetAlpha alone (it stayed
   lit on Forever). This rule is in every addon's notes; keep them the same.
-- **"Always check that it's clear to post."** Anything that goes public (a
+- **Check that it's clear to post.** Anything that goes public (a
   release, a CurseForge page, a post) is checked for private or unexpected
   content first, and nothing is published or uploaded without the owner's
   go-ahead. He tags releases himself.
@@ -1354,8 +1348,7 @@ same.
 - **CurseForge descriptions are features only.** Leave out privacy notes and
   any explanation of public emotes or their switches. Those belong in the
   README and CHANGELOG.
-- **Forever is not retail for classes either.** The owner: "keep in mind this is
-  WoW: Forever." Hunters have classic-style talent trees, held on Forever in
+- **Forever is not retail for classes either.** The owner: Forever is its own game. Hunters have classic-style talent trees, held on Forever in
   one trait tree per class (see Equipment's findings). Never assume a retail
   or classic pet API exists (happiness, loyalty, the stable, demon summons):
   check with `/bpet probe` and record what it finds in
@@ -2631,8 +2624,7 @@ that merge in each of the five.
   toward the glass body's middle with a raised alpha (`Tint`), so house code
   that paints a key's red, green and blue solid gets a dark grey, never
   solid white.
-- Buttons are Bronze Plate in glass (the owner, 2026-12-10: "I don't like
-  that bright gold button look"; follow the Bronze Plate pattern): a solid
+- Buttons are Bronze Plate in glass (the owner, 2026-12-10; follow the Bronze Plate pattern): a solid
   face, lighter at the top, smoked glass for plain buttons and bronze for
   the main one and for anything painted "on" through `PaintPlate` (a
   switch, a picked chip), lit under the mouse, a step darker held
