@@ -27,6 +27,46 @@ PetsTabs.INSET = 34
 -- How far below the window the tabs reach, kept on screen with it.
 PetsTabs.REACH = 32
 
+-- The glass look (UI/GlassLook.lua) puts the tabs along the window's top
+-- as words, past the window's short name in its top left corner, and the
+-- windows start their contents below that band.
+PetsTabs.CORNER_NAME = "Pets"
+PetsTabs.NAME_X = 16
+PetsTabs.NAME_Y = -14
+PetsTabs.TOP_Y = -6
+PetsTabs.TOP_BAND = 40
+-- Room kept clear at the right for "Stable: 2 of 2" beside the gems.
+PetsTabs.RIGHT_ROOM = 120
+
+--- True when the tabs run along the window's top (the glass look).
+function PetsTabs.OnTop()
+    local Glass = ns.GlassLook
+    return Glass ~= nil and type(Glass.On) == "function" and Glass.On() == true
+end
+
+--- How far down a window's own contents start: the band the tabs use in
+--- glass, else nothing.
+function PetsTabs.Band()
+    return PetsTabs.OnTop() and PetsTabs.TOP_BAND or 0
+end
+
+--- What each window adds to its Titanforged:Dress options: in glass the
+--- short name sits in the corner where the paw was. The house frame and
+--- the game's style read neither.
+function PetsTabs.DressOptions(opts)
+    opts.cornerName = PetsTabs.CORNER_NAME
+    opts.cornerAt = { PetsTabs.NAME_X, PetsTabs.NAME_Y }
+    return opts
+end
+
+--- How far in from the left the top tabs start: past the window's name.
+function PetsTabs.Clear()
+    local Theme = ns.Theme
+    local ok, width = pcall(Theme.TextWidth, "normal", PetsTabs.CORNER_NAME)
+    width = ok and tonumber(width) or 40
+    return math.ceil(PetsTabs.NAME_X + width * 1.1 + 40)
+end
+
 -- The one size every tab shares, the Compendium's, unless a tab needs more.
 PetsTabs.WIDTH = 820
 PetsTabs.HEIGHT = 586
@@ -90,6 +130,24 @@ function PetsTabs:Attach(window, key)
     if not (frame and Widgets and Widgets.CreateTabStrip) then return nil end
     local ok, width = pcall(frame.GetWidth, frame)
     if not (ok and type(width) == "number" and width > 0) then width = 400 end
+    if PetsTabs.OnTop() then
+        -- Glass: words along the top, Settings last in the row.
+        local tabs = {}
+        for i, tab in ipairs(PetsTabs.Tabs()) do
+            tabs[i] = { key = tab.key, text = tab.text }
+        end
+        local Glass = ns.GlassLook
+        local gems = Glass and type(Glass.GemRoom) == "function" and Glass.GemRoom(frame) or 0
+        local room = width - PetsTabs.Clear() - gems - PetsTabs.RIGHT_ROOM
+        local strip = Widgets.CreateTabStrip(frame, tabs, function(picked)
+            PetsTabs:Open(picked)
+        end, { width = math.max(200, room) })
+        strip:SetPoint("TOPLEFT", frame, "TOPLEFT", PetsTabs.Clear(), PetsTabs.TOP_Y)
+        strip:Select(key)
+        strip.onTop = true
+        window.tabStrip = strip
+        return strip
+    end
     local strip = Widgets.CreateTabStrip(frame, PetsTabs.Tabs(), function(picked)
         PetsTabs:Open(picked)
     end, { width = width - 2 * PetsTabs.INSET, hanging = true })
@@ -400,6 +458,8 @@ function PetsTabs:LayIn(window)
     frame:SetScale(1)
     Bare(window, true)
     local strip = rawget(window, "tabStrip")
+    -- Along the window's top in glass, which moves with it.
+    if strip and rawget(strip, "onTop") then strip = nil end
     if strip then
         -- Hung from the one window's own bottom edge, not the area's.
         local one = area:GetParent()
@@ -428,7 +488,7 @@ function PetsTabs:LayOut(window)
     frame:SetParent(UIParent)
     Bare(window, false)
     local strip = rawget(window, "tabStrip")
-    if strip then
+    if strip and not rawget(strip, "onTop") then
         strip:ClearAllPoints()
         strip:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", PetsTabs.INSET, 0)
     end

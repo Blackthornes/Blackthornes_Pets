@@ -59,11 +59,13 @@ function MyPetsUI:Build()
     Theme.Fill(frame, "window")
 
     if ns.Titanforged then
-        local trim = ns.Titanforged:Dress(frame, {
+        local dress = {
             title = "Blackthornes Pets",
             portrait = true,
             close = function() MyPetsUI:Hide() end,
-        })
+        }
+        if ns.PetsTabs then ns.PetsTabs.DressOptions(dress) end
+        local trim = ns.Titanforged:Dress(frame, dress)
         self.trim = trim
         local left, right, top, bottom = ns.Titanforged.Reach(trim)
         if frame.SetClampRectInsets then

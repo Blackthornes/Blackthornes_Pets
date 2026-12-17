@@ -24,6 +24,12 @@ local HEIGHT = ns.PetsTabs and ns.PetsTabs.HEIGHT or 586
 local PADDING = 18
 local EDGE_PAD = 11
 local HEADER = 44
+
+--- The band the tabs run along in the glass look (UI/PetsTabs.lua), above
+--- the header; nothing in the house look.
+local function Band()
+    return ns.PetsTabs and ns.PetsTabs.Band() or 0
+end
 local BAR_GAP = 8
 local ROW_HEIGHT = 34
 local VISIBLE = 11
@@ -171,11 +177,13 @@ function CompendiumUI:Build()
     Theme.Fill(frame, "window")
 
     if ns.Titanforged then
-        local trim = ns.Titanforged:Dress(frame, {
+        local dress = {
             title = "Blackthornes Pets",
             portrait = true,
             close = function() CompendiumUI:Hide() end,
-        })
+        }
+        if ns.PetsTabs then ns.PetsTabs.DressOptions(dress) end
+        local trim = ns.Titanforged:Dress(frame, dress)
         self.trim = trim
         local left, right, top, bottom = ns.Titanforged.Reach(trim)
         if frame.SetClampRectInsets then
@@ -256,8 +264,8 @@ end
 function CompendiumUI:BuildHeader()
     local frame = self.frame
     local header = CreateFrame("Frame", nil, frame)
-    header:SetPoint("TOPLEFT", EDGE_PAD, -EDGE_PAD)
-    header:SetPoint("TOPRIGHT", -EDGE_PAD, -EDGE_PAD)
+    header:SetPoint("TOPLEFT", EDGE_PAD, -(EDGE_PAD + Band()))
+    header:SetPoint("TOPRIGHT", -EDGE_PAD, -(EDGE_PAD + Band()))
     header:SetHeight(HEADER - EDGE_PAD)
 
     local rule = header:CreateTexture(nil, "ARTWORK")
@@ -271,12 +279,14 @@ function CompendiumUI:BuildHeader()
     -- drop-down. What the old line under the plate said is on the hovers.
     -- All Beasts | Skills to Find (the owner said build it from a mockup,
     -- 2026-11-26): the second view is UI/SkillsToFind.lua.
-    local searchX = 48
+    -- In glass the header sits below the tabs, clear of the corner.
+    local startX = Band() > 0 and (PADDING - EDGE_PAD) or 48
+    local searchX = startX
     if ns.SkillsToFindUI then
         local switch = ns.SkillsToFindUI.CreateSwitch(header, function(key) CompendiumUI:ShowView(key) end)
-        switch:SetPoint("LEFT", header, "LEFT", 48, -2)
+        switch:SetPoint("LEFT", header, "LEFT", startX, -2)
         self.viewSwitch = switch
-        searchX = 48 + switch:GetWidth() + 14
+        searchX = startX + switch:GetWidth() + 14
     end
     local search = Widgets.CreateSearchBox(header, L["Search beasts, zones or skills"], function(text)
         CompendiumUI.searchText = text
@@ -342,7 +352,7 @@ end
 --- boxes under them.
 function CompendiumUI:BuildBar()
     local frame = self.frame
-    local top = -(HEADER + 12)
+    local top = -(HEADER + 12 + Band())
 
     local ticks = {
         { key = "tameNow", text = L["Tameable Now"],
@@ -394,7 +404,7 @@ end
 function CompendiumUI.FitColumns(columns, measure)
     local grown = 0
     for _, column in ipairs(columns) do
-        local need = measure(column.label:upper()) + (column.key ~= "skills" and ARROW_ROOM or 0)
+        local need = measure(CompendiumUI.HeadingText(column.label)) + (column.key ~= "skills" and ARROW_ROOM or 0)
         if need > column.width then
             grown = grown + need - column.width
             column.width = need
@@ -432,7 +442,7 @@ function CompendiumUI:BuildHeadings()
         heading:SetPoint("TOPLEFT", PADDING + column.x, self.barBottom)
         local label = Theme.CreateLabel(heading, "tiny", "heading")
         label:SetPoint("LEFT", 0, 0)
-        label:SetText(column.label:upper())
+        label:SetText(CompendiumUI.HeadingText(column.label))
         heading.label = label
         -- The house sort arrow (Media/Frame/SortArrow.tga, Equipment's),
         -- down for the first click, up once flipped.
@@ -590,6 +600,13 @@ function CompendiumUI.SkillColor(skill)
     if known == true then return "muted", true end
     if known == false then return "accentHi", false end
     return "text", nil
+end
+
+--- A column heading: capitals in the house look, Title Case (the words as
+--- written) in glass.
+function CompendiumUI.HeadingText(label)
+    if CompendiumUI.InGlass() then return label end
+    return label:upper()
 end
 
 --- Is the glass look on (UI/GlassLook.lua)? There the Teaches column is

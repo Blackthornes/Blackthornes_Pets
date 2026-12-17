@@ -830,3 +830,13 @@ L["Hit:"] = "Coup :"
 L["Rank %d of %d"] = "Rang %d sur %d"
 L["Can learn Rank %d now"] = "Peut apprendre le rang %d maintenant"
 L["Skills to Find:"] = "Techniques à trouver :"
+
+-- The glass look as a Window Style, and its one-time card (2026-12-17)
+L["Glass"] = "Verre"
+L["Gold Frame"] = "Cadre doré"
+L["A New Look"] = "Un nouveau style"
+L["Blackthornes windows have a new glass look. We kept the look you picked."] = "Les fenêtres Blackthornes ont un nouveau style en verre. On a gardé le style que tu as choisi."
+L["Try Glass"] = "Essayer le verre"
+L["Keep My Look"] = "Garder mon style"
+L["This reloads your screen."] = "Cela recharge ton écran."
+L["%s:"] = "%s :"

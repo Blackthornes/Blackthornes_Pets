@@ -830,3 +830,13 @@ L["Hit:"] = "Удар:"
 L["Rank %d of %d"] = "Ранг %d из %d"
 L["Can learn Rank %d now"] = "Можно выучить ранг %d сейчас"
 L["Skills to Find:"] = "Навыки для поиска:"
+
+-- The glass look as a Window Style, and its one-time card (2026-12-17)
+L["Glass"] = "Стекло"
+L["Gold Frame"] = "Золотая рамка"
+L["A New Look"] = "Новый вид"
+L["Blackthornes windows have a new glass look. We kept the look you picked."] = "У окон Blackthornes новый стеклянный вид. Мы оставили выбранный тобой вид."
+L["Try Glass"] = "Попробовать стекло"
+L["Keep My Look"] = "Оставить мой вид"
+L["This reloads your screen."] = "Это перезагрузит экран."
+L["%s:"] = "%s:"

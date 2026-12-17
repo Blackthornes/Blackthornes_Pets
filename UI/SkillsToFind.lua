@@ -116,7 +116,7 @@ end
 function SkillsToFindUI:Build(frame)
     if self.panel then return self.panel end
     local panel = CreateFrame("Frame", nil, frame)
-    panel:SetPoint("TOPLEFT", PADDING, -(HEADER + 10))
+    panel:SetPoint("TOPLEFT", PADDING, -(HEADER + 10 + (ns.PetsTabs and ns.PetsTabs.Band() or 0)))
     panel:SetPoint("BOTTOMRIGHT", -PADDING, FOOT)
     panel:EnableMouseWheel(true)
     panel:SetScript("OnMouseWheel", function(_, delta) SkillsToFindUI:ScrollBy(-delta) end)

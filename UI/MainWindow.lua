@@ -122,11 +122,13 @@ function UI:Build()
     -- paw in a round portrait, the name in its top left corner and a red
     -- close gem.
     if ns.Titanforged then
-        local trim = ns.Titanforged:Dress(frame, {
+        local dress = {
             title = "Blackthornes Pets",
             portrait = true,
             close = function() UI:Hide() end,
-        })
+        }
+        if ns.PetsTabs then ns.PetsTabs.DressOptions(dress) end
+        local trim = ns.Titanforged:Dress(frame, dress)
         self.trim = trim
 
         -- Kept on the screen whole: the portrait and plate reach out past
