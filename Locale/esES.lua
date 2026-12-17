@@ -220,6 +220,8 @@ L["(known)"] = "(conocida)"
 L["(not known)"] = "(no conocida)"
 L["No beast matches. Untick a box or clear the search."] =
     "Ninguna bestia coincide. Desmarca una casilla o borra la búsqueda."
+L["No beast matches. Turn off a switch or clear the search."] =
+    "Ninguna bestia coincide. Apaga un interruptor o borra la búsqueda."
 L["%d beasts"] = "%d bestias"
 L["open the Pet Compendium: every beast you can tame"] =
     "abre el Compendio de mascotas: todas las bestias que puedes domesticar"

@@ -42,6 +42,12 @@ Strip.CLOSE = 18
 -- The background at rest and under the mouse.
 Strip.REST_ALPHA = 0.45
 Strip.HOT_ALPHA = 0.95
+-- In the glass look: how much of the glass body shows at rest (it lets the
+-- world through, as the house strip does) and under the mouse.
+Strip.GLASS_REST = 0.5
+Strip.GLASS_HOT = 1
+-- The experience bar in the glass look is cut into this many parts.
+Strip.XP_PARTS = 10
 -- Between the game's pet frame (or the Pet XP bar under it) and the strip.
 Strip.FRAME_GAP = 4
 Strip.FIRST_Y = -260
@@ -241,6 +247,18 @@ function Strip:Build()
     -- Dark glass, see-through at rest, with a fine gold edge.
     frame.background = Theme.Fill(frame, "panel", self.REST_ALPHA)
     Theme.Border(frame, "border", 0.9)
+    -- The glass look (UI/GlassLook.lua): a glass body of its own, as the
+    -- window's, since the strip stands on its own on the game's pet frame.
+    local Glass = ns.GlassLook
+    if Glass and type(Glass.On) == "function" and Glass.On() == true and type(Glass.Body) == "function" then
+        local ok, body = pcall(Glass.Body, frame)
+        if ok and type(body) == "table" then
+            frame.glass = body
+            frame.background:Hide()
+            for _, edge in ipairs(frame.borderTextures or {}) do edge:Hide() end
+            body:SetAlpha(self.GLASS_REST)
+        end
+    end
 
     -- The pet's face in a gold edge, its level in a small badge.
     local face = CreateFrame("Frame", nil, frame)
@@ -291,6 +309,17 @@ function Strip:Build()
     bar.fill:SetPoint("TOPLEFT")
     bar.fill:SetPoint("BOTTOMLEFT")
     bar.fill:SetColorTexture(Theme.Unpack("xp"))
+    if rawget(frame, "glass") then
+        -- In glass the bar is cut into even parts, as the window's is.
+        bar.cuts = {}
+        for i = 1, self.XP_PARTS - 1 do
+            local cut = bar:CreateTexture(nil, "OVERLAY")
+            cut:SetColorTexture(0, 0, 0, 0.7)
+            cut:SetSize(1, 4)
+            cut:SetPoint("LEFT", bar, "LEFT", math.floor(self.XP_WIDTH * i / self.XP_PARTS), 0)
+            bar.cuts[i] = cut
+        end
+    end
     frame.bar = bar
 
     -- The house close gem, shown under the mouse: it turns the strip off.
@@ -562,8 +591,12 @@ function Strip:SetHot(on)
     self.hot = on
     local frame = self.frame
     if not frame then return end
-    frame.background:SetColorTexture(ns.Theme.Unpack("panel", on and self.HOT_ALPHA or self.REST_ALPHA))
-    ns.Theme.SetBorderColor(frame, on and "accent" or "border", 0.9)
+    if rawget(frame, "glass") then
+        frame.glass:SetAlpha(on and self.GLASS_HOT or self.GLASS_REST)
+    else
+        frame.background:SetColorTexture(ns.Theme.Unpack("panel", on and self.HOT_ALPHA or self.REST_ALPHA))
+        ns.Theme.SetBorderColor(frame, on and "accent" or "border", 0.9)
+    end
     if frame.close then frame.close:SetShown(on) end
     if self.words then self:Layout(self.words) end
     self:PlaceFeed()

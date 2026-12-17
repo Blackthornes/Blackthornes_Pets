@@ -219,6 +219,8 @@ L["(known)"] = "（已会）"
 L["(not known)"] = "（未会）"
 L["No beast matches. Untick a box or clear the search."] =
     "没有符合的野兽。取消一个勾选，或清空搜索。"
+L["No beast matches. Turn off a switch or clear the search."] =
+    "没有符合的野兽。关掉一个开关，或清空搜索。"
 L["%d beasts"] = "%d只野兽"
 L["open the Pet Compendium: every beast you can tame"] =
     "打开宠物图鉴：所有你能驯服的野兽"

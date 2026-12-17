@@ -78,14 +78,30 @@ function SkillsToFindUI.CreateSwitch(parent, onPick)
 
     function switch:Pick(key)
         self.picked = key
+        local Glass = ns.GlassLook
+        local glass = Glass ~= nil and type(Glass.On) == "function" and Glass.On() == true
         for name, button in pairs(self.buttons) do
             local on = name == key
-            Theme.PaintPlate(button.background, on, 0)
-            Theme.SetBorderColor(button, on and "metal" or "border")
-            if on and button.borderTextures and button.borderTextures[1] then
-                button.borderTextures[1]:SetColorTexture(Theme.Unpack("accent"))
+            if glass then
+                -- The glass look: one two-part pick, as the pick bars are,
+                -- the picked half with a gold tint.
+                if on then
+                    Glass.PaintPicked(button.background, button.label)
+                else
+                    -- Even, through the gradient the picked half set.
+                    local well = { Theme.Unpack("well", 0.6) }
+                    Glass.Vertical(button.background, well, well)
+                    button.label:SetTextColor(Theme.Unpack("muted"))
+                end
+                Theme.SetBorderColor(button, "border")
+            else
+                Theme.PaintPlate(button.background, on, 0)
+                Theme.SetBorderColor(button, on and "metal" or "border")
+                if on and button.borderTextures and button.borderTextures[1] then
+                    button.borderTextures[1]:SetColorTexture(Theme.Unpack("accent"))
+                end
+                button.label:SetTextColor(Theme.Unpack(on and "accentHi" or "muted"))
             end
-            button.label:SetTextColor(Theme.Unpack(on and "accentHi" or "muted"))
         end
     end
     switch:Pick("all")

@@ -220,6 +220,8 @@ L["(known)"] = "(знаешь)"
 L["(not known)"] = "(не знаешь)"
 L["No beast matches. Untick a box or clear the search."] =
     "Ни один зверь не подходит. Сними галочку или очисти поиск."
+L["No beast matches. Turn off a switch or clear the search."] =
+    "Ни один зверь не подходит. Выключи переключатель или очисти поиск."
 L["%d beasts"] = "Зверей: %d"
 L["open the Pet Compendium: every beast you can tame"] =
     "открыть атлас питомцев: все звери, которых можно приручить"

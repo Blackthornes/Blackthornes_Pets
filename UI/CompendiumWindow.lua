@@ -592,6 +592,14 @@ function CompendiumUI.SkillColor(skill)
     return "text", nil
 end
 
+--- Is the glass look on (UI/GlassLook.lua)? There the Teaches column is
+--- plain words, not tags (the row's hover still lists what taming
+--- teaches), and the filters are switches.
+function CompendiumUI.InGlass()
+    local Glass = ns.GlassLook
+    return Glass ~= nil and type(Glass.On) == "function" and Glass.On() == true
+end
+
 --- Lay a row's skill tags out in the Teaches column, left to right, on up
 --- to TAG_LINES lines. Returns false when they do not fit, and the row
 --- shows them as words instead.
@@ -695,7 +703,8 @@ function CompendiumUI:BuildRow(index)
     row.level = Cell(row, COLUMNS[3], "small", "text")
     row.speed = Cell(row, COLUMNS[4], "small", "text")
     row.zone = Cell(row, COLUMNS[5], "small", "text")
-    row.skills = Cell(row, COLUMNS[6], "tiny", "text")
+    -- Plain words in the glass look, at the size of the other columns.
+    row.skills = Cell(row, COLUMNS[6], CompendiumUI.InGlass() and "small" or "tiny", "text")
     row.cells = {
         { row.name, COLUMNS[1], NAME_INDENT }, { row.family, COLUMNS[2], 0 }, { row.level, COLUMNS[3], 0 },
         { row.speed, COLUMNS[4], 0 }, { row.zone, COLUMNS[5], 0 }, { row.skills, COLUMNS[6], 0 },
@@ -808,6 +817,10 @@ function CompendiumUI:FillRow(row, entry, level)
     if #skills == 0 then
         self:LayTags(row, skills)
         row.skills:SetText(Colored("dim", L["Nothing"]))
+    elseif CompendiumUI.InGlass() then
+        -- The glass look shows plain words, never tags.
+        self:LayTags(row, {})
+        row.skills:SetText(self.SkillText(skills))
     elseif self:LayTags(row, skills) then
         row.skills:SetText("")
     else
@@ -1503,7 +1516,11 @@ function CompendiumUI:Refresh()
     local shown, total = #self.lines, #ns.Compendium:All()
     self.empty:SetShown(shown == 0)
     if shown == 0 then
-        self.empty:Set(L["No beast matches. Untick a box or clear the search."], L["Show All"],
+        -- The glass look draws the filters as switches, the house look as
+        -- boxes: the words name what the player sees.
+        local hint = CompendiumUI.InGlass() and L["No beast matches. Turn off a switch or clear the search."]
+            or L["No beast matches. Untick a box or clear the search."]
+        self.empty:Set(hint, L["Show All"],
             function() CompendiumUI:ShowAll() end)
     end
     if shown == total then
