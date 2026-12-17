@@ -840,3 +840,8 @@ L["Try Glass"] = "Essayer le verre"
 L["Keep My Look"] = "Garder mon style"
 L["This reloads your screen."] = "Cela recharge ton écran."
 L["%s:"] = "%s :"
+
+-- The step line in the glass look (2026-12-17)
+L["about 1 minute"] = "environ 1 minute"
+L["about %d minutes"] = "environ %d minutes"
+L["%s, %s"] = "%s, %s"
