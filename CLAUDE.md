@@ -1,8 +1,9 @@
 # Notes for Claude
 
-Read this before working in this repo. It is one of five Blackthornes addons
-(Farmer, Tradeskills, Equipment, Pets, Butler), each in its own repo. What one
-needs to know about another lives in the repos, in this file and in theirs. Keep them current: when a change here leans on something
+Read this before working in this repo. It is one of six Blackthornes addons
+(Farmer, Tradeskills, Equipment, Pets, Butler and Blackthornes UI), each in
+its own repo. What one needs to know about another lives in the repos, in
+this file and in theirs. Keep them current: when a change here leans on something
 new in another addon, or a standing rule from the owner applies to all of them,
 add it to each file.
 
@@ -12,63 +13,10 @@ It never ships: `.pkgmeta` leaves it out of the zip and
 
 ## Long notes live in Docs/claude-notes.md
 
-CLAUDE.md is kept short on purpose (a 130 to 170 KB one ran every session out of room). Every feature history, call list and sister note was moved word for word, nothing deleted, into `Docs/claude-notes.md`. Grep a heading there and read about 150 lines at a time; never read it whole. Add new feature notes to that file, not here. **Before you change any saved key, global, call between addons or shared file named in a section below, read that section first**: the cross-addon calls (`What ... calls here`, `Sending ...`, `The goal arrow`, `The one window` and the like) must stay stable and are changed in both repos together.
+CLAUDE.md is kept short on purpose (a 130 to 170 KB one ran every session out of room). Every feature history, call list and sister note was moved word for word, nothing deleted, into `Docs/claude-notes.md`. Grep a heading there and read about 150 lines at a time; never read it whole. Add new feature notes to that file, not here. **Before you change any saved key, global, call between addons or shared file named there, read its section first**: the cross-addon calls (`What ... calls here`, `Sending ...`, `The goal arrow`, `The one window` and the like) must stay stable and are changed in both repos together.
 
-Sections there:
-
-- Checking a change
-- What this addon is for
-- How this repo was set up
-- What Butler calls here
-- The Skills card and one window with tabs
-- Demon books on the Skills card
-- Soul shards
-- The Shard Tracker
-- The Pet XP bar
-- Healthstone and Soulstone reminder
-- The one window
-- The shared minimap button
-- The settings pages (from Tradeskills)
-- Off, Shift or Always on tooltips
-- German translation
-- Simplified Chinese translation
-- French, Spanish and Russian translations
-- The house frame (Titanforged)
-- Still eating (the feed hold)
-- The gold plaque
-- The fold gem
-- The Blizzard window style
-- Reading the probe
-- Discord
-- What's New
-- The About page and the note
-- The sister note
-- One look across the addons (the house kit)
-- The Pet page shows your class
-- On Pet Frame (the Feed button and the Pet XP bar)
-- Standing rules in full
-- Shelves, dock places and the All Addons page
-- The swap gem (One Window toggle, 2026-11-19)
-- The look upgrade (2026-11-24)
-- The Skills Grid (2026-11-26)
-- The Beast Sheet (2026-11-26)
-- The Next Step line (2026-11-26)
-- The Pet Strip (2026-11-26)
-- Skills to Find (2026-11-26)
-- My Pets (2026-11-26)
-- Vendor pop-ups on top (2026-11-28)
-- Every arrow can be put away
-- Steady routes (2026-12-01)
-- The tram and teleports on a trip (2026-12-01)
-- Walking around danger (2026-12-01)
-- The corpse run and the minimap trail (2026-12-01)
-- Boat and zeppelin waits (2026-12-01)
-- Learned paths (2026-12-01)
-- Tags from a merged release PR (2026-12-02)
-- The bold look (2026-12-02)
-- Bronze Plate buttons (2026-12-04)
-- The Polestar tab (2026-12-05)
-- The glass look with Blackthornes UI (2026-12-10)
+List its sections with `grep -n '^## ' Docs/claude-notes.md` and read the
+one you need.
 
 ## Checking a change
 
@@ -95,6 +43,8 @@ before leaning on one.
   stay readable, nothing is deleted. Ask the one test (`Alts.PlayerGUID()`
   in Equipment, `Errands:IsMe` in Butler, `Characters:Same` in Tradeskills,
   `Goals:IsOwner` in Farmer), and every errand refuses the character playing.
+  Names and realm names change, and on Forever the same realm can show a
+  different name to each account.
 - **Mute All Sounds.** `check_house_rules.py` flags a new sound that skips `ns.Muted()`. Saved as `muteSounds` and
   `muteSoundsAt` (never rename). `/bpet mute [on|off]`. `UI/SharedChoices.lua`.
 - **Writing for players.** Plain, warm, sixth grade. Short sentences, no
@@ -137,6 +87,8 @@ before leaning on one.
   corner, never on a pointed plate over the top edge.
 - **Clear to post.** Nothing is published or uploaded without the owner's
   go-ahead. He tags releases himself.
+- **Never shorten a character's last name.** Show first and last, made to
+  fit by growing or wrapping.
 - **Keep his data safe.** Never commit saved variables, tokens or anything
   from his machine. Never ask him to paste a key.
 - **Changelogs come from git history,** never from asking the owner.
@@ -157,7 +109,8 @@ before leaning on one.
   filter or sort sets Forever's content apart as "Forever" or "Forever's
   own". `tools/test_noforeverlabel.lua` guards player text.
 - **The client is WoW: Forever** (`## Interface: 16001`, modern Lua). Read
-  client values inside a pcall; register events through `ns.RegisterEvent`.
+  client values inside a pcall (instances hand out secret
+  values that raise an error when touched); register events through `ns.RegisterEvent`.
 - **Fold in fresh data at each release,** after Farmer's:
   `tools/forever_beasts.py --harvest <Blackthornes_Farmer/Data/Data_Harvested.lua> <Blackthornes_Pets.lua>`.
   Committed as "Refresh shipped data", never announced, never the save.
@@ -206,7 +159,7 @@ in all six addons' CLAUDE.md; keep them the same.
 ## Rules every job follows
 
 These hold for every job in every addon, so a brief need not repeat them
-(the owner, 2026-12-06). Keep this section the same in all five files.
+(the owner, 2026-12-06). Keep this section the same in all six files.
 
 - **These repos are public.** Code, notes, commits and PR titles, bodies
   and comments never name the owner, a player or a data site. Write "the
@@ -240,32 +193,25 @@ These hold for every job in every addon, so a brief need not repeat them
 
 ## Big files (read these in pieces)
 
-Reading a huge file whole runs the session out of room. Sizes are
-from 2026-11-03 and only grow. Find more with `find . -name '*.lua' | xargs wc -lc | sort -n`.
+Reading a huge file whole runs the session out of room.
 
-- Never read a file below whole. Use `grep -n` to find the spot, then read
-  about 150 lines at a time (Read with `offset` and `limit`).
+- Check a file's size first: `wc -lc <file>`, or
+  `find . -name '*.lua' | xargs wc -lc | sort -n` for all of them.
+- Never read a file over about 800 lines or 30 KB whole. Use `grep -n`
+  to find the spot, then read about 150 lines at a time (Read with
+  `offset` and `limit`).
 - Never read data tables or locale files whole. Grep them for one key.
-- CLAUDE.md is big too. Grep it for a heading, then read that part only.
+  Some lines run past 1000 characters: cut the output (`| cut -c1-200`).
+- CLAUDE.md and the notes in `Docs/` are big too. Grep a heading, then
+  read that part only.
 - Generated files (`Data/`) are written by their `tools/` script. Never edit
   them by hand, and never open them to see what they hold.
+- The old map of big files and their sizes is under "Big files map" in
+  `Docs/claude-notes.md`.
 
-Data tables (generated, grep only): `Data/Compendium.lua` 585 lines, 85 KB; `Data/ForeverBeasts.lua` 40 KB; `Data/PetTraining.lua`, `Data/BeastSkills.lua`, `Data/ForeverPetFood.lua` about 20 KB each.
-
-Locale (grep one key, never read): `Locale/ruRU.lua` 603 lines, 43 KB; `deDE`, `frFR`, `esES`, `zhCN` are each about 603 lines, 32 to 35 KB.
-
-Notes (grep a heading, never read whole): `Docs/claude-notes.md` 1100 lines, 67 KB; `CHANGELOG.md` 536 lines, 25 KB.
-
-Code:
-- `UI/Widgets.lua` 1630 lines, 62 KB: shared widgets.
-- `UI/MainWindow.lua` 1630 lines, 63 KB: the Pet tab.
-- `UI/WhatsNew.lua` 1245 lines, 48 KB and `UI/SharedWindow.lua` 1082 lines, 43 KB: shared.
-- `UI/CompendiumWindow.lua` 970 lines, 39 KB: the Compendium tab.
-- `UI/SettingsOnePages.lua`: Pets' pages in the one Settings window; `UI/Settings.lua` keeps the saved keys, Set Default and slash commands.
-
-Over 800 lines, same rule: `UI/ShardTracker.lua`, `Logic/Travel.lua`, `Logic/Food.lua`.
-
-The same file lives in several addons: `Logic/Polestar.lua` (FILE_VERSION 2, the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (FILE_VERSION 5, see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (FILE_VERSION 10, see "The glass look with Blackthornes UI (2026-12-10)" in Docs/claude-notes.md). A fix to one belongs in all.
+The same file lives in several addons: `Logic/Polestar.lua` (the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (see "The glass look with Blackthornes UI (2026-12-10)" in Docs/claude-notes.md). Where one has a FILE_VERSION, read it in the file itself; the number
+changes too often to keep here.
+A fix to one belongs in all.
 
 ## Running the tests (keep the output small)
 
