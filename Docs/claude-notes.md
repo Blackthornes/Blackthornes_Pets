@@ -2788,3 +2788,32 @@ Pets' own parts, all only in glass:
 - **Pet Strip:** a glass body of its own (`Glass.Body`), see-through at rest (`GLASS_REST`), whole under the mouse; its experience bar is cut into ten parts.
 - **Pet tab:** the stall's light is neutral, and the experience bar's fifths are dark cuts.
 - Tested in `tools/test_petsglass.lua` (glass and house) and `tools/test_glassdefault.lua`.
+
+## Big files map (moved from CLAUDE.md, 2026-12-17)
+
+Reading a huge file whole runs the session out of room. Sizes are
+from 2026-11-03 and only grow. Find more with `find . -name '*.lua' | xargs wc -lc | sort -n`.
+
+- Never read a file below whole. Use `grep -n` to find the spot, then read
+  about 150 lines at a time (Read with `offset` and `limit`).
+- Never read data tables or locale files whole. Grep them for one key.
+- CLAUDE.md is big too. Grep it for a heading, then read that part only.
+- Generated files (`Data/`) are written by their `tools/` script. Never edit
+  them by hand, and never open them to see what they hold.
+
+Data tables (generated, grep only): `Data/Compendium.lua` 585 lines, 85 KB; `Data/ForeverBeasts.lua` 40 KB; `Data/PetTraining.lua`, `Data/BeastSkills.lua`, `Data/ForeverPetFood.lua` about 20 KB each.
+
+Locale (grep one key, never read): `Locale/ruRU.lua` 603 lines, 43 KB; `deDE`, `frFR`, `esES`, `zhCN` are each about 603 lines, 32 to 35 KB.
+
+Notes (grep a heading, never read whole): `Docs/claude-notes.md` 1100 lines, 67 KB; `CHANGELOG.md` 536 lines, 25 KB.
+
+Code:
+- `UI/Widgets.lua` 1630 lines, 62 KB: shared widgets.
+- `UI/MainWindow.lua` 1630 lines, 63 KB: the Pet tab.
+- `UI/WhatsNew.lua` 1245 lines, 48 KB and `UI/SharedWindow.lua` 1082 lines, 43 KB: shared.
+- `UI/CompendiumWindow.lua` 970 lines, 39 KB: the Compendium tab.
+- `UI/SettingsOnePages.lua`: Pets' pages in the one Settings window; `UI/Settings.lua` keeps the saved keys, Set Default and slash commands.
+
+Over 800 lines, same rule: `UI/ShardTracker.lua`, `Logic/Travel.lua`, `Logic/Food.lua`.
+
+The same file lives in several addons: `Logic/Polestar.lua` (FILE_VERSION 2, the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (see "The glass look with Blackthornes UI (2026-12-10)" in Docs/claude-notes.md). A fix to one belongs in all.
