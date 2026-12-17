@@ -55,6 +55,27 @@ suite.check("beside the note for other classes",
     ns.UI.footer:GetText() == "Pets is for hunters and warlocks.", ns.UI.footer:GetText())
 _G.UnitClass = nil
 
+-- In the glass look the size grip sits inside the corner, so the version
+-- moves clear of it (it sat 2 px from the grip's dots).
+ns = LoadWith("v0.7.0")
+ns.GlassLook = ns.GlassLook or {}
+local oldRoom = ns.GlassLook.GripRoom
+ns.GlassLook.GripRoom = function() return 29 end
+ns.UI:Show()
+local _, _, _, x = ns.UI.versionLabel:GetPoint(1)
+suite.check("in glass the version keeps clear of the grip", x == -29, x)
+ns.UI:PlaceVersion()
+_, _, _, x = ns.UI.versionLabel:GetPoint(1)
+suite.check("and stays clear when placed again", x == -29, x)
+ns.GlassLook.GripRoom = function() return 0 end
+ns = LoadWith("v0.7.0")
+ns.GlassLook = ns.GlassLook or {}
+ns.GlassLook.GripRoom = function() return 0 end
+ns.UI:Show()
+_, _, _, x = ns.UI.versionLabel:GetPoint(1)
+suite.check("without glass it keeps its old spot", x == -18, x)
+ns.GlassLook.GripRoom = oldRoom
+
 -- The client refusing the call is no version, never an error.
 _G.C_AddOns = { GetAddOnMetadata = function() error("no") end }
 ns = env.Load()

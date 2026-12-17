@@ -22,6 +22,14 @@ local function InCombat()
 end
 
 local PADDING = 18
+
+--- How far in from the right edge the version sits: clear of the size grip
+--- in the corner in the glass look (UI/GlassLook.lua).
+local function VersionInset()
+    local Glass = ns.GlassLook
+    local room = Glass and type(Glass.GripRoom) == "function" and Glass.GripRoom() or 0
+    return math.max(PADDING, room)
+end
 -- From the window's top to the gold rule under the header row.
 local HEADER = 44
 -- The metal rim sits on the window's edge and reaches this far inward, with
@@ -223,7 +231,7 @@ function UI:Build()
     -- The installed version, small and faint in the bottom right corner,
     -- for every class, so a player can see at a glance which one they run.
     local version = Theme.CreateLabel(frame, "tiny", "dim", "RIGHT")
-    version:SetPoint("BOTTOMRIGHT", -PADDING, 14)
+    version:SetPoint("BOTTOMRIGHT", -VersionInset(), 14)
     version:SetText(ns.VersionLabel())
     self.versionLabel = version
 
@@ -1886,7 +1894,7 @@ function UI:PlaceVersion()
     local version = self.versionLabel
     if not version then return end
     version:ClearAllPoints()
-    version:SetPoint("BOTTOMRIGHT", self.frame, "BOTTOMRIGHT", -PADDING, 12)
+    version:SetPoint("BOTTOMRIGHT", self.frame, "BOTTOMRIGHT", -VersionInset(), 12)
 end
 
 --- Is the Settings window or the Pet Compendium open? The Feed button sits
