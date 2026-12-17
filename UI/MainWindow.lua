@@ -122,11 +122,13 @@ function UI:Build()
     -- paw in a round portrait, the name in its top left corner and a red
     -- close gem.
     if ns.Titanforged then
-        local trim = ns.Titanforged:Dress(frame, {
+        local dress = {
             title = "Blackthornes Pets",
             portrait = true,
             close = function() UI:Hide() end,
-        })
+        }
+        if ns.PetsTabs then ns.PetsTabs.DressOptions(dress) end
+        local trim = ns.Titanforged:Dress(frame, dress)
         self.trim = trim
 
         -- Kept on the screen whole: the portrait and plate reach out past
@@ -251,7 +253,12 @@ function UI:BuildHeader()
     rule:SetPoint("BOTTOMLEFT")
     rule:SetPoint("BOTTOMRIGHT")
     rule:SetHeight(1)
-    Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    if ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true then
+        -- In glass a faint etched line; the open tab's gold line is the one accent.
+        rule:SetColorTexture(1, 1, 1, 0.08)
+    else
+        Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    end
 
     -- Whose pets these are ("Hunter", "Warlock") is no line of its own any
     -- more (the unified look, card 4): it shows on the portrait's hover.
@@ -313,7 +320,13 @@ local function CreateBar(parent, colorKey, height)
         tick:SetPoint("TOP", bar, "TOPLEFT", 0, -1)
         tick:SetPoint("BOTTOM", bar, "BOTTOMLEFT", 0, 1)
         tick:SetWidth(1)
-        tick:SetColorTexture(1, 1, 1, 0.08)
+        -- In the glass look the bar reads as cut into parts.
+        local Glass = ns.GlassLook
+        if Glass and type(Glass.On) == "function" and Glass.On() == true then
+            tick:SetColorTexture(0, 0, 0, 0.7)
+        else
+            tick:SetColorTexture(1, 1, 1, 0.08)
+        end
         tick.fifth = i
         bar["tick" .. i] = tick
     end
@@ -403,6 +416,11 @@ local MEDIA = ([[Interface\AddOns\%s\Media\Frame\]]):format(ADDON)
 --- and the house glow, drawn once.
 local function LightStall(stall)
     stall.background = Theme.Fill(stall, "glassAlt")
+    -- In the glass look the light is neutral, as the auction house's glass.
+    local Glass = ns.GlassLook
+    local neutral = Glass and type(Glass.On) == "function" and Glass.On() == true
+    local lightKey = neutral and "text" or "accent"
+    stall.lightKey = lightKey
 
     -- Darker at the floor, so the pet stands on something.
     local floor = stall:CreateTexture(nil, "BACKGROUND", nil, 1)
@@ -414,8 +432,8 @@ local function LightStall(stall)
     local glow = stall:CreateTexture(nil, "BACKGROUND", nil, 2)
     glow:SetTexture(MEDIA .. "Glow")
     pcall(glow.SetBlendMode, glow, "ADD")
-    glow:SetVertexColor(Theme.Unpack("accent"))
-    glow:SetAlpha(0.22)
+    glow:SetVertexColor(Theme.Unpack(lightKey))
+    glow:SetAlpha(neutral and 0.12 or 0.22)
     glow:SetSize(STALL + 60, 300)
     stall.glow = glow
 
@@ -424,7 +442,7 @@ local function LightStall(stall)
     local cone = stall:CreateTexture(nil, "BACKGROUND", nil, 3)
     cone:SetPoint("TOP", stall, "TOP", 0, 0)
     cone:SetSize(STALL - 60, 280)
-    Theme.SetGradientAlpha(cone, "VERTICAL", "accent", 0, 0.16)
+    Theme.SetGradientAlpha(cone, "VERTICAL", lightKey, 0, neutral and 0.1 or 0.16)
     pcall(cone.SetBlendMode, cone, "ADD")
     if cone.SetVertexOffset then
         local narrow = math.floor((STALL - 60) * 0.36)

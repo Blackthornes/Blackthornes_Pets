@@ -219,6 +219,8 @@ L["(known)"] = "（已会）"
 L["(not known)"] = "（未会）"
 L["No beast matches. Untick a box or clear the search."] =
     "没有符合的野兽。取消一个勾选，或清空搜索。"
+L["No beast matches. Turn off a switch or clear the search."] =
+    "没有符合的野兽。关掉一个开关，或清空搜索。"
 L["%d beasts"] = "%d只野兽"
 L["open the Pet Compendium: every beast you can tame"] =
     "打开宠物图鉴：所有你能驯服的野兽"
@@ -827,3 +829,13 @@ L["Hit:"] = "每击："
 L["Rank %d of %d"] = "等级 %d / %d"
 L["Can learn Rank %d now"] = "现在可以学等级 %d"
 L["Skills to Find:"] = "要找的技能："
+
+-- The glass look as a Window Style, and its one-time card (2026-12-17)
+L["Glass"] = "玻璃"
+L["Gold Frame"] = "金框"
+L["A New Look"] = "全新外观"
+L["Blackthornes windows have a new glass look. We kept the look you picked."] = "Blackthornes 窗口有了新的玻璃外观。我们保留了你选的外观。"
+L["Try Glass"] = "试试玻璃"
+L["Keep My Look"] = "保留我的外观"
+L["This reloads your screen."] = "这会重新载入界面。"
+L["%s:"] = "%s："

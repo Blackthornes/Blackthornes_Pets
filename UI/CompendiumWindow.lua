@@ -24,6 +24,12 @@ local HEIGHT = ns.PetsTabs and ns.PetsTabs.HEIGHT or 586
 local PADDING = 18
 local EDGE_PAD = 11
 local HEADER = 44
+
+--- The band the tabs run along in the glass look (UI/PetsTabs.lua), above
+--- the header; nothing in the house look.
+local function Band()
+    return ns.PetsTabs and ns.PetsTabs.Band() or 0
+end
 local BAR_GAP = 8
 local ROW_HEIGHT = 34
 local VISIBLE = 11
@@ -171,11 +177,13 @@ function CompendiumUI:Build()
     Theme.Fill(frame, "window")
 
     if ns.Titanforged then
-        local trim = ns.Titanforged:Dress(frame, {
+        local dress = {
             title = "Blackthornes Pets",
             portrait = true,
             close = function() CompendiumUI:Hide() end,
-        })
+        }
+        if ns.PetsTabs then ns.PetsTabs.DressOptions(dress) end
+        local trim = ns.Titanforged:Dress(frame, dress)
         self.trim = trim
         local left, right, top, bottom = ns.Titanforged.Reach(trim)
         if frame.SetClampRectInsets then
@@ -256,27 +264,34 @@ end
 function CompendiumUI:BuildHeader()
     local frame = self.frame
     local header = CreateFrame("Frame", nil, frame)
-    header:SetPoint("TOPLEFT", EDGE_PAD, -EDGE_PAD)
-    header:SetPoint("TOPRIGHT", -EDGE_PAD, -EDGE_PAD)
+    header:SetPoint("TOPLEFT", EDGE_PAD, -(EDGE_PAD + Band()))
+    header:SetPoint("TOPRIGHT", -EDGE_PAD, -(EDGE_PAD + Band()))
     header:SetHeight(HEADER - EDGE_PAD)
 
     local rule = header:CreateTexture(nil, "ARTWORK")
     rule:SetPoint("BOTTOMLEFT")
     rule:SetPoint("BOTTOMRIGHT")
     rule:SetHeight(1)
-    Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    if ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true then
+        -- In glass a faint etched line; the open tab's gold line is the one accent.
+        rule:SetColorTexture(1, 1, 1, 0.08)
+    else
+        Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    end
 
     -- The house header (the owner, 2026-10-29): the search on the left past
     -- the portrait, which reaches 48 pixels into the window, then the family
     -- drop-down. What the old line under the plate said is on the hovers.
     -- All Beasts | Skills to Find (the owner said build it from a mockup,
     -- 2026-11-26): the second view is UI/SkillsToFind.lua.
-    local searchX = 48
+    -- In glass the header sits below the tabs, clear of the corner.
+    local startX = Band() > 0 and (PADDING - EDGE_PAD) or 48
+    local searchX = startX
     if ns.SkillsToFindUI then
         local switch = ns.SkillsToFindUI.CreateSwitch(header, function(key) CompendiumUI:ShowView(key) end)
-        switch:SetPoint("LEFT", header, "LEFT", 48, -2)
+        switch:SetPoint("LEFT", header, "LEFT", startX, -2)
         self.viewSwitch = switch
-        searchX = 48 + switch:GetWidth() + 14
+        searchX = startX + switch:GetWidth() + 14
     end
     local search = Widgets.CreateSearchBox(header, L["Search beasts, zones or skills"], function(text)
         CompendiumUI.searchText = text
@@ -342,7 +357,7 @@ end
 --- boxes under them.
 function CompendiumUI:BuildBar()
     local frame = self.frame
-    local top = -(HEADER + 12)
+    local top = -(HEADER + 12 + Band())
 
     local ticks = {
         { key = "tameNow", text = L["Tameable Now"],
@@ -394,7 +409,7 @@ end
 function CompendiumUI.FitColumns(columns, measure)
     local grown = 0
     for _, column in ipairs(columns) do
-        local need = measure(column.label:upper()) + (column.key ~= "skills" and ARROW_ROOM or 0)
+        local need = measure(CompendiumUI.HeadingText(column.label)) + (column.key ~= "skills" and ARROW_ROOM or 0)
         if need > column.width then
             grown = grown + need - column.width
             column.width = need
@@ -432,7 +447,7 @@ function CompendiumUI:BuildHeadings()
         heading:SetPoint("TOPLEFT", PADDING + column.x, self.barBottom)
         local label = Theme.CreateLabel(heading, "tiny", "heading")
         label:SetPoint("LEFT", 0, 0)
-        label:SetText(column.label:upper())
+        label:SetText(CompendiumUI.HeadingText(column.label))
         heading.label = label
         -- The house sort arrow (Media/Frame/SortArrow.tga, Equipment's),
         -- down for the first click, up once flipped.
@@ -476,7 +491,12 @@ function CompendiumUI:BuildList()
     self.listRight = self.listRight or PADDING
     well:SetPoint("TOPRIGHT", -(self.listRight - 3), self.listTop + 3)
     well:SetHeight(self.visible * ROW_HEIGHT + 6)
-    if Theme.Recess then Theme.Recess(well) end
+    if Theme.Recess and not CompendiumUI.InGlass() then Theme.Recess(well) end
+    if CompendiumUI.InGlass() then
+        -- No box in glass: the rows' own etched lines hold the list.
+        for _, edge in ipairs(rawget(well, "borderTextures") or {}) do edge:Hide() end
+        if rawget(well, "background") then well.background:SetAlpha(0) end
+    end
     self.well = well
 
     local thumb = well:CreateTexture(nil, "OVERLAY")
@@ -592,6 +612,21 @@ function CompendiumUI.SkillColor(skill)
     return "text", nil
 end
 
+--- A column heading: capitals in the house look, Title Case (the words as
+--- written) in glass.
+function CompendiumUI.HeadingText(label)
+    if CompendiumUI.InGlass() then return label end
+    return label:upper()
+end
+
+--- Is the glass look on (UI/GlassLook.lua)? There the Teaches column is
+--- plain words, not tags (the row's hover still lists what taming
+--- teaches), and the filters are switches.
+function CompendiumUI.InGlass()
+    local Glass = ns.GlassLook
+    return Glass ~= nil and type(Glass.On) == "function" and Glass.On() == true
+end
+
 --- Lay a row's skill tags out in the Teaches column, left to right, on up
 --- to TAG_LINES lines. Returns false when they do not fit, and the row
 --- shows them as words instead.
@@ -695,7 +730,8 @@ function CompendiumUI:BuildRow(index)
     row.level = Cell(row, COLUMNS[3], "small", "text")
     row.speed = Cell(row, COLUMNS[4], "small", "text")
     row.zone = Cell(row, COLUMNS[5], "small", "text")
-    row.skills = Cell(row, COLUMNS[6], "tiny", "text")
+    -- Plain words in the glass look, at the size of the other columns.
+    row.skills = Cell(row, COLUMNS[6], CompendiumUI.InGlass() and "small" or "tiny", "text")
     row.cells = {
         { row.name, COLUMNS[1], NAME_INDENT }, { row.family, COLUMNS[2], 0 }, { row.level, COLUMNS[3], 0 },
         { row.speed, COLUMNS[4], 0 }, { row.zone, COLUMNS[5], 0 }, { row.skills, COLUMNS[6], 0 },
@@ -808,6 +844,10 @@ function CompendiumUI:FillRow(row, entry, level)
     if #skills == 0 then
         self:LayTags(row, skills)
         row.skills:SetText(Colored("dim", L["Nothing"]))
+    elseif CompendiumUI.InGlass() then
+        -- The glass look shows plain words, never tags.
+        self:LayTags(row, {})
+        row.skills:SetText(self.SkillText(skills))
     elseif self:LayTags(row, skills) then
         row.skills:SetText("")
     else
@@ -1336,7 +1376,10 @@ function CompendiumUI:PaintHeadings()
     local sort = o.sort or "name"
     for _, heading in ipairs(self.headings or {}) do
         local on = heading.sortKey == sort
-        heading.label:SetTextColor(Theme.Unpack(on and "text" or "heading"))
+        -- In glass only the sort column is gold; the rest are muted.
+        local rest, picked = "heading", "text"
+        if CompendiumUI.InGlass() then rest, picked = "muted", "accentHi" end
+        heading.label:SetTextColor(Theme.Unpack(on and picked or rest))
         if heading.arrow then
             heading.arrow:SetShown(on)
             if o.descending then heading.arrow:SetTexCoord(0, 1, 1, 0) else heading.arrow:SetTexCoord(0, 1, 0, 1) end
@@ -1503,7 +1546,11 @@ function CompendiumUI:Refresh()
     local shown, total = #self.lines, #ns.Compendium:All()
     self.empty:SetShown(shown == 0)
     if shown == 0 then
-        self.empty:Set(L["No beast matches. Untick a box or clear the search."], L["Show All"],
+        -- The glass look draws the filters as switches, the house look as
+        -- boxes: the words name what the player sees.
+        local hint = CompendiumUI.InGlass() and L["No beast matches. Turn off a switch or clear the search."]
+            or L["No beast matches. Untick a box or clear the search."]
+        self.empty:Set(hint, L["Show All"],
             function() CompendiumUI:ShowAll() end)
     end
     if shown == total then

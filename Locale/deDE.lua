@@ -220,6 +220,8 @@ L["(known)"] = "(bekannt)"
 L["(not known)"] = "(nicht bekannt)"
 L["No beast matches. Untick a box or clear the search."] =
     "Kein Wildtier passt. Nimm einen Haken weg oder leere die Suche."
+L["No beast matches. Turn off a switch or clear the search."] =
+    "Kein Wildtier passt. Schalte einen Filter aus oder leere die Suche."
 L["%d beasts"] = "%d Wildtiere"
 L["open the Pet Compendium: every beast you can tame"] =
     "öffnet das Begleiterkompendium: jedes Wildtier, das du zähmen kannst"
@@ -828,3 +830,13 @@ L["Hit:"] = "Treffer:"
 L["Rank %d of %d"] = "Rang %d von %d"
 L["Can learn Rank %d now"] = "Kann jetzt Rang %d lernen"
 L["Skills to Find:"] = "Fähigkeiten finden:"
+
+-- The glass look as a Window Style, and its one-time card (2026-12-17)
+L["Glass"] = "Glas"
+L["Gold Frame"] = "Goldrahmen"
+L["A New Look"] = "Ein neuer Look"
+L["Blackthornes windows have a new glass look. We kept the look you picked."] = "Blackthornes-Fenster haben einen neuen Glas-Look. Wir haben deinen gewählten Look behalten."
+L["Try Glass"] = "Glas testen"
+L["Keep My Look"] = "Meinen Look behalten"
+L["This reloads your screen."] = "Das lädt deinen Bildschirm neu."
+L["%s:"] = "%s:"

@@ -220,6 +220,8 @@ L["(known)"] = "(знаешь)"
 L["(not known)"] = "(не знаешь)"
 L["No beast matches. Untick a box or clear the search."] =
     "Ни один зверь не подходит. Сними галочку или очисти поиск."
+L["No beast matches. Turn off a switch or clear the search."] =
+    "Ни один зверь не подходит. Выключи переключатель или очисти поиск."
 L["%d beasts"] = "Зверей: %d"
 L["open the Pet Compendium: every beast you can tame"] =
     "открыть атлас питомцев: все звери, которых можно приручить"
@@ -828,3 +830,13 @@ L["Hit:"] = "Удар:"
 L["Rank %d of %d"] = "Ранг %d из %d"
 L["Can learn Rank %d now"] = "Можно выучить ранг %d сейчас"
 L["Skills to Find:"] = "Навыки для поиска:"
+
+-- The glass look as a Window Style, and its one-time card (2026-12-17)
+L["Glass"] = "Стекло"
+L["Gold Frame"] = "Золотая рамка"
+L["A New Look"] = "Новый вид"
+L["Blackthornes windows have a new glass look. We kept the look you picked."] = "У окон Blackthornes новый стеклянный вид. Мы оставили выбранный тобой вид."
+L["Try Glass"] = "Попробовать стекло"
+L["Keep My Look"] = "Оставить мой вид"
+L["This reloads your screen."] = "Это перезагрузит экран."
+L["%s:"] = "%s:"

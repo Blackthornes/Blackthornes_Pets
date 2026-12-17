@@ -233,6 +233,13 @@ function env.Load(locale)
     -- unless they tick it (test_onewindow.lua checks the default).
     if ns.db then ns.db.oneWindow = false end
 
+    -- A new save draws Glass (2026-12-17); suites test the house look unless
+    -- they pick Glass (test_glassdefault.lua checks the default), and the
+    -- one-time card about it stays shut unless a suite opens it.
+    if ns.db then ns.db.windowStyle = "titanforged" end
+    if ns.SharedChoices and type(ns.SharedChoices.board) == "table" then
+        ns.SharedChoices.board.glassCard = true
+    end
     env.ns = ns
     return ns
 end

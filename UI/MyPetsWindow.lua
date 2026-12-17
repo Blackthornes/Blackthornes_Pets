@@ -59,11 +59,13 @@ function MyPetsUI:Build()
     Theme.Fill(frame, "window")
 
     if ns.Titanforged then
-        local trim = ns.Titanforged:Dress(frame, {
+        local dress = {
             title = "Blackthornes Pets",
             portrait = true,
             close = function() MyPetsUI:Hide() end,
-        })
+        }
+        if ns.PetsTabs then ns.PetsTabs.DressOptions(dress) end
+        local trim = ns.Titanforged:Dress(frame, dress)
         self.trim = trim
         local left, right, top, bottom = ns.Titanforged.Reach(trim)
         if frame.SetClampRectInsets then
@@ -162,14 +164,17 @@ function MyPetsUI:Card(index)
     local glow = card:CreateTexture(nil, "BACKGROUND", nil, 2)
     glow:SetTexture(MEDIA .. "Glow")
     pcall(glow.SetBlendMode, glow, "ADD")
-    glow:SetVertexColor(Theme.Unpack("accent"))
+    glow:SetVertexColor(Theme.Unpack((ns.GlassLook and type(ns.GlassLook.On) == "function"
+        and ns.GlassLook.On() == true) and "text" or "accent"))
     glow:SetSize(260, 240)
     glow:SetPoint("CENTER", card, "TOP", 0, -130)
     card.glow = glow
     local cone = card:CreateTexture(nil, "BACKGROUND", nil, 3)
     cone:SetPoint("TOP", card, "TOP", 0, 0)
     cone:SetSize(170, 230)
-    Theme.SetGradientAlpha(cone, "VERTICAL", "accent", 0, 0.14)
+    -- Neutral light in glass, as the Pet tab's stall.
+    local neutral = ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true
+    Theme.SetGradientAlpha(cone, "VERTICAL", neutral and "text" or "accent", 0, neutral and 0.09 or 0.14)
     pcall(cone.SetBlendMode, cone, "ADD")
     if cone.SetVertexOffset then
         pcall(cone.SetVertexOffset, cone, 1, 60, 0)
