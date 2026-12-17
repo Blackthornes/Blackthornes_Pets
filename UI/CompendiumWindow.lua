@@ -272,7 +272,12 @@ function CompendiumUI:BuildHeader()
     rule:SetPoint("BOTTOMLEFT")
     rule:SetPoint("BOTTOMRIGHT")
     rule:SetHeight(1)
-    Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    if ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true then
+        -- In glass a faint etched line; the open tab's gold line is the one accent.
+        rule:SetColorTexture(1, 1, 1, 0.08)
+    else
+        Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    end
 
     -- The house header (the owner, 2026-10-29): the search on the left past
     -- the portrait, which reaches 48 pixels into the window, then the family
@@ -486,7 +491,12 @@ function CompendiumUI:BuildList()
     self.listRight = self.listRight or PADDING
     well:SetPoint("TOPRIGHT", -(self.listRight - 3), self.listTop + 3)
     well:SetHeight(self.visible * ROW_HEIGHT + 6)
-    if Theme.Recess then Theme.Recess(well) end
+    if Theme.Recess and not CompendiumUI.InGlass() then Theme.Recess(well) end
+    if CompendiumUI.InGlass() then
+        -- No box in glass: the rows' own etched lines hold the list.
+        for _, edge in ipairs(rawget(well, "borderTextures") or {}) do edge:Hide() end
+        if rawget(well, "background") then well.background:SetAlpha(0) end
+    end
     self.well = well
 
     local thumb = well:CreateTexture(nil, "OVERLAY")
@@ -1366,7 +1376,10 @@ function CompendiumUI:PaintHeadings()
     local sort = o.sort or "name"
     for _, heading in ipairs(self.headings or {}) do
         local on = heading.sortKey == sort
-        heading.label:SetTextColor(Theme.Unpack(on and "text" or "heading"))
+        -- In glass only the sort column is gold; the rest are muted.
+        local rest, picked = "heading", "text"
+        if CompendiumUI.InGlass() then rest, picked = "muted", "accentHi" end
+        heading.label:SetTextColor(Theme.Unpack(on and picked or rest))
         if heading.arrow then
             heading.arrow:SetShown(on)
             if o.descending then heading.arrow:SetTexCoord(0, 1, 1, 0) else heading.arrow:SetTexCoord(0, 1, 0, 1) end

@@ -253,7 +253,12 @@ function UI:BuildHeader()
     rule:SetPoint("BOTTOMLEFT")
     rule:SetPoint("BOTTOMRIGHT")
     rule:SetHeight(1)
-    Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    if ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true then
+        -- In glass a faint etched line; the open tab's gold line is the one accent.
+        rule:SetColorTexture(1, 1, 1, 0.08)
+    else
+        Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    end
 
     -- Whose pets these are ("Hunter", "Warlock") is no line of its own any
     -- more (the unified look, card 4): it shows on the portrait's hover.

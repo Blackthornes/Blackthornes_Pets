@@ -257,6 +257,13 @@ function Strip:Build()
             frame.background:Hide()
             for _, edge in ipairs(frame.borderTextures or {}) do edge:Hide() end
             body:SetAlpha(self.GLASS_REST)
+            -- A thin gold line along its top, as the mockup's strip.
+            local rim = frame:CreateTexture(nil, "BORDER", nil, 2)
+            rim:SetPoint("TOPLEFT", frame, "TOPLEFT", 6, -1)
+            rim:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -6, -1)
+            rim:SetHeight(1)
+            rim:SetColorTexture(Theme.Unpack("accent", 0.75))
+            frame.rim = rim
         end
     end
 
