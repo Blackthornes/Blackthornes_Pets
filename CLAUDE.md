@@ -163,7 +163,7 @@ before leaning on one.
 - **Window spots.** Windows remember where they were dragged:
   `oneWindowDockSpots[place]`, `windowSpots[key]` and `foldedWindows[key]` (never rename),
   `SharedWindow.KeepSpot(frame, key)`, `windows reset` runs
-  `SharedWindow.ResetAllSpots`. SharedWindow.lua is FILE_VERSION 19 (stays on screen, the round button, the swap gem, Butler at the vendor, vendor pop-ups on top, no placing mid-drag, shelves,
+  `SharedWindow.ResetAllSpots`. SharedWindow.lua is FILE_VERSION 20 (stays on screen, stays shut after a close on leaving, the round button, the swap gem, Butler at the vendor, vendor pop-ups on top, no placing mid-drag, shelves,
   dock places, All Addons gear) and WhatsNew.lua FILE_VERSION 8.
 
 ## Outside PRs (the owner, 2026-12-16)
