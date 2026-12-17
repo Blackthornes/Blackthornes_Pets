@@ -22,6 +22,14 @@ local Widgets = ns.Widgets
 local WIDTH = ns.PetsTabs and ns.PetsTabs.WIDTH or 820
 local HEIGHT = ns.PetsTabs and ns.PetsTabs.HEIGHT or 586
 local PADDING = 18
+
+--- How far in from the right edge the version sits: clear of the size grip
+--- in the corner in the glass look (UI/GlassLook.lua).
+local function VersionInset()
+    local Glass = ns.GlassLook
+    local room = Glass and type(Glass.GripRoom) == "function" and Glass.GripRoom() or 0
+    return math.max(PADDING, room)
+end
 local EDGE_PAD = 11
 local HEADER = 44
 
@@ -248,7 +256,7 @@ function CompendiumUI:Build()
     -- the version small and faint on the right. What a click does is the
     -- last line of each beast's hover.
     local version = Theme.CreateLabel(frame, "tiny", "dim", "RIGHT")
-    version:SetPoint("BOTTOMRIGHT", -PADDING, 14)
+    version:SetPoint("BOTTOMRIGHT", -VersionInset(), 14)
     version:SetText(ns.VersionLabel and ns.VersionLabel() or "")
     self.versionLabel = version
 
