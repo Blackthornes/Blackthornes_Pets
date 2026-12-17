@@ -109,7 +109,7 @@ before leaning on one.
   filter or sort sets Forever's content apart as "Forever" or "Forever's
   own". `tools/test_noforeverlabel.lua` guards player text.
 - **The client is WoW: Forever** (`## Interface: 16001`, modern Lua). Read
-  client values inside a pcall (dungeons hand out secret
+  client values inside a pcall (instances hand out secret
   values that raise an error when touched); register events through `ns.RegisterEvent`.
 - **Fold in fresh data at each release,** after Farmer's:
   `tools/forever_beasts.py --harvest <Blackthornes_Farmer/Data/Data_Harvested.lua> <Blackthornes_Pets.lua>`.
@@ -209,7 +209,8 @@ Reading a huge file whole runs the session out of room.
 - The old map of big files and their sizes is under "Big files map" in
   `Docs/claude-notes.md`.
 
-The same file lives in several addons: `Logic/Polestar.lua` (the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (see "The glass look with Blackthornes UI (2026-12-10)" in Docs/claude-notes.md). Each one's version is the FILE_VERSION at its top; read it there.
+The same file lives in several addons: `Logic/Polestar.lua` (the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (see "The glass look with Blackthornes UI (2026-12-10)" in Docs/claude-notes.md). Where one has a FILE_VERSION, read it in the file itself; the number
+changes too often to keep here.
 A fix to one belongs in all.
 
 ## Running the tests (keep the output small)
