@@ -458,8 +458,13 @@ function PetsTabs:LayIn(window)
     frame:SetScale(1)
     Bare(window, true)
     local strip = rawget(window, "tabStrip")
-    -- Along the window's top in glass, which moves with it.
-    if strip and rawget(strip, "onTop") then strip = nil end
+    -- Along the window's top in glass: the one window names itself, so
+    -- the tabs start at the left, where the hidden "Pets" stood.
+    if strip and rawget(strip, "onTop") then
+        strip:ClearAllPoints()
+        strip:SetPoint("TOPLEFT", frame, "TOPLEFT", PetsTabs.NAME_X, PetsTabs.TOP_Y)
+        strip = nil
+    end
     if strip then
         -- Hung from the one window's own bottom edge, not the area's.
         local one = area:GetParent()
@@ -488,7 +493,10 @@ function PetsTabs:LayOut(window)
     frame:SetParent(UIParent)
     Bare(window, false)
     local strip = rawget(window, "tabStrip")
-    if strip and not rawget(strip, "onTop") then
+    if strip and rawget(strip, "onTop") then
+        strip:ClearAllPoints()
+        strip:SetPoint("TOPLEFT", frame, "TOPLEFT", PetsTabs.Clear(), PetsTabs.TOP_Y)
+    elseif strip then
         strip:ClearAllPoints()
         strip:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", PetsTabs.INSET, 0)
     end

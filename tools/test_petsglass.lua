@@ -102,4 +102,25 @@ for _, glass in ipairs({ true, false }) do
     Strip.frame = nil
 end
 
+-- 5. Tabs along the top in glass; hanging below in the house look.
+for _, glass in ipairs({ true, false }) do
+    local look = glass and "glass" or "house"
+    local ns = Load(glass)
+    ns.CompendiumUI:Show()
+    local strip = rawget(ns.CompendiumUI, "tabStrip")
+    check(look .. ": the Compendium has its tabs", strip ~= nil)
+    if strip then
+        local point = strip._point or {}
+        if glass then
+            check(look .. ": along the window's top", rawget(strip, "onTop") == true and point[3] == "TOPLEFT",
+                tostring(point[3]))
+        else
+            check(look .. ": hanging below", rawget(strip, "onTop") == nil and point[3] == "BOTTOMLEFT",
+                tostring(point[3]))
+        end
+    end
+    check(look .. ": the header starts below the tabs' band",
+        ns.PetsTabs.Band() == (glass and ns.PetsTabs.TOP_BAND or 0))
+end
+
 suite.done()
