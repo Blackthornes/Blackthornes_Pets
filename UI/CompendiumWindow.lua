@@ -691,6 +691,14 @@ function CompendiumUI:LayTags(row, skills)
     return true
 end
 
+--- How strong the gold wash under the mouse is: half as strong in the
+--- glass look, so the words on the row stay easy to read.
+function CompendiumUI.HoverWash()
+    local Glass = ns.GlassLook
+    if Glass and Glass.On and Glass.On() and Glass.HOVER_WASH then return Glass.HOVER_WASH end
+    return 0.10
+end
+
 function CompendiumUI:BuildRow(index)
     local row = CreateFrame("Button", nil, self.frame)
     row:SetHeight(ROW_HEIGHT)
@@ -720,7 +728,7 @@ function CompendiumUI:BuildRow(index)
     -- and hidden outright: a gradient faded with SetAlpha stayed lit.
     row.wash = row:CreateTexture(nil, "BORDER", nil, 1)
     row.wash:SetAllPoints(row)
-    Theme.SetGradientAlpha(row.wash, "HORIZONTAL", "accent", 0.10, 0)
+    Theme.SetGradientAlpha(row.wash, "HORIZONTAL", "accent", CompendiumUI.HoverWash(), 0)
     row.wash:Hide()
 
     -- The family's icon in a fine metal frame, the beast's name past it.
