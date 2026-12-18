@@ -101,13 +101,9 @@ function SettingsUI:RestoreDefaults()
         end
     end
 
-    -- Said after the reload, once.
+    -- Said after the reload, once. The one Settings window's Set Default
+    -- reloads (restoreReloads): the game blocks ReloadUI from addon code.
     db.settingsRestored = true
-    if type(ReloadUI) == "function" then
-        ReloadUI()
-    else
-        self:SayRestored()
-    end
     return true
 end
 
@@ -382,6 +378,7 @@ if ns.OneSettings and SettingsUI.WriteShared then
             end
         end,
         restore = function() SettingsUI:RestoreDefaults() end,
+        restoreReloads = true,
         restoreLabel = L["Pets Settings:"],
         restoreHover = L["Puts Pets' settings back to how they started. Your saved data stays."],
         pages = ns.OnePages and ns.OnePages.PAGES,
