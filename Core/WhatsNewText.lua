@@ -5,15 +5,15 @@
 local _, ns = ...
 
 ns.WHATS_NEW = {
+    { version = "1.29.0", lines = {
+        "Glass is the new default look: smoked glass with a thin gold rim. If you already had a look, a card asks once if you want to try it. You can switch any time with Window Style in Settings.",
+        "In the glass look, money shows as coin pictures.",
+    } },
     { version = "1.28.0", lines = {
         "With Blackthornes UI, buttons, switches and gems take its new look.",
     } },
     { version = "1.27.0", lines = {
         "Warlocks see the Incubus on the Skills card, with its own chip, skills and demon books.",
         "The pet key can summon the Incubus.",
-    } },
-    { version = "1.26.0", lines = {
-        "The Shard Tracker is shorter, with a plain edge and a soft glow. Each shard icon turns red when shards run low.",
-        "A round button at the right end of the Shard Tracker turns See-Through on. It starts off. The glass comes back while the mouse is over the bar.",
     } },
 }
