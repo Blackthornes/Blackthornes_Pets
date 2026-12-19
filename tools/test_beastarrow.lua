@@ -580,4 +580,9 @@ do
     suite.check("the arrow put away takes the zone's marker off", laid ~= nil and ns.SpotMarker.current == nil)
 end
 
+-- 995 to 999 yards round up to a thousand and read with its comma.
+suite.check("995 yards reads 1,000 yd", ns.BeastArrow.Yards(995) == "1,000 yd", ns.BeastArrow.Yards(995))
+suite.check("994 yards reads 990 yd", ns.BeastArrow.Yards(994) == "990 yd", ns.BeastArrow.Yards(994))
+suite.check("1,253 yards stays whole", ns.BeastArrow.Yards(1253) == "1,253 yd", ns.BeastArrow.Yards(1253))
+
 suite.done()

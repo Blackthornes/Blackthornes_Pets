@@ -381,10 +381,11 @@ end
 --- Rounded yards: "8 yd", "140 yd", "1,250 yd".
 function BeastArrow.Yards(yards)
     local whole = math.floor(yards + 0.5)
+    -- Rounded to tens first, so 995 yards reads "1,000 yd", not "1000 yd".
+    if whole >= 100 and whole < 1000 then whole = math.floor(whole / 10 + 0.5) * 10 end
     if whole >= 1000 then
         return L.Format("%d,%03d yd", math.floor(whole / 1000), whole % 1000)
     end
-    if whole >= 100 then whole = math.floor(whole / 10 + 0.5) * 10 end
     return L.Format("%d yd", whole)
 end
 
