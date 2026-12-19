@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.29.4
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** For a warlock, the Pet tab's next step is about the demon that is out, even with another demon picked.
+- **Fix.** The beast arrow shows 1,000 yd when you are 995 to 999 yards away.
+
 ## 1.29.3
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
