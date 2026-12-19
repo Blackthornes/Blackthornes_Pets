@@ -23,6 +23,12 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.29.4
+
+Fixes and changes:
+- For warlocks, the Pet tab's next step is about the demon you have out, even with another demon picked.
+- The beast arrow shows 1,000 yd when you are 995 to 999 yards away.
+
 ## 1.29.3
 
 Fixes and changes:
