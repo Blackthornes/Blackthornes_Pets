@@ -2315,7 +2315,7 @@ function UI:ShowStatus(status)
 
     local plan, trainer = self:SkillPlan()
     local y = 0
-    local nextHeight = self:ShowNextStep(self:NextStepFor(status, plan, trainer), y)
+    local nextHeight = self:ShowNextStep(self:NextStepFor(status, self:StepPlan(plan), trainer), y)
     self.nextExtra = nextHeight and (nextHeight + 16) or 0
     y = y - self.nextExtra
 
@@ -2365,6 +2365,15 @@ function UI:SkillPlan()
         trainer = plan and ns.DemonSkills:Trainer()
     end
     return plan, trainer
+end
+
+--- The plan the Next Step line reads: the demon that is out, even when the
+--- Skills card shows another demon's chip.
+function UI:StepPlan(plan)
+    if type(plan) == "table" and plan.demon and plan.out and plan.demon ~= plan.out and ns.DemonSkills then
+        return ns.DemonSkills:Current(nil) or plan
+    end
+    return plan
 end
 
 --- How tall the Pet tab needs to be. Every tab grows with it when it needs
