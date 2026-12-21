@@ -252,7 +252,9 @@ function ShardTracker:FlipSeeThrough()
     self:ApplySeeThrough()
 end
 
---- The round button, half lit, like Farmer's Grind to 60 panel's.
+--- The round button, like Farmer's Grind to 60 panel's: a ring, empty
+--- while off and with its left half gold while see-through
+--- (HouseKit.SeeMark, 2026-12-21).
 function ShardTracker:MakeRound(parent)
     local Theme = ns.Theme
     local size = self.ROUND
@@ -272,6 +274,7 @@ function ShardTracker:MakeRound(parent)
     round.half:SetSize((size - 3) / 2, size - 3)
     round.half:SetTexture(ROUND_ART)
     pcall(round.half.SetTexCoord, round.half, 0, 0.5, 0, 1)
+    if ns.HouseKit and ns.HouseKit.SeeMark then ns.HouseKit.SeeMark(round, size) end
     round:SetScript("OnClick", function() ShardTracker:FlipSeeThrough() end)
     round:SetScript("OnEnter", function(b)
         b.back:SetVertexColor(Theme.Unpack("accent"))
@@ -291,8 +294,13 @@ function ShardTracker:PaintRound()
     local round = self.frame and self.frame.round
     if not round then return end
     local on = self:SeeThroughOn()
-    round.half:SetVertexColor(ns.Theme.Unpack(on and "accentHi" or "accent"))
-    round.half:SetAlpha(on and 1 or 0.75)
+    local kit = ns.HouseKit
+    if kit and kit.PaintSee then
+        kit.PaintSee(round, on)
+    else
+        round.half:SetVertexColor(ns.Theme.Unpack(on and "accentHi" or "accent"))
+        round.half:SetAlpha(on and 1 or 0.75)
+    end
 end
 
 --- Thin glass while see-through and the mouse is off the bar; full glass
