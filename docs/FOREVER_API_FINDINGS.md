@@ -228,6 +228,9 @@ out and a level 12 Scorpid in the stable:
   `icon`, `displayID`, `creatureID`, `petNumber`, `slotID` (1 for the pet
   out, 2 for the first stabled), `type`, `isExotic`, `isFavorite`,
   `specID`, `specialization` and `petAbilities`.
+- `loyaltyLevel` counts from 1: the Cat read `loyaltyLevel=5` with
+  `loyaltyName=Faithful`, the Scorpid 3 with `Submissive`. The loyalty
+  gems learn each level's name from this pair (`MyPets:LearnLoyalty`).
 - `petAbilities` lists far more spells than a pet of that level knows (every
   rank of Bite for a level 26 Cat), so it is not what the pet knows. My Pets
   takes a pet's skills only from the spell book while it is out.
