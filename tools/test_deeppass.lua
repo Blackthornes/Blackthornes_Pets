@@ -103,6 +103,22 @@ suite.check("hidden, not deleted", pets["p:Cat:Cat"] ~= nil and pets["p:Cat:Cat"
     and pets["p:Bigun:Bear"] ~= nil and pets["p:Bigun:Bear"].gone == true)
 suite.check("a stabled pet with a number stays", pets.n1570543.gone == nil)
 
+-- A stabled pet whose number the stable would not give has a `p:` key
+-- and its stable slot: it stays.
+pets["p:Shell:Turtle"] = { name = "Shell", family = "Turtle", level = 20, slot = 3, active = false }
+MyPets:ReadOut()
+suite.check("a stabled pet with no number but a slot stays", pets["p:Shell:Turtle"].gone == nil, Names())
+
+-- A loyalty name the stable would not give teaches nothing from an old one.
+atStable = true
+activeList = { { name = "Biggun", familyName = "Bear", level = 32, loyaltyLevel = 2, petNumber = 2611993, slotID = 1 } }
+pets.n2611993.loyalty = "Best Friend"
+MyPets:ReadStable()
+suite.check("an old name is not kept with a new number", UI.LoyaltyLevel("Best Friend") == 6,
+    tostring(UI.LoyaltyLevel("Best Friend")))
+suite.check("and no name is learned from it", ns.db.loyaltyNames["best friend"] == nil)
+atStable, activeList = false, nil
+
 -- A pet with no number that is the one out stays, out or put away.
 ns.db.myPets = { [GUID] = { pets = {} } }
 out = { name = "Wolf", family = "Wolf", id = 1 }
@@ -137,6 +153,18 @@ local function ClickControl(label)
     local control = rows[label].control
     control:GetScript("OnClick")(control, "LeftButton")
 end
+-- Every choice of a pick row, clicked in turn.
+local function ClickChoices(label)
+    local clicked = 0
+    for _, choice in ipairs(env.Descendants(rows[label].control)) do
+        local ok, click = pcall(choice.GetScript, choice, "OnClick")
+        if ok and click then
+            clicked = clicked + 1
+            click(choice, "LeftButton")
+        end
+    end
+    return clicked
+end
 
 suite.check("the rows are there", rows["Words on the Bar:"] and rows["Level-Up Cheer:"] and rows["Width:"]
     and rows["Click to Make Stones:"] and rows["Food to Keep:"])
@@ -158,6 +186,19 @@ for _, label in ipairs({ "Width:", "Height:" }) do
     stepper.minus:GetScript("OnClick")(stepper.minus)
 end
 suite.check("nor Width and Height", ns.PetXPBar:Width() == width and ns.PetXPBar:Height() == height)
+
+-- A pick bar's choices are buttons of their own.
+local size = ns.ShardTracker:Size()
+local picked = 0
+for _, choice in ipairs(env.Descendants(rows["Size:"].control)) do
+    local ok, click = pcall(choice.GetScript, choice, "OnClick")
+    if ok and click then
+        picked = picked + 1
+        click(choice, "LeftButton")
+    end
+end
+suite.check("Shard Tracker off: Size's choices do nothing", picked >= 3 and ns.ShardTracker:Size() == size,
+    picked .. " " .. tostring(ns.ShardTracker:Size()))
 
 ClickRow("Click to Make Stones:")
 suite.check("Shard Tracker off: a click on the Click to Make Stones row does nothing",
@@ -188,6 +229,8 @@ stepper.minus:GetScript("OnClick")(stepper.minus)
 stepper.minus:GetScript("OnClick")(stepper.minus)
 suite.check("and Width steps", ns.PetXPBar:Width() ~= width, tostring(ns.PetXPBar:Width()))
 ClickRow("Shard Tracker:")
+ClickChoices("Size:")
+suite.check("Shard Tracker on: Size's choices pick", ns.ShardTracker:Size() == 125, tostring(ns.ShardTracker:Size()))
 ClickRow("Click to Make Stones:")
 suite.check("Shard Tracker on: Click to Make Stones flips", ns.db.shardTrackerClicks == true)
 ns.Food:SetKeep(true)

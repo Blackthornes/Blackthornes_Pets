@@ -2012,8 +2012,9 @@ Fixed 2026-12-21 (the deep bug pass):
 - **A pet with no stable number that is not out is hidden.** A save from
   an older version could hold `p:` records for pets let go long ago,
   shown on the tab until the stable was next opened. The open stable
-  numbers every pet it holds, so `MyPets:ReadOut` marks every other `p:`
-  record `gone` while a pet is out. Nothing is deleted; out again, the
+  lists every pet it holds, so `MyPets:ReadOut` marks every other `p:`
+  record with no stable `slot` as `gone` while a pet is out (a stabled
+  pet whose number could not be read keeps its slot, and stays). Nothing is deleted; out again, the
   record shows again.
 
 Tested in `tools/test_deeppass.lua`.
@@ -2070,7 +2071,10 @@ Fixed 2026-12-21: a greyed-out row still answered clicks (the row flips
 its switch on a click anywhere, and a stepper's two buttons are frames of
 their own). `Grey(row, control, off)` in `UI/SettingsOnePages.lua` now
 fences the row's OnMouseUp, the control's OnClick and a stepper's `minus`
-and `plus` behind `row.greyedOut`; always pass the control. Food to Keep's
+and `plus` behind `row.greyedOut`, and greys a pick bar with its own
+`SetEnabled` (its choices are buttons of their own); always pass the
+control. A plain frame has no OnClick and the game raises when asked for
+one, so `Fence` asks `HasScript` first (the fake game now raises too). Food to Keep's
 count is greyed the same way while its switch is off. The Panels page's
 Open buttons call Show, never Toggle. The Compendium's four filters are
 toggle chips. Tested in `tools/test_deeppass.lua`.

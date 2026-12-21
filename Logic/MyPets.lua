@@ -185,8 +185,10 @@ local function Note(record, info, active, seen)
     record.pets[key] = pet
     pet.name, pet.family = name, family
     pet.level = Number(info.level) or pet.level
-    pet.loyalty = Text(info.loyaltyName) or pet.loyalty
-    pet.loyaltyLevel = MyPets:LearnLoyalty(pet.loyalty, Number(info.loyaltyLevel)) or pet.loyaltyLevel
+    -- Only a name and a number read together teach the gems.
+    local loyaltyName = Text(info.loyaltyName)
+    pet.loyalty = loyaltyName or pet.loyalty
+    pet.loyaltyLevel = MyPets:LearnLoyalty(loyaltyName, Number(info.loyaltyLevel)) or pet.loyaltyLevel
     pet.icon = Number(info.icon) or pet.icon
     pet.slot = Number(info.slotID) or pet.slot
     pet.active = active
@@ -271,14 +273,15 @@ function MyPets:ReadOut()
             record.pets[key] = pet
         end
     end
-    -- Only one pet is out. Another with no stable number (a `p:` key) is
-    -- no longer the hunter's: the open stable numbers every pet it holds,
-    -- so one never numbered was only ever the pet out. Hidden like one
-    -- gone from the stable, never deleted; out again, it shows again.
+    -- Only one pet is out. Another the stable never listed (a `p:` key
+    -- and no stable slot) is no longer the hunter's: the open stable
+    -- lists every pet it holds, so one it never listed was only ever the
+    -- pet out. Hidden like one gone from the stable, never deleted; out
+    -- again, it shows again.
     for otherKey, other in pairs(record.pets) do
         if other ~= pet then
             other.active = false
-            if otherKey:sub(1, 2) == "p:" then other.gone = true end
+            if otherKey:sub(1, 2) == "p:" and other.slot == nil then other.gone = true end
         end
     end
     local status = ns.PetStatus and ns.PetStatus:Read() or {}

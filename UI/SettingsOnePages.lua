@@ -37,8 +37,13 @@ end
 
 --- A script that does nothing while `row` is greyed out.
 local function Fence(frame, script, row)
-    local run = frame and frame.GetScript and frame:GetScript(script)
-    if type(run) ~= "function" then return end
+    -- A plain frame (a stepper, a pick bar) has no OnClick, and the game
+    -- raises when asked for one.
+    if not (frame and frame.HasScript and frame.GetScript) then return end
+    local has, yes = pcall(frame.HasScript, frame, script)
+    if not (has and yes) then return end
+    local ok, run = pcall(frame.GetScript, frame, script)
+    if not ok or type(run) ~= "function" then return end
     frame:SetScript(script, function(...)
         if rawget(row, "greyedOut") then return end
         return run(...)
@@ -47,7 +52,7 @@ end
 
 --- Grey a row out, or light it again. Greyed, nothing on it answers a
 --- click: not the row (a click anywhere on one flips its switch), not its
---- control, and not a stepper's two buttons.
+--- control, not a stepper's two buttons and not a pick bar's choices.
 local function Grey(row, control, off)
     off = off and true or false
     row:SetAlpha(off and 0.4 or 1)
@@ -59,9 +64,13 @@ local function Grey(row, control, off)
     if not control then return end
     if not rawget(control, "fenced") then
         control.fenced = true
-        Fence(control, "OnClick", row)
         Fence(rawget(control, "minus"), "OnClick", row)
         Fence(rawget(control, "plus"), "OnClick", row)
+        Fence(control, "OnClick", row)
+    end
+    -- A pick bar's choices are buttons of their own: it greys them itself.
+    if rawget(control, "isPickBar") and type(control.SetEnabled) == "function" then
+        pcall(control.SetEnabled, control, not off)
     end
     if control.EnableMouse then control:EnableMouse(not off) end
 end
