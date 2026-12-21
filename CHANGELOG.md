@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.29.6
+
+For WoW: Forever (interface 16001). Restart the game fully after updating.
+
+- **Look.** The marks on the round window buttons (close, fold, swap) are drawn in one matching style, and read better over a bright world.
+- **Look.** Drop-down arrows, the search box and the picked line in right-click menus have new marks to match.
+- **Look.** The See-Through button on the shard bar is an empty ring while off, and half gold while on.
+
 ## 1.29.5
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.

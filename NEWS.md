@@ -23,6 +23,13 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.29.6
+
+Fixes and changes:
+- The marks on the round window buttons (close, fold, swap) are drawn in one matching style, and read better over a bright world.
+- Drop-down arrows, the search box and the picked line in right-click menus have new marks to match.
+- The See-Through button on the shard bar is an empty ring while off, and half gold while on.
+
 ## 1.29.5
 
 Fixes and changes:
