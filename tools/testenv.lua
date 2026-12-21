@@ -80,7 +80,17 @@ local function Stub(fields)
     end
     function frame:GetParent() return rawget(self, "_parent") end
     function frame:GetChildren() return unpack(rawget(self, "_children") or {}) end
-    function frame:GetScript(script) return self._scripts[script] end
+    -- As the game: a plain Frame has no OnClick, and asking for one
+    -- raises ("Doesn't have a OnClick script"). Only a Button has it.
+    function frame:HasScript(script)
+        return not (script == "OnClick" and rawget(self, "_kind") == "Frame")
+    end
+    function frame:GetScript(script)
+        if not self:HasScript(script) then
+            error("Frame:GetScript(): Doesn't have a " .. tostring(script) .. " script", 2)
+        end
+        return self._scripts[script]
+    end
     -- Runs after whatever script was there, as the game's HookScript does.
     function frame:HookScript(script, fn)
         local before = self._scripts[script]
@@ -178,8 +188,9 @@ function env.InstallClient()
     _G.Settings = nil
     _G.InterfaceOptions_AddCategory = nil
 
-    _G.CreateFrame = function(_, name, parent)
+    _G.CreateFrame = function(kind, name, parent)
         local frame = Stub()
+        rawset(frame, "_kind", kind)
         frame:SetParent(parent)
         if name then _G[name] = frame end
         return frame

@@ -247,3 +247,11 @@ Check: Blackthornes UI loads after the five, so its bar is not built when
   Only a bar along the screen's top keeps windows below it.
 Why: Panels open at login were built before the bar, so nothing held them
   below it until they were closed and opened again (2026-12-12).
+
+## A Settings row greyed out
+Lines: Grey\(|SetAlpha\(off
+Check: A greyed row does nothing when clicked: on the row itself (a click
+  anywhere on a row flips its switch), on its control, and on each button
+  of a stepper. Pass the control to `Grey`, never nil.
+Why: With Pet XP Bar off, its greyed rows still flipped and stepped
+  (2026-12-21).

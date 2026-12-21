@@ -354,15 +354,18 @@ end
 --- The family dropdown's choices: every family first, then each family in
 --- name order. `false` stands for every family.
 function CompendiumUI:FamilyOptions()
-    local options = { { text = L["All families"], value = false } }
+    local options = { { text = L["All Families"], value = false } }
     for _, name in ipairs(ns.Compendium:Families()) do
         options[#options + 1] = { text = name, value = name }
     end
     return options
 end
 
---- The option bar: the family chooser and the search on one line, the tick
---- boxes under them.
+-- The room between two filter chips.
+local CHIP_GAP = 6
+
+--- The option bar: the family chooser and the search on one line, the
+--- filter chips under them.
 function CompendiumUI:BuildBar()
     local frame = self.frame
     local top = -(HEADER + 12 + Band())
@@ -379,15 +382,17 @@ function CompendiumUI:BuildBar()
     self.ticks = {}
     local previous
     for _, spec in ipairs(ticks) do
-        local box = Widgets.CreateCheckbox(frame, spec.text, function(checked)
+        -- Chips, as every row that picks several things (they were
+        -- check boxes).
+        local box = (Widgets.CreateToggleChip or Widgets.CreateCheckbox)(frame, spec.text, function(checked)
             CompendiumUI:Options()[spec.key] = checked
             CompendiumUI.offset = 0
             CompendiumUI:Refresh()
         end, false)
         if previous then
-            box:SetPoint("LEFT", previous, "RIGHT", 18, 0)
+            box:SetPoint("LEFT", previous, "RIGHT", CHIP_GAP, 0)
         else
-            box:SetPoint("TOPLEFT", PADDING, top - 2)
+            box:SetPoint("TOPLEFT", PADDING, top - 1)
         end
         -- A box whose label says it all has no hover.
         if spec.tip then
@@ -520,7 +525,7 @@ function CompendiumUI:BuildList()
     local track = well:CreateTexture(nil, "ARTWORK")
     track:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -self.listRight, self.listTop)
     track:SetSize(self.scrollWidth, self.visible * ROW_HEIGHT)
-    track:SetColorTexture(Theme.Unpack("rowAlt"))
+    track:SetColorTexture(Theme.Unpack("glassAlt"))
     self.track = track
 
     -- What the mouse catches: the bar and a little either side, above the

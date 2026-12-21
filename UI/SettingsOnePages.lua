@@ -35,9 +35,44 @@ local function Size(frame, fallback)
     return ok and tonumber(width) or fallback
 end
 
+--- A script that does nothing while `row` is greyed out.
+local function Fence(frame, script, row)
+    -- A plain frame (a stepper, a pick bar) has no OnClick, and the game
+    -- raises when asked for one.
+    if not (frame and frame.HasScript and frame.GetScript) then return end
+    local has, yes = pcall(frame.HasScript, frame, script)
+    if not (has and yes) then return end
+    local ok, run = pcall(frame.GetScript, frame, script)
+    if not ok or type(run) ~= "function" then return end
+    frame:SetScript(script, function(...)
+        if rawget(row, "greyedOut") then return end
+        return run(...)
+    end)
+end
+
+--- Grey a row out, or light it again. Greyed, nothing on it answers a
+--- click: not the row (a click anywhere on one flips its switch), not its
+--- control, not a stepper's two buttons and not a pick bar's choices.
 local function Grey(row, control, off)
+    off = off and true or false
     row:SetAlpha(off and 0.4 or 1)
-    if control and control.EnableMouse then control:EnableMouse(not off) end
+    if not rawget(row, "fenced") then
+        row.fenced = true
+        Fence(row, "OnMouseUp", row)
+    end
+    row.greyedOut = off
+    if not control then return end
+    if not rawget(control, "fenced") then
+        control.fenced = true
+        Fence(rawget(control, "minus"), "OnClick", row)
+        Fence(rawget(control, "plus"), "OnClick", row)
+        Fence(control, "OnClick", row)
+    end
+    -- A pick bar's choices are buttons of their own: it greys them itself.
+    if rawget(control, "isPickBar") and type(control.SetEnabled) == "function" then
+        pcall(control.SetEnabled, control, not off)
+    end
+    if control.EnableMouse then control:EnableMouse(not off) end
 end
 
 --- On the game's pet frame, or free to drag.
@@ -59,7 +94,7 @@ function Page.pet(kit)
         kit:Section(L["Feeding and Taming"])
         -- Feed Warning and Only When Unhappy as one choice; a choice
         -- writes only the key that changes.
-        kit:Pick(L["Feed Warning:"], L["Only When Unhappy waits until it's unhappy."], {
+        kit:Pick(L["Feed Warning:"], nil, {
             { text = L["Off"], value = "off" }, { text = L["On"], value = "on" },
             { text = L["Only When Unhappy"], value = "unhappy" },
         }, function()
@@ -98,9 +133,19 @@ function Page.pet(kit)
         count:SetPoint("LEFT", keep, "RIGHT", 10, 0)
         holder:SetWidth(Size(keep, 40) + 10 + Size(count, 118))
         kit:Place(keepRow, holder)
+        -- The count waits, dimmed, while the switch is off.
+        local function GreyCount()
+            local off = db().keepFood ~= true
+            count:SetAlpha(off and 0.4 or 1)
+            count.greyedOut = off
+        end
+        Fence(count.minus, "OnClick", count)
+        Fence(count.plus, "OnClick", count)
+        keep:HookScript("OnClick", GreyCount)
         kit:OnSync(function()
             keep:SetChecked(db().keepFood == true)
             count:SetValue(tonumber(db().keepFoodCount) or ns.Food.KEEP_DEFAULT, true)
+            GreyCount()
         end)
         kit:Switch(L["Feed Button:"], L["Above your quests while your pet is hungry."], OnKey("quickFeed"), function(on)
             db().quickFeed = on
@@ -144,7 +189,7 @@ function Page.pet(kit)
             function(on) ns.PetXPBar:SetCheer(on) end))
         Spot(kit, function() return ns.PetXPBar:OnPetFrame() end, function(on) ns.PetXPBar:SetPlace(on) end, BarOn)
         kit:OnSync(function()
-            for _, pair in ipairs(barRows) do Grey(pair[1], nil, not BarOn()) end
+            for _, pair in ipairs(barRows) do Grey(pair[1], pair[2], not BarOn()) end
         end)
     end
 
@@ -189,8 +234,11 @@ end
 
 function Page.panels(kit)
     kit:Section(L["Panels"])
-    kit:Button(L["Pets:"], nil, L["Open"], function() ns.HandleSlash("window") end)
+    -- Open opens: a window already open stays open.
+    kit:Button(L["Pets:"], nil, L["Open"], function()
+        if ns.UI and ns.UI.Show then ns.UI:Show() end
+    end)
     kit:Button(L["Pet Compendium:"], nil, L["Open"], function()
-        if ns.CompendiumUI then ns.CompendiumUI:Toggle() end
+        if ns.CompendiumUI then ns.CompendiumUI:Show() end
     end)
 end

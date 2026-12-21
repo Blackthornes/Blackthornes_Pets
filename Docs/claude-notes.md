@@ -1997,6 +1997,28 @@ goes (`MyPets.out`). Guarded in `tools/test_mypets.lua`. The pet with you
 but put away says "Put Away" (the owner's word, 2026-12-04) in an unlit
 stall; `pet.active` in the save is unchanged.
 
+Fixed 2026-12-21 (the deep bug pass):
+
+- **Loyalty gems in any language.** The pet out gives its loyalty as a
+  name only, and `UI.LoyaltyLevel` knew the English and German names. The
+  stable's lists give `loyaltyLevel` (1 to 6) beside `loyaltyName`, so
+  `MyPets:LearnLoyalty` keeps each name seen there with its number in
+  `ns.db.loyaltyNames` (lower case name to number; never rename it), and
+  the gems ask `MyPets.LoyaltyLevel` after the two built-in lists. A pet
+  keeps its number as `pet.loyaltyLevel`. A name never seen at a stable
+  still shows as words with no gems. The game's own six names in French,
+  Spanish, Russian and Chinese are not known here; add them to
+  `LOYALTY_LEVELS` only from a probe, never from a guess.
+- **A pet with no stable number that is not out is hidden.** A save from
+  an older version could hold `p:` records for pets let go long ago,
+  shown on the tab until the stable was next opened. The open stable
+  lists every pet it holds, so `MyPets:ReadOut` marks every other `p:`
+  record with no stable `slot` as `gone` while a pet is out (a stabled
+  pet whose number could not be read keeps its slot, and stays). Nothing is deleted; out again, the
+  record shows again.
+
+Tested in `tools/test_deeppass.lua`.
+
 ## The note stack's own spot (2026-11-26)
 
 `UI/Notice.lua` (shared by all five) reads `windowSpots["shared.notice"]`
@@ -2044,6 +2066,18 @@ files ("Switch, pick bar and toggle chips"); a fix to one belongs in all.
 Steps 2 to 5 (page list, one switch a group, changed marks, fewer words)
 build on these. Tested in `tools/test_switches.lua` (Tradeskills:
 `tools/test_uifit.lua`).
+
+Fixed 2026-12-21: a greyed-out row still answered clicks (the row flips
+its switch on a click anywhere, and a stepper's two buttons are frames of
+their own). `Grey(row, control, off)` in `UI/SettingsOnePages.lua` now
+fences the row's OnMouseUp, the control's OnClick and a stepper's `minus`
+and `plus` behind `row.greyedOut`, and greys a pick bar with its own
+`SetEnabled` (its choices are buttons of their own); always pass the
+control. A plain frame has no OnClick and the game raises when asked for
+one, so `Fence` asks `HasScript` first (the fake game now raises too). Food to Keep's
+count is greyed the same way while its switch is off. The Panels page's
+Open buttons call Show, never Toggle. The Compendium's four filters are
+toggle chips. Tested in `tools/test_deeppass.lua`.
 
 ## Every arrow can be put away
 

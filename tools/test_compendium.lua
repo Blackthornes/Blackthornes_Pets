@@ -300,8 +300,8 @@ UI:ScrollTo(0)
 -- The family dropdown.
 local picker = UI.familyDropdown
 suite.check("the family picker starts on every family", picker:GetValue() == false)
-suite.check("and lists every family after All families", #picker.options == #UI.families + 1
-    and picker.options[1].text == "All families", #picker.options)
+suite.check("and lists every family after All Families", #picker.options == #UI.families + 1
+    and picker.options[1].text == "All Families", #picker.options)
 picker:GetScript("OnMouseDown")(picker)
 suite.check("a click opens its menu", picker.menu:IsShown())
 local shownEntries = 0
