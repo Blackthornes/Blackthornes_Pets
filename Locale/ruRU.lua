@@ -178,7 +178,7 @@ L["The game won't say where you are"] = "Игра не говорит, где т
 -- The compendium window
 L["Settings"] = "Настройки"
 L["Arrow"] = "Стрелка"
-L["All families"] = "Все семейства"
+L["All Families"] = "Все семейства"
 L["Search beasts, zones or skills"] = "Поиск зверей, зон или навыков"
 L["Only beasts at or below your level."] = "Только звери твоего уровня и ниже."
 L["Only beasts that teach a skill you don't have yet."] = "Только звери, которые учат навыку, которого у тебя ещё нет."
@@ -312,10 +312,6 @@ L["Feeding warnings, the Feed button and taming skills on tooltips"] =
 L["COMPENDIUM"] = "АТЛАС"
 L["The Pet Compendium, the beast arrow and TomTom"] = "Атлас питомцев, стрелка к зверю и TomTom"
 L["GENERAL"] = "ОБЩЕЕ"
-L["Pets' settings have a window of their own."] = "У настроек Pets есть своё окно."
-L["Open Pets settings"] = "Открыть настройки Pets"
-L["Or type /bpet settings, or click the minimap button."] =
-    "Или набери /bpet settings, или щёлкни кнопку у миникарты."
 L["open the settings window"] = "открыть окно настроек"
 
 -- The settings pages
@@ -786,7 +782,6 @@ L["Green you know, red you don't."] = "Зелёное знаешь, красно
 L["Height:"] = "Высота:"
 L["Mood, food and XP in one small strip."] = "Настроение, еда и опыт в одной полоске."
 L["On the Shard Tracker, makes or uses a stone."] = "На счётчике осколков создаёт или использует камень."
-L["Only When Unhappy waits until it's unhappy."] = "«Только если несчастен» ждёт, пока он не станет несчастным."
 L["Pet XP Bar"] = "Полоса опыта питомца"
 L["Shift-click a beast in the compendium to aim it."] = "Shift-щелчок по зверю в справочнике наводит на него."
 L["Size:"] = "Размер:"

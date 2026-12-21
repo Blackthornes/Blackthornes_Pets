@@ -177,7 +177,7 @@ L["The game won't say where you are"] = "游戏没有说你在哪里"
 -- The compendium window
 L["Settings"] = "设置"
 L["Arrow"] = "箭头"
-L["All families"] = "所有种类"
+L["All Families"] = "所有种类"
 L["Search beasts, zones or skills"] = "搜索野兽、区域或技能"
 L["Only beasts at or below your level."] = "只显示不高于你等级的野兽。"
 L["Only beasts that teach a skill you don't have yet."] = "只显示能教你还没有的技能的野兽。"
@@ -311,10 +311,6 @@ L["Feeding warnings, the Feed button and taming skills on tooltips"] =
 L["COMPENDIUM"] = "图鉴"
 L["The Pet Compendium, the beast arrow and TomTom"] = "宠物图鉴、野兽箭头和 TomTom"
 L["GENERAL"] = "常规"
-L["Pets' settings have a window of their own."] = "Pets 的设置有自己的窗口。"
-L["Open Pets settings"] = "打开 Pets 设置"
-L["Or type /bpet settings, or click the minimap button."] =
-    "也可以输入 /bpet settings，或点击小地图按钮。"
 L["open the settings window"] = "打开设置窗口"
 
 -- The settings pages
@@ -785,7 +781,6 @@ L["Green you know, red you don't."] = "绿色已会，红色未会。"
 L["Height:"] = "高度："
 L["Mood, food and XP in one small strip."] = "心情、食物和经验在一条小栏里。"
 L["On the Shard Tracker, makes or uses a stone."] = "在灵魂碎片面板上制造或使用石头。"
-L["Only When Unhappy waits until it's unhappy."] = "仅不快乐时会等到它不快乐。"
 L["Pet XP Bar"] = "宠物经验条"
 L["Shift-click a beast in the compendium to aim it."] = "按住Shift点击图鉴里的野兽即可指向它。"
 L["Size:"] = "大小："

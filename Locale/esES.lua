@@ -178,7 +178,7 @@ L["The game won't say where you are"] = "El juego no dice dónde estás"
 -- The compendium window
 L["Settings"] = "Configuración"
 L["Arrow"] = "Flecha"
-L["All families"] = "Todas las familias"
+L["All Families"] = "Todas las familias"
 L["Search beasts, zones or skills"] = "Busca bestias, zonas o habilidades"
 L["Only beasts at or below your level."] = "Solo bestias de tu nivel o menos."
 L["Only beasts that teach a skill you don't have yet."] = "Solo bestias que enseñan una habilidad que aún no tienes."
@@ -312,10 +312,6 @@ L["Feeding warnings, the Feed button and taming skills on tooltips"] =
 L["COMPENDIUM"] = "COMPENDIO"
 L["The Pet Compendium, the beast arrow and TomTom"] = "El Compendio de mascotas, la flecha de bestia y TomTom"
 L["GENERAL"] = "GENERAL"
-L["Pets' settings have a window of their own."] = "La configuración de Pets tiene su propia ventana."
-L["Open Pets settings"] = "Abrir configuración de Pets"
-L["Or type /bpet settings, or click the minimap button."] =
-    "O escribe /bpet settings, o haz clic en el botón del minimapa."
 L["open the settings window"] = "abre la ventana de configuración"
 
 -- The settings pages
@@ -784,10 +780,9 @@ L["Butler mails the rest to your bank alt."] = "Butler envía el resto a tu alte
 L["Feeding and Taming"] = "Alimentar y domesticar"
 L["Green you know, red you don't."] = "Verde si la conoces, rojo si no."
 L["Height:"] = "Altura:"
-L["Mood, food and XP in one small strip."] = "Ánimo, comida y PX en una pequeña tira."
+L["Mood, food and XP in one small strip."] = "Ánimo, comida y EXP en una pequeña tira."
 L["On the Shard Tracker, makes or uses a stone."] = "En el contador de fragmentos, crea o usa una piedra."
-L["Only When Unhappy waits until it's unhappy."] = "Solo si está triste espera hasta que lo esté."
-L["Pet XP Bar"] = "Barra de PX de mascota"
+L["Pet XP Bar"] = "Barra de EXP de mascota"
 L["Shift-click a beast in the compendium to aim it."] = "Mayús-clic en una bestia del compendio para apuntarla."
 L["Size:"] = "Tamaño:"
 L["Spot on Screen:"] = "Lugar en pantalla:"

@@ -178,7 +178,7 @@ L["The game won't say where you are"] = "Le jeu ne dit pas où tu es"
 -- The compendium window
 L["Settings"] = "Options"
 L["Arrow"] = "Flèche"
-L["All families"] = "Toutes les familles"
+L["All Families"] = "Toutes les familles"
 L["Search beasts, zones or skills"] = "Cherche une bête, une zone ou une technique"
 L["Only beasts at or below your level."] = "Seulement les bêtes de ton niveau ou moins."
 L["Only beasts that teach a skill you don't have yet."] = "Seulement les bêtes qui apprennent une technique que tu n'as pas encore."
@@ -312,10 +312,6 @@ L["Feeding warnings, the Feed button and taming skills on tooltips"] =
 L["COMPENDIUM"] = "COMPENDIUM"
 L["The Pet Compendium, the beast arrow and TomTom"] = "Le Compendium des familiers, la flèche des bêtes et TomTom"
 L["GENERAL"] = "GÉNÉRAL"
-L["Pets' settings have a window of their own."] = "Les options de Pets ont leur propre fenêtre."
-L["Open Pets settings"] = "Ouvrir les options de Pets"
-L["Or type /bpet settings, or click the minimap button."] =
-    "Ou tape /bpet settings, ou clique sur le bouton de la minicarte."
 L["open the settings window"] = "ouvre la fenêtre des options"
 
 -- The settings pages
@@ -786,7 +782,6 @@ L["Green you know, red you don't."] = "Vert si tu la connais, rouge sinon."
 L["Height:"] = "Hauteur :"
 L["Mood, food and XP in one small strip."] = "Humeur, nourriture et XP dans une petite bande."
 L["On the Shard Tracker, makes or uses a stone."] = "Sur le suivi des fragments, crée ou utilise une pierre."
-L["Only When Unhappy waits until it's unhappy."] = "Seulement si malheureux attend qu'il soit malheureux."
 L["Pet XP Bar"] = "Barre d'XP du familier"
 L["Shift-click a beast in the compendium to aim it."] = "Maj-clic sur une bête du compendium pour la viser."
 L["Size:"] = "Taille :"

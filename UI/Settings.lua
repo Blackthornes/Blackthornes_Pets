@@ -209,22 +209,21 @@ function SettingsUI:RegisterGameOptions()
     title:SetPoint("TOPLEFT", 16, -16)
     title:SetText(TITLE)
 
-    local blurb = Theme.CreateLabel(panel, "normal", "text")
-    blurb:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -10)
-    blurb:SetText(L["Pets' settings have a window of their own."])
+    -- A label and its one-word button, as on the Settings pages.
+    local label = Theme.CreateLabel(panel, "normal", "text")
+    label:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -16)
+    label:SetText(L["Pets Settings:"])
 
-    local open = Widgets.CreateButton(panel, L["Open Pets settings"], function()
+    local wide = math.max(90, math.ceil(Theme.TextWidth("small", L["Open"])) + 28)
+    local open = Widgets.CreateButton(panel, L["Open"], function()
         -- The game's panel is left as it is: hiding a stock frame runs the
         -- game's own code as this addon and taints it (Equipment's Edit
         -- Mode error, 2026-10-10). Pets' window is top level in the dialog
         -- layer, so it comes up over the panel.
         SettingsUI:Show()
-    end, { width = 190, height = 24 })
-    open:SetPoint("TOPLEFT", blurb, "BOTTOMLEFT", 0, -14)
-
-    local hint = Theme.CreateLabel(panel, "small", "muted")
-    hint:SetPoint("TOPLEFT", open, "BOTTOMLEFT", 0, -10)
-    hint:SetText(L["Or type /bpet settings, or click the minimap button."])
+    end, { width = wide, height = 24 })
+    open:SetPoint("LEFT", label, "RIGHT", 12, 0)
+    self.optionsOpen = open
 
     self.optionsPanel = panel
 

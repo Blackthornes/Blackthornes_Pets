@@ -74,8 +74,10 @@ local TURN_SPEED = 0.012
 local TURN_START = 0.6
 
 -- Loyalty's six levels, by the name C_PetInfo.GetPetLoyalty gives (it
--- gives no number). The German names are the classic client's; a name in
--- neither list shows as words alone, with no gems.
+-- gives no number). The German names are the classic client's. In any
+-- language, a name the stable has shown with its number is known too
+-- (MyPets.LoyaltyLevel); a name in neither shows as words alone, with no
+-- gems.
 local LOYALTY_LEVELS = {
     { "rebellious", "rebellisch" },
     { "unruly", "widerspenstig", "aufsässig" },
@@ -94,6 +96,7 @@ function UI.LoyaltyLevel(name)
             if lower == known then return level end
         end
     end
+    if ns.MyPets and ns.MyPets.LoyaltyLevel then return ns.MyPets.LoyaltyLevel(name) end
     return nil
 end
 
