@@ -13,7 +13,7 @@ It never ships: `.pkgmeta` leaves it out of the zip and
 
 ## Long notes live in Docs/claude-notes.md
 
-CLAUDE.md is kept short on purpose (a 130 to 170 KB one ran every session out of room). Every feature history, call list and sister note was moved word for word, nothing deleted, into `Docs/claude-notes.md`. Grep a heading there and read about 150 lines at a time; never read it whole. Add new feature notes to that file, not here. **Before you change any saved key, global, call between addons or shared file named there, read its section first**: the cross-addon calls (`What ... calls here`, `Sending ...`, `The goal arrow`, `The one window` and the like) must stay stable and are changed in both repos together.
+CLAUDE.md is kept short on purpose (a 130 to 170 KB one ran every session out of room). Every feature history, call list and sister note was moved word for word, nothing deleted, into `Docs/claude-notes.md`. Grep a heading there and read about 150 lines at a time; never read it whole. Add new feature notes to that file, not here. **Before you change any saved key, global, call between addons or shared file named there, read its section first**: the cross-addon calls (`What ... calls here`, `Sending ...`, `Every arrow can be put away`, `The one window` and the like) must stay stable and are changed in both repos together.
 
 List its sections with `grep -n '^## ' Docs/claude-notes.md` and read the
 one you need.
@@ -48,8 +48,8 @@ before leaning on one.
 - **Mute All Sounds.** `check_house_rules.py` flags a new sound that skips `ns.Muted()`. Saved as `muteSounds` and
   `muteSoundsAt` (never rename). `/bpet mute [on|off]`. `UI/SharedChoices.lua`.
 - **Writing for players.** Plain, warm, sixth grade. Short sentences, no
-  hype, no filler, no em-dashes, no questions to the reader. deDE changes
-  with the English, informal "du". `About.NOTE` is the owner's wording.
+  hype, no filler, no em-dashes, no questions to the reader. All six
+  languages change together, deDE in informal "du". `About.NOTE` is the owner's wording.
   A hover says only what the player needs: no second sentence that
   restates the first or says why (the owner, 2026-12-03).
   Cut taglines, helper text and secondary labels. If a screen needs them
@@ -117,8 +117,8 @@ before leaning on one.
 - **Window spots.** Windows remember where they were dragged:
   `oneWindowDockSpots[place]`, `windowSpots[key]` and `foldedWindows[key]` (never rename),
   `SharedWindow.KeepSpot(frame, key)`, `windows reset` runs
-  `SharedWindow.ResetAllSpots`. SharedWindow.lua is FILE_VERSION 20 (stays on screen, stays shut after a close on leaving, the round button, the swap gem, Butler at the vendor, vendor pop-ups on top, no placing mid-drag, shelves,
-  dock places, All Addons gear) and WhatsNew.lua FILE_VERSION 8.
+  `SharedWindow.ResetAllSpots`. SharedWindow.lua does this (stays on screen, stays shut after a close on leaving, the round button, the swap gem, Butler at the vendor, vendor pop-ups on top, no placing mid-drag, shelves,
+  dock places, All Addons gear).
 
 ## Outside PRs (the owner, 2026-12-16)
 
@@ -230,7 +230,7 @@ Reading a huge file whole runs the session out of room.
 - The old map of big files and their sizes is under "Big files map" in
   `Docs/claude-notes.md`.
 
-The same file lives in several addons: `Logic/Polestar.lua` (the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (see "The glass look with Blackthornes UI (2026-12-10)" in Docs/claude-notes.md). Where one has a FILE_VERSION, read it in the file itself; the number
+The same file lives in several addons: `Logic/Polestar.lua` (the Blackthornes tab in Polestar; see "The Polestar tab (2026-12-05)" in Docs/claude-notes.md), `UI/SharedWindow.lua`, `UI/OneSettings.lua` (see "One Settings window (2026-12-04)" in Docs/claude-notes.md), `UI/WhatsNew.lua`, `Logic/Travel.lua`, `UI/GlassLook.lua` (see "The glass look with Blackthornes UI (2026-12-10)" and "Glass as the default look (2026-12-17)" in Docs/claude-notes.md). Where one has a FILE_VERSION, read it in the file itself; the number
 changes too often to keep here.
 A fix to one belongs in all.
 
