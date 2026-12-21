@@ -45,7 +45,8 @@ def main() -> int:
 
     args = sys.argv[1:]
     verbose = "--verbose" in args
-    wanted = [arg for arg in args if not arg.startswith("--")]
+    # -q is what the sister addons take; quiet is already the default here.
+    wanted = [arg for arg in args if not arg.startswith("-")]
 
     scripts = test_files()
     if wanted:

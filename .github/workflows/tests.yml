@@ -38,6 +38,9 @@ jobs:
       - name: Logic tests
         run: python tools/runtests.py
 
+      - name: The test runner takes -q
+        run: python tools/test_runtests.py
+
       - name: Translations (warns only, never fails)
         continue-on-error: true
         run: python tools/check_locale.py
