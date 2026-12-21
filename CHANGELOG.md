@@ -4,6 +4,17 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.29.5
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Loyalty gems show in every language, once the pet has been seen at a stable.
+- **Fix.** My Pets no longer lists pets you let go long ago.
+- **Fix.** Greyed-out rows in Settings no longer answer clicks.
+- **Fix.** Open on the Panels page in Settings only opens a window.
+- **Fix.** The Compendium's filters are toggle buttons.
+- **Fix.** What's New: Open in Settings only opens the window. A second click no longer closes it.
+
 ## 1.29.4
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.

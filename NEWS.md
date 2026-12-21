@@ -23,6 +23,16 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.29.5
+
+Fixes and changes:
+- Loyalty gems show in every language, once the pet has been seen at a stable.
+- My Pets no longer lists pets you let go long ago.
+- Greyed-out rows in Settings no longer answer clicks.
+- Open on the Panels page in Settings only opens a window.
+- The Compendium's filters are toggle buttons.
+- What's New: Open in Settings only opens the window. A second click no longer closes it.
+
 ## 1.29.4
 
 Fixes and changes:
