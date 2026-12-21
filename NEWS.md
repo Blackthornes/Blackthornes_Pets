@@ -28,7 +28,7 @@ tool prints a note for a shipped line that reads like an advert.
 Fixes and changes:
 - The marks on the round window buttons (close, fold, swap) are drawn in one matching style, and read better over a bright world.
 - Drop-down arrows, the search box and the picked line in right-click menus have new marks to match.
-- In the Blizzard window style, a check box you can't use is greyed out.
+- The See-Through button on the shard bar is an empty ring while off, and half gold while on.
 
 ## 1.29.5
 

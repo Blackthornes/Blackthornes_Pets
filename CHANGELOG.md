@@ -10,7 +10,7 @@ For WoW: Forever (interface 16001). Restart the game fully after updating.
 
 - **Look.** The marks on the round window buttons (close, fold, swap) are drawn in one matching style, and read better over a bright world.
 - **Look.** Drop-down arrows, the search box and the picked line in right-click menus have new marks to match.
-- **Fix.** In the Blizzard window style, a check box you can't use is greyed out.
+- **Look.** The See-Through button on the shard bar is an empty ring while off, and half gold while on.
 
 ## 1.29.5
 
