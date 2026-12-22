@@ -209,7 +209,10 @@ function SkillsToFindUI:Row(index)
         local line = rawget(self, "line")
         if line and line.name and line.section ~= "done" then
             local window = Compendium()
-            if window then window:ShowView("all", ns.Taming:ShownName(line.name)) end
+            if window then
+                window:ClearFilters()
+                window:ShowView("all", ns.Taming:ShownName(line.name))
+            end
         end
     end)
     row:SetScript("OnEnter", function(self)
@@ -323,7 +326,7 @@ function SkillsToFindUI:FillRow(row, line, y, band)
         if line.section == "later" then
             row.zone:SetText(L.Format("At level %d", line.level or 0))
         else
-            row.zone:SetText(beast.zone or "")
+            row.zone:SetText(ns.Compendium.ShownZone(beast.zone) or "")
         end
     end
     row:Show()

@@ -49,6 +49,8 @@ import sys
 
 from lupa import lua51
 
+import beast_lines
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(ROOT, "Data", "ForeverBeasts.lua")
 
@@ -315,7 +317,7 @@ def run_file(lua, path, ns_expr="ns"):
 def compendium_names(lua):
     lua.execute("ns = {}")
     run_file(lua, os.path.join(ROOT, "Data", "Compendium.lua"))
-    beasts = lua.eval("ns.CompendiumData.BEASTS")
+    beasts = lua.eval("ns.CompendiumData.Beasts()")
     return {beasts[k].name for k in beasts}
 
 
@@ -394,13 +396,14 @@ def shipped_seen(lua):
     if not os.path.exists(OUTPUT):
         return {}
     lua.execute("ns = {}")
+    run_file(lua, os.path.join(ROOT, "Data", "Compendium.lua"))
     run_file(lua, OUTPUT)
-    store = lua.eval("ns.ForeverBeasts and ns.ForeverBeasts.SEEN")
+    store = lua.eval("ns.ForeverBeasts.Seen()")
     out = {}
-    for name in (store or {}):
-        r = store[name]
+    for i in store:
+        r = store[i]
         row = {k: r[k] for k in ("zone", "x", "y", "min", "max") if r[k] is not None}
-        out[name] = row
+        out[r.name] = row
     return out
 
 
@@ -466,7 +469,8 @@ def taught(lua, path, harvest_path, tamed, found):
         ids = [int(fams[i]) for i in fams] if fams else []
         if len(ids) == 1 and data.CompendiumData.FAMILIES[ids[0]]:
             one_family[name] = data.CompendiumData.FAMILIES[ids[0]][1]
-    classic = data.CompendiumData.BEASTS
+    rows_of = data.CompendiumData.Beasts()
+    classic = {rows_of[i].id: rows_of[i] for i in rows_of}
     classic_names = {classic[k].name for k in classic}
 
     def known(npc_id):
@@ -509,9 +513,9 @@ def taught(lua, path, harvest_path, tamed, found):
         if not skills:
             continue
         skills.sort(key=lambda s: (s[0], s[1]))
-        if npc_id in typed or npc_id in found or classic[npc_id]:
+        if npc_id in typed or npc_id in found or npc_id in classic:
             row = {"id": npc_id, "skills": skills}
-            if classic[npc_id] and npc_id not in typed and npc_id not in found:
+            if npc_id in classic and npc_id not in typed and npc_id not in found:
                 row["name"] = classic[npc_id].name
             new[npc_id] = row
             continue
@@ -599,16 +603,22 @@ def render(seen, tamed, found=None):
     w("local ForeverBeasts = {}")
     w("ns.ForeverBeasts = ForeverBeasts")
     w("")
-    w("ForeverBeasts.SEEN = {")
+    keep = beast_lines.SEEN_FIELDS
+    w("-- One beast a line; Data/Compendium.lua says how a line is read.")
+    w(f"local FIELDS = {beast_lines.fields_lua(keep)}")
+    w("local SEEN = [[")
     for name in sorted(seen):
         r = seen[name]
-        parts = [f"zone = {lua_string(r['zone'])}"]
+        row = {"name": name, "zone": r["zone"]}
         if "x" in r:
-            parts.append(f"x = {num(r['x'])}, y = {num(r['y'])}")
+            row["x"], row["y"] = num(r["x"]), num(r["y"])
         if "min" in r:
-            parts.append(f"min = {int(r['min'])}, max = {int(r['max'])}")
-        w(f"    [{lua_string(name)}] = {{ " + ", ".join(parts) + " },")
-    w("}")
+            row["min"], row["max"] = int(r["min"]), int(r["max"])
+        w(beast_lines.line(row, keep))
+    w("]]")
+    w("")
+    w("--- Every sighting, read from the text: a list of new rows.")
+    w("function ForeverBeasts.Seen() return ns.CompendiumData.Rows(SEEN, FIELDS) end")
     w("")
     w("ForeverBeasts.TAMED = {")
     for npc_id in sorted(tamed):

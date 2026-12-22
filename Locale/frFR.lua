@@ -218,11 +218,10 @@ L["Taming it teaches nothing new."] = "L'apprivoiser n'apprend rien de nouveau."
 L["Taming it teaches"] = "L'apprivoiser apprend"
 L["(known)"] = "(connue)"
 L["(not known)"] = "(pas connue)"
-L["No beast matches. Untick a box or clear the search."] =
-    "Aucune bête ne correspond. Décoche une case ou vide la recherche."
-L["No beast matches. Turn off a switch or clear the search."] =
-    "Aucune bête ne correspond. Désactive un interrupteur ou vide la recherche."
+L["No beast matches. Turn off a filter or clear the search."] =
+    "Aucune bête ne correspond. Désactive un filtre ou vide la recherche."
 L["%d beasts"] = "%d bêtes"
+L["%d of %d beasts"] = "%d bêtes sur %d"
 L["open the Pet Compendium: every beast you can tame"] =
     "ouvre le Compendium des familiers : toutes les bêtes que tu peux apprivoiser"
 
@@ -696,6 +695,7 @@ L["%s Rank %d costs 1 point. You have %d."] = "%s rang %d coûte 1 point. Tu en 
 L["%s Rank %d costs %s."] = "%s rang %d coûte %s."
 L["%s in %s teaches it."] = "%s, en %s, l'apprend."
 L["A %s in %s teaches it."] = "Un %s, en %s, l'apprend."
+L["An %s in %s teaches it."] = "Un %s, en %s, l'apprend."
 L["Open Beast Training to teach it."] = "Ouvre Dressage des bêtes pour l'apprendre."
 L["%s Rank %d is ready to learn."] = "%s rang %d peut être appris."
 L["%s has everything for level %d."] = "%s a tout pour le niveau %d."
@@ -722,6 +722,7 @@ L["1 skill to find"] = "1 technique à trouver"
 L["%d skills to find"] = "%d techniques à trouver"
 L["Show Them"] = "Les voir"
 L["Has every skill for its level"] = "A toutes les techniques de son niveau"
+L["Next skill at level %d"] = "Prochaine technique au niveau %d"
 L["%d of 1 stable slot used. Visit a stable master to swap pets."] = "%d emplacement d'écurie sur 1 utilisé. Va voir un maître des écuries pour échanger tes familiers."
 L["%d of %d stable slots used. Visit a stable master to swap pets."] = "%d emplacements d'écurie sur %d utilisés. Va voir un maître des écuries pour échanger tes familiers."
 L["Call it out once to see its skills."] = "Appelle-le une fois pour voir ses techniques."

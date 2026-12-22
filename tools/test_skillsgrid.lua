@@ -97,13 +97,14 @@ suite.check("the hover tells its rank and the one it can get now", biteLines[1] 
     and biteLines[2] == ("Rank 1 of %d"):format(#bite.ranks)
     and biteLines[3]:find("Can learn Rank 2 now", 1, true), table.concat(biteLines, " / "))
 -- The tiles wrap onto a second row when they run past the width.
-local perRow = math.floor(UI.fullWidth / 58)
+local pitch = UI.tiles[1]:GetWidth()
+local perRow = math.floor(UI.fullWidth / pitch)
 local many = {}
 for i = 1, perRow + 2 do many[i] = { name = "Skill " .. i, have = 1, ranks = { { rank = 1, state = "known" } } } end
 UI:ShowTiles(many, -30)
 suite.check("ten or more skills wrap to a second row", UI.tiles[perRow + 1].row == 1 and UI.tiles[perRow + 1].column == 0
     and UI.tiles[perRow + 1]._point[5] < UI.tiles[1]._point[5], UI.tiles[perRow + 1]._point[5])
-suite.check("every tile stays inside the width", (perRow - 1) * 58 + 58 <= UI.fullWidth)
+suite.check("every tile stays inside the width", perRow * pitch <= UI.fullWidth)
 
 local realRefresh = UI.Refresh
 UI.Refresh = function(self) self:ShowSkills(plan, nil, -300) end

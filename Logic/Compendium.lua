@@ -49,6 +49,12 @@ local function Family(family)
     return nil
 end
 
+--- A zone as the player's game names it (Logic/Waypoints.lua).
+local function ShownZone(zone)
+    return ns.Waypoints and ns.Waypoints.ShowZone and ns.Waypoints.ShowZone(zone) or zone
+end
+Compendium.ShownZone = ShownZone
+
 --- A zone name to compare by: lower case, without a leading "The", since
 --- Forever's map says "The Wailing Caverns" where Classic's data says
 --- "Wailing Caverns".
@@ -133,27 +139,19 @@ function Compendium:All()
     local forever = ns.ForeverBeasts or {}
     local entries, byID, byName = {}, {}, {}
 
-    for _, beast in pairs(data and data.BEASTS or {}) do
-        if beast.instance and beast.zone then instanceZones[ZoneKey(beast.zone)] = true end
-    end
-
-    for id, beast in pairs(data and data.BEASTS or {}) do
-        local family, diet = Family(beast.family)
-        local entry = {
-            id = id, name = beast.name, family = family, diet = diet,
-            min = beast.min, max = beast.max, rank = beast.rank,
-            zone = beast.zone, x = beast.x, y = beast.y, instance = beast.instance,
-            also = beast.also, spawns = beast.spawns, respawn = beast.respawn,
-            speed = beast.speed,
-        }
+    -- The rows are read from text for this list alone, so each one becomes
+    -- its entry rather than being copied into a second table.
+    for _, entry in ipairs(data and data.Beasts() or {}) do
+        if entry.instance and entry.zone then instanceZones[ZoneKey(entry.zone)] = true end
+        entry.family, entry.diet = Family(entry.family)
         entries[#entries + 1] = entry
-        byID[id] = entry
-        byName[beast.name] = byName[beast.name] or entry
+        byID[entry.id] = entry
+        byName[entry.name] = byName[entry.name] or entry
     end
 
     -- Seen on Forever: by name, since the harvest that saw them keeps no ids.
-    for name, spot in pairs(forever.SEEN or {}) do
-        local entry = byName[name]
+    for _, spot in ipairs(forever.Seen and forever.Seen() or {}) do
+        local entry = byName[spot.name]
         if entry then Overlay(entry, spot, "seen") end
     end
 
@@ -281,10 +279,16 @@ function Compendium:Matches(entry, text)
     text = Lower(text)
     if text == "" then return true end
     local plain = function(value) return Lower(value):find(text, 1, true) ~= nil end
-    if plain(entry.name) or plain(entry.family) or plain(entry.zone) then return true end
+    -- A zone by the data's English name, or by the player's own.
+    local zoned = function(zone)
+        if plain(zone) then return true end
+        local shown = ShownZone(zone)
+        return shown ~= zone and plain(shown)
+    end
+    if plain(entry.name) or plain(entry.family) or zoned(entry.zone) then return true end
     if entry.family == "Owl" and plain("Bird of Prey") then return true end
     for _, zone in ipairs(entry.also or {}) do
-        if plain(zone) then return true end
+        if zoned(zone) then return true end
     end
     -- A skill by the data's English name, or by the name its tags show on
     -- the player's client.
@@ -307,7 +311,10 @@ local SORTS = {
         return nil
     end,
     zone = function(a, b)
-        if (a.zone or "") ~= (b.zone or "") then return (a.zone or "~") < (b.zone or "~") end
+        -- A to Z by the name shown.
+        if (a.zone or "") ~= (b.zone or "") then
+            return (ShownZone(a.zone) or "~") < (ShownZone(b.zone) or "~")
+        end
         return nil
     end,
     -- Fastest first across every family (a player wanted the quickest pets
@@ -405,9 +412,10 @@ function Compendium.InstanceText(kind) return INSTANCE_WORDS[kind] or kind end
 --- "Duskwood 32.6, 25.8", "Wailing Caverns (dungeon)" or just the zone.
 function Compendium.PlaceText(entry)
     if not entry.zone then return "" end
-    if entry.x and entry.y then return ("%s %.1f, %.1f"):format(entry.zone, entry.x, entry.y) end
-    if entry.instance then return ("%s (%s)"):format(entry.zone, Compendium.InstanceText(entry.instance)) end
-    return entry.zone
+    local zone = ShownZone(entry.zone)
+    if entry.x and entry.y then return ("%s %.1f, %.1f"):format(zone, entry.x, entry.y) end
+    if entry.instance then return ("%s (%s)"):format(zone, Compendium.InstanceText(entry.instance)) end
+    return zone
 end
 
 local WHY = {

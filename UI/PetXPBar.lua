@@ -492,8 +492,22 @@ function Bar:ShowCard()
     if type(footH) ~= "number" then footH = 12 end
     card:SetHeight(-y + footH + 14)
     card:ClearAllPoints()
-    card:SetPoint("TOP", self.frame, "BOTTOM", 0, -6)
+    if self:RoomBelow(card) then
+        card:SetPoint("TOP", self.frame, "BOTTOM", 0, -6)
+    else
+        card:SetPoint("BOTTOM", self.frame, "TOP", 0, 6)
+    end
     card:Show()
+end
+
+--- Does the card fit between the bar and the bottom of the screen? Yes when
+--- the client will not say where the bar is.
+function Bar:RoomBelow(card)
+    local ok, room = pcall(function()
+        local bottom = self.frame:GetBottom() * self.frame:GetEffectiveScale()
+        return bottom >= (card:GetHeight() + 6) * card:GetEffectiveScale()
+    end)
+    return not ok or room == true
 end
 
 function Bar:HideCard()

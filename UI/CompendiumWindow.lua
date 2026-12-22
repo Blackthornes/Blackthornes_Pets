@@ -825,7 +825,7 @@ end
 function CompendiumUI:ZoneText(entry)
     if not entry.zone then return Colored("dim", L["Not known yet"]) end
     -- Where in the zone, and a dungeon or raid, are on the hover.
-    return entry.zone
+    return Compendium().ShownZone(entry.zone)
 end
 
 --- "1.2" in green when quicker than usual, amber when slower, with "tamed"
@@ -950,7 +950,9 @@ function CompendiumUI:ShowTooltip(row)
         GameTooltip:AddLine(L["Where it lives is not known yet."], 0.9, 0.9, 0.9, true)
     end
     if entry.also and #entry.also > 0 then
-        GameTooltip:AddLine(L.Format("Also in %s", table.concat(entry.also, ", ")), 0.9, 0.9, 0.9, true)
+        local also = {}
+        for i, zone in ipairs(entry.also) do also[i] = C.ShownZone(zone) end
+        GameTooltip:AddLine(L.Format("Also in %s", table.concat(also, ", ")), 0.9, 0.9, 0.9, true)
     end
     if entry.spawns and entry.spawns > 1 and entry.x then
         GameTooltip:AddLine(L.Format("Found in %d spots.", entry.spawns),
@@ -1567,15 +1569,14 @@ function CompendiumUI:Refresh()
     local shown, total = #self.lines, #ns.Compendium:All()
     self.empty:SetShown(shown == 0)
     if shown == 0 then
-        -- The glass look draws the filters as switches, the house look as
-        -- boxes: the words name what the player sees.
-        local hint = CompendiumUI.InGlass() and L["No beast matches. Turn off a switch or clear the search."]
-            or L["No beast matches. Untick a box or clear the search."]
-        self.empty:Set(hint, L["Show All"],
+        self.empty:Set(L["No beast matches. Turn off a filter or clear the search."], L["Show All"],
             function() CompendiumUI:ShowAll() end)
     end
     if shown == total then
         self.footer:SetText(L.Format("%d beasts", total))
+    elseif not self:AnyFilter() then
+        -- Only a search: nothing is hidden by a filter.
+        self.footer:SetText(L.Format("%d of %d beasts", shown, total))
     else
         local hidden = total - shown
         self.footer:SetText(hidden == 1 and L["Your filters hide 1 beast."]
@@ -1624,10 +1625,22 @@ function CompendiumUI:Show()
     self:Refresh()
 end
 
---- The empty block's Show All: every filter off and the search cleared.
-function CompendiumUI:ShowAll()
+--- Is a filter on (a chip, or one family)? The search is not one.
+function CompendiumUI:AnyFilter()
+    local o = self:Options()
+    return o.family ~= nil or o.tameNow == true or o.raresOnly == true or o.newSkills == true
+        or o.foreverOnly == true
+end
+
+--- Every filter off. The list is drawn by the caller.
+function CompendiumUI:ClearFilters()
     local o = self:Options()
     o.family, o.tameNow, o.raresOnly, o.newSkills, o.foreverOnly = nil, nil, nil, nil, nil
+end
+
+--- The empty block's Show All: every filter off and the search cleared.
+function CompendiumUI:ShowAll()
+    self:ClearFilters()
     self.searchText = nil
     if self.search then self.search:SetText("") end
     self.offset = 0
@@ -1669,6 +1682,14 @@ function CompendiumUI:ShowSearch(text)
     if self.search then self.search:SetText(self.searchText) end
     self.offset = 0
     self:Refresh()
+end
+
+--- Open the compendium on the beasts that teach a skill the player clicked.
+--- Filters left on from another time go off first, since any of them can hide
+--- every beast that teaches it.
+function CompendiumUI:ShowSkill(name)
+    self:ClearFilters()
+    self:ShowSearch(name)
 end
 
 ns.RegisterCommand("compendium", L["open the Pet Compendium: every beast you can tame"], function(rest)

@@ -72,6 +72,15 @@ Waypoints.ZONE_MAPS = {
     ["Mount Hyjal"] = 2482, ["Zephras Isle"] = 2521, ["Riverglades"] = 2548, ["Shen'dralas"] = 2652,
 }
 
+-- The instances the data places beasts in, by the game's own instance IDs.
+-- The game says an instance's name in its own language by this ID.
+Waypoints.INSTANCE_IDS = {
+    ["Shadowfang Keep"] = 33, ["Wailing Caverns"] = 43, ["The Wailing Caverns"] = 43,
+    ["Razorfen Kraul"] = 47, ["Blackfathom Deeps"] = 48, ["Uldaman"] = 70,
+    ["Sunken Temple"] = 109, ["The Temple of Atal'Hakkar"] = 109, ["Scarlet Monastery"] = 189,
+    ["Blackrock Spire"] = 229, ["Zul'Gurub"] = 309, ["Maraudon"] = 349,
+}
+
 -- The game's map type for a zone (Enum.UIMapType.Zone).
 local ZONE_TYPE = 3
 
@@ -126,6 +135,25 @@ local function Info(mapID)
     local ok, name, parent = pcall(function() return info.name, info.parentMapID end)
     if not ok then return nil end
     return Plain(name), Number(parent)
+end
+
+--- A zone or instance the data names in English, as the player's game names
+--- it. An English client, and a name the game won't give, get it as it is.
+--- Only for showing and searching: compare the English name.
+local shownZones = {}
+function Waypoints.ShowZone(zone)
+    if type(zone) ~= "string" or zone == "" then return zone end
+    if shownZones[zone] then return shownZones[zone] end
+    local name
+    if Waypoints.English() then
+        name = zone
+    elseif Waypoints.ZONE_MAPS[zone] then
+        name = Info(Waypoints.ZONE_MAPS[zone])
+    elseif Waypoints.INSTANCE_IDS[zone] then
+        name = Plain(Read(_G.GetRealZoneText, Waypoints.INSTANCE_IDS[zone]))
+    end
+    if name then shownZones[zone] = name end
+    return name or zone
 end
 
 --- The highest map above the one the character is on.
@@ -320,7 +348,7 @@ function Waypoints:Show(place, what, opts)
     local zone = place.zone
     local mapID = self:MapFor(zone)
     if not mapID then
-        ns.Print(L.Format("can't pin %s%s: %s", what or L["that"], " (" .. zone .. ")", WHY.nomap))
+        ns.Print(L.Format("can't pin %s%s: %s", what or L["that"], " (" .. Waypoints.ShowZone(zone) .. ")", WHY.nomap))
         return false
     end
 
@@ -336,16 +364,16 @@ function Waypoints:Show(place, what, opts)
     local name = what or place.name
     local marker = ns.SpotMarker
     if exact then
-        ns.Print(L.Format("pinned %s on your map: %s (%s, %s)", name or L["it"], zone, place.x, place.y))
+        ns.Print(L.Format("pinned %s on your map: %s (%s, %s)", name or L["it"], Waypoints.ShowZone(zone), place.x, place.y))
         if marker and marker.Show then
             pcall(marker.Show, marker, { map = mapID, x = place.x, y = place.y },
                 { icon = opts.icon, name = name, gamePin = gamePin, arrow = opts.arrow })
         end
     else
-        ns.Print(L.Format("head for %s.", zone))
+        ns.Print(L.Format("head for %s.", Waypoints.ShowZone(zone)))
         if marker and marker.Show then
             pcall(marker.Show, marker, { map = mapID, x = 50, y = 50 },
-                { icon = opts.icon, name = L.Format("Somewhere in %s", zone), area = true, arrow = opts.arrow })
+                { icon = opts.icon, name = L.Format("Somewhere in %s", Waypoints.ShowZone(zone)), area = true, arrow = opts.arrow })
         end
     end
 

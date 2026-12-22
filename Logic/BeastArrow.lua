@@ -425,13 +425,18 @@ function BeastArrow:Target(entry, here)
     return target
 end
 
+--- A zone as the player's game names it.
+local function ShownZone(zone)
+    return ns.Waypoints and ns.Waypoints.ShowZone and ns.Waypoints.ShowZone(zone) or zone
+end
+
 --- The note under the place: where the spot comes from, or why there is
 --- none.
 function BeastArrow.Note(target, entry)
     if entry and entry.instance then
         return entry.instance == "raid" and L["Inside a raid"] or L["Inside a dungeon"], "muted"
     end
-    if target.far then return L.Format("Far from here. Head for %s", target.zone or L["it"]), "muted" end
+    if target.far then return L.Format("Far from here. Head for %s", ShownZone(target.zone) or L["it"]), "muted" end
     if target.here then return L["No exact spot for it in this zone yet"], "accent" end
     if target.area then return L["The middle of the zone, since there's no exact spot yet"], "accent" end
     if entry and entry.place then return L["Pet trainer"], "good" end
@@ -472,7 +477,7 @@ function BeastArrow:State(clock)
 
     local target = self.target
     state.target = target
-    state.place = target.zone or "?"
+    state.place = ShownZone(target.zone) or "?"
     state.note, state.noteColor = BeastArrow.Note(target, entry)
 
     -- A place in another zone or on the other continent: the way there,
@@ -482,19 +487,19 @@ function BeastArrow:State(clock)
 
     if target.far then
         state.mode = "far"
-        state.distance = target.zone or L["Far away"]
+        state.distance = ShownZone(target.zone) or L["Far away"]
         return state
     end
     if target.here then
         state.mode = "here"
-        state.distance = L.Format("In %s", target.zone or L["this zone"])
+        state.distance = L.Format("In %s", ShownZone(target.zone) or L["this zone"])
         return state
     end
 
     local north, west = BeastArrow.Offset(here, target.map, target.mx, target.my, target)
     if not north then
         state.mode = "far"
-        state.distance = target.zone or L["Far away"]
+        state.distance = ShownZone(target.zone) or L["Far away"]
         return state
     end
 
@@ -512,7 +517,7 @@ function BeastArrow:State(clock)
 
     state.mode = "point"
     if target.area then
-        state.distance = ("%s, %s"):format(target.zone or "?", BeastArrow.Yards(yards))
+        state.distance = ("%s, %s"):format(ShownZone(target.zone) or "?", BeastArrow.Yards(yards))
     else
         state.distance = BeastArrow.Yards(yards)
     end

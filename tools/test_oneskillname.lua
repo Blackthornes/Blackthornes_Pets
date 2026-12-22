@@ -50,12 +50,13 @@ suite.check("a Greater Fleshripper teaches Demoralizing Screech 1, said once",
     Shown(154) == "Demoralizing Screech 1", Shown(154))
 suite.check("a Salt Flats Vulture teaches rank 2, said once", Shown(4158) == "Demoralizing Screech 2", Shown(4158))
 
--- Skills to Find, for a carrion bird (family 7) with nothing learned.
-local function Line(level)
+-- Skills to Find, for a carrion bird (family 7) with nothing learned. `rank`
+-- picks one line when a lower rank to tame now is listed beside the best.
+local function Line(level, rank)
     local found = PetSkills:ToFind({}, level, 7, level, "Tanaris")
     for _, list in ipairs({ found.now, found.later }) do
         for _, line in ipairs(list) do
-            if line.name == "Demoralizing Screech" then return line end
+            if line.name == "Demoralizing Screech" and (not rank or line.rank == rank) then return line end
         end
     end
     return nil
@@ -63,7 +64,7 @@ end
 local line = Line(10)
 suite.check("a level 10 carrion bird is shown a beast for Demoralizing Screech 1",
     line and line.rank == 1 and line.beast ~= nil, line and line.rank)
-line = Line(30)
+line = Line(30, 2)
 suite.check("at 30, a beast for rank 2", line and line.rank == 2 and line.beast ~= nil, line and line.rank)
 line = Line(60)
 suite.check("at 60, a beast for rank 4", line and line.rank == 4 and line.beast ~= nil, line and line.rank)

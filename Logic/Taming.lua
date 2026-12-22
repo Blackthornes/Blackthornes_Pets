@@ -338,6 +338,8 @@ function Taming:ReadBeastTraining()
     local record = Record()
     for _, key in ipairs(found) do record.known[key] = true end
     record.readAt = time and time() or 0
+    -- What the hunter knows may have changed: the kept lists are out of date.
+    if ns.PetSkills and ns.PetSkills.Forget then ns.PetSkills:Forget() end
     return #found
 end
 
