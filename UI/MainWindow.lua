@@ -1556,11 +1556,16 @@ local function CreateTile(card)
 end
 
 --- Fill one tile from a skill's data.
+local function TileFace(data)
+    return ns.PetSkills and ns.PetSkills.Icon(data.name, math.max(data.have or 0, 1)) or nil, UI.SkillName(data.name)
+end
+
 local function FillTile(tile, data)
     tile.data = data
     tile.beast = not data.demon and UI.IsBeastSkill(data.name) and data.name or nil
-    tile.icon:SetTexture(ns.PetSkills and ns.PetSkills.Icon(data.name, math.max(data.have or 0, 1)) or nil)
-    tile.name:SetText(UI.SkillName(data.name))
+    tile.face, tile.said = TileFace(data)
+    tile.icon:SetTexture(tile.face)
+    tile.name:SetText(tile.said)
     local ranks = data.ranks or {}
     local span = #ranks * TILE_GEM_STEP - (TILE_GEM_STEP - TILE_GEM)
     local start = math.floor((TILE_PITCH - span) / 2)
@@ -1580,6 +1585,18 @@ local function FillTile(tile, data)
     UI.PaintTile(tile, UI.TileState(data))
 end
 
+--- Do the tiles laid out last still show `list` at `y`? The client can give
+--- a skill's name or icon late, so those are asked again.
+local function StillLaid(self, list, y, perRow)
+    local laid = self.tilesLaid
+    if not (laid and laid.list == list and laid.y == y and laid.perRow == perRow) then return false end
+    for index, data in ipairs(list) do
+        local icon, name = TileFace(data)
+        if self.tiles[index].face ~= icon or self.tiles[index].said ~= name then return false end
+    end
+    return true
+end
+
 --- Lay the tiles out from `y`, as many a row as fit, or hide them when
 --- `list` is nil. A long name wraps under its tile. Returns where the card
 --- goes on. The plan is the same table until something in it changes
@@ -1592,8 +1609,7 @@ function UI:ShowTiles(list, y)
         return y
     end
     local perRow = math.max(1, math.floor(self.fullWidth / TILE_PITCH))
-    local laid = self.tilesLaid
-    if laid and laid.list == list and laid.y == y and laid.perRow == perRow then return laid.ends end
+    if StillLaid(self, list, y, perRow) then return self.tilesLaid.ends end
     local rowTall, at = 0, y - 6
     for index, data in ipairs(list) do
         local tile = self.tiles[index]

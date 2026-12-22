@@ -13,469 +13,474 @@ local _, ns = ...
 local ForeverBeasts = {}
 ns.ForeverBeasts = ForeverBeasts
 
-ForeverBeasts.SEEN = {
-    ["Adult Plainstrider"] = { zone = "Mulgore", x = 47.9, y = 69.6, min = 6, max = 7 },
-    ["Agam'ar"] = { zone = "Razorfen Kraul" },
-    ["Aku'mai Fisher"] = { zone = "Blackfathom Deeps" },
-    ["Aku'mai Snapjaw"] = { zone = "Blackfathom Deeps" },
-    ["Angerclaw Bear"] = { zone = "Felwood", x = 48, y = 75.6, min = 47, max = 48 },
-    ["Angerclaw Grizzly"] = { zone = "Felwood", x = 52.5, y = 27, min = 51, max = 52 },
-    ["Angerclaw Mauler"] = { zone = "Felwood", x = 44.8, y = 69.3, min = 49, max = 50 },
-    ["Araga"] = { zone = "Alterac Mountains", x = 30.1, y = 83.4, min = 35, max = 35 },
-    ["Armored Scorpid"] = { zone = "Durotar", x = 47.3, y = 36.3, min = 7, max = 8 },
-    ["Ashenvale Bear"] = { zone = "Ashenvale", x = 44.9, y = 62.8, min = 21, max = 22 },
-    ["Ashmane Boar"] = { zone = "Blasted Lands", x = 61.4, y = 28.3, min = 48, max = 49 },
-    ["Azzere the Skyblade"] = { zone = "The Barrens", x = 44.5, y = 62.9, min = 25, max = 25 },
-    ["Barbed Crustacean"] = { zone = "Blackfathom Deeps" },
-    ["Battleboar"] = { zone = "Mulgore", x = 55.8, y = 88.6, min = 3, max = 4 },
-    ["Bellygrub"] = { zone = "Redridge Mountains", x = 11.4, y = 48.8, min = 24, max = 24 },
-    ["Besseleth"] = { zone = "Stonetalon Mountains", x = 54.4, y = 73.8, min = 21, max = 21 },
-    ["Bhag'thera"] = { zone = "Stranglethorn Vale", x = 49.1, y = 20.6, min = 40, max = 40 },
-    ["Big Samras"] = { zone = "Hillsbrad Foothills", x = 72.1, y = 28.7, min = 27, max = 27 },
-    ["Black Ravager"] = { zone = "Duskwood", x = 61.3, y = 59.1, min = 24, max = 25 },
-    ["Black Ravager Mastiff"] = { zone = "Duskwood", x = 64.4, y = 25.2, min = 25, max = 26 },
-    ["Black Slayer"] = { zone = "Blasted Lands", x = 61.5, y = 27.5, min = 46, max = 48 },
-    ["Black Widow Hatchling"] = { zone = "Duskwood", x = 86.2, y = 49.8, min = 24, max = 25 },
-    ["Blackrock Worg"] = { zone = "Burning Steppes", x = 49.5, y = 56.9, min = 54, max = 55 },
-    ["Bleak Worg"] = { zone = "Shadowfang Keep" },
-    ["Blind Hunter"] = { zone = "Razorfen Kraul" },
-    ["Blisterpaw Hyena"] = { zone = "Tanaris", x = 46.3, y = 34.6, min = 44, max = 45 },
-    ["Blood Seeker"] = { zone = "Shadowfang Keep" },
-    ["Bloodaxe Worg"] = { zone = "Blackrock Spire" },
-    ["Bloodaxe Worg Pup"] = { zone = "Blackrock Spire" },
-    ["Bloodfen Lashtail"] = { zone = "Dustwallow Marsh", x = 32.6, y = 65.4, min = 40, max = 41 },
-    ["Bloodfen Raptor"] = { zone = "Dustwallow Marsh", x = 49.4, y = 23.2, min = 35, max = 36 },
-    ["Bloodfen Razormaw"] = { zone = "Dustwallow Marsh", x = 34.8, y = 66.9, min = 39, max = 40 },
-    ["Bloodfen Screecher"] = { zone = "Dustwallow Marsh", x = 46.8, y = 18.1, min = 36, max = 37 },
-    ["Bloodfen Scytheclaw"] = { zone = "Dustwallow Marsh", x = 37.5, y = 48.5, min = 37, max = 38 },
-    ["Bloodsnout Worg"] = { zone = "Silverpine Forest", x = 51.5, y = 75.3, min = 16, max = 17 },
-    ["Bloodtalon Scythemaw"] = { zone = "Durotar", x = 52, y = 11.4, min = 8, max = 10 },
-    ["Bloodtalon Taillasher"] = { zone = "Durotar", x = 59.7, y = 82.6, min = 6, max = 8 },
-    ["Bonepaw Hyena"] = { zone = "Desolace", x = 47.3, y = 33.3, min = 33, max = 35 },
-    ["Bristleback Battleboar"] = { zone = "Mulgore", x = 60.3, y = 80.9, min = 4, max = 5 },
-    ["Buzzard"] = { zone = "Badlands", x = 58.7, y = 48.6, min = 37, max = 39 },
-    ["Carrion Horror"] = { zone = "Desolace", x = 53.3, y = 63.5, min = 35, max = 37 },
-    ["Carrion Lurker"] = { zone = "Western Plaguelands", x = 44.5, y = 49.3, min = 52, max = 53 },
-    ["Carrion Recluse"] = { zone = "Duskwood", x = 16.4, y = 39, min = 25, max = 26 },
-    ["Carrion Vulture"] = { zone = "Western Plaguelands", x = 30.9, y = 55.9, min = 50, max = 51 },
-    ["Cave Stalker"] = { zone = "Wetlands", x = 46.7, y = 62.5, min = 21, max = 22 },
-    ["Chatter"] = { zone = "Redridge Mountains", x = 52.1, y = 40.7, min = 23, max = 23 },
-    ["Clattering Crawler"] = { zone = "Ashenvale", x = 11.5, y = 31.1, min = 19, max = 20 },
-    ["Clattering Scorpid"] = { zone = "Durotar", x = 52, y = 76.2, min = 5, max = 6 },
-    ["Cleft Scorpid"] = { zone = "Uldaman" },
-    ["Cliff Lurker"] = { zone = "Loch Modan", x = 46.9, y = 75.4, min = 13, max = 14 },
-    ["Cloud Serpent"] = { zone = "Thousand Needles", x = 37.7, y = 53.9, min = 25, max = 26 },
-    ["Corrupted Bloodtalon Scythemaw"] = { zone = "Durotar", x = 42.2, y = 19.6, min = 10, max = 11 },
-    ["Corrupted Dreadmaw Crocolisk"] = { zone = "The Barrens", x = 64.3, y = 7.4, min = 11, max = 12 },
-    ["Corrupted Mottled Boar"] = { zone = "Durotar", x = 42.8, y = 22.7, min = 10, max = 11 },
-    ["Corrupted Scorpid"] = { zone = "Durotar", x = 35, y = 28.7, min = 10, max = 11 },
-    ["Corrupted Surf Crawler"] = { zone = "Durotar", x = 59.6, y = 22.3, min = 10, max = 11 },
-    ["Coyote"] = { zone = "Westfall", x = 59.7, y = 37.9, min = 10, max = 11 },
-    ["Coyote Packleader"] = { zone = "Westfall", x = 59.7, y = 37.9, min = 11, max = 12 },
-    ["Crag Boar"] = { zone = "Dun Morogh", x = 51.5, y = 50.5, min = 5, max = 6 },
-    ["Crag Coyote"] = { zone = "Badlands", x = 50.6, y = 47.9, min = 35, max = 36 },
-    ["Crag Stalker"] = { zone = "Thousand Needles", x = 32.5, y = 53, min = 25, max = 26 },
-    ["Creepthess"] = { zone = "Hillsbrad Foothills", x = 24.4, y = 53.6, min = 24, max = 24 },
-    ["Darkfang Creeper"] = { zone = "Dustwallow Marsh", x = 38.3, y = 51, min = 38, max = 39 },
-    ["Darkfang Lurker"] = { zone = "Dustwallow Marsh", x = 40.5, y = 40.2, min = 36, max = 37 },
-    ["Darkfang Spider"] = { zone = "Dustwallow Marsh", x = 46, y = 27.1, min = 35, max = 36 },
-    ["Darkfang Venomspitter"] = { zone = "Dustwallow Marsh", x = 44, y = 30.3, min = 37, max = 38 },
-    ["Darkmist Lurker"] = { zone = "Dustwallow Marsh", x = 33, y = 22.7, min = 37, max = 38 },
-    ["Darkmist Recluse"] = { zone = "Dustwallow Marsh", x = 34.5, y = 21.7, min = 36, max = 37 },
-    ["Darkmist Silkspinner"] = { zone = "Dustwallow Marsh", x = 32.6, y = 22.7, min = 38, max = 39 },
-    ["Darkmist Spider"] = { zone = "Dustwallow Marsh", x = 34.4, y = 21.7, min = 35, max = 36 },
-    ["Darkmist Widow"] = { zone = "Dustwallow Marsh", x = 31.3, y = 20.4, min = 40, max = 40 },
-    ["Dart"] = { zone = "Dustwallow Marsh", x = 46.7, y = 17.7, min = 38, max = 38 },
-    ["Deadly Cleft Scorpid"] = { zone = "Uldaman" },
-    ["Deadmire"] = { zone = "Dustwallow Marsh", x = 47, y = 59.4, min = 45, max = 45 },
-    ["Death Flayer"] = { zone = "Durotar", x = 35.8, y = 50.8, min = 11, max = 11 },
-    ["Deathlash Scorpid"] = { zone = "Burning Steppes", x = 58.4, y = 29.8, min = 54, max = 55 },
-    ["Deathstrike Tarantula"] = { zone = "Swamp of Sorrows", x = 67.5, y = 69.2, min = 40, max = 41 },
-    ["Deepmoss Creeper"] = { zone = "Stonetalon Mountains", x = 53.1, y = 75.5, min = 16, max = 17 },
-    ["Deepmoss Venomspitter"] = { zone = "Stonetalon Mountains", x = 52.5, y = 74.7, min = 17, max = 18 },
-    ["Deepmoss Webspinner"] = { zone = "Stonetalon Mountains", x = 53, y = 72.5, min = 19, max = 20 },
-    ["Deviate Coiler"] = { zone = "The Wailing Caverns", x = 52, y = 55.3, min = 15, max = 16 },
-    ["Deviate Creeper"] = { zone = "The Wailing Caverns", x = 51.9, y = 54.9, min = 15, max = 16 },
-    ["Deviate Crocolisk"] = { zone = "Wailing Caverns" },
-    ["Deviate Dreadfang"] = { zone = "Wailing Caverns" },
-    ["Deviate Guardian"] = { zone = "Wailing Caverns" },
-    ["Deviate Ravager"] = { zone = "Wailing Caverns" },
-    ["Deviate Slayer"] = { zone = "The Wailing Caverns", x = 52.8, y = 54.6, min = 16, max = 17 },
-    ["Deviate Stalker"] = { zone = "The Wailing Caverns", x = 51.9, y = 55.5, min = 15, max = 17 },
-    ["Deviate Stinglash"] = { zone = "The Wailing Caverns", x = 52.4, y = 55.2, min = 16, max = 17 },
-    ["Deviate Venomwing"] = { zone = "Wailing Caverns" },
-    ["Dire Condor"] = { zone = "Redridge Mountains", x = 40.1, y = 75.5, min = 18, max = 19 },
-    ["Dire Mottled Boar"] = { zone = "Durotar", x = 55.7, y = 70.7, min = 6, max = 7 },
-    ["Diseased Black Bear"] = { zone = "Western Plaguelands", x = 33, y = 55.7, min = 51, max = 52 },
-    ["Diseased Grizzly"] = { zone = "Western Plaguelands", x = 56.3, y = 60.4, min = 55, max = 56 },
-    ["Diseased Wolf"] = { zone = "Western Plaguelands", x = 44.1, y = 48.7, min = 53, max = 54 },
-    ["Dishu"] = { zone = "The Barrens", x = 51.4, y = 20.6, min = 13, max = 13 },
-    ["Dread Flyer"] = { zone = "Desolace", x = 59.6, y = 53.8, min = 36, max = 37 },
-    ["Dread Ripper"] = { zone = "Desolace", x = 63.6, y = 76.4, min = 39, max = 40 },
-    ["Dread Swoop"] = { zone = "Desolace", x = 73.4, y = 35.7, min = 32, max = 33 },
-    ["Dreadmaw Crocolisk"] = { zone = "Durotar", x = 35.1, y = 31.5, min = 9, max = 11 },
-    ["Drywallow Crocolisk"] = { zone = "Dustwallow Marsh", x = 37.1, y = 21.6, min = 35, max = 36 },
-    ["Drywallow Daggermaw"] = { zone = "Dustwallow Marsh", x = 43.4, y = 73.1, min = 40, max = 41 },
-    ["Drywallow Snapper"] = { zone = "Dustwallow Marsh", x = 42.5, y = 38.2, min = 37, max = 38 },
-    ["Drywallow Vicejaw"] = { zone = "Dustwallow Marsh", x = 41.4, y = 38, min = 36, max = 37 },
-    ["Durotar Tiger"] = { zone = "Durotar", x = 60.2, y = 82.4, min = 7, max = 8 },
-    ["Duskbat"] = { zone = "Tirisfal Glades", x = 30.3, y = 61.5, min = 1, max = 2 },
-    ["Echeyakee"] = { zone = "The Barrens", x = 56, y = 17.3, min = 16, max = 16 },
-    ["Elder Ashenvale Bear"] = { zone = "Ashenvale", x = 67.8, y = 51.2, min = 25, max = 26 },
-    ["Elder Black Bear"] = { zone = "Loch Modan", x = 30.3, y = 52.8, min = 11, max = 12 },
-    ["Elder Cloud Serpent"] = { zone = "Thousand Needles", x = 51.6, y = 44, min = 27, max = 29 },
-    ["Elder Crag Boar"] = { zone = "Dun Morogh", x = 54.4, y = 47, min = 7, max = 8 },
-    ["Elder Crag Coyote"] = { zone = "Badlands", x = 26.8, y = 61.8, min = 39, max = 40 },
-    ["Elder Gray Bear"] = { zone = "Hillsbrad Foothills", x = 43.1, y = 60, min = 25, max = 26 },
-    ["Elder Mesa Buzzard"] = { zone = "Arathi Highlands", x = 24.4, y = 68.9, min = 37, max = 38 },
-    ["Elder Mistvale Gorilla"] = { zone = "Stranglethorn Vale", x = 31.5, y = 67.3, min = 40, max = 41 },
-    ["Elder Moss Creeper"] = { zone = "Hillsbrad Foothills", x = 62.1, y = 61.6, min = 26, max = 27 },
-    ["Elder Mottled Boar"] = { zone = "Durotar", x = 50.1, y = 13, min = 8, max = 9 },
-    ["Elder Nightsaber"] = { zone = "Teldrassil", x = 34.8, y = 31, min = 9, max = 9 },
-    ["Elder Plainstrider"] = { zone = "Mulgore", x = 54.8, y = 48.8, min = 8, max = 9 },
-    ["Elder Razormaw"] = { zone = "Wetlands", x = 33.7, y = 14.6, min = 29, max = 29 },
-    ["Elder Saltwater Crocolisk"] = { zone = "Stranglethorn Vale", x = 22.6, y = 18.9, min = 38, max = 38 },
-    ["Elder Shadowmaw Panther"] = { zone = "Stranglethorn Vale", x = 32.3, y = 58.5, min = 42, max = 43 },
-    ["Elder Shardtooth"] = { zone = "Winterspring", x = 54.5, y = 20.7, min = 57, max = 58 },
-    ["Elder Stranglethorn Tiger"] = { zone = "Stranglethorn Vale", x = 32.8, y = 18.6, min = 34, max = 35 },
-    ["Ember Worg"] = { zone = "Burning Steppes", x = 86.9, y = 32, min = 51, max = 52 },
-    ["Encrusted Surf Crawler"] = { zone = "Durotar", x = 57.4, y = 14.4, min = 9, max = 10 },
-    ["Encrusted Tide Crawler"] = { zone = "Darkshore", x = 52.7, y = 23.7, min = 18, max = 20 },
-    ["Enraged Reef Crawler"] = { zone = "Desolace", x = 36.7, y = 24.6, min = 30, max = 32 },
-    ["Felpaw Ravager"] = { zone = "Felwood", x = 53.7, y = 16.1, min = 51, max = 52 },
-    ["Felpaw Scavenger"] = { zone = "Felwood", x = 44.8, y = 69.3, min = 49, max = 50 },
-    ["Felpaw Wolf"] = { zone = "Felwood", x = 52.6, y = 87.4, min = 47, max = 48 },
-    ["Feral Crag Coyote"] = { zone = "Badlands", x = 52.7, y = 60.6, min = 37, max = 38 },
-    ["Feral Mountain Lion"] = { zone = "Hillsbrad Foothills", x = 67.2, y = 63.7, min = 27, max = 28 },
-    ["Feral Nightsaber"] = { zone = "Teldrassil", x = 47.3, y = 27.1, min = 10, max = 11 },
-    ["Ferocious Grizzled Bear"] = { zone = "Silverpine Forest", x = 50.4, y = 36.7, min = 11, max = 12 },
-    ["Fire Roc"] = { zone = "Tanaris", x = 39.5, y = 42.7, min = 43, max = 45 },
-    ["Firetail Scorpid"] = { zone = "Burning Steppes", x = 22.3, y = 60, min = 56, max = 57 },
-    ["Flatland Cougar"] = { zone = "Mulgore", x = 54.2, y = 71.9, min = 7, max = 8 },
-    ["Flatland Prowler"] = { zone = "Mulgore", x = 53.2, y = 39.9, min = 9, max = 9 },
-    ["Fleeting Plainstrider"] = { zone = "The Barrens", x = 49.9, y = 39, min = 12, max = 13 },
-    ["Fleshripper"] = { zone = "Westfall", x = 39.3, y = 25.4, min = 13, max = 14 },
-    ["Forest Lurker"] = { zone = "Loch Modan", x = 33.9, y = 34.5, min = 10, max = 11 },
-    ["Forest Moss Creeper"] = { zone = "Hillsbrad Foothills", x = 62.8, y = 40.5, min = 20, max = 21 },
-    ["Forest Spider"] = { zone = "Elwynn Forest", x = 43.5, y = 71.7, min = 5, max = 6 },
-    ["Foreststrider"] = { zone = "Darkshore", x = 42.8, y = 69.2, min = 14, max = 14 },
-    ["Foreststrider Fledgling"] = { zone = "Darkshore", x = 43.8, y = 33.9, min = 11, max = 13 },
-    ["Frostsaber"] = { zone = "Winterspring", x = 50.9, y = 21.9, min = 56, max = 57 },
-    ["Frostsaber Cub"] = { zone = "Winterspring", x = 56, y = 14.3, min = 55, max = 56 },
-    ["Frostsaber Huntress"] = { zone = "Winterspring", x = 50.4, y = 16.7, min = 58, max = 59 },
-    ["Frostsaber Pride Watcher"] = { zone = "Winterspring", x = 49.2, y = 12.4, min = 59, max = 60 },
-    ["Frostsaber Stalker"] = { zone = "Winterspring", x = 50.4, y = 16.7, min = 59, max = 60 },
-    ["Ghamoo-ra"] = { zone = "Blackfathom Deeps" },
-    ["Ghostpaw Alpha"] = { zone = "Ashenvale", x = 78.3, y = 55.8, min = 27, max = 28 },
-    ["Ghostpaw Howler"] = { zone = "Ashenvale", x = 57.5, y = 67.8, min = 23, max = 24 },
-    ["Ghostpaw Runner"] = { zone = "Ashenvale", x = 15.5, y = 30.2, min = 19, max = 20 },
-    ["Giant Ashenvale Bear"] = { zone = "Ashenvale", x = 82.9, y = 49.3, min = 29, max = 30 },
-    ["Giant Buzzard"] = { zone = "Badlands", x = 15.3, y = 62, min = 39, max = 41 },
-    ["Giant Darkfang Spider"] = { zone = "Dustwallow Marsh", x = 52, y = 62.1, min = 40, max = 41 },
-    ["Giant Ember Worg"] = { zone = "Burning Steppes", x = 25.6, y = 70.2, min = 55, max = 56 },
-    ["Giant Foreststrider"] = { zone = "Darkshore", x = 40.8, y = 82, min = 17, max = 19 },
-    ["Giant Grizzled Bear"] = { zone = "Silverpine Forest", x = 41.5, y = 18.7, min = 12, max = 13 },
-    ["Giant Moss Creeper"] = { zone = "Hillsbrad Foothills", x = 39, y = 50.4, min = 24, max = 25 },
-    ["Giant Plains Creeper"] = { zone = "Arathi Highlands", x = 56.4, y = 61.5, min = 35, max = 36 },
-    ["Giant Webwood Spider"] = { zone = "Teldrassil", x = 48, y = 25.4, min = 10, max = 11 },
-    ["Giant Wetlands Crocolisk"] = { zone = "Wetlands", x = 17.7, y = 26.2, min = 25, max = 26 },
-    ["Githyiss the Vile"] = { zone = "Teldrassil", x = 56.7, y = 26.2, min = 5, max = 5 },
-    ["Glassweb Spider"] = { zone = "Searing Gorge", x = 65.8, y = 52.8, min = 43, max = 45 },
-    ["Gorefang"] = { zone = "Silverpine Forest", x = 50.7, y = 19.3, min = 13, max = 13 },
-    ["Goretusk"] = { zone = "Westfall", x = 41.3, y = 32.3, min = 14, max = 15 },
-    ["Gray Bear"] = { zone = "Hillsbrad Foothills", x = 66.7, y = 36.1, min = 21, max = 22 },
-    ["Gray Forest Wolf"] = { zone = "Elwynn Forest", x = 60.6, y = 71.7, min = 7, max = 8 },
-    ["Great Goretusk"] = { zone = "Westfall", x = 54.5, y = 68.6, min = 16, max = 17 },
-    ["Greater Duskbat"] = { zone = "Tirisfal Glades", x = 49, y = 57.9, min = 6, max = 7 },
-    ["Greater Firebird"] = { zone = "Tanaris", x = 43.3, y = 35.3, min = 46, max = 46 },
-    ["Greater Fleshripper"] = { zone = "Westfall", x = 57.8, y = 61.8, min = 16, max = 17 },
-    ["Greater Kraul Bat"] = { zone = "Razorfen Kraul" },
-    ["Greater Plainstrider"] = { zone = "The Barrens", x = 52.9, y = 31.4, min = 11, max = 12 },
-    ["Greater Tarantula"] = { zone = "Redridge Mountains", x = 50.2, y = 42.2, min = 18, max = 20 },
-    ["Greater Thunderhawk"] = { zone = "The Barrens", x = 49, y = 76.4, min = 23, max = 24 },
-    ["Green Recluse"] = { zone = "Duskwood", x = 50.9, y = 17.3, min = 21, max = 22 },
-    ["Grizzled Black Bear"] = { zone = "Loch Modan", x = 42.6, y = 56.2, min = 13, max = 14 },
-    ["Grizzled Ironfur Bear"] = { zone = "Feralas", x = 60.6, y = 50, min = 44, max = 45 },
-    ["Grizzled Thistle Bear"] = { zone = "Darkshore", x = 39.2, y = 77.2, min = 16, max = 17 },
-    ["Groddoc Ape"] = { zone = "Feralas", x = 50.1, y = 49.3, min = 42, max = 43 },
-    ["Groddoc Thunderer"] = { zone = "Feralas", x = 43.1, y = 23.9, min = 49, max = 50 },
-    ["Grunter"] = { zone = "Blasted Lands", x = 61.6, y = 28.6, min = 50, max = 50 },
-    ["Hakkari Frostwing"] = { zone = "The Temple of Atal'Hakkar" },
-    ["Hecklefang Hyena"] = { zone = "The Barrens", x = 54, y = 40, min = 15, max = 16 },
-    ["Hecklefang Snarler"] = { zone = "The Barrens", x = 43.6, y = 50.2, min = 18, max = 19 },
-    ["Hecklefang Stalker"] = { zone = "The Barrens", x = 47.8, y = 75.2, min = 22, max = 23 },
-    ["Highland Fleshstalker"] = { zone = "Arathi Highlands", x = 49.8, y = 64.2, min = 36, max = 37 },
-    ["Highland Lashtail"] = { zone = "Wetlands", x = 55.5, y = 23.1, min = 24, max = 25 },
-    ["Highland Raptor"] = { zone = "Wetlands", x = 55.9, y = 25, min = 23, max = 23 },
-    ["Highland Razormaw"] = { zone = "Wetlands", x = 33.9, y = 16.4, min = 27, max = 28 },
-    ["Highland Scytheclaw"] = { zone = "Wetlands", x = 30.4, y = 17.3, min = 25, max = 26 },
-    ["Highland Strider"] = { zone = "Arathi Highlands", x = 33.6, y = 36.1, min = 30, max = 31 },
-    ["Highland Thrasher"] = { zone = "Arathi Highlands", x = 40, y = 67.6, min = 33, max = 34 },
-    ["Hulking Mountain Lion"] = { zone = "Alterac Mountains", x = 39.7, y = 85.3, min = 33, max = 34 },
-    ["Ice Claw Bear"] = { zone = "Dun Morogh", x = 75.3, y = 48, min = 7, max = 8 },
-    ["Ironbeak Hunter"] = { zone = "Felwood", x = 43, y = 65.2, min = 50, max = 51 },
-    ["Ironbeak Owl"] = { zone = "Felwood", x = 51.6, y = 86.6, min = 48, max = 49 },
-    ["Ironbeak Screecher"] = { zone = "Felwood", x = 56.2, y = 26.7, min = 52, max = 53 },
-    ["Ironfur Bear"] = { zone = "Feralas", x = 72.6, y = 44, min = 41, max = 42 },
-    ["Ironfur Patriarch"] = { zone = "Feralas", x = 43.1, y = 23.9, min = 48, max = 49 },
-    ["Ishamuhale"] = { zone = "The Barrens", x = 59.7, y = 30.6, min = 19, max = 19 },
-    ["Jaguero Stalker"] = { zone = "Stranglethorn Vale", x = 36.8, y = 79.2, min = 50, max = 50 },
-    ["Jungle Stalker"] = { zone = "Stranglethorn Vale", x = 33.8, y = 37.6, min = 40, max = 41 },
-    ["Jungle Thunderer"] = { zone = "Stranglethorn Vale", x = 41.7, y = 32.6, min = 37, max = 38 },
-    ["Juvenile Snow Leopard"] = { zone = "Dun Morogh", x = 38.1, y = 60.3, min = 5, max = 6 },
-    ["King Bangalash"] = { zone = "Stranglethorn Vale", x = 38, y = 35.5, min = 43, max = 43 },
-    ["Kolkar Packhound"] = { zone = "The Barrens", x = 53.1, y = 42, min = 13, max = 13 },
-    ["Kraul Bat"] = { zone = "Razorfen Kraul" },
-    ["Kresh"] = { zone = "Wailing Caverns" },
-    ["Kurzen War Panther"] = { zone = "Stranglethorn Vale", x = 45.4, y = 9.5, min = 32, max = 33 },
-    ["Kurzen War Tiger"] = { zone = "Stranglethorn Vale", x = 45.4, y = 9.5, min = 32, max = 33 },
-    ["Lady Sathrah"] = { zone = "Teldrassil", x = 39.5, y = 26, min = 12, max = 12 },
-    ["Large Crag Boar"] = { zone = "Dun Morogh", x = 54.1, y = 47, min = 6, max = 7 },
-    ["Lashtail Raptor"] = { zone = "Stranglethorn Vale", x = 32.6, y = 23.6, min = 35, max = 36 },
-    ["Leech Stalker"] = { zone = "Wetlands", x = 57.2, y = 62.5, min = 21, max = 22 },
-    ["Loch Crocolisk"] = { zone = "Loch Modan", x = 57, y = 36.7, min = 14, max = 15 },
-    ["Longtooth Howler"] = { zone = "Feralas", x = 69.3, y = 62.2, min = 43, max = 44 },
-    ["Longtooth Runner"] = { zone = "Feralas", x = 68.9, y = 43.3, min = 40, max = 41 },
-    ["Lupos"] = { zone = "Duskwood", x = 69.2, y = 24, min = 23, max = 23 },
-    ["Magram Bonepaw"] = { zone = "Desolace", x = 69.1, y = 70.9, min = 37, max = 38 },
-    ["Mangeclaw"] = { zone = "Dun Morogh", x = 79.1, y = 36.9, min = 11, max = 11 },
-    ["Mangy Duskbat"] = { zone = "Tirisfal Glades", x = 36.8, y = 61.9, min = 3, max = 4 },
-    ["Mangy Mountain Boar"] = { zone = "Loch Modan", x = 40, y = 50.8, min = 14, max = 15 },
-    ["Mangy Nightsaber"] = { zone = "Teldrassil", x = 61, y = 39.3, min = 2, max = 2 },
-    ["Mangy Silvermane"] = { zone = "The Hinterlands", x = 22.6, y = 48, min = 41, max = 42 },
-    ["Mangy Wolf"] = { zone = "Elwynn Forest", x = 49.9, y = 70.2, min = 5, max = 6 },
-    ["Mazzranache"] = { zone = "Mulgore", x = 40.7, y = 48.9, min = 9, max = 9 },
-    ["Mesa Buzzard"] = { zone = "Arathi Highlands", x = 51.6, y = 65.5, min = 34, max = 35 },
-    ["Mine Spider"] = { zone = "Elwynn Forest", x = 61, y = 47.2, min = 7, max = 7 },
-    ["Mist Creeper"] = { zone = "Silverpine Forest", x = 35.2, y = 10.3, min = 13, max = 14 },
-    ["Mistvale Gorilla"] = { zone = "Stranglethorn Vale", x = 35.8, y = 17.1, min = 32, max = 33 },
-    ["Monstrous Crawler"] = { zone = "Swamp of Sorrows", x = 88.8, y = 7.8, min = 43, max = 44 },
-    ["Monstrous Plaguebat"] = { zone = "Eastern Plaguelands", x = 44.2, y = 31.3, min = 56, max = 58 },
-    ["Moonstalker"] = { zone = "Darkshore", x = 38.8, y = 61.1, min = 14, max = 15 },
-    ["Moonstalker Matriarch"] = { zone = "Darkshore", x = 38, y = 91.6, min = 19, max = 20 },
-    ["Moonstalker Runt"] = { zone = "Darkshore", x = 46.9, y = 42.6, min = 10, max = 11 },
-    ["Moonstalker Sire"] = { zone = "Darkshore", x = 39.4, y = 92.7, min = 17, max = 18 },
-    ["Moss Stalker"] = { zone = "Silverpine Forest", x = 36.2, y = 16.1, min = 12, max = 13 },
-    ["Mother Fang"] = { zone = "Elwynn Forest", x = 62.1, y = 48, min = 7, max = 7 },
-    ["Mottled Boar"] = { zone = "Durotar", x = 43.7, y = 64.4, min = 1, max = 2 },
-    ["Mottled Drywallow Crocolisk"] = { zone = "Dustwallow Marsh", x = 38, y = 47, min = 38, max = 39 },
-    ["Mottled Raptor"] = { zone = "Wetlands", x = 22.3, y = 53.2, min = 22, max = 23 },
-    ["Mottled Razormaw"] = { zone = "Wetlands", x = 33.1, y = 51.6, min = 26, max = 27 },
-    ["Mottled Screecher"] = { zone = "Wetlands", x = 23.3, y = 51.9, min = 24, max = 25 },
-    ["Mottled Scytheclaw"] = { zone = "Wetlands", x = 37.1, y = 45, min = 25, max = 26 },
-    ["Mottled Worg"] = { zone = "Silverpine Forest", x = 63, y = 10.6, min = 11, max = 12 },
-    ["Mountain Boar"] = { zone = "Loch Modan", x = 39.1, y = 37.1, min = 10, max = 11 },
-    ["Mountain Cougar"] = { zone = "Mulgore", x = 44.2, y = 87.7, min = 3, max = 3 },
-    ["Mountain Lion"] = { zone = "Alterac Mountains", x = 29.3, y = 77.2, min = 32, max = 33 },
-    ["Mudrock Spikeshell"] = { zone = "Dustwallow Marsh", x = 61.4, y = 20.9, min = 37, max = 37 },
-    ["Needles Cougar"] = { zone = "Thousand Needles", x = 26.2, y = 28.1, min = 27, max = 28 },
-    ["Night Web Matriarch"] = { zone = "Tirisfal Glades", x = 23.9, y = 58.4, min = 5, max = 5 },
-    ["Night Web Spider"] = { zone = "Tirisfal Glades", x = 25.2, y = 60.3, min = 3, max = 4 },
-    ["Nightsaber"] = { zone = "Teldrassil", x = 58.9, y = 58.4, min = 5, max = 6 },
-    ["Nightsaber Stalker"] = { zone = "Teldrassil", x = 43.1, y = 74.2, min = 7, max = 8 },
-    ["Noxious Plaguebat"] = { zone = "Eastern Plaguelands", x = 58.2, y = 49.9, min = 54, max = 56 },
-    ["Oasis Snapjaw"] = { zone = "The Barrens", x = 55.2, y = 43.1, min = 15, max = 16 },
-    ["Ornery Plainstrider"] = { zone = "The Barrens", x = 58.3, y = 7.1, min = 16, max = 17 },
-    ["Panther"] = { zone = "Stranglethorn Vale", x = 31, y = 11.5, min = 32, max = 33 },
-    ["Pesterhide Hyena"] = { zone = "Thousand Needles", x = 26.2, y = 28.1, min = 26, max = 27 },
-    ["Pesterhide Snarler"] = { zone = "Thousand Needles", x = 15.9, y = 30.8, min = 28, max = 29 },
-    ["Plague Lurker"] = { zone = "Western Plaguelands", x = 57.1, y = 53.9, min = 54, max = 55 },
-    ["Plaguebat"] = { zone = "Eastern Plaguelands", x = 17.9, y = 68.2, min = 53, max = 55 },
-    ["Plagued Swine"] = { zone = "Eastern Plaguelands", x = 11.7, y = 25.9, min = 60, max = 60 },
-    ["Plains Creeper"] = { zone = "Arathi Highlands", x = 68.1, y = 47.9, min = 32, max = 33 },
-    ["Plainstrider"] = { zone = "Mulgore", x = 46.1, y = 81.1, min = 1, max = 2 },
-    ["Porcine Entourage"] = { zone = "Elwynn Forest", x = 70.6, y = 79, min = 7, max = 7 },
-    ["Prairie Stalker"] = { zone = "Mulgore", x = 35.3, y = 37.4, min = 7, max = 8 },
-    ["Prairie Wolf"] = { zone = "Mulgore", x = 40.9, y = 73.6, min = 5, max = 6 },
-    ["Prairie Wolf Alpha"] = { zone = "Mulgore", x = 51.6, y = 27.7, min = 9, max = 10 },
-    ["Princess"] = { zone = "Elwynn Forest", x = 70.2, y = 79.2, min = 9, max = 9 },
-    ["Prowler"] = { zone = "Elwynn Forest", x = 76.6, y = 76.9, min = 9, max = 43 },
-    ["Pygmy Surf Crawler"] = { zone = "Durotar", x = 54.9, y = 81.6, min = 5, max = 6 },
-    ["Pygmy Tide Crawler"] = { zone = "Darkshore", x = 36.4, y = 49.1, min = 9, max = 10 },
-    ["Pygmy Venom Web Spider"] = { zone = "Duskwood", x = 28.5, y = 28.6, min = 18, max = 19 },
-    ["Rabid Blisterpaw"] = { zone = "Tanaris", x = 31.7, y = 69.4, min = 47, max = 48 },
-    ["Rabid Bonepaw"] = { zone = "Desolace", x = 58.2, y = 48.3, min = 36, max = 36 },
-    ["Rabid Dire Wolf"] = { zone = "Duskwood", x = 13.5, y = 25.7, min = 20, max = 21 },
-    ["Rabid Longtooth"] = { zone = "Feralas", x = 43.1, y = 23.9, min = 47, max = 48 },
-    ["Rabid Shardtooth"] = { zone = "Winterspring", x = 60.9, y = 73, min = 59, max = 60 },
-    ["Ragged Scavenger"] = { zone = "Tirisfal Glades", x = 34.6, y = 65.4, min = 2, max = 3 },
-    ["Ragged Timber Wolf"] = { zone = "Dun Morogh", x = 30, y = 74.3, min = 2, max = 2 },
-    ["Ragged Young Wolf"] = { zone = "Dun Morogh", x = 29.6, y = 73, min = 1, max = 1 },
-    ["Raging Agam'ar"] = { zone = "Razorfen Kraul" },
-    ["Raging Reef Crawler"] = { zone = "Darkshore", x = 29.9, y = 90.4, min = 20, max = 21 },
-    ["Reef Crawler"] = { zone = "Darkshore", x = 50.9, y = 22.1, min = 15, max = 17 },
-    ["Ressan the Needler"] = { zone = "Tirisfal Glades", x = 46.2, y = 66.1, min = 12, max = 12 },
-    ["Ridge Huntress"] = { zone = "Badlands", x = 30.6, y = 46.2, min = 38, max = 39 },
-    ["Ridge Stalker"] = { zone = "Badlands", x = 43.2, y = 39.5, min = 36, max = 37 },
-    ["Ridge Stalker Patriarch"] = { zone = "Badlands", x = 15.4, y = 58.5, min = 40, max = 41 },
-    ["River Crocolisk"] = { zone = "Stranglethorn Vale", x = 32.8, y = 8.8, min = 30, max = 31 },
-    ["Roc"] = { zone = "Tanaris", x = 55.4, y = 25.2, min = 41, max = 43 },
-    ["Rock Stalker"] = { zone = "Silithus", x = 43.5, y = 84.4, min = 57, max = 58 },
-    ["Rockhide Boar"] = { zone = "Elwynn Forest", x = 57.3, y = 71.7, min = 7, max = 8 },
-    ["Rogue Vale Screecher"] = { zone = "Feralas", x = 46.4, y = 40.5, min = 44, max = 46 },
-    ["Rotting Agam'ar"] = { zone = "Razorfen Kraul" },
-    ["Salt Flats Scavenger"] = { zone = "Thousand Needles", x = 87.3, y = 65.6, min = 30, max = 32 },
-    ["Salt Flats Vulture"] = { zone = "Thousand Needles", x = 76.3, y = 84.1, min = 32, max = 34 },
-    ["Saltwater Crocolisk"] = { zone = "Stranglethorn Vale", x = 29.3, y = 26, min = 35, max = 36 },
-    ["Saltwater Snapjaw"] = { zone = "The Hinterlands", x = 76.2, y = 73.2, min = 49, max = 50 },
-    ["Sand Crawler"] = { zone = "Riverglades", x = 70.2, y = 70.8, min = 13, max = 37 },
-    ["Sand Skitterer"] = { zone = "Silithus", x = 61.6, y = 39, min = 55, max = 56 },
-    ["Sarkoth"] = { zone = "Durotar", x = 40.5, y = 67, min = 4, max = 4 },
-    ["Sarltooth"] = { zone = "Wetlands", x = 33.1, y = 51.6, min = 29, max = 29 },
-    ["Savannah Highmane"] = { zone = "The Barrens", x = 49.1, y = 28.1, min = 12, max = 13 },
-    ["Savannah Huntress"] = { zone = "The Barrens", x = 50.3, y = 23.1, min = 11, max = 12 },
-    ["Savannah Matriarch"] = { zone = "The Barrens", x = 60.4, y = 33.4, min = 17, max = 18 },
-    ["Savannah Patriarch"] = { zone = "The Barrens", x = 42.7, y = 14.9, min = 15, max = 16 },
-    ["Savannah Prowler"] = { zone = "The Barrens", x = 42, y = 23.5, min = 14, max = 15 },
-    ["Sawtooth Crocolisk"] = { zone = "Swamp of Sorrows", x = 64.5, y = 25.7, min = 38, max = 39 },
-    ["Sawtooth Snapper"] = { zone = "Swamp of Sorrows", x = 79.5, y = 31.4, min = 41, max = 42 },
-    ["Scarlet Tracking Hound"] = { zone = "Scarlet Monastery" },
-    ["Scarred Crag Boar"] = { zone = "Dun Morogh", x = 73.3, y = 53.8, min = 9, max = 9 },
-    ["Scarshield Worg"] = { zone = "Blackrock Spire" },
-    ["Scorpashi Lasher"] = { zone = "Desolace", x = 69.9, y = 59, min = 34, max = 35 },
-    ["Scorpashi Snapper"] = { zone = "Desolace", x = 77.5, y = 36.7, min = 30, max = 31 },
-    ["Scorpashi Venomlash"] = { zone = "Desolace", x = 62.2, y = 77.2, min = 38, max = 39 },
-    ["Scorpid Dunestalker"] = { zone = "Tanaris", x = 39.6, y = 41.5, min = 46, max = 47 },
-    ["Scorpid Hunter"] = { zone = "Tanaris", x = 55.4, y = 25.2, min = 40, max = 41 },
-    ["Scorpid Reaver"] = { zone = "Thousand Needles", x = 69.6, y = 65.5, min = 31, max = 32 },
-    ["Scorpid Tail Lasher"] = { zone = "Tanaris", x = 45, y = 31.5, min = 43, max = 44 },
-    ["Scorpid Terror"] = { zone = "Thousand Needles", x = 87.3, y = 71.6, min = 33, max = 34 },
-    ["Scorpid Worker"] = { zone = "Durotar", x = 47.4, y = 64.8, min = 3, max = 3 },
-    ["Scorpok Stinger"] = { zone = "Blasted Lands", x = 46.9, y = 20.5, min = 50, max = 51 },
-    ["Sea Crawler"] = { zone = "Westfall", x = 33.1, y = 21.8, min = 15, max = 16 },
-    ["Searing Lava Spider"] = { zone = "Searing Gorge", x = 30.5, y = 60.6, min = 47, max = 49 },
-    ["Searing Roc"] = { zone = "Tanaris", x = 29.1, y = 58.2, min = 49, max = 49 },
-    ["Shadow Panther"] = { zone = "Swamp of Sorrows", x = 69.8, y = 10.9, min = 39, max = 40 },
-    ["Shadowmaw Panther"] = { zone = "Stranglethorn Vale", x = 46, y = 27.4, min = 37, max = 38 },
-    ["Shardtooth Bear"] = { zone = "Winterspring", x = 48.1, y = 46.4, min = 53, max = 54 },
-    ["Shardtooth Mauler"] = { zone = "Winterspring", x = 58.1, y = 33.8, min = 55, max = 56 },
-    ["Shore Crawler"] = { zone = "Westfall", x = 36.1, y = 88.5, min = 17, max = 40 },
-    ["Shrike Bat"] = { zone = "Uldaman" },
-    ["Shy-Rotam"] = { zone = "Winterspring", x = 49.8, y = 9.7, min = 60, max = 60 },
-    ["Silithid Creeper"] = { zone = "The Barrens", x = 44.2, y = 69.8, min = 20, max = 21 },
-    ["Silithid Protector"] = { zone = "The Barrens", x = 44.1, y = 72.6, min = 18, max = 19 },
-    ["Silithid Swarmer"] = { zone = "The Barrens", x = 44.9, y = 69.8, min = 21, max = 22 },
-    ["Silt Crawler"] = { zone = "Swamp of Sorrows", x = 84.4, y = 82.3, min = 40, max = 41 },
-    ["Silverback Patriarch"] = { zone = "Stranglethorn Vale", x = 37.9, y = 60.3, min = 42, max = 43 },
-    ["Silvermane Howler"] = { zone = "The Hinterlands", x = 50, y = 42.1, min = 45, max = 46 },
-    ["Silvermane Stalker"] = { zone = "The Hinterlands", x = 52.4, y = 57.3, min = 47, max = 48 },
-    ["Silvermane Wolf"] = { zone = "The Hinterlands", x = 35.8, y = 63, min = 43, max = 44 },
-    ["Sin'Dall"] = { zone = "Stranglethorn Vale", x = 32, y = 17.5, min = 37, max = 37 },
-    ["Skittering Crustacean"] = { zone = "Blackfathom Deeps" },
-    ["Skymane Gorilla"] = { zone = "Stranglethorn Vale", x = 38.8, y = 80.5, min = 50, max = 50 },
-    ["Slavering Ember Worg"] = { zone = "Burning Steppes", x = 58.5, y = 29.7, min = 53, max = 53 },
-    ["Slavering Worg"] = { zone = "Shadowfang Keep" },
-    ["Small Crag Boar"] = { zone = "Dun Morogh", x = 22.7, y = 71.6, min = 3, max = 3 },
-    ["Snapjaw"] = { zone = "Alterac Mountains", x = 31.2, y = 37, min = 30, max = 31 },
-    ["Snapjaw Crocolisk"] = { zone = "Stranglethorn Vale", x = 41.8, y = 21.5, min = 34, max = 36 },
-    ["Snapping Crustacean"] = { zone = "Blackfathom Deeps" },
-    ["Snarler"] = { zone = "Feralas", x = 75.7, y = 37.4, min = 42, max = 42 },
-    ["Snickerfang Hyena"] = { zone = "Blasted Lands", x = 58.9, y = 34.5, min = 49, max = 50 },
-    ["Snort the Heckler"] = { zone = "The Barrens", x = 42.1, y = 21.6, min = 17, max = 17 },
-    ["Snow Leopard"] = { zone = "Dun Morogh", x = 25.6, y = 46.1, min = 7, max = 8 },
-    ["Snow Tracker Wolf"] = { zone = "Dun Morogh", x = 41.1, y = 47, min = 6, max = 7 },
-    ["Sorrow Spinner"] = { zone = "Swamp of Sorrows", x = 25.6, y = 49.9, min = 36, max = 37 },
-    ["Southern Sand Crawler"] = { zone = "Stranglethorn Vale", x = 33.6, y = 74.4, min = 40, max = 41 },
-    ["Sparkleshell Borer"] = { zone = "Thousand Needles", x = 76.6, y = 84.3, min = 32, max = 33 },
-    ["Sparkleshell Snapper"] = { zone = "Thousand Needles", x = 86.4, y = 72.9, min = 34, max = 35 },
-    ["Sparkleshell Tortoise"] = { zone = "Thousand Needles", x = 71.1, y = 67, min = 30, max = 31 },
-    ["Spawn of Hakkar"] = { zone = "The Temple of Atal'Hakkar" },
-    ["Spined Crawler"] = { zone = "Ashenvale", x = 12.1, y = 28.2, min = 20, max = 21 },
-    ["Spire Spiderling"] = { zone = "Blackrock Spire" },
-    ["Sri'skulk"] = { zone = "Tirisfal Glades", x = 89, y = 52.4, min = 13, max = 13 },
-    ["Starving Blisterpaw"] = { zone = "Tanaris", x = 60, y = 26.3, min = 41, max = 42 },
-    ["Starving Bonepaw"] = { zone = "Desolace", x = 73.8, y = 33.7, min = 30, max = 32 },
-    ["Starving Buzzard"] = { zone = "Badlands", x = 52.1, y = 21.1, min = 35, max = 37 },
-    ["Starving Dire Wolf"] = { zone = "Duskwood", x = 15, y = 23.1, min = 19, max = 20 },
-    ["Starving Mountain Lion"] = { zone = "Hillsbrad Foothills", x = 43.8, y = 38, min = 23, max = 24 },
-    ["Starving Snickerfang"] = { zone = "Blasted Lands", x = 50.2, y = 16.2, min = 45, max = 46 },
-    ["Steeljaw Snapper"] = { zone = "Tanaris", x = 68, y = 29.6, min = 42, max = 43 },
-    ["Steelsnap"] = { zone = "Thousand Needles", x = 15.6, y = 30.6, min = 30, max = 30 },
-    ["Stonelash Flayer"] = { zone = "Silithus", x = 44.4, y = 89.9, min = 57, max = 58 },
-    ["Stonelash Pincer"] = { zone = "Silithus", x = 35.8, y = 35.7, min = 56, max = 56 },
-    ["Stonelash Scorpid"] = { zone = "Silithus", x = 60.7, y = 39, min = 54, max = 55 },
-    ["Stonetusk Boar"] = { zone = "Elwynn Forest", x = 33.5, y = 85.7, min = 5, max = 6 },
-    ["Stranglethorn Raptor"] = { zone = "Stranglethorn Vale", x = 27.2, y = 15.5, min = 33, max = 34 },
-    ["Stranglethorn Tiger"] = { zone = "Stranglethorn Vale", x = 43.3, y = 14.2, min = 32, max = 33 },
-    ["Stranglethorn Tigress"] = { zone = "Stranglethorn Vale", x = 46.3, y = 28.8, min = 36, max = 38 },
-    ["Strider Clutchmother"] = { zone = "Darkshore", x = 34.5, y = 88.4, min = 20, max = 20 },
-    ["Strigid Hunter"] = { zone = "Teldrassil", x = 37.7, y = 36.9, min = 8, max = 8 },
-    ["Strigid Owl"] = { zone = "Teldrassil", x = 46.1, y = 49.5, min = 5, max = 6 },
-    ["Strigid Screecher"] = { zone = "Teldrassil", x = 38.1, y = 55.2, min = 7, max = 8 },
-    ["Sunscale Lashtail"] = { zone = "The Barrens", x = 47.8, y = 26, min = 11, max = 13 },
-    ["Sunscale Screecher"] = { zone = "The Barrens", x = 62.4, y = 25.9, min = 13, max = 15 },
-    ["Sunscale Scytheclaw"] = { zone = "The Barrens", x = 57, y = 51.6, min = 16, max = 18 },
-    ["Surf Crawler"] = { zone = "Durotar", x = 58.9, y = 83.8, min = 7, max = 8 },
-    ["Surf Glider"] = { zone = "Tanaris", x = 60.5, y = 81.5, min = 48, max = 50 },
-    ["Swamp Jaguar"] = { zone = "Swamp of Sorrows", x = 16.4, y = 62.7, min = 36, max = 37 },
-    ["Swoop"] = { zone = "Mulgore", x = 56.7, y = 62.5, min = 7, max = 9 },
-    ["Taloned Swoop"] = { zone = "Mulgore", x = 53.5, y = 40.4, min = 8, max = 10 },
-    ["Tarantula"] = { zone = "Redridge Mountains", x = 5.8, y = 83.8, min = 15, max = 16 },
-    ["Tethis"] = { zone = "Stranglethorn Vale", x = 28.5, y = 42.8, min = 43, max = 43 },
-    ["Thistle Bear"] = { zone = "Darkshore", x = 45.5, y = 29.8, min = 11, max = 12 },
-    ["Thistle Boar"] = { zone = "Teldrassil", x = 59.5, y = 36.1, min = 2, max = 3 },
-    ["Thistle Cub"] = { zone = "Darkshore", x = 51.5, y = 38.2, min = 9, max = 10 },
-    ["Thunderhawk Cloudscraper"] = { zone = "The Barrens", x = 44.8, y = 62.9, min = 20, max = 22 },
-    ["Thunderhawk Hatchling"] = { zone = "The Barrens", x = 45.3, y = 56.2, min = 18, max = 20 },
-    ["Timber Wolf"] = { zone = "Elwynn Forest", x = 47.2, y = 39.4, min = 2, max = 2 },
-    ["Timberweb Recluse"] = { zone = "Azshara", x = 30.4, y = 48.7, min = 47, max = 48 },
-    ["Twilight Runner"] = { zone = "Stonetalon Mountains", x = 38.2, y = 15.6, min = 23, max = 24 },
-    ["U'cha"] = { zone = "Un'Goro Crater", x = 68.5, y = 14.4, min = 55, max = 55 },
-    ["Uhk'loc"] = { zone = "Un'Goro Crater", x = 68.7, y = 12.2, min = 52, max = 52 },
-    ["Un'Goro Gorilla"] = { zone = "Un'Goro Crater", x = 62.6, y = 20.1, min = 50, max = 51 },
-    ["Un'Goro Stomper"] = { zone = "Un'Goro Crater", x = 61.4, y = 18.2, min = 51, max = 52 },
-    ["Un'Goro Thunderer"] = { zone = "Un'Goro Crater", x = 62.9, y = 17.7, min = 52, max = 53 },
-    ["Ursius"] = { zone = "Winterspring", x = 63.3, y = 26.6, min = 56, max = 56 },
-    ["Vale Screecher"] = { zone = "Feralas", x = 58.1, y = 57.3, min = 41, max = 43 },
-    ["Vampiric Duskbat"] = { zone = "Tirisfal Glades", x = 80.5, y = 45.8, min = 8, max = 9 },
-    ["Venom Mist Lurker"] = { zone = "Western Plaguelands", x = 30.8, y = 55.8, min = 50, max = 51 },
-    ["Venom Web Spider"] = { zone = "Duskwood", x = 31.8, y = 27.2, min = 19, max = 20 },
-    ["Venomlash Scorpid"] = { zone = "Uldaman" },
-    ["Venomous Cloud Serpent"] = { zone = "Thousand Needles", x = 28.2, y = 28.8, min = 26, max = 28 },
-    ["Venomtail Scorpid"] = { zone = "Durotar", x = 56.5, y = 14.2, min = 9, max = 10 },
-    ["Venomtip Scorpid"] = { zone = "Burning Steppes", x = 92.6, y = 36.7, min = 52, max = 53 },
-    ["Vicious Gray Bear"] = { zone = "Hillsbrad Foothills", x = 46.7, y = 40.5, min = 22, max = 23 },
-    ["Vicious Night Web Spider"] = { zone = "Tirisfal Glades", x = 85.4, y = 47.9, min = 9, max = 10 },
-    ["Vile Bat"] = { zone = "Shadowfang Keep" },
-    ["Vilebranch Raiding Wolf"] = { zone = "The Hinterlands", x = 58.7, y = 65, min = 50, max = 51 },
-    ["Vilebranch Wolf Pup"] = { zone = "The Hinterlands", x = 47.1, y = 65.4, min = 46, max = 47 },
-    ["Vultros"] = { zone = "Westfall", x = 64.3, y = 56.6, min = 26, max = 26 },
-    ["Washte Pawne"] = { zone = "The Barrens", x = 47.6, y = 79.9, min = 25, max = 25 },
-    ["Webwood Lurker"] = { zone = "Teldrassil", x = 58.2, y = 56.1, min = 5, max = 6 },
-    ["Webwood Silkspinner"] = { zone = "Teldrassil", x = 33.7, y = 32.2, min = 8, max = 9 },
-    ["Webwood Spider"] = { zone = "Teldrassil", x = 57, y = 31.9, min = 3, max = 4 },
-    ["Webwood Venomfang"] = { zone = "Teldrassil", x = 45.2, y = 70.6, min = 7, max = 8 },
-    ["Wetlands Crocolisk"] = { zone = "Wetlands", x = 39.4, y = 27.7, min = 23, max = 24 },
-    ["Wildthorn Lurker"] = { zone = "Ashenvale", x = 80.9, y = 45.8, min = 28, max = 29 },
-    ["Wildthorn Stalker"] = { zone = "Ashenvale", x = 35.8, y = 56.4, min = 20, max = 21 },
-    ["Wildthorn Venomspitter"] = { zone = "Ashenvale", x = 59, y = 67.9, min = 24, max = 25 },
-    ["Winter Wolf"] = { zone = "Dun Morogh", x = 52.6, y = 48.5, min = 7, max = 8 },
-    ["Winterspring Owl"] = { zone = "Winterspring", x = 59.4, y = 33.8, min = 54, max = 56 },
-    ["Winterspring Screecher"] = { zone = "Winterspring", x = 54.9, y = 23.4, min = 57, max = 59 },
-    ["Wiry Swoop"] = { zone = "Mulgore", x = 44.7, y = 72.3, min = 5, max = 7 },
-    ["Witherbark Broodguard"] = { zone = "The Hinterlands", x = 35.7, y = 67.2, min = 44, max = 45 },
-    ["Worg"] = { zone = "Silverpine Forest", x = 66.5, y = 6.1, min = 10, max = 11 },
-    ["Young Black Bear"] = { zone = "Dun Morogh", x = 44.2, y = 45.1, min = 5, max = 6 },
-    ["Young Black Ravager"] = { zone = "Duskwood", x = 54.7, y = 63.8, min = 23, max = 24 },
-    ["Young Fleshripper"] = { zone = "Westfall", x = 39.2, y = 25, min = 10, max = 11 },
-    ["Young Forest Bear"] = { zone = "Elwynn Forest", x = 47.4, y = 75.9, min = 8, max = 9 },
-    ["Young Goretusk"] = { zone = "Westfall", x = 60, y = 36, min = 12, max = 13 },
-    ["Young Jungle Stalker"] = { zone = "Stranglethorn Vale", x = 31.8, y = 43.3, min = 36, max = 37 },
-    ["Young Lashtail Raptor"] = { zone = "Stranglethorn Vale", x = 30.8, y = 24, min = 33, max = 34 },
-    ["Young Mesa Buzzard"] = { zone = "Arathi Highlands", x = 28.8, y = 34.6, min = 31, max = 32 },
-    ["Young Night Web Spider"] = { zone = "Tirisfal Glades", x = 28.5, y = 58.9, min = 2, max = 3 },
-    ["Young Nightsaber"] = { zone = "Teldrassil", x = 61.5, y = 42.7, min = 1, max = 1 },
-    ["Young Panther"] = { zone = "Stranglethorn Vale", x = 41.3, y = 8.6, min = 30, max = 31 },
-    ["Young Reef Crawler"] = { zone = "Darkshore", x = 36.5, y = 51.9, min = 10, max = 11 },
-    ["Young Sawtooth Crocolisk"] = { zone = "Swamp of Sorrows", x = 22.7, y = 48.9, min = 35, max = 36 },
-    ["Young Scavenger"] = { zone = "Tirisfal Glades", x = 30.3, y = 63.9, min = 1, max = 1 },
-    ["Young Stranglethorn Raptor"] = { zone = "Stranglethorn Vale", x = 24.3, y = 15.6, min = 30, max = 31 },
-    ["Young Stranglethorn Tiger"] = { zone = "Stranglethorn Vale", x = 32.1, y = 9.9, min = 30, max = 31 },
-    ["Young Thistle Boar"] = { zone = "Teldrassil", x = 62.2, y = 42.1, min = 1, max = 2 },
-    ["Young Wetlands Crocolisk"] = { zone = "Wetlands", x = 50, y = 37.5, min = 21, max = 22 },
-    ["Young Wolf"] = { zone = "Elwynn Forest", x = 47.3, y = 40, min = 1, max = 1 },
-    ["Zaricotl"] = { zone = "Badlands", x = 35.1, y = 68.9, min = 56, max = 56 },
-}
+-- One beast a line; Data/Compendium.lua says how a line is read.
+local FIELDS = { "name", "zone", "x", "y", "min", "max" }
+local SEEN = [[
+Adult Plainstrider|Mulgore|47.9|69.6|6|7
+Agam'ar|Razorfen Kraul
+Aku'mai Fisher|Blackfathom Deeps
+Aku'mai Snapjaw|Blackfathom Deeps
+Angerclaw Bear|Felwood|48|75.6|47|48
+Angerclaw Grizzly|Felwood|52.5|27|51|52
+Angerclaw Mauler|Felwood|44.8|69.3|49|50
+Araga|Alterac Mountains|30.1|83.4|35|35
+Armored Scorpid|Durotar|47.3|36.3|7|8
+Ashenvale Bear|Ashenvale|44.9|62.8|21|22
+Ashmane Boar|Blasted Lands|61.4|28.3|48|49
+Azzere the Skyblade|The Barrens|44.5|62.9|25|25
+Barbed Crustacean|Blackfathom Deeps
+Battleboar|Mulgore|55.8|88.6|3|4
+Bellygrub|Redridge Mountains|11.4|48.8|24|24
+Besseleth|Stonetalon Mountains|54.4|73.8|21|21
+Bhag'thera|Stranglethorn Vale|49.1|20.6|40|40
+Big Samras|Hillsbrad Foothills|72.1|28.7|27|27
+Black Ravager|Duskwood|61.3|59.1|24|25
+Black Ravager Mastiff|Duskwood|64.4|25.2|25|26
+Black Slayer|Blasted Lands|61.5|27.5|46|48
+Black Widow Hatchling|Duskwood|86.2|49.8|24|25
+Blackrock Worg|Burning Steppes|49.5|56.9|54|55
+Bleak Worg|Shadowfang Keep
+Blind Hunter|Razorfen Kraul
+Blisterpaw Hyena|Tanaris|46.3|34.6|44|45
+Blood Seeker|Shadowfang Keep
+Bloodaxe Worg|Blackrock Spire
+Bloodaxe Worg Pup|Blackrock Spire
+Bloodfen Lashtail|Dustwallow Marsh|32.6|65.4|40|41
+Bloodfen Raptor|Dustwallow Marsh|49.4|23.2|35|36
+Bloodfen Razormaw|Dustwallow Marsh|34.8|66.9|39|40
+Bloodfen Screecher|Dustwallow Marsh|46.8|18.1|36|37
+Bloodfen Scytheclaw|Dustwallow Marsh|37.5|48.5|37|38
+Bloodsnout Worg|Silverpine Forest|51.5|75.3|16|17
+Bloodtalon Scythemaw|Durotar|52|11.4|8|10
+Bloodtalon Taillasher|Durotar|59.7|82.6|6|8
+Bonepaw Hyena|Desolace|47.3|33.3|33|35
+Bristleback Battleboar|Mulgore|60.3|80.9|4|5
+Buzzard|Badlands|58.7|48.6|37|39
+Carrion Horror|Desolace|53.3|63.5|35|37
+Carrion Lurker|Western Plaguelands|44.5|49.3|52|53
+Carrion Recluse|Duskwood|16.4|39|25|26
+Carrion Vulture|Western Plaguelands|30.9|55.9|50|51
+Cave Stalker|Wetlands|46.7|62.5|21|22
+Chatter|Redridge Mountains|52.1|40.7|23|23
+Clattering Crawler|Ashenvale|11.5|31.1|19|20
+Clattering Scorpid|Durotar|52|76.2|5|6
+Cleft Scorpid|Uldaman
+Cliff Lurker|Loch Modan|46.9|75.4|13|14
+Cloud Serpent|Thousand Needles|37.7|53.9|25|26
+Corrupted Bloodtalon Scythemaw|Durotar|42.2|19.6|10|11
+Corrupted Dreadmaw Crocolisk|The Barrens|64.3|7.4|11|12
+Corrupted Mottled Boar|Durotar|42.8|22.7|10|11
+Corrupted Scorpid|Durotar|35|28.7|10|11
+Corrupted Surf Crawler|Durotar|59.6|22.3|10|11
+Coyote|Westfall|59.7|37.9|10|11
+Coyote Packleader|Westfall|59.7|37.9|11|12
+Crag Boar|Dun Morogh|51.5|50.5|5|6
+Crag Coyote|Badlands|50.6|47.9|35|36
+Crag Stalker|Thousand Needles|32.5|53|25|26
+Creepthess|Hillsbrad Foothills|24.4|53.6|24|24
+Darkfang Creeper|Dustwallow Marsh|38.3|51|38|39
+Darkfang Lurker|Dustwallow Marsh|40.5|40.2|36|37
+Darkfang Spider|Dustwallow Marsh|46|27.1|35|36
+Darkfang Venomspitter|Dustwallow Marsh|44|30.3|37|38
+Darkmist Lurker|Dustwallow Marsh|33|22.7|37|38
+Darkmist Recluse|Dustwallow Marsh|34.5|21.7|36|37
+Darkmist Silkspinner|Dustwallow Marsh|32.6|22.7|38|39
+Darkmist Spider|Dustwallow Marsh|34.4|21.7|35|36
+Darkmist Widow|Dustwallow Marsh|31.3|20.4|40|40
+Dart|Dustwallow Marsh|46.7|17.7|38|38
+Deadly Cleft Scorpid|Uldaman
+Deadmire|Dustwallow Marsh|47|59.4|45|45
+Death Flayer|Durotar|35.8|50.8|11|11
+Deathlash Scorpid|Burning Steppes|58.4|29.8|54|55
+Deathstrike Tarantula|Swamp of Sorrows|67.5|69.2|40|41
+Deepmoss Creeper|Stonetalon Mountains|53.1|75.5|16|17
+Deepmoss Venomspitter|Stonetalon Mountains|52.5|74.7|17|18
+Deepmoss Webspinner|Stonetalon Mountains|53|72.5|19|20
+Deviate Coiler|The Wailing Caverns|52|55.3|15|16
+Deviate Creeper|The Wailing Caverns|51.9|54.9|15|16
+Deviate Crocolisk|Wailing Caverns
+Deviate Dreadfang|Wailing Caverns
+Deviate Guardian|Wailing Caverns
+Deviate Ravager|Wailing Caverns
+Deviate Slayer|The Wailing Caverns|52.8|54.6|16|17
+Deviate Stalker|The Wailing Caverns|51.9|55.5|15|17
+Deviate Stinglash|The Wailing Caverns|52.4|55.2|16|17
+Deviate Venomwing|Wailing Caverns
+Dire Condor|Redridge Mountains|40.1|75.5|18|19
+Dire Mottled Boar|Durotar|55.7|70.7|6|7
+Diseased Black Bear|Western Plaguelands|33|55.7|51|52
+Diseased Grizzly|Western Plaguelands|56.3|60.4|55|56
+Diseased Wolf|Western Plaguelands|44.1|48.7|53|54
+Dishu|The Barrens|51.4|20.6|13|13
+Dread Flyer|Desolace|59.6|53.8|36|37
+Dread Ripper|Desolace|63.6|76.4|39|40
+Dread Swoop|Desolace|73.4|35.7|32|33
+Dreadmaw Crocolisk|Durotar|35.1|31.5|9|11
+Drywallow Crocolisk|Dustwallow Marsh|37.1|21.6|35|36
+Drywallow Daggermaw|Dustwallow Marsh|43.4|73.1|40|41
+Drywallow Snapper|Dustwallow Marsh|42.5|38.2|37|38
+Drywallow Vicejaw|Dustwallow Marsh|41.4|38|36|37
+Durotar Tiger|Durotar|60.2|82.4|7|8
+Duskbat|Tirisfal Glades|30.3|61.5|1|2
+Echeyakee|The Barrens|56|17.3|16|16
+Elder Ashenvale Bear|Ashenvale|67.8|51.2|25|26
+Elder Black Bear|Loch Modan|30.3|52.8|11|12
+Elder Cloud Serpent|Thousand Needles|51.6|44|27|29
+Elder Crag Boar|Dun Morogh|54.4|47|7|8
+Elder Crag Coyote|Badlands|26.8|61.8|39|40
+Elder Gray Bear|Hillsbrad Foothills|43.1|60|25|26
+Elder Mesa Buzzard|Arathi Highlands|24.4|68.9|37|38
+Elder Mistvale Gorilla|Stranglethorn Vale|31.5|67.3|40|41
+Elder Moss Creeper|Hillsbrad Foothills|62.1|61.6|26|27
+Elder Mottled Boar|Durotar|50.1|13|8|9
+Elder Nightsaber|Teldrassil|34.8|31|9|9
+Elder Plainstrider|Mulgore|54.8|48.8|8|9
+Elder Razormaw|Wetlands|33.7|14.6|29|29
+Elder Saltwater Crocolisk|Stranglethorn Vale|22.6|18.9|38|38
+Elder Shadowmaw Panther|Stranglethorn Vale|32.3|58.5|42|43
+Elder Shardtooth|Winterspring|54.5|20.7|57|58
+Elder Stranglethorn Tiger|Stranglethorn Vale|32.8|18.6|34|35
+Ember Worg|Burning Steppes|86.9|32|51|52
+Encrusted Surf Crawler|Durotar|57.4|14.4|9|10
+Encrusted Tide Crawler|Darkshore|52.7|23.7|18|20
+Enraged Reef Crawler|Desolace|36.7|24.6|30|32
+Felpaw Ravager|Felwood|53.7|16.1|51|52
+Felpaw Scavenger|Felwood|44.8|69.3|49|50
+Felpaw Wolf|Felwood|52.6|87.4|47|48
+Feral Crag Coyote|Badlands|52.7|60.6|37|38
+Feral Mountain Lion|Hillsbrad Foothills|67.2|63.7|27|28
+Feral Nightsaber|Teldrassil|47.3|27.1|10|11
+Ferocious Grizzled Bear|Silverpine Forest|50.4|36.7|11|12
+Fire Roc|Tanaris|39.5|42.7|43|45
+Firetail Scorpid|Burning Steppes|22.3|60|56|57
+Flatland Cougar|Mulgore|54.2|71.9|7|8
+Flatland Prowler|Mulgore|53.2|39.9|9|9
+Fleeting Plainstrider|The Barrens|49.9|39|12|13
+Fleshripper|Westfall|39.3|25.4|13|14
+Forest Lurker|Loch Modan|33.9|34.5|10|11
+Forest Moss Creeper|Hillsbrad Foothills|62.8|40.5|20|21
+Forest Spider|Elwynn Forest|43.5|71.7|5|6
+Foreststrider|Darkshore|42.8|69.2|14|14
+Foreststrider Fledgling|Darkshore|43.8|33.9|11|13
+Frostsaber|Winterspring|50.9|21.9|56|57
+Frostsaber Cub|Winterspring|56|14.3|55|56
+Frostsaber Huntress|Winterspring|50.4|16.7|58|59
+Frostsaber Pride Watcher|Winterspring|49.2|12.4|59|60
+Frostsaber Stalker|Winterspring|50.4|16.7|59|60
+Ghamoo-ra|Blackfathom Deeps
+Ghostpaw Alpha|Ashenvale|78.3|55.8|27|28
+Ghostpaw Howler|Ashenvale|57.5|67.8|23|24
+Ghostpaw Runner|Ashenvale|15.5|30.2|19|20
+Giant Ashenvale Bear|Ashenvale|82.9|49.3|29|30
+Giant Buzzard|Badlands|15.3|62|39|41
+Giant Darkfang Spider|Dustwallow Marsh|52|62.1|40|41
+Giant Ember Worg|Burning Steppes|25.6|70.2|55|56
+Giant Foreststrider|Darkshore|40.8|82|17|19
+Giant Grizzled Bear|Silverpine Forest|41.5|18.7|12|13
+Giant Moss Creeper|Hillsbrad Foothills|39|50.4|24|25
+Giant Plains Creeper|Arathi Highlands|56.4|61.5|35|36
+Giant Webwood Spider|Teldrassil|48|25.4|10|11
+Giant Wetlands Crocolisk|Wetlands|17.7|26.2|25|26
+Githyiss the Vile|Teldrassil|56.7|26.2|5|5
+Glassweb Spider|Searing Gorge|65.8|52.8|43|45
+Gorefang|Silverpine Forest|50.7|19.3|13|13
+Goretusk|Westfall|41.3|32.3|14|15
+Gray Bear|Hillsbrad Foothills|66.7|36.1|21|22
+Gray Forest Wolf|Elwynn Forest|60.6|71.7|7|8
+Great Goretusk|Westfall|54.5|68.6|16|17
+Greater Duskbat|Tirisfal Glades|49|57.9|6|7
+Greater Firebird|Tanaris|43.3|35.3|46|46
+Greater Fleshripper|Westfall|57.8|61.8|16|17
+Greater Kraul Bat|Razorfen Kraul
+Greater Plainstrider|The Barrens|52.9|31.4|11|12
+Greater Tarantula|Redridge Mountains|50.2|42.2|18|20
+Greater Thunderhawk|The Barrens|49|76.4|23|24
+Green Recluse|Duskwood|50.9|17.3|21|22
+Grizzled Black Bear|Loch Modan|42.6|56.2|13|14
+Grizzled Ironfur Bear|Feralas|60.6|50|44|45
+Grizzled Thistle Bear|Darkshore|39.2|77.2|16|17
+Groddoc Ape|Feralas|50.1|49.3|42|43
+Groddoc Thunderer|Feralas|43.1|23.9|49|50
+Grunter|Blasted Lands|61.6|28.6|50|50
+Hakkari Frostwing|The Temple of Atal'Hakkar
+Hecklefang Hyena|The Barrens|54|40|15|16
+Hecklefang Snarler|The Barrens|43.6|50.2|18|19
+Hecklefang Stalker|The Barrens|47.8|75.2|22|23
+Highland Fleshstalker|Arathi Highlands|49.8|64.2|36|37
+Highland Lashtail|Wetlands|55.5|23.1|24|25
+Highland Raptor|Wetlands|55.9|25|23|23
+Highland Razormaw|Wetlands|33.9|16.4|27|28
+Highland Scytheclaw|Wetlands|30.4|17.3|25|26
+Highland Strider|Arathi Highlands|33.6|36.1|30|31
+Highland Thrasher|Arathi Highlands|40|67.6|33|34
+Hulking Mountain Lion|Alterac Mountains|39.7|85.3|33|34
+Ice Claw Bear|Dun Morogh|75.3|48|7|8
+Ironbeak Hunter|Felwood|43|65.2|50|51
+Ironbeak Owl|Felwood|51.6|86.6|48|49
+Ironbeak Screecher|Felwood|56.2|26.7|52|53
+Ironfur Bear|Feralas|72.6|44|41|42
+Ironfur Patriarch|Feralas|43.1|23.9|48|49
+Ishamuhale|The Barrens|59.7|30.6|19|19
+Jaguero Stalker|Stranglethorn Vale|36.8|79.2|50|50
+Jungle Stalker|Stranglethorn Vale|33.8|37.6|40|41
+Jungle Thunderer|Stranglethorn Vale|41.7|32.6|37|38
+Juvenile Snow Leopard|Dun Morogh|38.1|60.3|5|6
+King Bangalash|Stranglethorn Vale|38|35.5|43|43
+Kolkar Packhound|The Barrens|53.1|42|13|13
+Kraul Bat|Razorfen Kraul
+Kresh|Wailing Caverns
+Kurzen War Panther|Stranglethorn Vale|45.4|9.5|32|33
+Kurzen War Tiger|Stranglethorn Vale|45.4|9.5|32|33
+Lady Sathrah|Teldrassil|39.5|26|12|12
+Large Crag Boar|Dun Morogh|54.1|47|6|7
+Lashtail Raptor|Stranglethorn Vale|32.6|23.6|35|36
+Leech Stalker|Wetlands|57.2|62.5|21|22
+Loch Crocolisk|Loch Modan|57|36.7|14|15
+Longtooth Howler|Feralas|69.3|62.2|43|44
+Longtooth Runner|Feralas|68.9|43.3|40|41
+Lupos|Duskwood|69.2|24|23|23
+Magram Bonepaw|Desolace|69.1|70.9|37|38
+Mangeclaw|Dun Morogh|79.1|36.9|11|11
+Mangy Duskbat|Tirisfal Glades|36.8|61.9|3|4
+Mangy Mountain Boar|Loch Modan|40|50.8|14|15
+Mangy Nightsaber|Teldrassil|61|39.3|2|2
+Mangy Silvermane|The Hinterlands|22.6|48|41|42
+Mangy Wolf|Elwynn Forest|49.9|70.2|5|6
+Mazzranache|Mulgore|40.7|48.9|9|9
+Mesa Buzzard|Arathi Highlands|51.6|65.5|34|35
+Mine Spider|Elwynn Forest|61|47.2|7|7
+Mist Creeper|Silverpine Forest|35.2|10.3|13|14
+Mistvale Gorilla|Stranglethorn Vale|35.8|17.1|32|33
+Monstrous Crawler|Swamp of Sorrows|88.8|7.8|43|44
+Monstrous Plaguebat|Eastern Plaguelands|44.2|31.3|56|58
+Moonstalker|Darkshore|38.8|61.1|14|15
+Moonstalker Matriarch|Darkshore|38|91.6|19|20
+Moonstalker Runt|Darkshore|46.9|42.6|10|11
+Moonstalker Sire|Darkshore|39.4|92.7|17|18
+Moss Stalker|Silverpine Forest|36.2|16.1|12|13
+Mother Fang|Elwynn Forest|62.1|48|7|7
+Mottled Boar|Durotar|43.7|64.4|1|2
+Mottled Drywallow Crocolisk|Dustwallow Marsh|38|47|38|39
+Mottled Raptor|Wetlands|22.3|53.2|22|23
+Mottled Razormaw|Wetlands|33.1|51.6|26|27
+Mottled Screecher|Wetlands|23.3|51.9|24|25
+Mottled Scytheclaw|Wetlands|37.1|45|25|26
+Mottled Worg|Silverpine Forest|63|10.6|11|12
+Mountain Boar|Loch Modan|39.1|37.1|10|11
+Mountain Cougar|Mulgore|44.2|87.7|3|3
+Mountain Lion|Alterac Mountains|29.3|77.2|32|33
+Mudrock Spikeshell|Dustwallow Marsh|61.4|20.9|37|37
+Needles Cougar|Thousand Needles|26.2|28.1|27|28
+Night Web Matriarch|Tirisfal Glades|23.9|58.4|5|5
+Night Web Spider|Tirisfal Glades|25.2|60.3|3|4
+Nightsaber|Teldrassil|58.9|58.4|5|6
+Nightsaber Stalker|Teldrassil|43.1|74.2|7|8
+Noxious Plaguebat|Eastern Plaguelands|58.2|49.9|54|56
+Oasis Snapjaw|The Barrens|55.2|43.1|15|16
+Ornery Plainstrider|The Barrens|58.3|7.1|16|17
+Panther|Stranglethorn Vale|31|11.5|32|33
+Pesterhide Hyena|Thousand Needles|26.2|28.1|26|27
+Pesterhide Snarler|Thousand Needles|15.9|30.8|28|29
+Plague Lurker|Western Plaguelands|57.1|53.9|54|55
+Plaguebat|Eastern Plaguelands|17.9|68.2|53|55
+Plagued Swine|Eastern Plaguelands|11.7|25.9|60|60
+Plains Creeper|Arathi Highlands|68.1|47.9|32|33
+Plainstrider|Mulgore|46.1|81.1|1|2
+Porcine Entourage|Elwynn Forest|70.6|79|7|7
+Prairie Stalker|Mulgore|35.3|37.4|7|8
+Prairie Wolf|Mulgore|40.9|73.6|5|6
+Prairie Wolf Alpha|Mulgore|51.6|27.7|9|10
+Princess|Elwynn Forest|70.2|79.2|9|9
+Prowler|Elwynn Forest|76.6|76.9|9|43
+Pygmy Surf Crawler|Durotar|54.9|81.6|5|6
+Pygmy Tide Crawler|Darkshore|36.4|49.1|9|10
+Pygmy Venom Web Spider|Duskwood|28.5|28.6|18|19
+Rabid Blisterpaw|Tanaris|31.7|69.4|47|48
+Rabid Bonepaw|Desolace|58.2|48.3|36|36
+Rabid Dire Wolf|Duskwood|13.5|25.7|20|21
+Rabid Longtooth|Feralas|43.1|23.9|47|48
+Rabid Shardtooth|Winterspring|60.9|73|59|60
+Ragged Scavenger|Tirisfal Glades|34.6|65.4|2|3
+Ragged Timber Wolf|Dun Morogh|30|74.3|2|2
+Ragged Young Wolf|Dun Morogh|29.6|73|1|1
+Raging Agam'ar|Razorfen Kraul
+Raging Reef Crawler|Darkshore|29.9|90.4|20|21
+Reef Crawler|Darkshore|50.9|22.1|15|17
+Ressan the Needler|Tirisfal Glades|46.2|66.1|12|12
+Ridge Huntress|Badlands|30.6|46.2|38|39
+Ridge Stalker|Badlands|43.2|39.5|36|37
+Ridge Stalker Patriarch|Badlands|15.4|58.5|40|41
+River Crocolisk|Stranglethorn Vale|32.8|8.8|30|31
+Roc|Tanaris|55.4|25.2|41|43
+Rock Stalker|Silithus|43.5|84.4|57|58
+Rockhide Boar|Elwynn Forest|57.3|71.7|7|8
+Rogue Vale Screecher|Feralas|46.4|40.5|44|46
+Rotting Agam'ar|Razorfen Kraul
+Salt Flats Scavenger|Thousand Needles|87.3|65.6|30|32
+Salt Flats Vulture|Thousand Needles|76.3|84.1|32|34
+Saltwater Crocolisk|Stranglethorn Vale|29.3|26|35|36
+Saltwater Snapjaw|The Hinterlands|76.2|73.2|49|50
+Sand Crawler|Riverglades|70.2|70.8|13|37
+Sand Skitterer|Silithus|61.6|39|55|56
+Sarkoth|Durotar|40.5|67|4|4
+Sarltooth|Wetlands|33.1|51.6|29|29
+Savannah Highmane|The Barrens|49.1|28.1|12|13
+Savannah Huntress|The Barrens|50.3|23.1|11|12
+Savannah Matriarch|The Barrens|60.4|33.4|17|18
+Savannah Patriarch|The Barrens|42.7|14.9|15|16
+Savannah Prowler|The Barrens|42|23.5|14|15
+Sawtooth Crocolisk|Swamp of Sorrows|64.5|25.7|38|39
+Sawtooth Snapper|Swamp of Sorrows|79.5|31.4|41|42
+Scarlet Tracking Hound|Scarlet Monastery
+Scarred Crag Boar|Dun Morogh|73.3|53.8|9|9
+Scarshield Worg|Blackrock Spire
+Scorpashi Lasher|Desolace|69.9|59|34|35
+Scorpashi Snapper|Desolace|77.5|36.7|30|31
+Scorpashi Venomlash|Desolace|62.2|77.2|38|39
+Scorpid Dunestalker|Tanaris|39.6|41.5|46|47
+Scorpid Hunter|Tanaris|55.4|25.2|40|41
+Scorpid Reaver|Thousand Needles|69.6|65.5|31|32
+Scorpid Tail Lasher|Tanaris|45|31.5|43|44
+Scorpid Terror|Thousand Needles|87.3|71.6|33|34
+Scorpid Worker|Durotar|47.4|64.8|3|3
+Scorpok Stinger|Blasted Lands|46.9|20.5|50|51
+Sea Crawler|Westfall|33.1|21.8|15|16
+Searing Lava Spider|Searing Gorge|30.5|60.6|47|49
+Searing Roc|Tanaris|29.1|58.2|49|49
+Shadow Panther|Swamp of Sorrows|69.8|10.9|39|40
+Shadowmaw Panther|Stranglethorn Vale|46|27.4|37|38
+Shardtooth Bear|Winterspring|48.1|46.4|53|54
+Shardtooth Mauler|Winterspring|58.1|33.8|55|56
+Shore Crawler|Westfall|36.1|88.5|17|40
+Shrike Bat|Uldaman
+Shy-Rotam|Winterspring|49.8|9.7|60|60
+Silithid Creeper|The Barrens|44.2|69.8|20|21
+Silithid Protector|The Barrens|44.1|72.6|18|19
+Silithid Swarmer|The Barrens|44.9|69.8|21|22
+Silt Crawler|Swamp of Sorrows|84.4|82.3|40|41
+Silverback Patriarch|Stranglethorn Vale|37.9|60.3|42|43
+Silvermane Howler|The Hinterlands|50|42.1|45|46
+Silvermane Stalker|The Hinterlands|52.4|57.3|47|48
+Silvermane Wolf|The Hinterlands|35.8|63|43|44
+Sin'Dall|Stranglethorn Vale|32|17.5|37|37
+Skittering Crustacean|Blackfathom Deeps
+Skymane Gorilla|Stranglethorn Vale|38.8|80.5|50|50
+Slavering Ember Worg|Burning Steppes|58.5|29.7|53|53
+Slavering Worg|Shadowfang Keep
+Small Crag Boar|Dun Morogh|22.7|71.6|3|3
+Snapjaw|Alterac Mountains|31.2|37|30|31
+Snapjaw Crocolisk|Stranglethorn Vale|41.8|21.5|34|36
+Snapping Crustacean|Blackfathom Deeps
+Snarler|Feralas|75.7|37.4|42|42
+Snickerfang Hyena|Blasted Lands|58.9|34.5|49|50
+Snort the Heckler|The Barrens|42.1|21.6|17|17
+Snow Leopard|Dun Morogh|25.6|46.1|7|8
+Snow Tracker Wolf|Dun Morogh|41.1|47|6|7
+Sorrow Spinner|Swamp of Sorrows|25.6|49.9|36|37
+Southern Sand Crawler|Stranglethorn Vale|33.6|74.4|40|41
+Sparkleshell Borer|Thousand Needles|76.6|84.3|32|33
+Sparkleshell Snapper|Thousand Needles|86.4|72.9|34|35
+Sparkleshell Tortoise|Thousand Needles|71.1|67|30|31
+Spawn of Hakkar|The Temple of Atal'Hakkar
+Spined Crawler|Ashenvale|12.1|28.2|20|21
+Spire Spiderling|Blackrock Spire
+Sri'skulk|Tirisfal Glades|89|52.4|13|13
+Starving Blisterpaw|Tanaris|60|26.3|41|42
+Starving Bonepaw|Desolace|73.8|33.7|30|32
+Starving Buzzard|Badlands|52.1|21.1|35|37
+Starving Dire Wolf|Duskwood|15|23.1|19|20
+Starving Mountain Lion|Hillsbrad Foothills|43.8|38|23|24
+Starving Snickerfang|Blasted Lands|50.2|16.2|45|46
+Steeljaw Snapper|Tanaris|68|29.6|42|43
+Steelsnap|Thousand Needles|15.6|30.6|30|30
+Stonelash Flayer|Silithus|44.4|89.9|57|58
+Stonelash Pincer|Silithus|35.8|35.7|56|56
+Stonelash Scorpid|Silithus|60.7|39|54|55
+Stonetusk Boar|Elwynn Forest|33.5|85.7|5|6
+Stranglethorn Raptor|Stranglethorn Vale|27.2|15.5|33|34
+Stranglethorn Tiger|Stranglethorn Vale|43.3|14.2|32|33
+Stranglethorn Tigress|Stranglethorn Vale|46.3|28.8|36|38
+Strider Clutchmother|Darkshore|34.5|88.4|20|20
+Strigid Hunter|Teldrassil|37.7|36.9|8|8
+Strigid Owl|Teldrassil|46.1|49.5|5|6
+Strigid Screecher|Teldrassil|38.1|55.2|7|8
+Sunscale Lashtail|The Barrens|47.8|26|11|13
+Sunscale Screecher|The Barrens|62.4|25.9|13|15
+Sunscale Scytheclaw|The Barrens|57|51.6|16|18
+Surf Crawler|Durotar|58.9|83.8|7|8
+Surf Glider|Tanaris|60.5|81.5|48|50
+Swamp Jaguar|Swamp of Sorrows|16.4|62.7|36|37
+Swoop|Mulgore|56.7|62.5|7|9
+Taloned Swoop|Mulgore|53.5|40.4|8|10
+Tarantula|Redridge Mountains|5.8|83.8|15|16
+Tethis|Stranglethorn Vale|28.5|42.8|43|43
+Thistle Bear|Darkshore|45.5|29.8|11|12
+Thistle Boar|Teldrassil|59.5|36.1|2|3
+Thistle Cub|Darkshore|51.5|38.2|9|10
+Thunderhawk Cloudscraper|The Barrens|44.8|62.9|20|22
+Thunderhawk Hatchling|The Barrens|45.3|56.2|18|20
+Timber Wolf|Elwynn Forest|47.2|39.4|2|2
+Timberweb Recluse|Azshara|30.4|48.7|47|48
+Twilight Runner|Stonetalon Mountains|38.2|15.6|23|24
+U'cha|Un'Goro Crater|68.5|14.4|55|55
+Uhk'loc|Un'Goro Crater|68.7|12.2|52|52
+Un'Goro Gorilla|Un'Goro Crater|62.6|20.1|50|51
+Un'Goro Stomper|Un'Goro Crater|61.4|18.2|51|52
+Un'Goro Thunderer|Un'Goro Crater|62.9|17.7|52|53
+Ursius|Winterspring|63.3|26.6|56|56
+Vale Screecher|Feralas|58.1|57.3|41|43
+Vampiric Duskbat|Tirisfal Glades|80.5|45.8|8|9
+Venom Mist Lurker|Western Plaguelands|30.8|55.8|50|51
+Venom Web Spider|Duskwood|31.8|27.2|19|20
+Venomlash Scorpid|Uldaman
+Venomous Cloud Serpent|Thousand Needles|28.2|28.8|26|28
+Venomtail Scorpid|Durotar|56.5|14.2|9|10
+Venomtip Scorpid|Burning Steppes|92.6|36.7|52|53
+Vicious Gray Bear|Hillsbrad Foothills|46.7|40.5|22|23
+Vicious Night Web Spider|Tirisfal Glades|85.4|47.9|9|10
+Vile Bat|Shadowfang Keep
+Vilebranch Raiding Wolf|The Hinterlands|58.7|65|50|51
+Vilebranch Wolf Pup|The Hinterlands|47.1|65.4|46|47
+Vultros|Westfall|64.3|56.6|26|26
+Washte Pawne|The Barrens|47.6|79.9|25|25
+Webwood Lurker|Teldrassil|58.2|56.1|5|6
+Webwood Silkspinner|Teldrassil|33.7|32.2|8|9
+Webwood Spider|Teldrassil|57|31.9|3|4
+Webwood Venomfang|Teldrassil|45.2|70.6|7|8
+Wetlands Crocolisk|Wetlands|39.4|27.7|23|24
+Wildthorn Lurker|Ashenvale|80.9|45.8|28|29
+Wildthorn Stalker|Ashenvale|35.8|56.4|20|21
+Wildthorn Venomspitter|Ashenvale|59|67.9|24|25
+Winter Wolf|Dun Morogh|52.6|48.5|7|8
+Winterspring Owl|Winterspring|59.4|33.8|54|56
+Winterspring Screecher|Winterspring|54.9|23.4|57|59
+Wiry Swoop|Mulgore|44.7|72.3|5|7
+Witherbark Broodguard|The Hinterlands|35.7|67.2|44|45
+Worg|Silverpine Forest|66.5|6.1|10|11
+Young Black Bear|Dun Morogh|44.2|45.1|5|6
+Young Black Ravager|Duskwood|54.7|63.8|23|24
+Young Fleshripper|Westfall|39.2|25|10|11
+Young Forest Bear|Elwynn Forest|47.4|75.9|8|9
+Young Goretusk|Westfall|60|36|12|13
+Young Jungle Stalker|Stranglethorn Vale|31.8|43.3|36|37
+Young Lashtail Raptor|Stranglethorn Vale|30.8|24|33|34
+Young Mesa Buzzard|Arathi Highlands|28.8|34.6|31|32
+Young Night Web Spider|Tirisfal Glades|28.5|58.9|2|3
+Young Nightsaber|Teldrassil|61.5|42.7|1|1
+Young Panther|Stranglethorn Vale|41.3|8.6|30|31
+Young Reef Crawler|Darkshore|36.5|51.9|10|11
+Young Sawtooth Crocolisk|Swamp of Sorrows|22.7|48.9|35|36
+Young Scavenger|Tirisfal Glades|30.3|63.9|1|1
+Young Stranglethorn Raptor|Stranglethorn Vale|24.3|15.6|30|31
+Young Stranglethorn Tiger|Stranglethorn Vale|32.1|9.9|30|31
+Young Thistle Boar|Teldrassil|62.2|42.1|1|2
+Young Wetlands Crocolisk|Wetlands|50|37.5|21|22
+Young Wolf|Elwynn Forest|47.3|40|1|1
+Zaricotl|Badlands|35.1|68.9|56|56
+]]
+
+--- Every sighting, read from the text: a list of new rows.
+function ForeverBeasts.Seen() return ns.CompendiumData.Rows(SEEN, FIELDS) end
 
 ForeverBeasts.TAMED = {
 }

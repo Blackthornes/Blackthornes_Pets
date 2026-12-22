@@ -11,8 +11,12 @@ local data = ns.CompendiumData
 
 -- The shipped data.
 local count, bad = 0, nil
-for id, beast in pairs(data.BEASTS) do
+local ids, twice = {}, nil
+for _, beast in ipairs(data.Beasts()) do
+    local id = beast.id
     count = count + 1
+    if type(id) ~= "number" or ids[id] then twice = twice or tostring(id) end
+    ids[id or 0] = true
     if not (type(beast.name) == "string" and data.FAMILIES[beast.family]
         and beast.min and beast.max and beast.min <= beast.max and beast.zone) then
         bad = bad or id
@@ -23,8 +27,23 @@ for id, beast in pairs(data.BEASTS) do
 end
 suite.check("the Classic list holds hundreds of beasts", count > 400, count)
 suite.check("every beast has a name, family, levels and a zone", bad == nil, bad)
+suite.check("every beast has a number of its own", twice == nil, twice)
 
-local ids, dupe = {}, nil
+-- The lists ship as text and are read only when asked for.
+local rows = data.Rows("7|Ash Bear|4|5|6|rare|The Den|38.1|0|1|1.5|dungeon|Mulgore;Dun Morogh|60;90\n8|Ice Wolf|1|2|2",
+    { "id", "name", "family", "min", "max", "rank", "zone", "x", "y", "spawns", "speed", "instance", "also", "respawn" })
+local bear, wolf = rows[1], rows[2]
+suite.check("a full line reads into every field", #rows == 2 and bear.id == 7 and bear.name == "Ash Bear"
+    and bear.family == 4 and bear.min == 5 and bear.max == 6 and bear.rank == "rare" and bear.zone == "The Den"
+    and bear.x == 38.1 and bear.y == 0 and bear.spawns == 1 and bear.speed == 1.5 and bear.instance == "dungeon")
+suite.check("with its lists", #bear.also == 2 and bear.also[2] == "Dun Morogh"
+    and #bear.respawn == 2 and bear.respawn[1] == 60 and bear.respawn[2] == 90)
+suite.check("a short line leaves the rest out", wolf.max == 2 and wolf.rank == nil and wolf.zone == nil and wolf.also == nil)
+suite.check("each read gives new rows", data.Beasts()[1] ~= data.Beasts()[1])
+suite.check("no list of tables is held from login", data.BEASTS == nil and ns.ForeverBeasts.SEEN == nil)
+
+local dupe
+ids = {}
 for _, found in ipairs(ns.ForeverBeasts.FOUND) do
     suite.check("no Forever find names a website", found.source == nil, found.name)
     if found.id then
@@ -54,7 +73,8 @@ for _, entry in ipairs(C:All()) do
     if entry.name == "Armored Scorpid" then scorpid = entry end
 end
 suite.check("a beast seen on Forever is marked", scorpid and scorpid.forever == "seen")
-local seen = ns.ForeverBeasts.SEEN["Armored Scorpid"]
+local seen
+for _, row in ipairs(ns.ForeverBeasts.Seen()) do if row.name == "Armored Scorpid" then seen = row end end
 suite.check("and its Forever spot wins", scorpid.x == seen.x and scorpid.y == seen.y
     and scorpid.min == seen.min)
 suite.check("with Classic's kept beside it", scorpid.classic and scorpid.classic.zone == "Durotar")

@@ -555,10 +555,12 @@ function PetSkills:ToFind(known, level, family, hunterLevel, here)
     for name, skill in pairs(Data().SKILLS) do
         local have = known[name] or 0
         if have > 0 or PetSkills.FamilyCan(skill, family) then
-            local best, nextRank
+            local best, nextRank, learned
             for _, rank in ipairs(Ranks(skill)) do
                 local row = skill[rank]
-                if not row.trainer and not row.free and taught[name .. "#" .. rank] then
+                local wild = not row.trainer and not row.free
+                if wild and row.level <= level then learned = have > 0 end
+                if wild and taught[name .. "#" .. rank] then
                     if row.level <= level then
                         best = rank
                         out.of = out.of + 1
@@ -568,8 +570,8 @@ function PetSkills:ToFind(known, level, family, hunterLevel, here)
                     end
                 end
             end
+            if learned then out.done[#out.done + 1] = { name = name, rank = have } end
             if best or nextRank then
-                if have > 0 and best then out.done[#out.done + 1] = { name = name, rank = have } end
                 -- From the best rank for its level down to the first one the
                 -- hunter can teach or tame a beast for now.
                 for rank = best or 0, have + 1, -1 do

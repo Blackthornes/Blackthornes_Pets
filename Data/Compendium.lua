@@ -46,540 +46,576 @@ Compendium.FAMILIES = {
     [319] = { "Fox", "Meat" },
 }
 
-Compendium.BEASTS = {
-    [30] = { name = "Forest Spider", family = 3, min = 5, max = 6, zone = "Elwynn Forest", x = 38.1, y = 69.7, spawns = 17, speed = 2 },
-    [43] = { name = "Mine Spider", family = 3, min = 8, max = 9, zone = "Elwynn Forest", x = 61.1, y = 47.3, spawns = 8, speed = 2 },
-    [69] = { name = "Timber Wolf", family = 1, min = 2, max = 2, zone = "Elwynn Forest", x = 51.2, y = 40.4, spawns = 36, speed = 2 },
-    [113] = { name = "Stonetusk Boar", family = 5, min = 5, max = 6, zone = "Elwynn Forest", x = 38.8, y = 78.6, spawns = 52, speed = 2 },
-    [118] = { name = "Prowler", family = 1, min = 9, max = 10, zone = "Elwynn Forest", x = 78.4, y = 62.7, spawns = 84, also = { "Redridge Mountains" }, speed = 1.5 },
-    [119] = { name = "Longsnout", family = 5, min = 10, max = 11, zone = "Elwynn Forest", x = 24.4, y = 83.7, spawns = 7, also = { "Westfall" }, speed = 2 },
-    [154] = { name = "Greater Fleshripper", family = 7, min = 16, max = 17, zone = "Westfall", x = 59.4, y = 52.3, spawns = 13, speed = 2 },
-    [157] = { name = "Goretusk", family = 5, min = 14, max = 15, zone = "Westfall", x = 45.6, y = 55.4, spawns = 54, speed = 2 },
-    [199] = { name = "Young Fleshripper", family = 7, min = 10, max = 11, zone = "Westfall", x = 51.9, y = 27.7, spawns = 36, also = { "Elwynn Forest" }, speed = 2 },
-    [213] = { name = "Starving Dire Wolf", family = 1, min = 19, max = 20, zone = "Duskwood", x = 35.6, y = 24.5, spawns = 47, also = { "Elwynn Forest" }, speed = 2 },
-    [217] = { name = "Venom Web Spider", family = 3, min = 19, max = 20, zone = "Duskwood", x = 31.9, y = 26.6, spawns = 35, speed = 2 },
-    [299] = { name = "Young Wolf", family = 1, min = 1, max = 1, zone = "Elwynn Forest", x = 46.6, y = 44.6, spawns = 45, speed = 2 },
-    [330] = { name = "Princess", family = 5, min = 9, max = 9, zone = "Elwynn Forest", x = 69.7, y = 79.6, spawns = 1, speed = 2 },
-    [345] = { name = "Bellygrub", family = 5, min = 24, max = 24, zone = "Redridge Mountains", x = 16, y = 49.3, spawns = 1, speed = 2 },
-    [390] = { name = "Porcine Entourage", family = 5, min = 7, max = 7, zone = "Elwynn Forest", x = 69.7, y = 79.4, spawns = 2, speed = 2 },
-    [428] = { name = "Dire Condor", family = 7, min = 18, max = 19, zone = "Redridge Mountains", x = 55.2, y = 46.1, spawns = 21, speed = 2 },
-    [442] = { name = "Tarantula", family = 3, min = 15, max = 16, zone = "Redridge Mountains", x = 14.1, y = 75.7, spawns = 27, also = { "Elwynn Forest", "Duskwood" }, speed = 2 },
-    [454] = { name = "Young Goretusk", family = 5, min = 12, max = 13, zone = "Westfall", x = 50.4, y = 29.4, spawns = 48, also = { "Elwynn Forest" }, speed = 2 },
-    [462] = { name = "Vultros", family = 7, min = 26, max = 26, rank = "rare", zone = "Westfall", x = 46.1, y = 57.7, spawns = 16, respawn = { 108000, 108000 }, speed = 2 },
-    [471] = { name = "Mother Fang", family = 3, min = 10, max = 10, rank = "rare", zone = "Elwynn Forest", x = 62.1, y = 48.1, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [505] = { name = "Greater Tarantula", family = 3, min = 19, max = 20, zone = "Redridge Mountains", x = 54, y = 43.3, spawns = 13, speed = 2 },
-    [521] = { name = "Lupos", family = 1, min = 23, max = 23, rank = "rare", zone = "Duskwood", x = 32.6, y = 25.8, spawns = 3, respawn = { 14400, 21600 }, speed = 2 },
-    [524] = { name = "Rockhide Boar", family = 5, min = 7, max = 8, zone = "Elwynn Forest", x = 58, y = 80.8, spawns = 90, speed = 2 },
-    [525] = { name = "Mangy Wolf", family = 1, min = 5, max = 6, zone = "Elwynn Forest", x = 37.5, y = 64.9, spawns = 89, speed = 1.7 },
-    [539] = { name = "Pygmy Venom Web Spider", family = 3, min = 18, max = 19, zone = "Duskwood", x = 28.8, y = 27.6, spawns = 43, also = { "Westfall", "Elwynn Forest" }, speed = 2 },
-    [547] = { name = "Great Goretusk", family = 5, min = 16, max = 17, zone = "Redridge Mountains", x = 25.4, y = 60.5, spawns = 48, also = { "Westfall" }, speed = 2 },
-    [565] = { name = "Rabid Dire Wolf", family = 1, min = 20, max = 21, zone = "Duskwood", x = 33.1, y = 29.4, spawns = 35, also = { "Elwynn Forest" }, speed = 2 },
-    [569] = { name = "Green Recluse", family = 3, min = 21, max = 22, zone = "Duskwood", x = 50.8, y = 20.3, spawns = 25, speed = 2 },
-    [574] = { name = "Naraxis", family = 3, min = 27, max = 27, rank = "rare", zone = "Duskwood", x = 86.4, y = 47.6, spawns = 1, respawn = { 27000, 27000 }, speed = 2 },
-    [616] = { name = "Chatter", family = 3, min = 23, max = 23, rank = "rare", zone = "Redridge Mountains", x = 53.1, y = 37.1, spawns = 1, respawn = { 19800, 19800 }, speed = 2 },
-    [628] = { name = "Black Ravager", family = 1, min = 24, max = 25, zone = "Duskwood", x = 69.7, y = 35.3, spawns = 10, speed = 2 },
-    [681] = { name = "Young Stranglethorn Tiger", family = 2, min = 30, max = 31, zone = "Stranglethorn Vale", x = 35.6, y = 12.3, spawns = 25, speed = 1.3 },
-    [682] = { name = "Stranglethorn Tiger", family = 2, min = 32, max = 33, zone = "Stranglethorn Vale", x = 42.9, y = 15.2, spawns = 26, speed = 1.3 },
-    [683] = { name = "Young Panther", family = 2, min = 30, max = 31, zone = "Stranglethorn Vale", x = 40.5, y = 11.4, spawns = 25, speed = 1.3 },
-    [684] = { name = "Shadowmaw Panther", family = 2, min = 37, max = 38, zone = "Stranglethorn Vale", x = 40.3, y = 31.7, spawns = 77, speed = 1.5 },
-    [685] = { name = "Stranglethorn Raptor", family = 11, min = 33, max = 34, zone = "Stranglethorn Vale", x = 25.7, y = 15.8, spawns = 14, speed = 2 },
-    [686] = { name = "Lashtail Raptor", family = 11, min = 35, max = 36, zone = "Stranglethorn Vale", x = 33.4, y = 24.6, spawns = 29, speed = 2 },
-    [687] = { name = "Jungle Stalker", family = 11, min = 40, max = 41, zone = "Stranglethorn Vale", x = 28.8, y = 45.6, spawns = 43, speed = 2 },
-    [704] = { name = "Ragged Timber Wolf", family = 1, min = 2, max = 2, zone = "Dun Morogh", x = 26.8, y = 76.3, spawns = 16, speed = 2 },
-    [705] = { name = "Ragged Young Wolf", family = 1, min = 1, max = 1, zone = "Dun Morogh", x = 28.8, y = 73.8, spawns = 51, speed = 2 },
-    [708] = { name = "Small Crag Boar", family = 5, min = 3, max = 3, zone = "Dun Morogh", x = 22.7, y = 72.3, spawns = 56, speed = 2 },
-    [728] = { name = "Bhag'thera", family = 2, min = 40, max = 40, rank = "elite", zone = "Stranglethorn Vale", x = 49.6, y = 24, spawns = 1, speed = 1.5 },
-    [729] = { name = "Sin'Dall", family = 2, min = 37, max = 37, zone = "Stranglethorn Vale", x = 32.2, y = 17.4, spawns = 1, speed = 1.3 },
-    [730] = { name = "Tethis", family = 11, min = 43, max = 43, rank = "elite", zone = "Stranglethorn Vale", x = 28.7, y = 44.8, spawns = 3, speed = 2 },
-    [731] = { name = "King Bangalash", family = 2, min = 43, max = 43, rank = "elite", zone = "Stranglethorn Vale", x = 38.2, y = 35.6, spawns = 1, speed = 1.4 },
-    [736] = { name = "Panther", family = 2, min = 32, max = 33, zone = "Stranglethorn Vale", x = 30.9, y = 11.3, spawns = 16, speed = 1.3 },
-    [767] = { name = "Swamp Jaguar", family = 2, min = 36, max = 37, zone = "Swamp of Sorrows", x = 33.2, y = 43.2, spawns = 46, speed = 1.2 },
-    [768] = { name = "Shadow Panther", family = 2, min = 39, max = 40, zone = "Swamp of Sorrows", x = 87.8, y = 31.4, spawns = 12, speed = 1.6 },
-    [769] = { name = "Deathstrike Tarantula", family = 3, min = 40, max = 41, zone = "Swamp of Sorrows", x = 65.3, y = 69.9, spawns = 38, speed = 2 },
-    [772] = { name = "Stranglethorn Tigress", family = 2, min = 37, max = 38, zone = "Stranglethorn Vale", x = 40.3, y = 31.7, spawns = 77, speed = 1.3 },
-    [822] = { name = "Young Forest Bear", family = 4, min = 8, max = 9, zone = "Elwynn Forest", x = 63.1, y = 77.1, spawns = 48, speed = 2.5 },
-    [830] = { name = "Sand Crawler", family = 8, min = 13, max = 14, zone = "Westfall", x = 46.4, y = 10.2, spawns = 17, speed = 2 },
-    [831] = { name = "Sea Crawler", family = 8, min = 15, max = 16, zone = "Westfall", x = 33, y = 21.8, spawns = 12, speed = 2 },
-    [833] = { name = "Coyote Packleader", family = 1, min = 11, max = 12, zone = "Westfall", x = 41.7, y = 26.7, spawns = 22, speed = 2 },
-    [834] = { name = "Coyote", family = 1, min = 10, max = 11, zone = "Westfall", x = 50.7, y = 29.2, spawns = 48, also = { "Elwynn Forest" }, speed = 2 },
-    [854] = { name = "Young Jungle Stalker", family = 11, min = 36, max = 37, zone = "Stranglethorn Vale", x = 32.1, y = 43.1, spawns = 4, speed = 2 },
-    [855] = { name = "Young Stranglethorn Raptor", family = 11, min = 30, max = 31, zone = "Stranglethorn Vale", x = 24.2, y = 16.3, spawns = 3, speed = 2 },
-    [856] = { name = "Young Lashtail Raptor", family = 11, min = 33, max = 34, zone = "Stranglethorn Vale", x = 30.5, y = 23.5, spawns = 1, speed = 2 },
-    [858] = { name = "Sorrow Spinner", family = 3, min = 36, max = 37, zone = "Swamp of Sorrows", x = 27.7, y = 43.4, spawns = 27, speed = 2 },
-    [922] = { name = "Silt Crawler", family = 8, min = 40, max = 41, zone = "Swamp of Sorrows", x = 90.2, y = 23.8, spawns = 25, speed = 2 },
-    [923] = { name = "Young Black Ravager", family = 1, min = 23, max = 24, zone = "Duskwood", x = 40.4, y = 64.9, spawns = 40, speed = 2 },
-    [930] = { name = "Black Widow Hatchling", family = 3, min = 24, max = 25, zone = "Duskwood", x = 34.9, y = 46, spawns = 55, speed = 2 },
-    [949] = { name = "Carrion Recluse", family = 3, min = 25, max = 26, zone = "Duskwood", x = 18.6, y = 41.9, spawns = 6, speed = 2 },
-    [976] = { name = "Kurzen War Tiger", family = 2, min = 32, max = 33, zone = "Stranglethorn Vale", x = 45.9, y = 10, spawns = 2, speed = 1.3 },
-    [977] = { name = "Kurzen War Panther", family = 2, min = 32, max = 33, zone = "Stranglethorn Vale", x = 45.7, y = 9.7, spawns = 2, speed = 1.3 },
-    [1015] = { name = "Highland Raptor", family = 11, min = 23, max = 24, zone = "Wetlands", x = 49.9, y = 27.6, spawns = 22, speed = 2 },
-    [1016] = { name = "Highland Lashtail", family = 11, min = 24, max = 25, zone = "Wetlands", x = 39, y = 23.6, spawns = 18, speed = 2 },
-    [1017] = { name = "Highland Scytheclaw", family = 11, min = 25, max = 26, zone = "Wetlands", x = 37.9, y = 22.8, spawns = 20, speed = 2 },
-    [1018] = { name = "Highland Razormaw", family = 11, min = 27, max = 28, zone = "Wetlands", x = 65.3, y = 30.2, spawns = 37, speed = 2 },
-    [1019] = { name = "Elder Razormaw", family = 11, min = 29, max = 29, zone = "Wetlands", x = 67.9, y = 27.5, spawns = 24, also = { "Arathi Highlands" }, speed = 2 },
-    [1020] = { name = "Mottled Raptor", family = 11, min = 22, max = 23, zone = "Wetlands", x = 25.2, y = 49.8, spawns = 27, speed = 2 },
-    [1021] = { name = "Mottled Screecher", family = 11, min = 24, max = 25, zone = "Wetlands", x = 24.2, y = 52.5, spawns = 16, speed = 2 },
-    [1022] = { name = "Mottled Scytheclaw", family = 11, min = 25, max = 26, zone = "Wetlands", x = 35.2, y = 49.5, spawns = 14, speed = 2 },
-    [1023] = { name = "Mottled Razormaw", family = 11, min = 26, max = 27, zone = "Wetlands", x = 33.7, y = 48.5, spawns = 9, speed = 2 },
-    [1082] = { name = "Sawtooth Crocolisk", family = 6, min = 38, max = 39, zone = "Swamp of Sorrows", x = 56.5, y = 39.1, spawns = 25, speed = 2 },
-    [1084] = { name = "Young Sawtooth Crocolisk", family = 6, min = 35, max = 36, zone = "Swamp of Sorrows", x = 32, y = 47.2, spawns = 20, speed = 2 },
-    [1085] = { name = "Elder Stranglethorn Tiger", family = 2, min = 34, max = 35, zone = "Stranglethorn Vale", x = 33.5, y = 18.4, spawns = 14, speed = 1.3 },
-    [1087] = { name = "Sawtooth Snapper", family = 6, min = 41, max = 42, zone = "Swamp of Sorrows", x = 83.4, y = 36.3, spawns = 30, speed = 2 },
-    [1088] = { name = "Monstrous Crawler", family = 8, min = 43, max = 44, zone = "Swamp of Sorrows", x = 95, y = 56.1, spawns = 22, speed = 2 },
-    [1108] = { name = "Mistvale Gorilla", family = 9, min = 32, max = 33, zone = "Stranglethorn Vale", x = 38, y = 17.6, spawns = 11, speed = 2 },
-    [1109] = { name = "Fleshripper", family = 7, min = 13, max = 14, zone = "Westfall", x = 43.2, y = 49.1, spawns = 49, speed = 2 },
-    [1111] = { name = "Leech Stalker", family = 3, min = 21, max = 22, zone = "Wetlands", x = 52.4, y = 62.8, spawns = 35, speed = 2 },
-    [1112] = { name = "Leech Widow", family = 3, min = 24, max = 24, rank = "rare", zone = "Wetlands", x = 47.3, y = 59.2, spawns = 2, respawn = { 27000, 27000 }, speed = 2 },
-    [1114] = { name = "Jungle Thunderer", family = 9, min = 37, max = 38, zone = "Stranglethorn Vale", x = 44.1, y = 32.3, spawns = 42, speed = 2 },
-    [1125] = { name = "Crag Boar", family = 5, min = 5, max = 6, zone = "Dun Morogh", x = 44.2, y = 59.4, spawns = 73, speed = 2 },
-    [1126] = { name = "Large Crag Boar", family = 5, min = 6, max = 7, zone = "Dun Morogh", x = 48.1, y = 47.2, spawns = 42, speed = 2 },
-    [1127] = { name = "Elder Crag Boar", family = 5, min = 7, max = 8, zone = "Dun Morogh", x = 45.3, y = 42.6, spawns = 87, speed = 2 },
-    [1128] = { name = "Young Black Bear", family = 4, min = 5, max = 6, zone = "Dun Morogh", x = 44.7, y = 55.4, spawns = 30, speed = 2 },
-    [1130] = { name = "Bjarn", family = 4, min = 12, max = 12, rank = "rare", zone = "Dun Morogh", x = 55.6, y = 58.5, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [1131] = { name = "Winter Wolf", family = 1, min = 7, max = 8, zone = "Dun Morogh", x = 45.1, y = 43.3, spawns = 23, speed = 2 },
-    [1132] = { name = "Timber", family = 1, min = 10, max = 10, rank = "rare", zone = "Dun Morogh", x = 34.2, y = 41.8, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [1133] = { name = "Starving Winter Wolf", family = 1, min = 8, max = 9, zone = "Dun Morogh", x = 34.2, y = 41.8, spawns = 2, speed = 1.9 },
-    [1138] = { name = "Snow Tracker Wolf", family = 1, min = 6, max = 7, zone = "Dun Morogh", x = 45.9, y = 46.2, spawns = 10, speed = 2 },
-    [1140] = { name = "Razormaw Matriarch", family = 11, min = 30, max = 30, rank = "rare", zone = "Wetlands", x = 69.9, y = 29.2, spawns = 1, respawn = { 27000, 27000 }, speed = 2 },
-    [1150] = { name = "River Crocolisk", family = 6, min = 30, max = 31, zone = "Stranglethorn Vale", x = 36.9, y = 10.5, spawns = 13, speed = 2 },
-    [1151] = { name = "Saltwater Crocolisk", family = 6, min = 35, max = 36, zone = "Stranglethorn Vale", x = 22.5, y = 19.3, spawns = 13, speed = 2 },
-    [1152] = { name = "Snapjaw Crocolisk", family = 6, min = 35, max = 36, zone = "Stranglethorn Vale", x = 40.1, y = 22.9, spawns = 27, speed = 2 },
-    [1184] = { name = "Cliff Lurker", family = 3, min = 13, max = 14, zone = "Loch Modan", x = 57.1, y = 65.2, spawns = 16, speed = 2 },
-    [1185] = { name = "Wood Lurker", family = 3, min = 17, max = 18, zone = "Loch Modan", x = 75.6, y = 35.9, spawns = 11, speed = 2 },
-    [1186] = { name = "Elder Black Bear", family = 4, min = 11, max = 12, zone = "Loch Modan", x = 29.4, y = 40.3, spawns = 24, speed = 2 },
-    [1188] = { name = "Grizzled Black Bear", family = 4, min = 13, max = 14, zone = "Loch Modan", x = 65.5, y = 69.7, spawns = 24, speed = 2 },
-    [1189] = { name = "Black Bear Patriarch", family = 4, min = 16, max = 17, zone = "Loch Modan", x = 68.5, y = 36.4, spawns = 22, speed = 2 },
-    [1190] = { name = "Mountain Boar", family = 5, min = 10, max = 11, zone = "Loch Modan", x = 33.9, y = 31.8, spawns = 26, speed = 2 },
-    [1191] = { name = "Mangy Mountain Boar", family = 5, min = 14, max = 15, zone = "Loch Modan", x = 58.5, y = 61.3, spawns = 32, speed = 2 },
-    [1192] = { name = "Elder Mountain Boar", family = 5, min = 16, max = 17, zone = "Loch Modan", x = 66.3, y = 40.1, spawns = 19, speed = 2 },
-    [1194] = { name = "Mountain Buzzard", family = 7, min = 15, max = 16, zone = "Loch Modan", x = 74.7, y = 67.7, spawns = 25, speed = 2 },
-    [1195] = { name = "Forest Lurker", family = 3, min = 10, max = 11, zone = "Loch Modan", x = 31.1, y = 41.6, spawns = 36, speed = 2 },
-    [1196] = { name = "Ice Claw Bear", family = 4, min = 7, max = 8, zone = "Dun Morogh", x = 38.5, y = 43.5, spawns = 48, speed = 2 },
-    [1199] = { name = "Juvenile Snow Leopard", family = 2, min = 5, max = 6, zone = "Dun Morogh", x = 41.7, y = 60.2, spawns = 15, speed = 1.5 },
-    [1201] = { name = "Snow Leopard", family = 2, min = 7, max = 8, zone = "Dun Morogh", x = 48.3, y = 56.5, spawns = 70, speed = 2 },
-    [1216] = { name = "Shore Crawler", family = 8, min = 17, max = 18, zone = "Westfall", x = 28.8, y = 77.8, spawns = 22, speed = 2 },
-    [1225] = { name = "Ol' Sooty", family = 4, min = 20, max = 20, rank = "elite", zone = "Loch Modan", x = 42.5, y = 64.7, spawns = 1, speed = 2 },
-    [1258] = { name = "Black Ravager Mastiff", family = 1, min = 25, max = 26, zone = "Duskwood", x = 67.3, y = 35.1, spawns = 6, speed = 2 },
-    [1353] = { name = "Sarltooth", family = 11, min = 29, max = 29, zone = "Wetlands", x = 33.2, y = 51.5, spawns = 1, speed = 2 },
-    [1400] = { name = "Wetlands Crocolisk", family = 6, min = 23, max = 24, zone = "Wetlands", x = 32.6, y = 31.6, spawns = 52, speed = 2 },
-    [1417] = { name = "Young Wetlands Crocolisk", family = 6, min = 21, max = 22, zone = "Wetlands", x = 53.1, y = 42.3, spawns = 77, speed = 2 },
-    [1504] = { name = "Young Night Web Spider", family = 3, min = 2, max = 3, zone = "Tirisfal Glades", x = 28.3, y = 57.4, spawns = 30, speed = 2 },
-    [1505] = { name = "Night Web Spider", family = 3, min = 3, max = 4, zone = "Tirisfal Glades", x = 24.8, y = 59.7, spawns = 26, speed = 2 },
-    [1508] = { name = "Young Scavenger", family = 1, min = 1, max = 1, zone = "Tirisfal Glades", x = 30.8, y = 62.1, spawns = 18, speed = 2 },
-    [1509] = { name = "Ragged Scavenger", family = 1, min = 2, max = 3, zone = "Tirisfal Glades", x = 36.6, y = 60.8, spawns = 19, speed = 2 },
-    [1512] = { name = "Duskbat", family = 24, min = 1, max = 2, zone = "Tirisfal Glades", x = 30.1, y = 65.4, spawns = 40, speed = 2 },
-    [1513] = { name = "Mangy Duskbat", family = 24, min = 3, max = 4, zone = "Tirisfal Glades", x = 35.7, y = 61.5, spawns = 21, speed = 2 },
-    [1553] = { name = "Greater Duskbat", family = 24, min = 6, max = 7, zone = "Tirisfal Glades", x = 51.4, y = 49.5, spawns = 120, speed = 2 },
-    [1554] = { name = "Vampiric Duskbat", family = 24, min = 8, max = 9, zone = "Tirisfal Glades", x = 70.2, y = 53.7, spawns = 167, also = { "Western Plaguelands" }, speed = 2 },
-    [1555] = { name = "Vicious Night Web Spider", family = 3, min = 9, max = 10, zone = "Tirisfal Glades", x = 86, y = 52.5, spawns = 36, speed = 2 },
-    [1557] = { name = "Elder Mistvale Gorilla", family = 9, min = 40, max = 41, zone = "Stranglethorn Vale", x = 33, y = 64.8, spawns = 28, speed = 2 },
-    [1558] = { name = "Silverback Patriarch", family = 9, min = 42, max = 43, zone = "Stranglethorn Vale", x = 36.4, y = 62.4, spawns = 9, speed = 2 },
-    [1688] = { name = "Night Web Matriarch", family = 3, min = 5, max = 5, zone = "Tirisfal Glades", x = 24, y = 58.2, spawns = 1, speed = 2 },
-    [1689] = { name = "Scarred Crag Boar", family = 5, min = 9, max = 10, zone = "Dun Morogh", x = 78.9, y = 49.5, spawns = 33, also = { "Loch Modan" }, speed = 2 },
-    [1693] = { name = "Loch Crocolisk", family = 6, min = 14, max = 15, zone = "Loch Modan", x = 54.5, y = 41.7, spawns = 27, speed = 2 },
-    [1713] = { name = "Elder Shadowmaw Panther", family = 2, min = 42, max = 43, zone = "Stranglethorn Vale", x = 35.6, y = 57.8, spawns = 9, speed = 1.5 },
-    [1765] = { name = "Worg", family = 1, min = 10, max = 11, zone = "Silverpine Forest", x = 63.8, y = 11.1, spawns = 36, also = { "Tirisfal Glades", "Undercity" }, speed = 2 },
-    [1766] = { name = "Mottled Worg", family = 1, min = 11, max = 12, zone = "Silverpine Forest", x = 54.9, y = 13.6, spawns = 40, speed = 2 },
-    [1778] = { name = "Ferocious Grizzled Bear", family = 4, min = 11, max = 12, zone = "Silverpine Forest", x = 48.8, y = 32.9, spawns = 39, speed = 2 },
-    [1780] = { name = "Moss Stalker", family = 3, min = 12, max = 13, zone = "Silverpine Forest", x = 35.7, y = 14.9, spawns = 15, speed = 2 },
-    [1781] = { name = "Mist Creeper", family = 3, min = 13, max = 14, zone = "Silverpine Forest", x = 35.2, y = 9.6, spawns = 19, speed = 2 },
-    [1797] = { name = "Giant Grizzled Bear", family = 4, min = 12, max = 13, zone = "Silverpine Forest", x = 52.9, y = 51.8, spawns = 45, speed = 2 },
-    [1809] = { name = "Carrion Vulture", family = 7, min = 50, max = 52, zone = "Western Plaguelands", x = 29.9, y = 54.7, spawns = 3, also = { "Tirisfal Glades" }, speed = 2 },
-    [1815] = { name = "Diseased Black Bear", family = 4, min = 51, max = 52, zone = "Western Plaguelands", x = 34.2, y = 62.1, spawns = 41, also = { "Tirisfal Glades" }, speed = 2 },
-    [1816] = { name = "Diseased Grizzly", family = 4, min = 55, max = 56, zone = "Western Plaguelands", x = 60.4, y = 54.1, spawns = 43, speed = 2 },
-    [1817] = { name = "Diseased Wolf", family = 1, min = 53, max = 54, zone = "Western Plaguelands", x = 47.4, y = 43.7, spawns = 36, also = { "Tirisfal Glades" }, speed = 2 },
-    [1821] = { name = "Carrion Lurker", family = 3, min = 52, max = 53, zone = "Western Plaguelands", x = 47.3, y = 46, spawns = 38, also = { "Tirisfal Glades" }, speed = 2 },
-    [1822] = { name = "Venom Mist Lurker", family = 3, min = 50, max = 51, zone = "Western Plaguelands", x = 33.4, y = 61.4, spawns = 29, also = { "Tirisfal Glades" }, speed = 2 },
-    [1824] = { name = "Plague Lurker", family = 3, min = 54, max = 55, zone = "Western Plaguelands", x = 60.8, y = 53.5, spawns = 32, speed = 2 },
-    [1922] = { name = "Gray Forest Wolf", family = 1, min = 7, max = 8, zone = "Elwynn Forest", x = 65.1, y = 64.4, spawns = 56, speed = 1.7 },
-    [1923] = { name = "Bloodsnout Worg", family = 1, min = 16, max = 17, zone = "Silverpine Forest", x = 49.8, y = 77.7, spawns = 22, speed = 2 },
-    [1961] = { name = "Mangeclaw", family = 4, min = 11, max = 11, zone = "Dun Morogh", x = 78.3, y = 37.8, spawns = 1, speed = 2 },
-    [1984] = { name = "Young Thistle Boar", family = 5, min = 1, max = 2, zone = "Teldrassil", x = 59.1, y = 43.3, spawns = 24, speed = 2 },
-    [1985] = { name = "Thistle Boar", family = 5, min = 2, max = 3, zone = "Teldrassil", x = 59.5, y = 36.8, spawns = 21, speed = 2 },
-    [1986] = { name = "Webwood Spider", family = 3, min = 3, max = 4, zone = "Teldrassil", x = 56.9, y = 28.4, spawns = 44, speed = 2 },
-    [1994] = { name = "Githyiss the Vile", family = 3, min = 5, max = 5, zone = "Teldrassil", x = 56.6, y = 26.3, spawns = 1, speed = 2 },
-    [1995] = { name = "Strigid Owl", family = 26, min = 5, max = 6, zone = "Teldrassil", x = 58.7, y = 56.4, spawns = 36, speed = 2 },
-    [1996] = { name = "Strigid Screecher", family = 26, min = 7, max = 8, zone = "Teldrassil", x = 41.1, y = 68.4, spawns = 37, also = { "Darnassus" }, speed = 2 },
-    [1997] = { name = "Strigid Hunter", family = 26, min = 8, max = 9, zone = "Teldrassil", x = 38.1, y = 39.5, spawns = 13, speed = 2 },
-    [1998] = { name = "Webwood Lurker", family = 3, min = 5, max = 6, zone = "Teldrassil", x = 59.6, y = 59.7, spawns = 37, speed = 2 },
-    [1999] = { name = "Webwood Venomfang", family = 3, min = 7, max = 8, zone = "Teldrassil", x = 45.4, y = 70.2, spawns = 31, also = { "Darnassus" }, speed = 2 },
-    [2000] = { name = "Webwood Silkspinner", family = 3, min = 8, max = 9, zone = "Teldrassil", x = 45.1, y = 35.1, spawns = 16, speed = 2 },
-    [2001] = { name = "Giant Webwood Spider", family = 3, min = 10, max = 11, zone = "Teldrassil", x = 41.2, y = 28.9, spawns = 4, speed = 2 },
-    [2031] = { name = "Young Nightsaber", family = 2, min = 1, max = 1, zone = "Teldrassil", x = 61.6, y = 44.2, spawns = 25, speed = 2 },
-    [2032] = { name = "Mangy Nightsaber", family = 2, min = 2, max = 2, zone = "Teldrassil", x = 60.8, y = 35.7, spawns = 25, speed = 2 },
-    [2033] = { name = "Elder Nightsaber", family = 2, min = 8, max = 9, zone = "Teldrassil", x = 44.6, y = 37.7, spawns = 15, speed = 1.4 },
-    [2034] = { name = "Feral Nightsaber", family = 2, min = 10, max = 11, zone = "Teldrassil", x = 38.3, y = 26.8, spawns = 6, speed = 1.5 },
-    [2042] = { name = "Nightsaber", family = 2, min = 5, max = 6, zone = "Teldrassil", x = 58.8, y = 58.4, spawns = 41, speed = 1.4 },
-    [2043] = { name = "Nightsaber Stalker", family = 2, min = 7, max = 8, zone = "Teldrassil", x = 47.1, y = 70.9, spawns = 32, speed = 1.4 },
-    [2069] = { name = "Moonstalker", family = 2, min = 14, max = 15, zone = "Darkshore", x = 38, y = 59.7, spawns = 50, speed = 1.3 },
-    [2070] = { name = "Moonstalker Runt", family = 2, min = 10, max = 17, zone = "Darkshore", x = 44.1, y = 43.8, spawns = 62, speed = 1.3 },
-    [2071] = { name = "Moonstalker Matriarch", family = 2, min = 19, max = 20, zone = "Darkshore", x = 43, y = 90.8, spawns = 12, speed = 1.3 },
-    [2089] = { name = "Giant Wetlands Crocolisk", family = 6, min = 25, max = 26, zone = "Wetlands", x = 19, y = 24.8, spawns = 13, speed = 2 },
-    [2163] = { name = "Thistle Bear", family = 4, min = 11, max = 12, zone = "Darkshore", x = 43.4, y = 34.7, spawns = 82, also = { "Felwood" }, speed = 2 },
-    [2165] = { name = "Grizzled Thistle Bear", family = 4, min = 16, max = 17, zone = "Darkshore", x = 40.1, y = 79.8, spawns = 21, also = { "Felwood" }, speed = 2 },
-    [2172] = { name = "Strider Clutchmother", family = 12, min = 20, max = 20, rank = "rare", zone = "Darkshore", x = 34.8, y = 87.3, spawns = 1, respawn = { 19800, 19800 }, speed = 2 },
-    [2175] = { name = "Shadowclaw", family = 2, min = 13, max = 13, rank = "rare", zone = "Darkshore", x = 40.3, y = 40.5, spawns = 1, respawn = { 9000, 9000 }, speed = 1.5 },
-    [2231] = { name = "Pygmy Tide Crawler", family = 8, min = 9, max = 10, zone = "Darkshore", x = 36.2, y = 44.5, spawns = 46, speed = 2 },
-    [2232] = { name = "Tide Crawler", family = 8, min = 12, max = 14, zone = "Darkshore", x = 41.6, y = 30.1, spawns = 27, speed = 2 },
-    [2233] = { name = "Encrusted Tide Crawler", family = 8, min = 18, max = 20, zone = "Darkshore", x = 51.3, y = 23.2, spawns = 15, speed = 2 },
-    [2234] = { name = "Young Reef Crawler", family = 8, min = 10, max = 11, zone = "Darkshore", x = 37, y = 34.3, spawns = 17, speed = 2 },
-    [2235] = { name = "Reef Crawler", family = 8, min = 15, max = 17, zone = "Darkshore", x = 44.8, y = 21.8, spawns = 18, speed = 2 },
-    [2236] = { name = "Raging Reef Crawler", family = 8, min = 20, max = 21, zone = "Darkshore", x = 55.5, y = 19.2, spawns = 33, also = { "Ashenvale" }, speed = 2 },
-    [2237] = { name = "Moonstalker Sire", family = 2, min = 17, max = 18, zone = "Darkshore", x = 44, y = 80, spawns = 24, also = { "Ashenvale" }, speed = 1.3 },
-    [2321] = { name = "Foreststrider Fledgling", family = 12, min = 11, max = 13, zone = "Darkshore", x = 41.9, y = 45.8, spawns = 98, also = { "Felwood" }, speed = 2 },
-    [2322] = { name = "Foreststrider", family = 12, min = 14, max = 16, zone = "Darkshore", x = 49.1, y = 36.6, spawns = 48, speed = 2 },
-    [2323] = { name = "Giant Foreststrider", family = 12, min = 17, max = 19, zone = "Darkshore", x = 43.2, y = 80.2, spawns = 68, also = { "Ashenvale", "Felwood" }, speed = 2 },
-    [2348] = { name = "Elder Moss Creeper", family = 3, min = 26, max = 27, zone = "Hillsbrad Foothills", x = 63.9, y = 66.4, spawns = 30, also = { "Arathi Highlands" }, speed = 2 },
-    [2349] = { name = "Giant Moss Creeper", family = 3, min = 24, max = 25, zone = "Hillsbrad Foothills", x = 40.2, y = 49.6, spawns = 174, also = { "Alterac Mountains", "Arathi Highlands" }, speed = 2 },
-    [2350] = { name = "Forest Moss Creeper", family = 3, min = 20, max = 21, zone = "Hillsbrad Foothills", x = 56.5, y = 30.1, spawns = 69, also = { "Alterac Mountains" }, speed = 2 },
-    [2351] = { name = "Gray Bear", family = 4, min = 21, max = 22, zone = "Hillsbrad Foothills", x = 56.9, y = 28.9, spawns = 75, also = { "Alterac Mountains", "Silverpine Forest" }, speed = 2 },
-    [2354] = { name = "Vicious Gray Bear", family = 4, min = 22, max = 23, zone = "Hillsbrad Foothills", x = 51.5, y = 37.8, spawns = 53, also = { "Alterac Mountains" }, speed = 2 },
-    [2356] = { name = "Elder Gray Bear", family = 4, min = 25, max = 26, zone = "Hillsbrad Foothills", x = 62.4, y = 48.9, spawns = 144, also = { "Alterac Mountains", "Arathi Highlands" }, speed = 2 },
-    [2384] = { name = "Starving Mountain Lion", family = 2, min = 23, max = 24, zone = "Hillsbrad Foothills", x = 50.2, y = 41.3, spawns = 55, also = { "Alterac Mountains" }, speed = 1.2 },
-    [2385] = { name = "Feral Mountain Lion", family = 2, min = 27, max = 28, zone = "Hillsbrad Foothills", x = 61.1, y = 66.9, spawns = 19, also = { "Arathi Highlands" }, speed = 1.2 },
-    [2406] = { name = "Mountain Lion", family = 2, min = 32, max = 33, zone = "Alterac Mountains", x = 42.8, y = 78.5, spawns = 58, also = { "Hillsbrad Foothills", "Western Plaguelands" }, speed = 1.4 },
-    [2407] = { name = "Hulking Mountain Lion", family = 2, min = 33, max = 34, zone = "Alterac Mountains", x = 66.7, y = 51.1, spawns = 44, also = { "Hillsbrad Foothills", "Western Plaguelands" }, speed = 1.4 },
-    [2408] = { name = "Snapjaw", family = 21, min = 30, max = 31, zone = "Alterac Mountains", x = 28.8, y = 39.7, spawns = 131, also = { "Silverpine Forest", "Hillsbrad Foothills", "Western Plaguelands" }, speed = 2 },
-    [2476] = { name = "Large Loch Crocolisk", family = 6, min = 22, max = 22, rank = "rare", zone = "Loch Modan", x = 58.8, y = 30.9, spawns = 1, respawn = { 19800, 19800 }, speed = 1.48 },
-    [2505] = { name = "Saltwater Snapjaw", family = 21, min = 49, max = 50, zone = "The Hinterlands", x = 81.5, y = 60.5, spawns = 60, speed = 2 },
-    [2521] = { name = "Skymane Gorilla", family = 9, min = 50, max = 50, zone = "Stranglethorn Vale", x = 40.9, y = 81.9, spawns = 19, speed = 2 },
-    [2522] = { name = "Jaguero Stalker", family = 2, min = 50, max = 50, zone = "Stranglethorn Vale", x = 37.5, y = 82.8, spawns = 14, speed = 2 },
-    [2544] = { name = "Southern Sand Crawler", family = 8, min = 40, max = 41, zone = "Stranglethorn Vale", x = 29.9, y = 85.7, spawns = 24, speed = 2 },
-    [2559] = { name = "Highland Strider", family = 11, min = 30, max = 31, zone = "Arathi Highlands", x = 46.8, y = 41.1, spawns = 118, speed = 2 },
-    [2560] = { name = "Highland Thrasher", family = 11, min = 33, max = 34, zone = "Arathi Highlands", x = 32.6, y = 56.6, spawns = 67, speed = 2 },
-    [2561] = { name = "Highland Fleshstalker", family = 11, min = 36, max = 37, zone = "Arathi Highlands", x = 50, y = 70.4, spawns = 19, speed = 2 },
-    [2563] = { name = "Plains Creeper", family = 3, min = 32, max = 33, zone = "Arathi Highlands", x = 48.7, y = 50.8, spawns = 115, also = { "Hillsbrad Foothills" }, speed = 2 },
-    [2565] = { name = "Giant Plains Creeper", family = 3, min = 35, max = 36, zone = "Arathi Highlands", x = 54.4, y = 54.9, spawns = 43, speed = 2 },
-    [2578] = { name = "Young Mesa Buzzard", family = 7, min = 31, max = 32, zone = "Arathi Highlands", x = 50.2, y = 42, spawns = 18, speed = 2 },
-    [2579] = { name = "Mesa Buzzard", family = 7, min = 34, max = 35, zone = "Arathi Highlands", x = 34.1, y = 61.9, spawns = 14, speed = 2 },
-    [2580] = { name = "Elder Mesa Buzzard", family = 7, min = 37, max = 38, zone = "Arathi Highlands", x = 23.8, y = 71.2, spawns = 8, speed = 2 },
-    [2635] = { name = "Elder Saltwater Crocolisk", family = 6, min = 38, max = 38, rank = "elite", zone = "Stranglethorn Vale", x = 29.8, y = 25.5, spawns = 4, speed = 2 },
-    [2680] = { name = "Vilebranch Wolf Pup", family = 1, min = 46, max = 47, zone = "The Hinterlands", x = 63.5, y = 68.9, spawns = 14, speed = 2 },
-    [2681] = { name = "Vilebranch Raiding Wolf", family = 1, min = 50, max = 51, rank = "elite", zone = "The Hinterlands", x = 60, y = 76, spawns = 18, also = { "Arathi Highlands" }, speed = 1.7 },
-    [2686] = { name = "Witherbark Broodguard", family = 3, min = 44, max = 45, zone = "The Hinterlands", x = 33.3, y = 69.3, spawns = 20, speed = 2 },
-    [2727] = { name = "Crag Coyote", family = 1, min = 35, max = 36, zone = "Badlands", x = 51.1, y = 37.9, spawns = 28, speed = 2 },
-    [2728] = { name = "Feral Crag Coyote", family = 1, min = 37, max = 38, zone = "Badlands", x = 56.7, y = 61, spawns = 39, speed = 2 },
-    [2729] = { name = "Elder Crag Coyote", family = 1, min = 39, max = 40, zone = "Badlands", x = 29.7, y = 64.1, spawns = 47, also = { "Dun Morogh" }, speed = 2 },
-    [2730] = { name = "Rabid Crag Coyote", family = 1, min = 42, max = 43, zone = "Badlands", x = 70.3, y = 33.7, spawns = 6, speed = 2 },
-    [2731] = { name = "Ridge Stalker", family = 2, min = 36, max = 37, zone = "Badlands", x = 46.2, y = 37.6, spawns = 25, speed = 1.3 },
-    [2732] = { name = "Ridge Huntress", family = 2, min = 38, max = 39, zone = "Badlands", x = 41.7, y = 59.9, spawns = 42, speed = 2 },
-    [2734] = { name = "Ridge Stalker Patriarch", family = 2, min = 40, max = 41, zone = "Badlands", x = 20.3, y = 62, spawns = 22, speed = 1.3 },
-    [2753] = { name = "Barnabus", family = 1, min = 38, max = 38, zone = "Badlands", x = 46.3, y = 74.3, spawns = 1, speed = 2 },
-    [2829] = { name = "Starving Buzzard", family = 7, min = 35, max = 37, zone = "Badlands", x = 57.5, y = 28.6, spawns = 6, speed = 2 },
-    [2830] = { name = "Buzzard", family = 7, min = 37, max = 39, zone = "Badlands", x = 49.5, y = 63.8, spawns = 7, speed = 2 },
-    [2831] = { name = "Giant Buzzard", family = 7, min = 39, max = 41, zone = "Badlands", x = 17.1, y = 61.3, spawns = 17, speed = 2 },
-    [2850] = { name = "Broken Tooth", family = 2, min = 37, max = 37, rank = "rare", zone = "Badlands", x = 60.4, y = 30.1, spawns = 3, respawn = { 28800, 28800 }, speed = 1 },
-    [2923] = { name = "Mangy Silvermane", family = 1, min = 41, max = 42, zone = "The Hinterlands", x = 19.6, y = 52.3, spawns = 22, speed = 2 },
-    [2924] = { name = "Silvermane Wolf", family = 1, min = 43, max = 44, zone = "The Hinterlands", x = 32.2, y = 55.2, spawns = 32, speed = 2 },
-    [2925] = { name = "Silvermane Howler", family = 1, min = 45, max = 46, zone = "The Hinterlands", x = 43, y = 53.7, spawns = 20, speed = 2 },
-    [2926] = { name = "Silvermane Stalker", family = 1, min = 47, max = 48, zone = "The Hinterlands", x = 65.4, y = 53.3, spawns = 60, speed = 2 },
-    [2931] = { name = "Zaricotl", family = 7, min = 55, max = 55, rank = "rareelite", zone = "Badlands", x = 56.1, y = 61.7, spawns = 1, respawn = { 38000, 38000 }, speed = 2 },
-    [2954] = { name = "Bristleback Battleboar", family = 5, min = 4, max = 5, zone = "Mulgore", x = 62.3, y = 79.2, spawns = 14, speed = 2 },
-    [2955] = { name = "Plainstrider", family = 12, min = 1, max = 2, zone = "Mulgore", x = 48.1, y = 81.8, spawns = 97, speed = 2 },
-    [2956] = { name = "Adult Plainstrider", family = 12, min = 6, max = 7, zone = "Mulgore", x = 43, y = 55, spawns = 97, also = { "Desolace", "The Barrens" }, speed = 2 },
-    [2957] = { name = "Elder Plainstrider", family = 12, min = 8, max = 9, zone = "Mulgore", x = 51.5, y = 27.9, spawns = 123, also = { "The Barrens", "Desolace" }, speed = 2 },
-    [2958] = { name = "Prairie Wolf", family = 1, min = 5, max = 6, zone = "Mulgore", x = 41.5, y = 65.6, spawns = 118, speed = 1.5 },
-    [2959] = { name = "Prairie Stalker", family = 1, min = 7, max = 8, zone = "Mulgore", x = 49.3, y = 47.1, spawns = 150, also = { "Desolace", "The Barrens" }, speed = 1.5 },
-    [2960] = { name = "Prairie Wolf Alpha", family = 1, min = 9, max = 10, zone = "Mulgore", x = 54.1, y = 33.9, spawns = 141, also = { "The Barrens", "Desolace", "Thunder Bluff" }, speed = 1.4 },
-    [2961] = { name = "Mountain Cougar", family = 2, min = 3, max = 3, zone = "Mulgore", x = 48.5, y = 89.8, spawns = 73, speed = 2 },
-    [2966] = { name = "Battleboar", family = 5, min = 3, max = 4, zone = "Mulgore", x = 56.1, y = 84.2, spawns = 46, speed = 2 },
-    [2969] = { name = "Wiry Swoop", family = 7, min = 5, max = 7, zone = "Mulgore", x = 40.7, y = 63.4, spawns = 17, speed = 2 },
-    [2970] = { name = "Swoop", family = 7, min = 7, max = 9, zone = "Mulgore", x = 49.8, y = 44.4, spawns = 35, also = { "Desolace" }, speed = 2 },
-    [2971] = { name = "Taloned Swoop", family = 7, min = 8, max = 10, zone = "Mulgore", x = 53.2, y = 23.7, spawns = 23, also = { "The Barrens" }, speed = 2 },
-    [3035] = { name = "Flatland Cougar", family = 2, min = 7, max = 8, zone = "Mulgore", x = 48, y = 43.1, spawns = 97, also = { "Desolace", "The Barrens" }, speed = 2 },
-    [3068] = { name = "Mazzranache", family = 12, min = 9, max = 9, rank = "rare", zone = "Mulgore", x = 50.4, y = 42.6, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [3098] = { name = "Mottled Boar", family = 5, min = 1, max = 2, zone = "Durotar", x = 44.5, y = 65, spawns = 68, also = { "The Barrens" }, speed = 2 },
-    [3099] = { name = "Dire Mottled Boar", family = 5, min = 6, max = 7, zone = "Durotar", x = 48.3, y = 45.9, spawns = 114, speed = 2 },
-    [3100] = { name = "Elder Mottled Boar", family = 5, min = 8, max = 9, zone = "Durotar", x = 44.6, y = 27, spawns = 159, also = { "The Barrens", "Orgrimmar" }, speed = 2 },
-    [3106] = { name = "Pygmy Surf Crawler", family = 8, min = 5, max = 6, zone = "Durotar", x = 61.3, y = 61.8, spawns = 55, also = { "The Barrens" }, speed = 2 },
-    [3107] = { name = "Surf Crawler", family = 8, min = 7, max = 8, zone = "Durotar", x = 63.1, y = 74, spawns = 80, also = { "The Barrens" }, speed = 2 },
-    [3108] = { name = "Encrusted Surf Crawler", family = 8, min = 9, max = 10, zone = "Durotar", x = 57.7, y = 13.1, spawns = 11, speed = 2 },
-    [3110] = { name = "Dreadmaw Crocolisk", family = 6, min = 9, max = 11, zone = "Durotar", x = 34.4, y = 44.2, spawns = 96, also = { "The Barrens" }, speed = 2 },
-    [3121] = { name = "Durotar Tiger", family = 2, min = 7, max = 8, zone = "Durotar", x = 64.6, y = 85, spawns = 47, also = { "The Barrens" }, speed = 1.3 },
-    [3122] = { name = "Bloodtalon Taillasher", family = 11, min = 6, max = 8, zone = "Durotar", x = 42.3, y = 49.1, spawns = 71, also = { "The Barrens" }, speed = 2 },
-    [3123] = { name = "Bloodtalon Scythemaw", family = 11, min = 8, max = 10, zone = "Durotar", x = 42.1, y = 21.3, spawns = 47, also = { "The Barrens" }, speed = 2 },
-    [3124] = { name = "Scorpid Worker", family = 20, min = 3, max = 3, zone = "Durotar", x = 41.4, y = 63.1, spawns = 61, also = { "The Barrens" }, speed = 2 },
-    [3125] = { name = "Clattering Scorpid", family = 20, min = 5, max = 6, zone = "Durotar", x = 54.6, y = 59.3, spawns = 71, speed = 2 },
-    [3126] = { name = "Armored Scorpid", family = 20, min = 7, max = 8, zone = "Durotar", x = 46.8, y = 35.5, spawns = 67, also = { "The Barrens" }, speed = 2 },
-    [3127] = { name = "Venomtail Scorpid", family = 20, min = 9, max = 10, zone = "Durotar", x = 36.8, y = 27, spawns = 64, also = { "The Barrens" }, speed = 2 },
-    [3225] = { name = "Corrupted Mottled Boar", family = 5, min = 10, max = 11, zone = "Durotar", x = 36.9, y = 40.1, spawns = 2, speed = 2 },
-    [3226] = { name = "Corrupted Scorpid", family = 20, min = 10, max = 11, zone = "Durotar", x = 36.6, y = 29.3, spawns = 5, also = { "The Barrens" }, speed = 2 },
-    [3227] = { name = "Corrupted Bloodtalon Scythemaw", family = 11, min = 10, max = 11, zone = "Durotar", x = 43.7, y = 31.7, spawns = 6, also = { "The Barrens" }, speed = 2 },
-    [3228] = { name = "Corrupted Surf Crawler", family = 8, min = 10, max = 11, zone = "Durotar", x = 60.4, y = 21.8, spawns = 2, speed = 2 },
-    [3231] = { name = "Corrupted Dreadmaw Crocolisk", family = 6, min = 11, max = 12, zone = "Durotar", x = 34.5, y = 25.9, spawns = 4, also = { "The Barrens" }, speed = 2 },
-    [3241] = { name = "Savannah Patriarch", family = 2, min = 15, max = 16, zone = "The Barrens", x = 45.5, y = 16.6, spawns = 7, speed = 1.3 },
-    [3243] = { name = "Savannah Highmane", family = 2, min = 12, max = 13, zone = "The Barrens", x = 51.7, y = 26.2, spawns = 6, speed = 1.5 },
-    [3244] = { name = "Greater Plainstrider", family = 12, min = 11, max = 12, zone = "The Barrens", x = 51.7, y = 23.1, spawns = 93, speed = 2 },
-    [3245] = { name = "Ornery Plainstrider", family = 12, min = 16, max = 17, zone = "The Barrens", x = 59.5, y = 33.5, spawns = 89, speed = 1.3 },
-    [3246] = { name = "Fleeting Plainstrider", family = 12, min = 12, max = 13, zone = "The Barrens", x = 55.7, y = 29.6, spawns = 147, also = { "Durotar" }, speed = 2 },
-    [3247] = { name = "Thunderhawk Hatchling", family = 27, min = 18, max = 20, zone = "The Barrens", x = 46.8, y = 50.9, spawns = 14, speed = 2 },
-    [3249] = { name = "Greater Thunderhawk", family = 27, min = 23, max = 24, zone = "The Barrens", x = 46.9, y = 76.2, spawns = 16, speed = 2 },
-    [3250] = { name = "Silithid Creeper", family = 20, min = 20, max = 21, zone = "The Barrens", x = 45.2, y = 70.2, spawns = 27, also = { "Dustwallow Marsh", "Mulgore" }, speed = 2 },
-    [3252] = { name = "Silithid Swarmer", family = 20, min = 21, max = 22, zone = "The Barrens", x = 44.9, y = 69.7, spawns = 31, also = { "Mulgore", "Dustwallow Marsh" }, speed = 2 },
-    [3254] = { name = "Sunscale Lashtail", family = 11, min = 11, max = 13, zone = "The Barrens", x = 51.3, y = 22.6, spawns = 9, speed = 2 },
-    [3255] = { name = "Sunscale Screecher", family = 11, min = 13, max = 15, zone = "The Barrens", x = 56, y = 33.5, spawns = 169, speed = 2 },
-    [3256] = { name = "Sunscale Scytheclaw", family = 11, min = 16, max = 18, zone = "The Barrens", x = 47.8, y = 43.2, spawns = 90, also = { "Stonetalon Mountains" }, speed = 2 },
-    [3257] = { name = "Ishamuhale", family = 11, min = 19, max = 19, zone = "The Barrens", x = 59.7, y = 30.3, spawns = 1, speed = 2 },
-    [3281] = { name = "Sarkoth", family = 20, min = 4, max = 4, zone = "Durotar", x = 40.5, y = 66.8, spawns = 2, also = { "The Barrens" }, speed = 2 },
-    [3415] = { name = "Savannah Huntress", family = 2, min = 11, max = 12, zone = "The Barrens", x = 51.7, y = 25.7, spawns = 47, speed = 1.5 },
-    [3416] = { name = "Savannah Matriarch", family = 2, min = 17, max = 18, zone = "The Barrens", x = 61.7, y = 33.1, spawns = 10, speed = 1.7 },
-    [3424] = { name = "Thunderhawk Cloudscraper", family = 27, min = 20, max = 22, zone = "The Barrens", x = 46.7, y = 61.5, spawns = 6, speed = 2 },
-    [3425] = { name = "Savannah Prowler", family = 2, min = 14, max = 15, zone = "The Barrens", x = 42, y = 23.5, spawns = 103, speed = 1.4 },
-    [3461] = { name = "Oasis Snapjaw", family = 21, min = 15, max = 16, zone = "The Barrens", x = 48.1, y = 40.5, spawns = 37, speed = 2 },
-    [3472] = { name = "Washte Pawne", family = 27, min = 25, max = 25, zone = "The Barrens", x = 44.8, y = 78.9, spawns = 4, speed = 2 },
-    [3475] = { name = "Echeyakee", family = 2, min = 16, max = 16, zone = "The Barrens", x = 56.1, y = 17.4, spawns = 1, speed = 2 },
-    [3503] = { name = "Silithid Protector", family = 8, min = 18, max = 19, zone = "The Barrens", x = 45.5, y = 72.5, spawns = 1, speed = 2 },
-    [3566] = { name = "Flatland Prowler", family = 2, min = 9, max = 9, zone = "Mulgore", x = 49.8, y = 18.1, spawns = 133, also = { "The Barrens", "Desolace", "Thunder Bluff" }, speed = 2 },
-    [3581] = { name = "Sewer Beast", family = 6, min = 50, max = 50, rank = "rare", zone = "Stormwind City", x = 35.5, y = 45.4, spawns = 6, respawn = { 7286, 7286 }, speed = 2 },
-    [3630] = { name = "Deviate Coiler", family = 27, min = 15, max = 16, rank = "elite", zone = "The Barrens", x = 46.1, y = 34.6, spawns = 4, speed = 2 },
-    [3631] = { name = "Deviate Stinglash", family = 27, min = 16, max = 17, rank = "elite", zone = "The Barrens", x = 47.4, y = 33.6, spawns = 7, speed = 2 },
-    [3632] = { name = "Deviate Creeper", family = 11, min = 15, max = 16, rank = "elite", zone = "The Barrens", x = 46.2, y = 34.3, spawns = 12, speed = 2 },
-    [3633] = { name = "Deviate Slayer", family = 11, min = 16, max = 17, rank = "elite", zone = "The Barrens", x = 47.9, y = 32.6, spawns = 14, speed = 2 },
-    [3634] = { name = "Deviate Stalker", family = 11, min = 15, max = 17, rank = "elite", zone = "The Barrens", x = 48.1, y = 34, spawns = 4, speed = 2 },
-    [3636] = { name = "Deviate Ravager", family = 11, min = 18, max = 19, rank = "elite", zone = "Wailing Caverns", instance = "dungeon", spawns = 16, speed = 2 },
-    [3637] = { name = "Deviate Guardian", family = 11, min = 18, max = 19, rank = "elite", zone = "Wailing Caverns", instance = "dungeon", spawns = 14, speed = 2 },
-    [3653] = { name = "Kresh", family = 21, min = 20, max = 20, rank = "elite", zone = "Wailing Caverns", instance = "dungeon", spawns = 1, speed = 2 },
-    [3809] = { name = "Ashenvale Bear", family = 4, min = 21, max = 22, zone = "Ashenvale", x = 45.9, y = 59.6, spawns = 91, speed = 2 },
-    [3810] = { name = "Elder Ashenvale Bear", family = 4, min = 25, max = 26, zone = "Ashenvale", x = 69.6, y = 56.6, spawns = 42, speed = 2 },
-    [3811] = { name = "Giant Ashenvale Bear", family = 4, min = 29, max = 30, zone = "Ashenvale", x = 82.9, y = 48.4, spawns = 3, speed = 2 },
-    [3812] = { name = "Clattering Crawler", family = 8, min = 19, max = 20, zone = "Ashenvale", x = 12.4, y = 22.9, spawns = 43, also = { "Darkshore" }, speed = 2 },
-    [3814] = { name = "Spined Crawler", family = 8, min = 20, max = 21, zone = "Ashenvale", x = 12.5, y = 21.4, spawns = 54, also = { "Darkshore" }, speed = 2 },
-    [3819] = { name = "Wildthorn Stalker", family = 3, min = 20, max = 21, zone = "Ashenvale", x = 35.7, y = 56.1, spawns = 110, also = { "Stonetalon Mountains" }, speed = 2 },
-    [3820] = { name = "Wildthorn Venomspitter", family = 3, min = 24, max = 25, zone = "Ashenvale", x = 62.2, y = 62.2, spawns = 28, speed = 2 },
-    [3821] = { name = "Wildthorn Lurker", family = 3, min = 28, max = 29, zone = "Ashenvale", x = 91, y = 55.3, spawns = 26, speed = 2 },
-    [3823] = { name = "Ghostpaw Runner", family = 1, min = 19, max = 20, zone = "Ashenvale", x = 31.3, y = 49.8, spawns = 74, also = { "Darkshore", "Stonetalon Mountains" }, speed = 2 },
-    [3824] = { name = "Ghostpaw Howler", family = 1, min = 23, max = 24, zone = "Ashenvale", x = 56.4, y = 71.8, spawns = 34, speed = 2 },
-    [3825] = { name = "Ghostpaw Alpha", family = 1, min = 27, max = 28, zone = "Ashenvale", x = 71.9, y = 58, spawns = 26, also = { "Felwood" }, speed = 1.3 },
-    [3861] = { name = "Bleak Worg", family = 1, min = 18, max = 19, rank = "elite", zone = "Shadowfang Keep", instance = "dungeon", spawns = 8, speed = 2 },
-    [3862] = { name = "Slavering Worg", family = 1, min = 18, max = 19, rank = "elite", zone = "Shadowfang Keep", instance = "dungeon", spawns = 8, speed = 1.2 },
-    [3866] = { name = "Vile Bat", family = 24, min = 22, max = 23, rank = "elite", zone = "Shadowfang Keep", instance = "dungeon", spawns = 1, speed = 2 },
-    [3868] = { name = "Blood Seeker", family = 24, min = 23, max = 24, rank = "elite", zone = "Shadowfang Keep", instance = "dungeon", spawns = 1, speed = 2 },
-    [4005] = { name = "Deepmoss Creeper", family = 3, min = 16, max = 17, zone = "Stonetalon Mountains", x = 59.2, y = 78.1, spawns = 23, speed = 2 },
-    [4006] = { name = "Deepmoss Webspinner", family = 3, min = 19, max = 20, zone = "Stonetalon Mountains", x = 70.2, y = 46.1, spawns = 45, speed = 2 },
-    [4007] = { name = "Deepmoss Venomspitter", family = 3, min = 17, max = 18, zone = "Stonetalon Mountains", x = 54, y = 61.5, spawns = 55, speed = 2 },
-    [4040] = { name = "Cave Stalker", family = 3, min = 21, max = 22, zone = "Wetlands", x = 48.4, y = 60.7, spawns = 17, speed = 2 },
-    [4067] = { name = "Twilight Runner", family = 2, min = 23, max = 24, zone = "Stonetalon Mountains", x = 33.3, y = 9.9, spawns = 15, speed = 1.3 },
-    [4117] = { name = "Cloud Serpent", family = 27, min = 25, max = 26, zone = "Thousand Needles", x = 40.5, y = 50.2, spawns = 6, also = { "The Barrens" }, speed = 2 },
-    [4118] = { name = "Venomous Cloud Serpent", family = 27, min = 26, max = 28, zone = "Thousand Needles", x = 28, y = 42.2, spawns = 15, also = { "The Barrens" }, speed = 2 },
-    [4119] = { name = "Elder Cloud Serpent", family = 27, min = 27, max = 29, zone = "Thousand Needles", x = 51.6, y = 43.9, spawns = 20, speed = 2 },
-    [4124] = { name = "Needles Cougar", family = 2, min = 27, max = 28, zone = "Thousand Needles", x = 36.4, y = 46.9, spawns = 48, also = { "Feralas", "The Barrens" }, speed = 1.2 },
-    [4126] = { name = "Crag Stalker", family = 2, min = 25, max = 26, zone = "Thousand Needles", x = 40.4, y = 51.7, spawns = 28, also = { "The Barrens" }, speed = 1.6 },
-    [4127] = { name = "Hecklefang Hyena", family = 25, min = 15, max = 16, zone = "The Barrens", x = 57.9, y = 34.7, spawns = 109, also = { "Durotar" }, speed = 2 },
-    [4128] = { name = "Hecklefang Stalker", family = 25, min = 22, max = 23, zone = "The Barrens", x = 47.1, y = 77.4, spawns = 44, also = { "Dustwallow Marsh" }, speed = 2 },
-    [4129] = { name = "Hecklefang Snarler", family = 25, min = 18, max = 19, zone = "The Barrens", x = 45.5, y = 49.3, spawns = 28, speed = 2 },
-    [4139] = { name = "Scorpid Terror", family = 20, min = 33, max = 34, zone = "Thousand Needles", x = 82.8, y = 79.7, spawns = 16, speed = 2 },
-    [4140] = { name = "Scorpid Reaver", family = 20, min = 31, max = 32, zone = "Thousand Needles", x = 73.9, y = 61, spawns = 35, speed = 2 },
-    [4142] = { name = "Sparkleshell Tortoise", family = 21, min = 30, max = 31, zone = "Thousand Needles", x = 76.2, y = 58.6, spawns = 28, speed = 2 },
-    [4143] = { name = "Sparkleshell Snapper", family = 21, min = 34, max = 35, zone = "Thousand Needles", x = 84.8, y = 64.4, spawns = 32, speed = 2 },
-    [4144] = { name = "Sparkleshell Borer", family = 21, min = 32, max = 33, zone = "Thousand Needles", x = 79.9, y = 85.7, spawns = 6, speed = 2 },
-    [4154] = { name = "Salt Flats Scavenger", family = 7, min = 30, max = 32, zone = "Thousand Needles", x = 87.1, y = 65.7, spawns = 7, speed = 2 },
-    [4158] = { name = "Salt Flats Vulture", family = 7, min = 32, max = 34, zone = "Thousand Needles", x = 84.2, y = 77.4, spawns = 9, speed = 2 },
-    [4248] = { name = "Pesterhide Hyena", family = 25, min = 26, max = 27, zone = "Thousand Needles", x = 28.2, y = 41.8, spawns = 58, also = { "The Barrens" }, speed = 2 },
-    [4249] = { name = "Pesterhide Snarler", family = 25, min = 28, max = 29, zone = "Thousand Needles", x = 53.2, y = 46.7, spawns = 47, also = { "Feralas", "The Barrens" }, speed = 2 },
-    [4250] = { name = "Galak Packhound", family = 25, min = 24, max = 24, zone = "Thousand Needles", x = 25.1, y = 37.2, spawns = 1, speed = 1.5 },
-    [4304] = { name = "Scarlet Tracking Hound", family = 25, min = 33, max = 34, rank = "elite", zone = "Scarlet Monastery", instance = "dungeon", spawns = 7, speed = 1.5 },
-    [4316] = { name = "Kolkar Packhound", family = 25, min = 13, max = 13, zone = "The Barrens", x = 53.6, y = 42, spawns = 13, speed = 2 },
-    [4341] = { name = "Drywallow Crocolisk", family = 6, min = 35, max = 36, zone = "Dustwallow Marsh", x = 46.2, y = 21.7, spawns = 81, also = { "The Barrens" }, speed = 2 },
-    [4342] = { name = "Drywallow Vicejaw", family = 6, min = 36, max = 37, zone = "Dustwallow Marsh", x = 41.1, y = 30.9, spawns = 121, also = { "The Barrens" }, speed = 2 },
-    [4343] = { name = "Drywallow Snapper", family = 6, min = 37, max = 38, zone = "Dustwallow Marsh", x = 42.4, y = 49.8, spawns = 184, also = { "The Barrens" }, speed = 2 },
-    [4344] = { name = "Mottled Drywallow Crocolisk", family = 6, min = 38, max = 39, zone = "Dustwallow Marsh", x = 42.7, y = 55.7, spawns = 118, also = { "The Barrens" }, speed = 2 },
-    [4345] = { name = "Drywallow Daggermaw", family = 6, min = 40, max = 41, zone = "Dustwallow Marsh", x = 47.2, y = 72.8, spawns = 75, also = { "The Barrens" }, speed = 2 },
-    [4346] = { name = "Noxious Flayer", family = 27, min = 35, max = 36, zone = "Dustwallow Marsh", x = 55.6, y = 19, spawns = 6, also = { "The Barrens" }, speed = 2 },
-    [4351] = { name = "Bloodfen Raptor", family = 11, min = 35, max = 36, zone = "Dustwallow Marsh", x = 50.8, y = 21.5, spawns = 86, also = { "The Barrens" }, speed = 2 },
-    [4352] = { name = "Bloodfen Screecher", family = 11, min = 36, max = 37, zone = "Dustwallow Marsh", x = 48.2, y = 18, spawns = 29, speed = 2 },
-    [4355] = { name = "Bloodfen Scytheclaw", family = 11, min = 37, max = 38, zone = "Dustwallow Marsh", x = 41.9, y = 49.9, spawns = 105, also = { "The Barrens" }, speed = 2 },
-    [4356] = { name = "Bloodfen Razormaw", family = 11, min = 39, max = 40, zone = "The Barrens", x = 53.2, y = 89.5, spawns = 50, also = { "Dustwallow Marsh" }, speed = 2 },
-    [4357] = { name = "Bloodfen Lashtail", family = 11, min = 40, max = 41, zone = "Dustwallow Marsh", x = 35.1, y = 66.6, spawns = 64, also = { "The Barrens" }, speed = 2 },
-    [4376] = { name = "Darkmist Spider", family = 3, min = 35, max = 36, zone = "The Barrens", x = 53, y = 65.6, spawns = 40, also = { "Dustwallow Marsh" }, speed = 2 },
-    [4377] = { name = "Darkmist Lurker", family = 3, min = 37, max = 38, zone = "Dustwallow Marsh", x = 32.5, y = 22.5, spawns = 14, also = { "The Barrens" }, speed = 2 },
-    [4378] = { name = "Darkmist Recluse", family = 3, min = 36, max = 37, zone = "The Barrens", x = 53, y = 65.6, spawns = 38, also = { "Dustwallow Marsh" }, speed = 2 },
-    [4379] = { name = "Darkmist Silkspinner", family = 3, min = 38, max = 39, zone = "Dustwallow Marsh", x = 32.3, y = 22.3, spawns = 48, also = { "The Barrens" }, speed = 2 },
-    [4380] = { name = "Darkmist Widow", family = 3, min = 40, max = 40, rank = "rare", zone = "Dustwallow Marsh", x = 31.2, y = 20.4, spawns = 2, also = { "The Barrens" }, respawn = { 27000, 27000 }, speed = 2 },
-    [4396] = { name = "Mudrock Tortoise", family = 21, min = 36, max = 37, zone = "Dustwallow Marsh", x = 62.4, y = 25.3, spawns = 30, also = { "The Barrens" }, speed = 2 },
-    [4397] = { name = "Mudrock Spikeshell", family = 21, min = 37, max = 38, zone = "Dustwallow Marsh", x = 61.4, y = 21, spawns = 79, also = { "The Barrens" }, speed = 2 },
-    [4398] = { name = "Mudrock Burrower", family = 21, min = 39, max = 40, zone = "Dustwallow Marsh", x = 52, y = 43.5, spawns = 20, speed = 2 },
-    [4399] = { name = "Mudrock Borer", family = 21, min = 42, max = 43, zone = "Dustwallow Marsh", x = 60.4, y = 61.8, spawns = 11, speed = 2 },
-    [4400] = { name = "Mudrock Snapjaw", family = 21, min = 41, max = 42, zone = "Dustwallow Marsh", x = 60.4, y = 57.5, spawns = 12, speed = 2 },
-    [4411] = { name = "Darkfang Lurker", family = 3, min = 36, max = 37, zone = "Dustwallow Marsh", x = 44.1, y = 30.7, spawns = 71, also = { "The Barrens" }, speed = 2 },
-    [4412] = { name = "Darkfang Creeper", family = 3, min = 38, max = 39, zone = "Dustwallow Marsh", x = 43.2, y = 53.9, spawns = 55, also = { "The Barrens" }, speed = 2 },
-    [4413] = { name = "Darkfang Spider", family = 3, min = 35, max = 36, zone = "Dustwallow Marsh", x = 52.2, y = 27.2, spawns = 40, also = { "The Barrens" }, speed = 2 },
-    [4414] = { name = "Darkfang Venomspitter", family = 3, min = 37, max = 38, zone = "Dustwallow Marsh", x = 41.7, y = 47.6, spawns = 101, also = { "The Barrens" }, speed = 2 },
-    [4415] = { name = "Giant Darkfang Spider", family = 3, min = 40, max = 41, zone = "Dustwallow Marsh", x = 56.1, y = 56, spawns = 28, speed = 2 },
-    [4425] = { name = "Blind Hunter", family = 24, min = 32, max = 32, rank = "rareelite", zone = "Razorfen Kraul", instance = "dungeon", spawns = 1, respawn = { 36000, 36000 }, speed = 2 },
-    [4511] = { name = "Agam'ar", family = 5, min = 24, max = 25, rank = "elite", zone = "Razorfen Kraul", instance = "dungeon", spawns = 15, speed = 2 },
-    [4512] = { name = "Rotting Agam'ar", family = 5, min = 28, max = 28, rank = "elite", zone = "Razorfen Kraul", instance = "dungeon", spawns = 3, speed = 2 },
-    [4514] = { name = "Raging Agam'ar", family = 5, min = 25, max = 26, rank = "elite", zone = "Razorfen Kraul", instance = "dungeon", spawns = 15, speed = 2 },
-    [4538] = { name = "Kraul Bat", family = 24, min = 30, max = 31, rank = "elite", zone = "Razorfen Kraul", instance = "dungeon", spawns = 13, speed = 2 },
-    [4539] = { name = "Greater Kraul Bat", family = 24, min = 32, max = 32, rank = "elite", zone = "Razorfen Kraul", instance = "dungeon", spawns = 7, speed = 2 },
-    [4548] = { name = "Steelsnap", family = 25, min = 30, max = 30, zone = "The Barrens", x = 37.9, y = 91.2, spawns = 2, also = { "Thousand Needles" }, speed = 2 },
-    [4662] = { name = "Magram Bonepaw", family = 25, min = 37, max = 38, zone = "Desolace", x = 73.8, y = 77.6, spawns = 6, speed = 2 },
-    [4688] = { name = "Bonepaw Hyena", family = 25, min = 33, max = 35, zone = "Desolace", x = 55.9, y = 41, spawns = 3, speed = 2 },
-    [4689] = { name = "Starving Bonepaw", family = 25, min = 30, max = 32, zone = "Desolace", x = 62, y = 32.3, spawns = 3, speed = 2 },
-    [4690] = { name = "Rabid Bonepaw", family = 25, min = 36, max = 38, zone = "Desolace", x = 43.1, y = 50.3, spawns = 2, speed = 2 },
-    [4692] = { name = "Dread Swoop", family = 7, min = 32, max = 33, zone = "Desolace", x = 56.5, y = 41.1, spawns = 102, also = { "Stonetalon Mountains" }, speed = 2 },
-    [4693] = { name = "Dread Flyer", family = 7, min = 36, max = 37, zone = "Desolace", x = 53.6, y = 49.3, spawns = 50, also = { "Stonetalon Mountains" }, speed = 2 },
-    [4694] = { name = "Dread Ripper", family = 7, min = 39, max = 40, zone = "Desolace", x = 59.6, y = 79.1, spawns = 10, speed = 2 },
-    [4695] = { name = "Carrion Horror", family = 7, min = 35, max = 37, zone = "Desolace", x = 51.5, y = 59.3, spawns = 15, speed = 2 },
-    [4696] = { name = "Scorpashi Snapper", family = 20, min = 30, max = 31, zone = "Desolace", x = 65.5, y = 27.9, spawns = 78, also = { "Stonetalon Mountains" }, speed = 2 },
-    [4697] = { name = "Scorpashi Lasher", family = 20, min = 34, max = 35, zone = "Desolace", x = 58.9, y = 54.7, spawns = 26, speed = 2 },
-    [4699] = { name = "Scorpashi Venomlash", family = 20, min = 38, max = 39, zone = "Desolace", x = 55.3, y = 83.3, spawns = 15, speed = 2 },
-    [4821] = { name = "Skittering Crustacean", family = 8, min = 22, max = 23, rank = "elite", zone = "Blackfathom Deeps", instance = "dungeon", spawns = 11, speed = 2 },
-    [4822] = { name = "Snapping Crustacean", family = 8, min = 23, max = 24, rank = "elite", zone = "Blackfathom Deeps", instance = "dungeon", spawns = 18, speed = 2 },
-    [4823] = { name = "Barbed Crustacean", family = 8, min = 25, max = 26, rank = "elite", zone = "Blackfathom Deeps", instance = "dungeon", spawns = 3, speed = 2 },
-    [4824] = { name = "Aku'mai Fisher", family = 21, min = 23, max = 24, rank = "elite", zone = "Blackfathom Deeps", instance = "dungeon", spawns = 6, speed = 2 },
-    [4825] = { name = "Aku'mai Snapjaw", family = 21, min = 26, max = 27, rank = "elite", zone = "Blackfathom Deeps", instance = "dungeon", spawns = 7, speed = 2 },
-    [4841] = { name = "Deadmire", family = 6, min = 45, max = 45, zone = "Dustwallow Marsh", x = 48.8, y = 56.7, spawns = 1, speed = 2 },
-    [4861] = { name = "Shrike Bat", family = 24, min = 38, max = 39, rank = "elite", zone = "Uldaman", instance = "dungeon", spawns = 8, speed = 2 },
-    [4887] = { name = "Ghamoo-ra", family = 21, min = 25, max = 25, rank = "elite", zone = "Blackfathom Deeps", instance = "dungeon", spawns = 1, speed = 2 },
-    [4950] = { name = "Spot", family = 1, min = 35, max = 35, zone = "Dustwallow Marsh", x = 68, y = 46.8, spawns = 1, speed = 2 },
-    [5053] = { name = "Deviate Crocolisk", family = 6, min = 18, max = 19, zone = "Wailing Caverns", instance = "dungeon", spawns = 14, speed = 2 },
-    [5056] = { name = "Deviate Dreadfang", family = 27, min = 20, max = 21, rank = "elite", zone = "Wailing Caverns", instance = "dungeon", spawns = 11, speed = 2 },
-    [5260] = { name = "Groddoc Ape", family = 9, min = 42, max = 43, zone = "Feralas", x = 58.6, y = 58.7, spawns = 26, speed = 2 },
-    [5262] = { name = "Groddoc Thunderer", family = 9, min = 49, max = 50, zone = "Feralas", x = 43.9, y = 23.8, spawns = 34, speed = 2 },
-    [5268] = { name = "Ironfur Bear", family = 4, min = 41, max = 42, zone = "Feralas", x = 78, y = 45.4, spawns = 69, also = { "Thousand Needles" }, speed = 2 },
-    [5272] = { name = "Grizzled Ironfur Bear", family = 4, min = 44, max = 45, zone = "Feralas", x = 61.4, y = 50.9, spawns = 32, speed = 2 },
-    [5274] = { name = "Ironfur Patriarch", family = 4, min = 48, max = 49, zone = "Feralas", x = 45.9, y = 24.2, spawns = 28, speed = 2 },
-    [5286] = { name = "Longtooth Runner", family = 1, min = 40, max = 41, zone = "Feralas", x = 64.5, y = 48.6, spawns = 103, also = { "Thousand Needles" }, speed = 2 },
-    [5287] = { name = "Longtooth Howler", family = 1, min = 43, max = 44, zone = "Feralas", x = 61.9, y = 51.1, spawns = 38, speed = 2 },
-    [5288] = { name = "Rabid Longtooth", family = 1, min = 47, max = 48, zone = "Feralas", x = 43.1, y = 21.1, spawns = 27, speed = 2 },
-    [5291] = { name = "Hakkari Frostwing", family = 27, min = 49, max = 50, rank = "elite", zone = "Sunken Temple", instance = "dungeon", spawns = 7, speed = 2 },
-    [5307] = { name = "Vale Screecher", family = 27, min = 41, max = 43, zone = "Feralas", x = 58.2, y = 57.8, spawns = 4, speed = 2 },
-    [5308] = { name = "Rogue Vale Screecher", family = 27, min = 44, max = 46, zone = "Feralas", x = 46.6, y = 47.6, spawns = 20, speed = 2 },
-    [5349] = { name = "Arash-ethis", family = 27, min = 49, max = 49, rank = "rare", zone = "Feralas", x = 44.8, y = 25, spawns = 1, respawn = { 27000, 27000 }, speed = 2 },
-    [5356] = { name = "Snarler", family = 1, min = 42, max = 42, rank = "rare", zone = "Feralas", x = 84.4, y = 38.3, spawns = 1, respawn = { 27000, 27000 }, speed = 2 },
-    [5422] = { name = "Scorpid Hunter", family = 20, min = 40, max = 41, zone = "Tanaris", x = 54.6, y = 29.9, spawns = 45, also = { "Thousand Needles" }, speed = 2 },
-    [5423] = { name = "Scorpid Tail Lasher", family = 20, min = 43, max = 44, zone = "Tanaris", x = 50.2, y = 39.4, spawns = 88, also = { "Un'Goro Crater" }, speed = 2 },
-    [5424] = { name = "Scorpid Dunestalker", family = 20, min = 46, max = 47, zone = "Tanaris", x = 43.7, y = 57.6, spawns = 102, also = { "Un'Goro Crater" }, speed = 2 },
-    [5425] = { name = "Starving Blisterpaw", family = 25, min = 41, max = 42, zone = "Tanaris", x = 49.2, y = 28.3, spawns = 63, also = { "Un'Goro Crater" }, speed = 2 },
-    [5426] = { name = "Blisterpaw Hyena", family = 25, min = 44, max = 45, zone = "Tanaris", x = 52.2, y = 48.7, spawns = 129, speed = 2 },
-    [5427] = { name = "Rabid Blisterpaw", family = 25, min = 47, max = 48, zone = "Tanaris", x = 40.2, y = 63.9, spawns = 102, also = { "Un'Goro Crater" }, speed = 2 },
-    [5428] = { name = "Roc", family = 7, min = 41, max = 43, zone = "Tanaris", x = 49.9, y = 31.2, spawns = 18, speed = 2 },
-    [5429] = { name = "Fire Roc", family = 7, min = 43, max = 45, zone = "Tanaris", x = 48.3, y = 44.2, spawns = 41, speed = 2 },
-    [5430] = { name = "Searing Roc", family = 7, min = 47, max = 49, zone = "Tanaris", x = 39.6, y = 64.6, spawns = 18, speed = 2 },
-    [5431] = { name = "Surf Glider", family = 21, min = 48, max = 50, zone = "Tanaris", x = 67.1, y = 60.4, spawns = 42, speed = 2 },
-    [5432] = { name = "Giant Surf Glider", family = 21, min = 48, max = 50, rank = "elite", zone = "Tanaris", x = 60.2, y = 81.6, spawns = 1, speed = 2 },
-    [5708] = { name = "Spawn of Hakkar", family = 27, min = 51, max = 51, rank = "elite", zone = "Sunken Temple", instance = "dungeon", spawns = 2, speed = 2 },
-    [5756] = { name = "Deviate Venomwing", family = 27, min = 20, max = 21, rank = "elite", zone = "Wailing Caverns", instance = "dungeon", spawns = 12, speed = 2 },
-    [5766] = { name = "Savannah Cub", family = 2, min = 4, max = 5, zone = "The Barrens", x = 61.7, y = 33.1, spawns = 9, speed = 1.2 },
-    [5807] = { name = "The Rake", family = 2, min = 10, max = 10, rank = "rare", zone = "Mulgore", x = 53.4, y = 17, spawns = 1, respawn = { 9000, 9000 }, speed = 1.2 },
-    [5823] = { name = "Death Flayer", family = 20, min = 11, max = 11, rank = "rare", zone = "Durotar", x = 36.5, y = 49.7, spawns = 2, also = { "The Barrens" }, respawn = { 1651, 1651 }, speed = 1.6 },
-    [5828] = { name = "Humar the Pridelord", family = 2, min = 23, max = 23, rank = "rareelite", zone = "The Barrens", x = 62.1, y = 33.3, spawns = 1, respawn = { 54000, 54000 }, speed = 1.3 },
-    [5829] = { name = "Snort the Heckler", family = 25, min = 17, max = 17, rank = "rare", zone = "The Barrens", x = 41.2, y = 22.2, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [5834] = { name = "Azzere the Skyblade", family = 27, min = 25, max = 25, rank = "rare", zone = "The Barrens", x = 44.8, y = 64.1, spawns = 1, respawn = { 19800, 19800 }, speed = 2 },
-    [5842] = { name = "Takk the Leaper", family = 11, min = 19, max = 19, rank = "rareelite", zone = "The Barrens", x = 59.6, y = 8.3, spawns = 1, respawn = { 54000, 54000 }, speed = 2 },
-    [5856] = { name = "Glassweb Spider", family = 3, min = 43, max = 45, zone = "Searing Gorge", x = 65.6, y = 48.2, spawns = 20, speed = 2 },
-    [5857] = { name = "Searing Lava Spider", family = 3, min = 45, max = 47, zone = "Searing Gorge", x = 51.1, y = 61.6, spawns = 26, speed = 2 },
-    [5858] = { name = "Greater Lava Spider", family = 3, min = 47, max = 49, zone = "Searing Gorge", x = 29.7, y = 57.1, spawns = 26, speed = 2 },
-    [5865] = { name = "Dishu", family = 2, min = 13, max = 13, rank = "rare", zone = "The Barrens", x = 50.9, y = 18.2, spawns = 1, respawn = { 9000, 9000 }, speed = 1.5 },
-    [5937] = { name = "Vile Sting", family = 20, min = 35, max = 35, rank = "rareelite", zone = "Thousand Needles", x = 71.5, y = 63.6, spawns = 1, respawn = { 38000, 38000 }, speed = 2 },
-    [5982] = { name = "Black Slayer", family = 7, min = 46, max = 48, zone = "Blasted Lands", x = 58.6, y = 28.3, spawns = 17, speed = 2 },
-    [5984] = { name = "Starving Snickerfang", family = 25, min = 45, max = 46, zone = "Blasted Lands", x = 49, y = 21.7, spawns = 40, speed = 2 },
-    [5985] = { name = "Snickerfang Hyena", family = 25, min = 49, max = 50, zone = "Blasted Lands", x = 54, y = 41, spawns = 16, speed = 2 },
-    [5988] = { name = "Scorpok Stinger", family = 20, min = 50, max = 51, zone = "Blasted Lands", x = 50.8, y = 28.1, spawns = 57, speed = 2 },
-    [5992] = { name = "Ashmane Boar", family = 5, min = 48, max = 49, zone = "Blasted Lands", x = 58.2, y = 30.4, spawns = 16, speed = 2 },
-    [6352] = { name = "Coralshell Lurker", family = 21, min = 53, max = 54, zone = "Azshara", x = 73.2, y = 71.8, spawns = 45, speed = 2 },
-    [6369] = { name = "Coralshell Tortoise", family = 21, min = 50, max = 52, zone = "Azshara", x = 83.7, y = 10.5, spawns = 8, speed = 2 },
-    [6513] = { name = "Un'Goro Stomper", family = 9, min = 51, max = 52, zone = "Un'Goro Crater", x = 65.8, y = 15.6, spawns = 26, speed = 2 },
-    [6514] = { name = "Un'Goro Gorilla", family = 9, min = 50, max = 51, zone = "Un'Goro Crater", x = 65.8, y = 15.6, spawns = 26, speed = 2 },
-    [6516] = { name = "Un'Goro Thunderer", family = 9, min = 52, max = 53, zone = "Un'Goro Crater", x = 67.1, y = 15.3, spawns = 20, speed = 2 },
-    [6585] = { name = "Uhk'loc", family = 9, min = 52, max = 53, rank = "rare", zone = "Un'Goro Crater", x = 68.5, y = 12.7, spawns = 1, respawn = { 27000, 27000 }, speed = 2 },
-    [6788] = { name = "Den Mother", family = 4, min = 18, max = 19, zone = "Darkshore", x = 51.5, y = 38.3, spawns = 2, also = { "Felwood" }, speed = 2 },
-    [6789] = { name = "Thistle Cub", family = 4, min = 9, max = 10, zone = "Felwood", x = 36.1, y = 12.1, spawns = 8, also = { "Darkshore" }, speed = 2 },
-    [7022] = { name = "Venomlash Scorpid", family = 20, min = 39, max = 40, rank = "elite", zone = "Uldaman", instance = "dungeon", spawns = 4, speed = 2 },
-    [7055] = { name = "Blackrock Worg", family = 1, min = 54, max = 55, zone = "Burning Steppes", x = 48.7, y = 57.6, spawns = 6, speed = 2 },
-    [7078] = { name = "Cleft Scorpid", family = 20, min = 35, max = 36, zone = "Uldaman", instance = "dungeon", spawns = 30, speed = 2 },
-    [7097] = { name = "Ironbeak Owl", family = 26, min = 48, max = 49, zone = "Felwood", x = 49, y = 81.5, spawns = 16, also = { "Darkshore", "Ashenvale" }, speed = 2 },
-    [7098] = { name = "Ironbeak Screecher", family = 26, min = 52, max = 53, zone = "Felwood", x = 56.4, y = 21.4, spawns = 13, speed = 2 },
-    [7099] = { name = "Ironbeak Hunter", family = 26, min = 50, max = 51, zone = "Felwood", x = 41.8, y = 50.1, spawns = 19, speed = 2 },
-    [7319] = { name = "Lady Sathrah", family = 3, min = 12, max = 12, zone = "Teldrassil", x = 47.5, y = 26, spawns = 3, speed = 2 },
-    [7405] = { name = "Deadly Cleft Scorpid", family = 20, min = 42, max = 43, zone = "Uldaman", instance = "dungeon", spawns = 10, speed = 2 },
-    [7430] = { name = "Frostsaber Cub", family = 2, min = 55, max = 56, zone = "Winterspring", x = 51.7, y = 11.3, spawns = 20, speed = 1.5 },
-    [7431] = { name = "Frostsaber", family = 2, min = 56, max = 57, zone = "Winterspring", x = 54.4, y = 15.8, spawns = 23, speed = 1.5 },
-    [7432] = { name = "Frostsaber Stalker", family = 2, min = 59, max = 60, zone = "Winterspring", x = 52.1, y = 15.2, spawns = 47, speed = 1.5 },
-    [7433] = { name = "Frostsaber Huntress", family = 2, min = 58, max = 59, zone = "Winterspring", x = 52, y = 12.1, spawns = 29, speed = 1.5 },
-    [7434] = { name = "Frostsaber Pride Watcher", family = 2, min = 59, max = 60, zone = "Winterspring", x = 50.7, y = 8.8, spawns = 5, speed = 1.5 },
-    [7443] = { name = "Shardtooth Mauler", family = 4, min = 55, max = 56, zone = "Winterspring", x = 60.5, y = 42.1, spawns = 55, speed = 2 },
-    [7444] = { name = "Shardtooth Bear", family = 4, min = 53, max = 54, zone = "Winterspring", x = 44.6, y = 37.9, spawns = 34, speed = 2 },
-    [7445] = { name = "Elder Shardtooth", family = 4, min = 57, max = 58, zone = "Winterspring", x = 59.3, y = 23.7, spawns = 45, speed = 2 },
-    [7446] = { name = "Rabid Shardtooth", family = 4, min = 59, max = 60, zone = "Winterspring", x = 60.1, y = 71.5, spawns = 21, speed = 2 },
-    [7455] = { name = "Winterspring Owl", family = 26, min = 54, max = 56, zone = "Winterspring", x = 59.2, y = 35.5, spawns = 44, speed = 2 },
-    [7456] = { name = "Winterspring Screecher", family = 26, min = 57, max = 59, zone = "Winterspring", x = 62.4, y = 53, spawns = 37, speed = 2 },
-    [8207] = { name = "Greater Firebird", family = 7, min = 46, max = 46, rank = "rare", zone = "Tanaris", x = 54.2, y = 39.9, spawns = 1, respawn = { 108000, 108000 }, speed = 1.27 },
-    [8208] = { name = "Murderous Blisterpaw", family = 25, min = 44, max = 44, rank = "rare", zone = "Tanaris", x = 47.4, y = 25, spawns = 1, respawn = { 180000, 180000 }, speed = 1.29 },
-    [8213] = { name = "Ironback", family = 21, min = 51, max = 51, rank = "rare", zone = "The Hinterlands", x = 81.5, y = 49.2, spawns = 1, respawn = { 54000, 54000 }, speed = 2 },
-    [8277] = { name = "Rekk'tilac", family = 3, min = 48, max = 48, rank = "rare", zone = "Searing Gorge", x = 61.9, y = 73.2, spawns = 1, respawn = { 108000, 108000 }, speed = 2 },
-    [8299] = { name = "Spiteflayer", family = 7, min = 52, max = 52, rank = "rare", zone = "Blasted Lands", x = 61.1, y = 35.4, spawns = 1, respawn = { 54000, 54000 }, speed = 1.2 },
-    [8300] = { name = "Ravage", family = 25, min = 51, max = 51, rank = "rare", zone = "Blasted Lands", x = 61.1, y = 36.6, spawns = 1, respawn = { 54000, 54000 }, speed = 1.3 },
-    [8301] = { name = "Clack the Reaver", family = 20, min = 53, max = 53, rank = "rare", zone = "Blasted Lands", x = 48.3, y = 38.7, spawns = 1, respawn = { 54000, 54000 }, speed = 2 },
-    [8303] = { name = "Grunter", family = 5, min = 50, max = 50, rank = "rare", zone = "Blasted Lands", x = 56.1, y = 31.1, spawns = 1, respawn = { 180000, 180000 }, speed = 1.23 },
-    [8600] = { name = "Plaguebat", family = 24, min = 53, max = 55, zone = "Eastern Plaguelands", x = 35.2, y = 75.5, spawns = 173, also = { "Western Plaguelands" }, speed = 2 },
-    [8601] = { name = "Noxious Plaguebat", family = 24, min = 54, max = 56, zone = "Eastern Plaguelands", x = 60.9, y = 61, spawns = 60, speed = 2 },
-    [8602] = { name = "Monstrous Plaguebat", family = 24, min = 56, max = 58, zone = "Eastern Plaguelands", x = 48.3, y = 35.5, spawns = 57, speed = 2 },
-    [8762] = { name = "Timberweb Recluse", family = 3, min = 47, max = 48, zone = "Azshara", x = 37, y = 42, spawns = 24, speed = 2 },
-    [8956] = { name = "Angerclaw Bear", family = 4, min = 47, max = 48, zone = "Felwood", x = 48.4, y = 78.8, spawns = 46, also = { "Ashenvale" }, speed = 2 },
-    [8957] = { name = "Angerclaw Grizzly", family = 4, min = 51, max = 52, zone = "Felwood", x = 57.6, y = 17.8, spawns = 37, also = { "Winterspring" }, speed = 2 },
-    [8958] = { name = "Angerclaw Mauler", family = 4, min = 49, max = 50, zone = "Felwood", x = 39.3, y = 45.1, spawns = 41, speed = 2 },
-    [8959] = { name = "Felpaw Wolf", family = 1, min = 47, max = 48, zone = "Felwood", x = 49.1, y = 83.2, spawns = 53, also = { "Ashenvale" }, speed = 2 },
-    [8960] = { name = "Felpaw Scavenger", family = 1, min = 49, max = 50, zone = "Felwood", x = 39.3, y = 38.8, spawns = 49, also = { "Darkshore" }, speed = 2 },
-    [8961] = { name = "Felpaw Ravager", family = 1, min = 51, max = 52, zone = "Felwood", x = 56.6, y = 19.4, spawns = 16, also = { "Winterspring" }, speed = 2 },
-    [9416] = { name = "Scarshield Worg", family = 1, min = 53, max = 54, zone = "Blackrock Spire", instance = "dungeon", spawns = 12, speed = 1.5 },
-    [9622] = { name = "U'cha", family = 9, min = 55, max = 55, zone = "Un'Goro Crater", x = 68.1, y = 12.6, spawns = 1, speed = 2 },
-    [9690] = { name = "Ember Worg", family = 1, min = 51, max = 52, zone = "Burning Steppes", x = 89.3, y = 50.6, spawns = 7, speed = 2 },
-    [9691] = { name = "Venomtip Scorpid", family = 20, min = 52, max = 53, zone = "Burning Steppes", x = 91.9, y = 44.3, spawns = 11, speed = 2 },
-    [9694] = { name = "Slavering Ember Worg", family = 1, min = 53, max = 54, zone = "Burning Steppes", x = 63.1, y = 54.3, spawns = 5, speed = 2 },
-    [9695] = { name = "Deathlash Scorpid", family = 20, min = 54, max = 55, zone = "Burning Steppes", x = 71, y = 45.2, spawns = 12, speed = 2 },
-    [9696] = { name = "Bloodaxe Worg", family = 1, min = 56, max = 57, zone = "Blackrock Spire", instance = "dungeon", spawns = 16, speed = 1.5 },
-    [9697] = { name = "Giant Ember Worg", family = 1, min = 55, max = 56, zone = "Burning Steppes", x = 26.5, y = 62.8, spawns = 5, speed = 2 },
-    [9698] = { name = "Firetail Scorpid", family = 20, min = 56, max = 57, zone = "Burning Steppes", x = 26.7, y = 60.4, spawns = 9, speed = 2 },
-    [10077] = { name = "Deathmaw", family = 1, min = 53, max = 53, rank = "rare", zone = "Burning Steppes", x = 75.3, y = 32.7, spawns = 2, respawn = { 27000, 27000 }, speed = 1.2 },
-    [10200] = { name = "Rak'shiri", family = 2, min = 57, max = 57, rank = "rare", zone = "Winterspring", x = 51.1, y = 10.7, spawns = 1, respawn = { 54000, 54000 }, speed = 1.5 },
-    [10221] = { name = "Bloodaxe Worg Pup", family = 1, min = 52, max = 53, zone = "Blackrock Spire", instance = "dungeon", spawns = 12, speed = 2 },
-    [10357] = { name = "Ressan the Needler", family = 24, min = 11, max = 11, rank = "rare", zone = "Tirisfal Glades", x = 42.9, y = 67.6, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [10359] = { name = "Sri'skulk", family = 3, min = 13, max = 13, rank = "rare", zone = "Tirisfal Glades", x = 88.2, y = 51.4, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [10375] = { name = "Spire Spiderling", family = 3, min = 55, max = 56, zone = "Blackrock Spire", instance = "dungeon", spawns = 12, speed = 1.5 },
-    [10644] = { name = "Mist Howler", family = 1, min = 22, max = 22, rank = "rare", zone = "Ashenvale", x = 20.9, y = 36.9, spawns = 1, respawn = { 38000, 38000 }, speed = 1.3 },
-    [10737] = { name = "Shy-Rotam", family = 2, min = 60, max = 60, rank = "elite", zone = "Winterspring", x = 49.5, y = 9.7, spawns = 1, speed = 1.5 },
-    [10806] = { name = "Ursius", family = 4, min = 56, max = 56, rank = "elite", zone = "Winterspring", x = 64, y = 24.1, spawns = 1, speed = 2.4 },
-    [10981] = { name = "Frostwolf", family = 1, min = 50, max = 51, zone = "Alterac Valley", x = 48.9, y = 70.4, spawns = 18, speed = 2 },
-    [11357] = { name = "Son of Hakkar", family = 27, min = 60, max = 60, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 20, speed = 2 },
-    [11359] = { name = "Soulflayer", family = 27, min = 61, max = 61, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 10, speed = 2 },
-    [11360] = { name = "Zulian Cub", family = 2, min = 60, max = 60, zone = "Zul'Gurub", instance = "raid", spawns = 12, speed = 2 },
-    [11361] = { name = "Zulian Tiger", family = 2, min = 60, max = 60, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 35, speed = 2 },
-    [11365] = { name = "Zulian Panther", family = 2, min = 60, max = 60, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 53, speed = 2 },
-    [11368] = { name = "Bloodseeker Bat", family = 24, min = 60, max = 60, zone = "Zul'Gurub", instance = "raid", spawns = 42, speed = 1 },
-    [11370] = { name = "Razzashi Broodwidow", family = 3, min = 61, max = 61, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 7, speed = 2.7 },
-    [11735] = { name = "Stonelash Scorpid", family = 20, min = 54, max = 55, zone = "Silithus", x = 56.7, y = 27.6, spawns = 182, also = { "Un'Goro Crater" }, speed = 2 },
-    [11736] = { name = "Stonelash Pincer", family = 20, min = 56, max = 56, zone = "Silithus", x = 40.4, y = 54, spawns = 112, also = { "Un'Goro Crater" }, speed = 2 },
-    [11737] = { name = "Stonelash Flayer", family = 20, min = 57, max = 58, zone = "Silithus", x = 40.7, y = 78.3, spawns = 166, also = { "Un'Goro Crater" }, speed = 2 },
-    [11738] = { name = "Sand Skitterer", family = 3, min = 55, max = 56, zone = "Silithus", x = 56.7, y = 27.6, spawns = 182, also = { "Un'Goro Crater" }, speed = 2 },
-    [11739] = { name = "Rock Stalker", family = 3, min = 57, max = 58, zone = "Silithus", x = 40.7, y = 78.3, spawns = 166, also = { "Un'Goro Crater" }, speed = 2 },
-    [11921] = { name = "Besseleth", family = 3, min = 21, max = 21, rank = "elite", zone = "Stonetalon Mountains", x = 52, y = 73.9, spawns = 1, speed = 2 },
-    [12037] = { name = "Ursol'lok", family = 4, min = 32, max = 32, rank = "rare", zone = "Ashenvale", x = 83.4, y = 48.5, spawns = 1, respawn = { 54000, 54000 }, speed = 1.39 },
-    [12347] = { name = "Enraged Reef Crawler", family = 8, min = 30, max = 32, zone = "Desolace", x = 30.5, y = 31.9, spawns = 19, speed = 2 },
-    [12431] = { name = "Gorefang", family = 1, min = 13, max = 13, rank = "rare", zone = "Silverpine Forest", x = 59.5, y = 7.6, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [13599] = { name = "Stolid Snapjaw", family = 21, min = 46, max = 47, zone = "Maraudon", instance = "dungeon", spawns = 26, speed = 2 },
-    [14123] = { name = "Steeljaw Snapper", family = 21, min = 42, max = 43, zone = "Tanaris", x = 68.5, y = 30.1, spawns = 43, speed = 2 },
-    [14222] = { name = "Araga", family = 2, min = 35, max = 35, rank = "rare", zone = "Hillsbrad Foothills", x = 36, y = 23.7, spawns = 6, also = { "Alterac Mountains" }, respawn = { 115200, 115200 }, speed = 1.36 },
-    [14223] = { name = "Cranky Benj", family = 21, min = 32, max = 32, rank = "rare", zone = "Alterac Mountains", x = 37.3, y = 19.8, spawns = 1, respawn = { 180000, 180000 }, speed = 2 },
-    [14228] = { name = "Giggler", family = 25, min = 34, max = 34, rank = "rare", zone = "Desolace", x = 61.3, y = 28.9, spawns = 1, respawn = { 54000, 54000 }, speed = 2 },
-    [14232] = { name = "Dart", family = 11, min = 38, max = 38, rank = "rare", zone = "Dustwallow Marsh", x = 48.1, y = 16, spawns = 1, respawn = { 27000, 27000 }, speed = 2 },
-    [14233] = { name = "Ripscale", family = 6, min = 39, max = 39, rank = "rare", zone = "Dustwallow Marsh", x = 42, y = 55.3, spawns = 2, respawn = { 38000, 38000 }, speed = 2 },
-    [14234] = { name = "Hayoc", family = 27, min = 41, max = 41, rank = "rare", zone = "Dustwallow Marsh", x = 52, y = 62.9, spawns = 1, respawn = { 38000, 38000 }, speed = 2 },
-    [14266] = { name = "Shanda the Spinner", family = 3, min = 25, max = 25, rank = "rare", zone = "Loch Modan", x = 78.1, y = 52.4, spawns = 1, respawn = { 19800, 19800 }, speed = 2 },
-    [14268] = { name = "Lord Condar", family = 7, min = 16, max = 16, rank = "rare", zone = "Loch Modan", x = 77.7, y = 74.9, spawns = 1, respawn = { 9000, 9000 }, speed = 2 },
-    [14279] = { name = "Creepthess", family = 3, min = 24, max = 24, rank = "rare", zone = "Hillsbrad Foothills", x = 38.6, y = 58.4, spawns = 1, respawn = { 38000, 38000 }, speed = 2 },
-    [14280] = { name = "Big Samras", family = 4, min = 27, max = 27, rank = "rare", zone = "Hillsbrad Foothills", x = 86, y = 39.9, spawns = 1, respawn = { 54000, 54000 }, speed = 2 },
-    [14283] = { name = "Stormpike Owl", family = 26, min = 53, max = 54, zone = "Alterac Valley", x = 53.7, y = 7.3, spawns = 6, speed = 2 },
-    [14339] = { name = "Death Howl", family = 1, min = 49, max = 49, rank = "rare", zone = "Felwood", x = 50, y = 77.1, spawns = 1, respawn = { 108000, 108000 }, speed = 2 },
-    [14343] = { name = "Olm the Wise", family = 26, min = 52, max = 52, rank = "rare", zone = "Felwood", x = 50.2, y = 32.8, spawns = 1, respawn = { 108000, 108000 }, speed = 2 },
-    [14344] = { name = "Mongress", family = 4, min = 50, max = 50, rank = "rare", zone = "Felwood", x = 42.1, y = 75.2, spawns = 1, respawn = { 180000, 180000 }, speed = 2 },
-    [14430] = { name = "Duskstalker", family = 2, min = 9, max = 9, rank = "rare", zone = "Teldrassil", x = 58.1, y = 76.6, spawns = 1, respawn = { 9000, 9000 }, speed = 1.4 },
-    [14472] = { name = "Gretheer", family = 3, min = 57, max = 57, rank = "rare", zone = "Silithus", x = 39.3, y = 55.4, spawns = 1, respawn = { 180000, 180000 }, speed = 1.18 },
-    [14476] = { name = "Krellack", family = 20, min = 56, max = 56, rank = "rare", zone = "Silithus", x = 63.2, y = 16.7, spawns = 1, respawn = { 54000, 54000 }, speed = 2 },
-    [14491] = { name = "Kurmokk", family = 9, min = 42, max = 42, rank = "rare", zone = "Stranglethorn Vale", x = 37.8, y = 61.2, spawns = 1, respawn = { 180000, 180000 }, speed = 1.32 },
-    [14532] = { name = "Razzashi Venombrood", family = 3, min = 60, max = 60, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 31, speed = 2 },
-    [14821] = { name = "Razzashi Raptor", family = 11, min = 60, max = 60, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 32, speed = 2 },
-    [15043] = { name = "Zulian Crocolisk", family = 6, min = 60, max = 60, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 41, speed = 2 },
-    [15067] = { name = "Zulian Stalker", family = 2, min = 61, max = 61, rank = "elite", zone = "Zul'Gurub", instance = "raid", spawns = 1, speed = 2 },
-    [16117] = { name = "Plagued Swine", family = 5, min = 60, max = 60, zone = "Eastern Plaguelands", x = 15.5, y = 33.2, spawns = 17, speed = 2 },
-}
+-- The lists below are text, one beast a line, and are read the first time
+-- the Compendium asks: a table for every beast took far more memory, held
+-- from login whether or not anyone looked. "|" stands between fields, in the
+-- order given beside each text, and ";" between the parts of a list.
+local WORDS = { name = true, zone = true, rank = true, instance = true }
+local LISTS = { also = true, respawn = true }
+
+--- The rows of a beast text, new tables each time.
+function Compendium.Rows(text, fields)
+    local rows = {}
+    for line in text:gmatch("[^\n]+") do
+        local row, at = {}, 0
+        for word in (line .. "|"):gmatch("([^|]*)|") do
+            at = at + 1
+            local field = fields[at]
+            if word ~= "" and field then
+                if LISTS[field] then
+                    local list = {}
+                    for part in word:gmatch("[^;]+") do list[#list + 1] = tonumber(part) or part end
+                    row[field] = list
+                elseif WORDS[field] then
+                    row[field] = word
+                else
+                    row[field] = tonumber(word)
+                end
+            end
+        end
+        rows[#rows + 1] = row
+    end
+    return rows
+end
+
+local FIELDS = { "id", "name", "family", "min", "max", "rank", "zone", "x", "y", "spawns", "speed", "instance", "also", "respawn" }
+local BEASTS = [[
+30|Forest Spider|3|5|6||Elwynn Forest|38.1|69.7|17|2
+43|Mine Spider|3|8|9||Elwynn Forest|61.1|47.3|8|2
+69|Timber Wolf|1|2|2||Elwynn Forest|51.2|40.4|36|2
+113|Stonetusk Boar|5|5|6||Elwynn Forest|38.8|78.6|52|2
+118|Prowler|1|9|10||Elwynn Forest|78.4|62.7|84|1.5||Redridge Mountains
+119|Longsnout|5|10|11||Elwynn Forest|24.4|83.7|7|2||Westfall
+154|Greater Fleshripper|7|16|17||Westfall|59.4|52.3|13|2
+157|Goretusk|5|14|15||Westfall|45.6|55.4|54|2
+199|Young Fleshripper|7|10|11||Westfall|51.9|27.7|36|2||Elwynn Forest
+213|Starving Dire Wolf|1|19|20||Duskwood|35.6|24.5|47|2||Elwynn Forest
+217|Venom Web Spider|3|19|20||Duskwood|31.9|26.6|35|2
+299|Young Wolf|1|1|1||Elwynn Forest|46.6|44.6|45|2
+330|Princess|5|9|9||Elwynn Forest|69.7|79.6|1|2
+345|Bellygrub|5|24|24||Redridge Mountains|16|49.3|1|2
+390|Porcine Entourage|5|7|7||Elwynn Forest|69.7|79.4|2|2
+428|Dire Condor|7|18|19||Redridge Mountains|55.2|46.1|21|2
+442|Tarantula|3|15|16||Redridge Mountains|14.1|75.7|27|2||Elwynn Forest;Duskwood
+454|Young Goretusk|5|12|13||Westfall|50.4|29.4|48|2||Elwynn Forest
+462|Vultros|7|26|26|rare|Westfall|46.1|57.7|16|2|||108000;108000
+471|Mother Fang|3|10|10|rare|Elwynn Forest|62.1|48.1|1|2|||9000;9000
+505|Greater Tarantula|3|19|20||Redridge Mountains|54|43.3|13|2
+521|Lupos|1|23|23|rare|Duskwood|32.6|25.8|3|2|||14400;21600
+524|Rockhide Boar|5|7|8||Elwynn Forest|58|80.8|90|2
+525|Mangy Wolf|1|5|6||Elwynn Forest|37.5|64.9|89|1.7
+539|Pygmy Venom Web Spider|3|18|19||Duskwood|28.8|27.6|43|2||Westfall;Elwynn Forest
+547|Great Goretusk|5|16|17||Redridge Mountains|25.4|60.5|48|2||Westfall
+565|Rabid Dire Wolf|1|20|21||Duskwood|33.1|29.4|35|2||Elwynn Forest
+569|Green Recluse|3|21|22||Duskwood|50.8|20.3|25|2
+574|Naraxis|3|27|27|rare|Duskwood|86.4|47.6|1|2|||27000;27000
+616|Chatter|3|23|23|rare|Redridge Mountains|53.1|37.1|1|2|||19800;19800
+628|Black Ravager|1|24|25||Duskwood|69.7|35.3|10|2
+681|Young Stranglethorn Tiger|2|30|31||Stranglethorn Vale|35.6|12.3|25|1.3
+682|Stranglethorn Tiger|2|32|33||Stranglethorn Vale|42.9|15.2|26|1.3
+683|Young Panther|2|30|31||Stranglethorn Vale|40.5|11.4|25|1.3
+684|Shadowmaw Panther|2|37|38||Stranglethorn Vale|40.3|31.7|77|1.5
+685|Stranglethorn Raptor|11|33|34||Stranglethorn Vale|25.7|15.8|14|2
+686|Lashtail Raptor|11|35|36||Stranglethorn Vale|33.4|24.6|29|2
+687|Jungle Stalker|11|40|41||Stranglethorn Vale|28.8|45.6|43|2
+704|Ragged Timber Wolf|1|2|2||Dun Morogh|26.8|76.3|16|2
+705|Ragged Young Wolf|1|1|1||Dun Morogh|28.8|73.8|51|2
+708|Small Crag Boar|5|3|3||Dun Morogh|22.7|72.3|56|2
+728|Bhag'thera|2|40|40|elite|Stranglethorn Vale|49.6|24|1|1.5
+729|Sin'Dall|2|37|37||Stranglethorn Vale|32.2|17.4|1|1.3
+730|Tethis|11|43|43|elite|Stranglethorn Vale|28.7|44.8|3|2
+731|King Bangalash|2|43|43|elite|Stranglethorn Vale|38.2|35.6|1|1.4
+736|Panther|2|32|33||Stranglethorn Vale|30.9|11.3|16|1.3
+767|Swamp Jaguar|2|36|37||Swamp of Sorrows|33.2|43.2|46|1.2
+768|Shadow Panther|2|39|40||Swamp of Sorrows|87.8|31.4|12|1.6
+769|Deathstrike Tarantula|3|40|41||Swamp of Sorrows|65.3|69.9|38|2
+772|Stranglethorn Tigress|2|37|38||Stranglethorn Vale|40.3|31.7|77|1.3
+822|Young Forest Bear|4|8|9||Elwynn Forest|63.1|77.1|48|2.5
+830|Sand Crawler|8|13|14||Westfall|46.4|10.2|17|2
+831|Sea Crawler|8|15|16||Westfall|33|21.8|12|2
+833|Coyote Packleader|1|11|12||Westfall|41.7|26.7|22|2
+834|Coyote|1|10|11||Westfall|50.7|29.2|48|2||Elwynn Forest
+854|Young Jungle Stalker|11|36|37||Stranglethorn Vale|32.1|43.1|4|2
+855|Young Stranglethorn Raptor|11|30|31||Stranglethorn Vale|24.2|16.3|3|2
+856|Young Lashtail Raptor|11|33|34||Stranglethorn Vale|30.5|23.5|1|2
+858|Sorrow Spinner|3|36|37||Swamp of Sorrows|27.7|43.4|27|2
+922|Silt Crawler|8|40|41||Swamp of Sorrows|90.2|23.8|25|2
+923|Young Black Ravager|1|23|24||Duskwood|40.4|64.9|40|2
+930|Black Widow Hatchling|3|24|25||Duskwood|34.9|46|55|2
+949|Carrion Recluse|3|25|26||Duskwood|18.6|41.9|6|2
+976|Kurzen War Tiger|2|32|33||Stranglethorn Vale|45.9|10|2|1.3
+977|Kurzen War Panther|2|32|33||Stranglethorn Vale|45.7|9.7|2|1.3
+1015|Highland Raptor|11|23|24||Wetlands|49.9|27.6|22|2
+1016|Highland Lashtail|11|24|25||Wetlands|39|23.6|18|2
+1017|Highland Scytheclaw|11|25|26||Wetlands|37.9|22.8|20|2
+1018|Highland Razormaw|11|27|28||Wetlands|65.3|30.2|37|2
+1019|Elder Razormaw|11|29|29||Wetlands|67.9|27.5|24|2||Arathi Highlands
+1020|Mottled Raptor|11|22|23||Wetlands|25.2|49.8|27|2
+1021|Mottled Screecher|11|24|25||Wetlands|24.2|52.5|16|2
+1022|Mottled Scytheclaw|11|25|26||Wetlands|35.2|49.5|14|2
+1023|Mottled Razormaw|11|26|27||Wetlands|33.7|48.5|9|2
+1082|Sawtooth Crocolisk|6|38|39||Swamp of Sorrows|56.5|39.1|25|2
+1084|Young Sawtooth Crocolisk|6|35|36||Swamp of Sorrows|32|47.2|20|2
+1085|Elder Stranglethorn Tiger|2|34|35||Stranglethorn Vale|33.5|18.4|14|1.3
+1087|Sawtooth Snapper|6|41|42||Swamp of Sorrows|83.4|36.3|30|2
+1088|Monstrous Crawler|8|43|44||Swamp of Sorrows|95|56.1|22|2
+1108|Mistvale Gorilla|9|32|33||Stranglethorn Vale|38|17.6|11|2
+1109|Fleshripper|7|13|14||Westfall|43.2|49.1|49|2
+1111|Leech Stalker|3|21|22||Wetlands|52.4|62.8|35|2
+1112|Leech Widow|3|24|24|rare|Wetlands|47.3|59.2|2|2|||27000;27000
+1114|Jungle Thunderer|9|37|38||Stranglethorn Vale|44.1|32.3|42|2
+1125|Crag Boar|5|5|6||Dun Morogh|44.2|59.4|73|2
+1126|Large Crag Boar|5|6|7||Dun Morogh|48.1|47.2|42|2
+1127|Elder Crag Boar|5|7|8||Dun Morogh|45.3|42.6|87|2
+1128|Young Black Bear|4|5|6||Dun Morogh|44.7|55.4|30|2
+1130|Bjarn|4|12|12|rare|Dun Morogh|55.6|58.5|1|2|||9000;9000
+1131|Winter Wolf|1|7|8||Dun Morogh|45.1|43.3|23|2
+1132|Timber|1|10|10|rare|Dun Morogh|34.2|41.8|1|2|||9000;9000
+1133|Starving Winter Wolf|1|8|9||Dun Morogh|34.2|41.8|2|1.9
+1138|Snow Tracker Wolf|1|6|7||Dun Morogh|45.9|46.2|10|2
+1140|Razormaw Matriarch|11|30|30|rare|Wetlands|69.9|29.2|1|2|||27000;27000
+1150|River Crocolisk|6|30|31||Stranglethorn Vale|36.9|10.5|13|2
+1151|Saltwater Crocolisk|6|35|36||Stranglethorn Vale|22.5|19.3|13|2
+1152|Snapjaw Crocolisk|6|35|36||Stranglethorn Vale|40.1|22.9|27|2
+1184|Cliff Lurker|3|13|14||Loch Modan|57.1|65.2|16|2
+1185|Wood Lurker|3|17|18||Loch Modan|75.6|35.9|11|2
+1186|Elder Black Bear|4|11|12||Loch Modan|29.4|40.3|24|2
+1188|Grizzled Black Bear|4|13|14||Loch Modan|65.5|69.7|24|2
+1189|Black Bear Patriarch|4|16|17||Loch Modan|68.5|36.4|22|2
+1190|Mountain Boar|5|10|11||Loch Modan|33.9|31.8|26|2
+1191|Mangy Mountain Boar|5|14|15||Loch Modan|58.5|61.3|32|2
+1192|Elder Mountain Boar|5|16|17||Loch Modan|66.3|40.1|19|2
+1194|Mountain Buzzard|7|15|16||Loch Modan|74.7|67.7|25|2
+1195|Forest Lurker|3|10|11||Loch Modan|31.1|41.6|36|2
+1196|Ice Claw Bear|4|7|8||Dun Morogh|38.5|43.5|48|2
+1199|Juvenile Snow Leopard|2|5|6||Dun Morogh|41.7|60.2|15|1.5
+1201|Snow Leopard|2|7|8||Dun Morogh|48.3|56.5|70|2
+1216|Shore Crawler|8|17|18||Westfall|28.8|77.8|22|2
+1225|Ol' Sooty|4|20|20|elite|Loch Modan|42.5|64.7|1|2
+1258|Black Ravager Mastiff|1|25|26||Duskwood|67.3|35.1|6|2
+1353|Sarltooth|11|29|29||Wetlands|33.2|51.5|1|2
+1400|Wetlands Crocolisk|6|23|24||Wetlands|32.6|31.6|52|2
+1417|Young Wetlands Crocolisk|6|21|22||Wetlands|53.1|42.3|77|2
+1504|Young Night Web Spider|3|2|3||Tirisfal Glades|28.3|57.4|30|2
+1505|Night Web Spider|3|3|4||Tirisfal Glades|24.8|59.7|26|2
+1508|Young Scavenger|1|1|1||Tirisfal Glades|30.8|62.1|18|2
+1509|Ragged Scavenger|1|2|3||Tirisfal Glades|36.6|60.8|19|2
+1512|Duskbat|24|1|2||Tirisfal Glades|30.1|65.4|40|2
+1513|Mangy Duskbat|24|3|4||Tirisfal Glades|35.7|61.5|21|2
+1553|Greater Duskbat|24|6|7||Tirisfal Glades|51.4|49.5|120|2
+1554|Vampiric Duskbat|24|8|9||Tirisfal Glades|70.2|53.7|167|2||Western Plaguelands
+1555|Vicious Night Web Spider|3|9|10||Tirisfal Glades|86|52.5|36|2
+1557|Elder Mistvale Gorilla|9|40|41||Stranglethorn Vale|33|64.8|28|2
+1558|Silverback Patriarch|9|42|43||Stranglethorn Vale|36.4|62.4|9|2
+1688|Night Web Matriarch|3|5|5||Tirisfal Glades|24|58.2|1|2
+1689|Scarred Crag Boar|5|9|10||Dun Morogh|78.9|49.5|33|2||Loch Modan
+1693|Loch Crocolisk|6|14|15||Loch Modan|54.5|41.7|27|2
+1713|Elder Shadowmaw Panther|2|42|43||Stranglethorn Vale|35.6|57.8|9|1.5
+1765|Worg|1|10|11||Silverpine Forest|63.8|11.1|36|2||Tirisfal Glades;Undercity
+1766|Mottled Worg|1|11|12||Silverpine Forest|54.9|13.6|40|2
+1778|Ferocious Grizzled Bear|4|11|12||Silverpine Forest|48.8|32.9|39|2
+1780|Moss Stalker|3|12|13||Silverpine Forest|35.7|14.9|15|2
+1781|Mist Creeper|3|13|14||Silverpine Forest|35.2|9.6|19|2
+1797|Giant Grizzled Bear|4|12|13||Silverpine Forest|52.9|51.8|45|2
+1809|Carrion Vulture|7|50|52||Western Plaguelands|29.9|54.7|3|2||Tirisfal Glades
+1815|Diseased Black Bear|4|51|52||Western Plaguelands|34.2|62.1|41|2||Tirisfal Glades
+1816|Diseased Grizzly|4|55|56||Western Plaguelands|60.4|54.1|43|2
+1817|Diseased Wolf|1|53|54||Western Plaguelands|47.4|43.7|36|2||Tirisfal Glades
+1821|Carrion Lurker|3|52|53||Western Plaguelands|47.3|46|38|2||Tirisfal Glades
+1822|Venom Mist Lurker|3|50|51||Western Plaguelands|33.4|61.4|29|2||Tirisfal Glades
+1824|Plague Lurker|3|54|55||Western Plaguelands|60.8|53.5|32|2
+1922|Gray Forest Wolf|1|7|8||Elwynn Forest|65.1|64.4|56|1.7
+1923|Bloodsnout Worg|1|16|17||Silverpine Forest|49.8|77.7|22|2
+1961|Mangeclaw|4|11|11||Dun Morogh|78.3|37.8|1|2
+1984|Young Thistle Boar|5|1|2||Teldrassil|59.1|43.3|24|2
+1985|Thistle Boar|5|2|3||Teldrassil|59.5|36.8|21|2
+1986|Webwood Spider|3|3|4||Teldrassil|56.9|28.4|44|2
+1994|Githyiss the Vile|3|5|5||Teldrassil|56.6|26.3|1|2
+1995|Strigid Owl|26|5|6||Teldrassil|58.7|56.4|36|2
+1996|Strigid Screecher|26|7|8||Teldrassil|41.1|68.4|37|2||Darnassus
+1997|Strigid Hunter|26|8|9||Teldrassil|38.1|39.5|13|2
+1998|Webwood Lurker|3|5|6||Teldrassil|59.6|59.7|37|2
+1999|Webwood Venomfang|3|7|8||Teldrassil|45.4|70.2|31|2||Darnassus
+2000|Webwood Silkspinner|3|8|9||Teldrassil|45.1|35.1|16|2
+2001|Giant Webwood Spider|3|10|11||Teldrassil|41.2|28.9|4|2
+2031|Young Nightsaber|2|1|1||Teldrassil|61.6|44.2|25|2
+2032|Mangy Nightsaber|2|2|2||Teldrassil|60.8|35.7|25|2
+2033|Elder Nightsaber|2|8|9||Teldrassil|44.6|37.7|15|1.4
+2034|Feral Nightsaber|2|10|11||Teldrassil|38.3|26.8|6|1.5
+2042|Nightsaber|2|5|6||Teldrassil|58.8|58.4|41|1.4
+2043|Nightsaber Stalker|2|7|8||Teldrassil|47.1|70.9|32|1.4
+2069|Moonstalker|2|14|15||Darkshore|38|59.7|50|1.3
+2070|Moonstalker Runt|2|10|17||Darkshore|44.1|43.8|62|1.3
+2071|Moonstalker Matriarch|2|19|20||Darkshore|43|90.8|12|1.3
+2089|Giant Wetlands Crocolisk|6|25|26||Wetlands|19|24.8|13|2
+2163|Thistle Bear|4|11|12||Darkshore|43.4|34.7|82|2||Felwood
+2165|Grizzled Thistle Bear|4|16|17||Darkshore|40.1|79.8|21|2||Felwood
+2172|Strider Clutchmother|12|20|20|rare|Darkshore|34.8|87.3|1|2|||19800;19800
+2175|Shadowclaw|2|13|13|rare|Darkshore|40.3|40.5|1|1.5|||9000;9000
+2231|Pygmy Tide Crawler|8|9|10||Darkshore|36.2|44.5|46|2
+2232|Tide Crawler|8|12|14||Darkshore|41.6|30.1|27|2
+2233|Encrusted Tide Crawler|8|18|20||Darkshore|51.3|23.2|15|2
+2234|Young Reef Crawler|8|10|11||Darkshore|37|34.3|17|2
+2235|Reef Crawler|8|15|17||Darkshore|44.8|21.8|18|2
+2236|Raging Reef Crawler|8|20|21||Darkshore|55.5|19.2|33|2||Ashenvale
+2237|Moonstalker Sire|2|17|18||Darkshore|44|80|24|1.3||Ashenvale
+2321|Foreststrider Fledgling|12|11|13||Darkshore|41.9|45.8|98|2||Felwood
+2322|Foreststrider|12|14|16||Darkshore|49.1|36.6|48|2
+2323|Giant Foreststrider|12|17|19||Darkshore|43.2|80.2|68|2||Ashenvale;Felwood
+2348|Elder Moss Creeper|3|26|27||Hillsbrad Foothills|63.9|66.4|30|2||Arathi Highlands
+2349|Giant Moss Creeper|3|24|25||Hillsbrad Foothills|40.2|49.6|174|2||Alterac Mountains;Arathi Highlands
+2350|Forest Moss Creeper|3|20|21||Hillsbrad Foothills|56.5|30.1|69|2||Alterac Mountains
+2351|Gray Bear|4|21|22||Hillsbrad Foothills|56.9|28.9|75|2||Alterac Mountains;Silverpine Forest
+2354|Vicious Gray Bear|4|22|23||Hillsbrad Foothills|51.5|37.8|53|2||Alterac Mountains
+2356|Elder Gray Bear|4|25|26||Hillsbrad Foothills|62.4|48.9|144|2||Alterac Mountains;Arathi Highlands
+2384|Starving Mountain Lion|2|23|24||Hillsbrad Foothills|50.2|41.3|55|1.2||Alterac Mountains
+2385|Feral Mountain Lion|2|27|28||Hillsbrad Foothills|61.1|66.9|19|1.2||Arathi Highlands
+2406|Mountain Lion|2|32|33||Alterac Mountains|42.8|78.5|58|1.4||Hillsbrad Foothills;Western Plaguelands
+2407|Hulking Mountain Lion|2|33|34||Alterac Mountains|66.7|51.1|44|1.4||Hillsbrad Foothills;Western Plaguelands
+2408|Snapjaw|21|30|31||Alterac Mountains|28.8|39.7|131|2||Silverpine Forest;Hillsbrad Foothills;Western Plaguelands
+2476|Large Loch Crocolisk|6|22|22|rare|Loch Modan|58.8|30.9|1|1.48|||19800;19800
+2505|Saltwater Snapjaw|21|49|50||The Hinterlands|81.5|60.5|60|2
+2521|Skymane Gorilla|9|50|50||Stranglethorn Vale|40.9|81.9|19|2
+2522|Jaguero Stalker|2|50|50||Stranglethorn Vale|37.5|82.8|14|2
+2544|Southern Sand Crawler|8|40|41||Stranglethorn Vale|29.9|85.7|24|2
+2559|Highland Strider|11|30|31||Arathi Highlands|46.8|41.1|118|2
+2560|Highland Thrasher|11|33|34||Arathi Highlands|32.6|56.6|67|2
+2561|Highland Fleshstalker|11|36|37||Arathi Highlands|50|70.4|19|2
+2563|Plains Creeper|3|32|33||Arathi Highlands|48.7|50.8|115|2||Hillsbrad Foothills
+2565|Giant Plains Creeper|3|35|36||Arathi Highlands|54.4|54.9|43|2
+2578|Young Mesa Buzzard|7|31|32||Arathi Highlands|50.2|42|18|2
+2579|Mesa Buzzard|7|34|35||Arathi Highlands|34.1|61.9|14|2
+2580|Elder Mesa Buzzard|7|37|38||Arathi Highlands|23.8|71.2|8|2
+2635|Elder Saltwater Crocolisk|6|38|38|elite|Stranglethorn Vale|29.8|25.5|4|2
+2680|Vilebranch Wolf Pup|1|46|47||The Hinterlands|63.5|68.9|14|2
+2681|Vilebranch Raiding Wolf|1|50|51|elite|The Hinterlands|60|76|18|1.7||Arathi Highlands
+2686|Witherbark Broodguard|3|44|45||The Hinterlands|33.3|69.3|20|2
+2727|Crag Coyote|1|35|36||Badlands|51.1|37.9|28|2
+2728|Feral Crag Coyote|1|37|38||Badlands|56.7|61|39|2
+2729|Elder Crag Coyote|1|39|40||Badlands|29.7|64.1|47|2||Dun Morogh
+2730|Rabid Crag Coyote|1|42|43||Badlands|70.3|33.7|6|2
+2731|Ridge Stalker|2|36|37||Badlands|46.2|37.6|25|1.3
+2732|Ridge Huntress|2|38|39||Badlands|41.7|59.9|42|2
+2734|Ridge Stalker Patriarch|2|40|41||Badlands|20.3|62|22|1.3
+2753|Barnabus|1|38|38||Badlands|46.3|74.3|1|2
+2829|Starving Buzzard|7|35|37||Badlands|57.5|28.6|6|2
+2830|Buzzard|7|37|39||Badlands|49.5|63.8|7|2
+2831|Giant Buzzard|7|39|41||Badlands|17.1|61.3|17|2
+2850|Broken Tooth|2|37|37|rare|Badlands|60.4|30.1|3|1|||28800;28800
+2923|Mangy Silvermane|1|41|42||The Hinterlands|19.6|52.3|22|2
+2924|Silvermane Wolf|1|43|44||The Hinterlands|32.2|55.2|32|2
+2925|Silvermane Howler|1|45|46||The Hinterlands|43|53.7|20|2
+2926|Silvermane Stalker|1|47|48||The Hinterlands|65.4|53.3|60|2
+2931|Zaricotl|7|55|55|rareelite|Badlands|56.1|61.7|1|2|||38000;38000
+2954|Bristleback Battleboar|5|4|5||Mulgore|62.3|79.2|14|2
+2955|Plainstrider|12|1|2||Mulgore|48.1|81.8|97|2
+2956|Adult Plainstrider|12|6|7||Mulgore|43|55|97|2||Desolace;The Barrens
+2957|Elder Plainstrider|12|8|9||Mulgore|51.5|27.9|123|2||The Barrens;Desolace
+2958|Prairie Wolf|1|5|6||Mulgore|41.5|65.6|118|1.5
+2959|Prairie Stalker|1|7|8||Mulgore|49.3|47.1|150|1.5||Desolace;The Barrens
+2960|Prairie Wolf Alpha|1|9|10||Mulgore|54.1|33.9|141|1.4||The Barrens;Desolace;Thunder Bluff
+2961|Mountain Cougar|2|3|3||Mulgore|48.5|89.8|73|2
+2966|Battleboar|5|3|4||Mulgore|56.1|84.2|46|2
+2969|Wiry Swoop|7|5|7||Mulgore|40.7|63.4|17|2
+2970|Swoop|7|7|9||Mulgore|49.8|44.4|35|2||Desolace
+2971|Taloned Swoop|7|8|10||Mulgore|53.2|23.7|23|2||The Barrens
+3035|Flatland Cougar|2|7|8||Mulgore|48|43.1|97|2||Desolace;The Barrens
+3068|Mazzranache|12|9|9|rare|Mulgore|50.4|42.6|1|2|||9000;9000
+3098|Mottled Boar|5|1|2||Durotar|44.5|65|68|2||The Barrens
+3099|Dire Mottled Boar|5|6|7||Durotar|48.3|45.9|114|2
+3100|Elder Mottled Boar|5|8|9||Durotar|44.6|27|159|2||The Barrens;Orgrimmar
+3106|Pygmy Surf Crawler|8|5|6||Durotar|61.3|61.8|55|2||The Barrens
+3107|Surf Crawler|8|7|8||Durotar|63.1|74|80|2||The Barrens
+3108|Encrusted Surf Crawler|8|9|10||Durotar|57.7|13.1|11|2
+3110|Dreadmaw Crocolisk|6|9|11||Durotar|34.4|44.2|96|2||The Barrens
+3121|Durotar Tiger|2|7|8||Durotar|64.6|85|47|1.3||The Barrens
+3122|Bloodtalon Taillasher|11|6|8||Durotar|42.3|49.1|71|2||The Barrens
+3123|Bloodtalon Scythemaw|11|8|10||Durotar|42.1|21.3|47|2||The Barrens
+3124|Scorpid Worker|20|3|3||Durotar|41.4|63.1|61|2||The Barrens
+3125|Clattering Scorpid|20|5|6||Durotar|54.6|59.3|71|2
+3126|Armored Scorpid|20|7|8||Durotar|46.8|35.5|67|2||The Barrens
+3127|Venomtail Scorpid|20|9|10||Durotar|36.8|27|64|2||The Barrens
+3225|Corrupted Mottled Boar|5|10|11||Durotar|36.9|40.1|2|2
+3226|Corrupted Scorpid|20|10|11||Durotar|36.6|29.3|5|2||The Barrens
+3227|Corrupted Bloodtalon Scythemaw|11|10|11||Durotar|43.7|31.7|6|2||The Barrens
+3228|Corrupted Surf Crawler|8|10|11||Durotar|60.4|21.8|2|2
+3231|Corrupted Dreadmaw Crocolisk|6|11|12||Durotar|34.5|25.9|4|2||The Barrens
+3241|Savannah Patriarch|2|15|16||The Barrens|45.5|16.6|7|1.3
+3243|Savannah Highmane|2|12|13||The Barrens|51.7|26.2|6|1.5
+3244|Greater Plainstrider|12|11|12||The Barrens|51.7|23.1|93|2
+3245|Ornery Plainstrider|12|16|17||The Barrens|59.5|33.5|89|1.3
+3246|Fleeting Plainstrider|12|12|13||The Barrens|55.7|29.6|147|2||Durotar
+3247|Thunderhawk Hatchling|27|18|20||The Barrens|46.8|50.9|14|2
+3249|Greater Thunderhawk|27|23|24||The Barrens|46.9|76.2|16|2
+3250|Silithid Creeper|20|20|21||The Barrens|45.2|70.2|27|2||Dustwallow Marsh;Mulgore
+3252|Silithid Swarmer|20|21|22||The Barrens|44.9|69.7|31|2||Mulgore;Dustwallow Marsh
+3254|Sunscale Lashtail|11|11|13||The Barrens|51.3|22.6|9|2
+3255|Sunscale Screecher|11|13|15||The Barrens|56|33.5|169|2
+3256|Sunscale Scytheclaw|11|16|18||The Barrens|47.8|43.2|90|2||Stonetalon Mountains
+3257|Ishamuhale|11|19|19||The Barrens|59.7|30.3|1|2
+3281|Sarkoth|20|4|4||Durotar|40.5|66.8|2|2||The Barrens
+3415|Savannah Huntress|2|11|12||The Barrens|51.7|25.7|47|1.5
+3416|Savannah Matriarch|2|17|18||The Barrens|61.7|33.1|10|1.7
+3424|Thunderhawk Cloudscraper|27|20|22||The Barrens|46.7|61.5|6|2
+3425|Savannah Prowler|2|14|15||The Barrens|42|23.5|103|1.4
+3461|Oasis Snapjaw|21|15|16||The Barrens|48.1|40.5|37|2
+3472|Washte Pawne|27|25|25||The Barrens|44.8|78.9|4|2
+3475|Echeyakee|2|16|16||The Barrens|56.1|17.4|1|2
+3503|Silithid Protector|8|18|19||The Barrens|45.5|72.5|1|2
+3566|Flatland Prowler|2|9|9||Mulgore|49.8|18.1|133|2||The Barrens;Desolace;Thunder Bluff
+3581|Sewer Beast|6|50|50|rare|Stormwind City|35.5|45.4|6|2|||7286;7286
+3630|Deviate Coiler|27|15|16|elite|The Barrens|46.1|34.6|4|2
+3631|Deviate Stinglash|27|16|17|elite|The Barrens|47.4|33.6|7|2
+3632|Deviate Creeper|11|15|16|elite|The Barrens|46.2|34.3|12|2
+3633|Deviate Slayer|11|16|17|elite|The Barrens|47.9|32.6|14|2
+3634|Deviate Stalker|11|15|17|elite|The Barrens|48.1|34|4|2
+3636|Deviate Ravager|11|18|19|elite|Wailing Caverns|||16|2|dungeon
+3637|Deviate Guardian|11|18|19|elite|Wailing Caverns|||14|2|dungeon
+3653|Kresh|21|20|20|elite|Wailing Caverns|||1|2|dungeon
+3809|Ashenvale Bear|4|21|22||Ashenvale|45.9|59.6|91|2
+3810|Elder Ashenvale Bear|4|25|26||Ashenvale|69.6|56.6|42|2
+3811|Giant Ashenvale Bear|4|29|30||Ashenvale|82.9|48.4|3|2
+3812|Clattering Crawler|8|19|20||Ashenvale|12.4|22.9|43|2||Darkshore
+3814|Spined Crawler|8|20|21||Ashenvale|12.5|21.4|54|2||Darkshore
+3819|Wildthorn Stalker|3|20|21||Ashenvale|35.7|56.1|110|2||Stonetalon Mountains
+3820|Wildthorn Venomspitter|3|24|25||Ashenvale|62.2|62.2|28|2
+3821|Wildthorn Lurker|3|28|29||Ashenvale|91|55.3|26|2
+3823|Ghostpaw Runner|1|19|20||Ashenvale|31.3|49.8|74|2||Darkshore;Stonetalon Mountains
+3824|Ghostpaw Howler|1|23|24||Ashenvale|56.4|71.8|34|2
+3825|Ghostpaw Alpha|1|27|28||Ashenvale|71.9|58|26|1.3||Felwood
+3861|Bleak Worg|1|18|19|elite|Shadowfang Keep|||8|2|dungeon
+3862|Slavering Worg|1|18|19|elite|Shadowfang Keep|||8|1.2|dungeon
+3866|Vile Bat|24|22|23|elite|Shadowfang Keep|||1|2|dungeon
+3868|Blood Seeker|24|23|24|elite|Shadowfang Keep|||1|2|dungeon
+4005|Deepmoss Creeper|3|16|17||Stonetalon Mountains|59.2|78.1|23|2
+4006|Deepmoss Webspinner|3|19|20||Stonetalon Mountains|70.2|46.1|45|2
+4007|Deepmoss Venomspitter|3|17|18||Stonetalon Mountains|54|61.5|55|2
+4040|Cave Stalker|3|21|22||Wetlands|48.4|60.7|17|2
+4067|Twilight Runner|2|23|24||Stonetalon Mountains|33.3|9.9|15|1.3
+4117|Cloud Serpent|27|25|26||Thousand Needles|40.5|50.2|6|2||The Barrens
+4118|Venomous Cloud Serpent|27|26|28||Thousand Needles|28|42.2|15|2||The Barrens
+4119|Elder Cloud Serpent|27|27|29||Thousand Needles|51.6|43.9|20|2
+4124|Needles Cougar|2|27|28||Thousand Needles|36.4|46.9|48|1.2||Feralas;The Barrens
+4126|Crag Stalker|2|25|26||Thousand Needles|40.4|51.7|28|1.6||The Barrens
+4127|Hecklefang Hyena|25|15|16||The Barrens|57.9|34.7|109|2||Durotar
+4128|Hecklefang Stalker|25|22|23||The Barrens|47.1|77.4|44|2||Dustwallow Marsh
+4129|Hecklefang Snarler|25|18|19||The Barrens|45.5|49.3|28|2
+4139|Scorpid Terror|20|33|34||Thousand Needles|82.8|79.7|16|2
+4140|Scorpid Reaver|20|31|32||Thousand Needles|73.9|61|35|2
+4142|Sparkleshell Tortoise|21|30|31||Thousand Needles|76.2|58.6|28|2
+4143|Sparkleshell Snapper|21|34|35||Thousand Needles|84.8|64.4|32|2
+4144|Sparkleshell Borer|21|32|33||Thousand Needles|79.9|85.7|6|2
+4154|Salt Flats Scavenger|7|30|32||Thousand Needles|87.1|65.7|7|2
+4158|Salt Flats Vulture|7|32|34||Thousand Needles|84.2|77.4|9|2
+4248|Pesterhide Hyena|25|26|27||Thousand Needles|28.2|41.8|58|2||The Barrens
+4249|Pesterhide Snarler|25|28|29||Thousand Needles|53.2|46.7|47|2||Feralas;The Barrens
+4250|Galak Packhound|25|24|24||Thousand Needles|25.1|37.2|1|1.5
+4304|Scarlet Tracking Hound|25|33|34|elite|Scarlet Monastery|||7|1.5|dungeon
+4316|Kolkar Packhound|25|13|13||The Barrens|53.6|42|13|2
+4341|Drywallow Crocolisk|6|35|36||Dustwallow Marsh|46.2|21.7|81|2||The Barrens
+4342|Drywallow Vicejaw|6|36|37||Dustwallow Marsh|41.1|30.9|121|2||The Barrens
+4343|Drywallow Snapper|6|37|38||Dustwallow Marsh|42.4|49.8|184|2||The Barrens
+4344|Mottled Drywallow Crocolisk|6|38|39||Dustwallow Marsh|42.7|55.7|118|2||The Barrens
+4345|Drywallow Daggermaw|6|40|41||Dustwallow Marsh|47.2|72.8|75|2||The Barrens
+4346|Noxious Flayer|27|35|36||Dustwallow Marsh|55.6|19|6|2||The Barrens
+4351|Bloodfen Raptor|11|35|36||Dustwallow Marsh|50.8|21.5|86|2||The Barrens
+4352|Bloodfen Screecher|11|36|37||Dustwallow Marsh|48.2|18|29|2
+4355|Bloodfen Scytheclaw|11|37|38||Dustwallow Marsh|41.9|49.9|105|2||The Barrens
+4356|Bloodfen Razormaw|11|39|40||The Barrens|53.2|89.5|50|2||Dustwallow Marsh
+4357|Bloodfen Lashtail|11|40|41||Dustwallow Marsh|35.1|66.6|64|2||The Barrens
+4376|Darkmist Spider|3|35|36||The Barrens|53|65.6|40|2||Dustwallow Marsh
+4377|Darkmist Lurker|3|37|38||Dustwallow Marsh|32.5|22.5|14|2||The Barrens
+4378|Darkmist Recluse|3|36|37||The Barrens|53|65.6|38|2||Dustwallow Marsh
+4379|Darkmist Silkspinner|3|38|39||Dustwallow Marsh|32.3|22.3|48|2||The Barrens
+4380|Darkmist Widow|3|40|40|rare|Dustwallow Marsh|31.2|20.4|2|2||The Barrens|27000;27000
+4396|Mudrock Tortoise|21|36|37||Dustwallow Marsh|62.4|25.3|30|2||The Barrens
+4397|Mudrock Spikeshell|21|37|38||Dustwallow Marsh|61.4|21|79|2||The Barrens
+4398|Mudrock Burrower|21|39|40||Dustwallow Marsh|52|43.5|20|2
+4399|Mudrock Borer|21|42|43||Dustwallow Marsh|60.4|61.8|11|2
+4400|Mudrock Snapjaw|21|41|42||Dustwallow Marsh|60.4|57.5|12|2
+4411|Darkfang Lurker|3|36|37||Dustwallow Marsh|44.1|30.7|71|2||The Barrens
+4412|Darkfang Creeper|3|38|39||Dustwallow Marsh|43.2|53.9|55|2||The Barrens
+4413|Darkfang Spider|3|35|36||Dustwallow Marsh|52.2|27.2|40|2||The Barrens
+4414|Darkfang Venomspitter|3|37|38||Dustwallow Marsh|41.7|47.6|101|2||The Barrens
+4415|Giant Darkfang Spider|3|40|41||Dustwallow Marsh|56.1|56|28|2
+4425|Blind Hunter|24|32|32|rareelite|Razorfen Kraul|||1|2|dungeon||36000;36000
+4511|Agam'ar|5|24|25|elite|Razorfen Kraul|||15|2|dungeon
+4512|Rotting Agam'ar|5|28|28|elite|Razorfen Kraul|||3|2|dungeon
+4514|Raging Agam'ar|5|25|26|elite|Razorfen Kraul|||15|2|dungeon
+4538|Kraul Bat|24|30|31|elite|Razorfen Kraul|||13|2|dungeon
+4539|Greater Kraul Bat|24|32|32|elite|Razorfen Kraul|||7|2|dungeon
+4548|Steelsnap|25|30|30||The Barrens|37.9|91.2|2|2||Thousand Needles
+4662|Magram Bonepaw|25|37|38||Desolace|73.8|77.6|6|2
+4688|Bonepaw Hyena|25|33|35||Desolace|55.9|41|3|2
+4689|Starving Bonepaw|25|30|32||Desolace|62|32.3|3|2
+4690|Rabid Bonepaw|25|36|38||Desolace|43.1|50.3|2|2
+4692|Dread Swoop|7|32|33||Desolace|56.5|41.1|102|2||Stonetalon Mountains
+4693|Dread Flyer|7|36|37||Desolace|53.6|49.3|50|2||Stonetalon Mountains
+4694|Dread Ripper|7|39|40||Desolace|59.6|79.1|10|2
+4695|Carrion Horror|7|35|37||Desolace|51.5|59.3|15|2
+4696|Scorpashi Snapper|20|30|31||Desolace|65.5|27.9|78|2||Stonetalon Mountains
+4697|Scorpashi Lasher|20|34|35||Desolace|58.9|54.7|26|2
+4699|Scorpashi Venomlash|20|38|39||Desolace|55.3|83.3|15|2
+4821|Skittering Crustacean|8|22|23|elite|Blackfathom Deeps|||11|2|dungeon
+4822|Snapping Crustacean|8|23|24|elite|Blackfathom Deeps|||18|2|dungeon
+4823|Barbed Crustacean|8|25|26|elite|Blackfathom Deeps|||3|2|dungeon
+4824|Aku'mai Fisher|21|23|24|elite|Blackfathom Deeps|||6|2|dungeon
+4825|Aku'mai Snapjaw|21|26|27|elite|Blackfathom Deeps|||7|2|dungeon
+4841|Deadmire|6|45|45||Dustwallow Marsh|48.8|56.7|1|2
+4861|Shrike Bat|24|38|39|elite|Uldaman|||8|2|dungeon
+4887|Ghamoo-ra|21|25|25|elite|Blackfathom Deeps|||1|2|dungeon
+4950|Spot|1|35|35||Dustwallow Marsh|68|46.8|1|2
+5053|Deviate Crocolisk|6|18|19||Wailing Caverns|||14|2|dungeon
+5056|Deviate Dreadfang|27|20|21|elite|Wailing Caverns|||11|2|dungeon
+5260|Groddoc Ape|9|42|43||Feralas|58.6|58.7|26|2
+5262|Groddoc Thunderer|9|49|50||Feralas|43.9|23.8|34|2
+5268|Ironfur Bear|4|41|42||Feralas|78|45.4|69|2||Thousand Needles
+5272|Grizzled Ironfur Bear|4|44|45||Feralas|61.4|50.9|32|2
+5274|Ironfur Patriarch|4|48|49||Feralas|45.9|24.2|28|2
+5286|Longtooth Runner|1|40|41||Feralas|64.5|48.6|103|2||Thousand Needles
+5287|Longtooth Howler|1|43|44||Feralas|61.9|51.1|38|2
+5288|Rabid Longtooth|1|47|48||Feralas|43.1|21.1|27|2
+5291|Hakkari Frostwing|27|49|50|elite|Sunken Temple|||7|2|dungeon
+5307|Vale Screecher|27|41|43||Feralas|58.2|57.8|4|2
+5308|Rogue Vale Screecher|27|44|46||Feralas|46.6|47.6|20|2
+5349|Arash-ethis|27|49|49|rare|Feralas|44.8|25|1|2|||27000;27000
+5356|Snarler|1|42|42|rare|Feralas|84.4|38.3|1|2|||27000;27000
+5422|Scorpid Hunter|20|40|41||Tanaris|54.6|29.9|45|2||Thousand Needles
+5423|Scorpid Tail Lasher|20|43|44||Tanaris|50.2|39.4|88|2||Un'Goro Crater
+5424|Scorpid Dunestalker|20|46|47||Tanaris|43.7|57.6|102|2||Un'Goro Crater
+5425|Starving Blisterpaw|25|41|42||Tanaris|49.2|28.3|63|2||Un'Goro Crater
+5426|Blisterpaw Hyena|25|44|45||Tanaris|52.2|48.7|129|2
+5427|Rabid Blisterpaw|25|47|48||Tanaris|40.2|63.9|102|2||Un'Goro Crater
+5428|Roc|7|41|43||Tanaris|49.9|31.2|18|2
+5429|Fire Roc|7|43|45||Tanaris|48.3|44.2|41|2
+5430|Searing Roc|7|47|49||Tanaris|39.6|64.6|18|2
+5431|Surf Glider|21|48|50||Tanaris|67.1|60.4|42|2
+5432|Giant Surf Glider|21|48|50|elite|Tanaris|60.2|81.6|1|2
+5708|Spawn of Hakkar|27|51|51|elite|Sunken Temple|||2|2|dungeon
+5756|Deviate Venomwing|27|20|21|elite|Wailing Caverns|||12|2|dungeon
+5766|Savannah Cub|2|4|5||The Barrens|61.7|33.1|9|1.2
+5807|The Rake|2|10|10|rare|Mulgore|53.4|17|1|1.2|||9000;9000
+5823|Death Flayer|20|11|11|rare|Durotar|36.5|49.7|2|1.6||The Barrens|1651;1651
+5828|Humar the Pridelord|2|23|23|rareelite|The Barrens|62.1|33.3|1|1.3|||54000;54000
+5829|Snort the Heckler|25|17|17|rare|The Barrens|41.2|22.2|1|2|||9000;9000
+5834|Azzere the Skyblade|27|25|25|rare|The Barrens|44.8|64.1|1|2|||19800;19800
+5842|Takk the Leaper|11|19|19|rareelite|The Barrens|59.6|8.3|1|2|||54000;54000
+5856|Glassweb Spider|3|43|45||Searing Gorge|65.6|48.2|20|2
+5857|Searing Lava Spider|3|45|47||Searing Gorge|51.1|61.6|26|2
+5858|Greater Lava Spider|3|47|49||Searing Gorge|29.7|57.1|26|2
+5865|Dishu|2|13|13|rare|The Barrens|50.9|18.2|1|1.5|||9000;9000
+5937|Vile Sting|20|35|35|rareelite|Thousand Needles|71.5|63.6|1|2|||38000;38000
+5982|Black Slayer|7|46|48||Blasted Lands|58.6|28.3|17|2
+5984|Starving Snickerfang|25|45|46||Blasted Lands|49|21.7|40|2
+5985|Snickerfang Hyena|25|49|50||Blasted Lands|54|41|16|2
+5988|Scorpok Stinger|20|50|51||Blasted Lands|50.8|28.1|57|2
+5992|Ashmane Boar|5|48|49||Blasted Lands|58.2|30.4|16|2
+6352|Coralshell Lurker|21|53|54||Azshara|73.2|71.8|45|2
+6369|Coralshell Tortoise|21|50|52||Azshara|83.7|10.5|8|2
+6513|Un'Goro Stomper|9|51|52||Un'Goro Crater|65.8|15.6|26|2
+6514|Un'Goro Gorilla|9|50|51||Un'Goro Crater|65.8|15.6|26|2
+6516|Un'Goro Thunderer|9|52|53||Un'Goro Crater|67.1|15.3|20|2
+6585|Uhk'loc|9|52|53|rare|Un'Goro Crater|68.5|12.7|1|2|||27000;27000
+6788|Den Mother|4|18|19||Darkshore|51.5|38.3|2|2||Felwood
+6789|Thistle Cub|4|9|10||Felwood|36.1|12.1|8|2||Darkshore
+7022|Venomlash Scorpid|20|39|40|elite|Uldaman|||4|2|dungeon
+7055|Blackrock Worg|1|54|55||Burning Steppes|48.7|57.6|6|2
+7078|Cleft Scorpid|20|35|36||Uldaman|||30|2|dungeon
+7097|Ironbeak Owl|26|48|49||Felwood|49|81.5|16|2||Darkshore;Ashenvale
+7098|Ironbeak Screecher|26|52|53||Felwood|56.4|21.4|13|2
+7099|Ironbeak Hunter|26|50|51||Felwood|41.8|50.1|19|2
+7319|Lady Sathrah|3|12|12||Teldrassil|47.5|26|3|2
+7405|Deadly Cleft Scorpid|20|42|43||Uldaman|||10|2|dungeon
+7430|Frostsaber Cub|2|55|56||Winterspring|51.7|11.3|20|1.5
+7431|Frostsaber|2|56|57||Winterspring|54.4|15.8|23|1.5
+7432|Frostsaber Stalker|2|59|60||Winterspring|52.1|15.2|47|1.5
+7433|Frostsaber Huntress|2|58|59||Winterspring|52|12.1|29|1.5
+7434|Frostsaber Pride Watcher|2|59|60||Winterspring|50.7|8.8|5|1.5
+7443|Shardtooth Mauler|4|55|56||Winterspring|60.5|42.1|55|2
+7444|Shardtooth Bear|4|53|54||Winterspring|44.6|37.9|34|2
+7445|Elder Shardtooth|4|57|58||Winterspring|59.3|23.7|45|2
+7446|Rabid Shardtooth|4|59|60||Winterspring|60.1|71.5|21|2
+7455|Winterspring Owl|26|54|56||Winterspring|59.2|35.5|44|2
+7456|Winterspring Screecher|26|57|59||Winterspring|62.4|53|37|2
+8207|Greater Firebird|7|46|46|rare|Tanaris|54.2|39.9|1|1.27|||108000;108000
+8208|Murderous Blisterpaw|25|44|44|rare|Tanaris|47.4|25|1|1.29|||180000;180000
+8213|Ironback|21|51|51|rare|The Hinterlands|81.5|49.2|1|2|||54000;54000
+8277|Rekk'tilac|3|48|48|rare|Searing Gorge|61.9|73.2|1|2|||108000;108000
+8299|Spiteflayer|7|52|52|rare|Blasted Lands|61.1|35.4|1|1.2|||54000;54000
+8300|Ravage|25|51|51|rare|Blasted Lands|61.1|36.6|1|1.3|||54000;54000
+8301|Clack the Reaver|20|53|53|rare|Blasted Lands|48.3|38.7|1|2|||54000;54000
+8303|Grunter|5|50|50|rare|Blasted Lands|56.1|31.1|1|1.23|||180000;180000
+8600|Plaguebat|24|53|55||Eastern Plaguelands|35.2|75.5|173|2||Western Plaguelands
+8601|Noxious Plaguebat|24|54|56||Eastern Plaguelands|60.9|61|60|2
+8602|Monstrous Plaguebat|24|56|58||Eastern Plaguelands|48.3|35.5|57|2
+8762|Timberweb Recluse|3|47|48||Azshara|37|42|24|2
+8956|Angerclaw Bear|4|47|48||Felwood|48.4|78.8|46|2||Ashenvale
+8957|Angerclaw Grizzly|4|51|52||Felwood|57.6|17.8|37|2||Winterspring
+8958|Angerclaw Mauler|4|49|50||Felwood|39.3|45.1|41|2
+8959|Felpaw Wolf|1|47|48||Felwood|49.1|83.2|53|2||Ashenvale
+8960|Felpaw Scavenger|1|49|50||Felwood|39.3|38.8|49|2||Darkshore
+8961|Felpaw Ravager|1|51|52||Felwood|56.6|19.4|16|2||Winterspring
+9416|Scarshield Worg|1|53|54||Blackrock Spire|||12|1.5|dungeon
+9622|U'cha|9|55|55||Un'Goro Crater|68.1|12.6|1|2
+9690|Ember Worg|1|51|52||Burning Steppes|89.3|50.6|7|2
+9691|Venomtip Scorpid|20|52|53||Burning Steppes|91.9|44.3|11|2
+9694|Slavering Ember Worg|1|53|54||Burning Steppes|63.1|54.3|5|2
+9695|Deathlash Scorpid|20|54|55||Burning Steppes|71|45.2|12|2
+9696|Bloodaxe Worg|1|56|57||Blackrock Spire|||16|1.5|dungeon
+9697|Giant Ember Worg|1|55|56||Burning Steppes|26.5|62.8|5|2
+9698|Firetail Scorpid|20|56|57||Burning Steppes|26.7|60.4|9|2
+10077|Deathmaw|1|53|53|rare|Burning Steppes|75.3|32.7|2|1.2|||27000;27000
+10200|Rak'shiri|2|57|57|rare|Winterspring|51.1|10.7|1|1.5|||54000;54000
+10221|Bloodaxe Worg Pup|1|52|53||Blackrock Spire|||12|2|dungeon
+10357|Ressan the Needler|24|11|11|rare|Tirisfal Glades|42.9|67.6|1|2|||9000;9000
+10359|Sri'skulk|3|13|13|rare|Tirisfal Glades|88.2|51.4|1|2|||9000;9000
+10375|Spire Spiderling|3|55|56||Blackrock Spire|||12|1.5|dungeon
+10644|Mist Howler|1|22|22|rare|Ashenvale|20.9|36.9|1|1.3|||38000;38000
+10737|Shy-Rotam|2|60|60|elite|Winterspring|49.5|9.7|1|1.5
+10806|Ursius|4|56|56|elite|Winterspring|64|24.1|1|2.4
+10981|Frostwolf|1|50|51||Alterac Valley|48.9|70.4|18|2
+11357|Son of Hakkar|27|60|60|elite|Zul'Gurub|||20|2|raid
+11359|Soulflayer|27|61|61|elite|Zul'Gurub|||10|2|raid
+11360|Zulian Cub|2|60|60||Zul'Gurub|||12|2|raid
+11361|Zulian Tiger|2|60|60|elite|Zul'Gurub|||35|2|raid
+11365|Zulian Panther|2|60|60|elite|Zul'Gurub|||53|2|raid
+11368|Bloodseeker Bat|24|60|60||Zul'Gurub|||42|1|raid
+11370|Razzashi Broodwidow|3|61|61|elite|Zul'Gurub|||7|2.7|raid
+11735|Stonelash Scorpid|20|54|55||Silithus|56.7|27.6|182|2||Un'Goro Crater
+11736|Stonelash Pincer|20|56|56||Silithus|40.4|54|112|2||Un'Goro Crater
+11737|Stonelash Flayer|20|57|58||Silithus|40.7|78.3|166|2||Un'Goro Crater
+11738|Sand Skitterer|3|55|56||Silithus|56.7|27.6|182|2||Un'Goro Crater
+11739|Rock Stalker|3|57|58||Silithus|40.7|78.3|166|2||Un'Goro Crater
+11921|Besseleth|3|21|21|elite|Stonetalon Mountains|52|73.9|1|2
+12037|Ursol'lok|4|32|32|rare|Ashenvale|83.4|48.5|1|1.39|||54000;54000
+12347|Enraged Reef Crawler|8|30|32||Desolace|30.5|31.9|19|2
+12431|Gorefang|1|13|13|rare|Silverpine Forest|59.5|7.6|1|2|||9000;9000
+13599|Stolid Snapjaw|21|46|47||Maraudon|||26|2|dungeon
+14123|Steeljaw Snapper|21|42|43||Tanaris|68.5|30.1|43|2
+14222|Araga|2|35|35|rare|Hillsbrad Foothills|36|23.7|6|1.36||Alterac Mountains|115200;115200
+14223|Cranky Benj|21|32|32|rare|Alterac Mountains|37.3|19.8|1|2|||180000;180000
+14228|Giggler|25|34|34|rare|Desolace|61.3|28.9|1|2|||54000;54000
+14232|Dart|11|38|38|rare|Dustwallow Marsh|48.1|16|1|2|||27000;27000
+14233|Ripscale|6|39|39|rare|Dustwallow Marsh|42|55.3|2|2|||38000;38000
+14234|Hayoc|27|41|41|rare|Dustwallow Marsh|52|62.9|1|2|||38000;38000
+14266|Shanda the Spinner|3|25|25|rare|Loch Modan|78.1|52.4|1|2|||19800;19800
+14268|Lord Condar|7|16|16|rare|Loch Modan|77.7|74.9|1|2|||9000;9000
+14279|Creepthess|3|24|24|rare|Hillsbrad Foothills|38.6|58.4|1|2|||38000;38000
+14280|Big Samras|4|27|27|rare|Hillsbrad Foothills|86|39.9|1|2|||54000;54000
+14283|Stormpike Owl|26|53|54||Alterac Valley|53.7|7.3|6|2
+14339|Death Howl|1|49|49|rare|Felwood|50|77.1|1|2|||108000;108000
+14343|Olm the Wise|26|52|52|rare|Felwood|50.2|32.8|1|2|||108000;108000
+14344|Mongress|4|50|50|rare|Felwood|42.1|75.2|1|2|||180000;180000
+14430|Duskstalker|2|9|9|rare|Teldrassil|58.1|76.6|1|1.4|||9000;9000
+14472|Gretheer|3|57|57|rare|Silithus|39.3|55.4|1|1.18|||180000;180000
+14476|Krellack|20|56|56|rare|Silithus|63.2|16.7|1|2|||54000;54000
+14491|Kurmokk|9|42|42|rare|Stranglethorn Vale|37.8|61.2|1|1.32|||180000;180000
+14532|Razzashi Venombrood|3|60|60|elite|Zul'Gurub|||31|2|raid
+14821|Razzashi Raptor|11|60|60|elite|Zul'Gurub|||32|2|raid
+15043|Zulian Crocolisk|6|60|60|elite|Zul'Gurub|||41|2|raid
+15067|Zulian Stalker|2|61|61|elite|Zul'Gurub|||1|2|raid
+16117|Plagued Swine|5|60|60||Eastern Plaguelands|15.5|33.2|17|2
+]]
+
+--- Every beast, read from the text: a list of new rows.
+function Compendium.Beasts() return Compendium.Rows(BEASTS, FIELDS) end

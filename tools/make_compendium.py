@@ -35,6 +35,8 @@ from pathlib import Path
 
 import lupa.lua51 as lua51
 
+import beast_lines
+
 PATCH = 10       # creature_template rows up to patch 1.12
 
 # The tameable pet families of patch 1.12, by CreatureFamily id, with what
@@ -198,6 +200,23 @@ def num(x):
     return str(int(x)) if x == int(x) else str(x)
 
 
+def beasts_lua(beasts):
+    """The lines of Data/Compendium.lua that hold the beasts and read them."""
+    keep = beast_lines.BEAST_FIELDS
+    return beast_lines.READER.splitlines() + [
+        "",
+        f"local FIELDS = {beast_lines.fields_lua(keep)}",
+        "local BEASTS = [[",
+        *(beast_lines.line({k: num(b[k]) if k in ("x", "y") and k in b else b.get(k)
+                            for k in keep}, keep) for b in beasts),
+        "]]",
+        "",
+        "--- Every beast, read from the text: a list of new rows.",
+        "function Compendium.Beasts() return Compendium.Rows(BEASTS, FIELDS) end",
+        "",
+    ]
+
+
 def main():
     dump, pfq_dir = Path(sys.argv[1]), Path(sys.argv[2])
     repo = Path(__file__).resolve().parent.parent
@@ -302,27 +321,8 @@ def main():
         w(f"    [{fid}] = {{ {lua_string(name)}, {lua_string(diet)} }},")
     w("}")
     w("")
-    w("Compendium.BEASTS = {")
-    for b in beasts:
-        parts = [f"name = {lua_string(b['name'])}", f"family = {b['family']}",
-                 f"min = {b['min']}", f"max = {b['max']}"]
-        if b["rank"]:
-            parts.append(f"rank = {lua_string(b['rank'])}")
-        parts.append(f"zone = {lua_string(b['zone'])}")
-        if "x" in b:
-            parts.append(f"x = {num(b['x'])}, y = {num(b['y'])}")
-        if b.get("instance"):
-            parts.append(f"instance = {lua_string(b['instance'])}")
-        parts.append(f"spawns = {b['spawns']}")
-        if b.get("also"):
-            parts.append("also = { " + ", ".join(lua_string(z) for z in b["also"]) + " }")
-        if b.get("respawn"):
-            parts.append(f"respawn = {{ {b['respawn'][0]}, {b['respawn'][1]} }}")
-        if b.get("speed"):
-            parts.append(f"speed = {b['speed']:g}")
-        w(f"    [{b['id']}] = {{ " + ", ".join(parts) + " },")
-    w("}")
-    w("")
+    for text in beasts_lua(beasts):
+        w(text)
 
     target = repo / "Data" / "Compendium.lua"
     target.write_text("\n".join(out), encoding="utf-8", newline="\n")

@@ -142,10 +142,12 @@ end
 --- Only for showing and searching: compare the English name.
 local shownZones = {}
 function Waypoints.ShowZone(zone)
-    if type(zone) ~= "string" or zone == "" or Waypoints.English() then return zone end
+    if type(zone) ~= "string" or zone == "" then return zone end
     if shownZones[zone] then return shownZones[zone] end
     local name
-    if Waypoints.ZONE_MAPS[zone] then
+    if Waypoints.English() then
+        name = zone
+    elseif Waypoints.ZONE_MAPS[zone] then
         name = Info(Waypoints.ZONE_MAPS[zone])
     elseif Waypoints.INSTANCE_IDS[zone] then
         name = Plain(Read(_G.GetRealZoneText, Waypoints.INSTANCE_IDS[zone]))

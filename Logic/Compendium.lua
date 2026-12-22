@@ -139,27 +139,19 @@ function Compendium:All()
     local forever = ns.ForeverBeasts or {}
     local entries, byID, byName = {}, {}, {}
 
-    for _, beast in pairs(data and data.BEASTS or {}) do
-        if beast.instance and beast.zone then instanceZones[ZoneKey(beast.zone)] = true end
-    end
-
-    for id, beast in pairs(data and data.BEASTS or {}) do
-        local family, diet = Family(beast.family)
-        local entry = {
-            id = id, name = beast.name, family = family, diet = diet,
-            min = beast.min, max = beast.max, rank = beast.rank,
-            zone = beast.zone, x = beast.x, y = beast.y, instance = beast.instance,
-            also = beast.also, spawns = beast.spawns, respawn = beast.respawn,
-            speed = beast.speed,
-        }
+    -- The rows are read from text for this list alone, so each one becomes
+    -- its entry rather than being copied into a second table.
+    for _, entry in ipairs(data and data.Beasts() or {}) do
+        if entry.instance and entry.zone then instanceZones[ZoneKey(entry.zone)] = true end
+        entry.family, entry.diet = Family(entry.family)
         entries[#entries + 1] = entry
-        byID[id] = entry
-        byName[beast.name] = byName[beast.name] or entry
+        byID[entry.id] = entry
+        byName[entry.name] = byName[entry.name] or entry
     end
 
     -- Seen on Forever: by name, since the harvest that saw them keeps no ids.
-    for name, spot in pairs(forever.SEEN or {}) do
-        local entry = byName[name]
+    for _, spot in ipairs(forever.Seen and forever.Seen() or {}) do
+        local entry = byName[spot.name]
         if entry then Overlay(entry, spot, "seen") end
     end
 
@@ -288,7 +280,11 @@ function Compendium:Matches(entry, text)
     if text == "" then return true end
     local plain = function(value) return Lower(value):find(text, 1, true) ~= nil end
     -- A zone by the data's English name, or by the player's own.
-    local zoned = function(zone) return plain(zone) or plain(ShownZone(zone)) end
+    local zoned = function(zone)
+        if plain(zone) then return true end
+        local shown = ShownZone(zone)
+        return shown ~= zone and plain(shown)
+    end
     if plain(entry.name) or plain(entry.family) or zoned(entry.zone) then return true end
     if entry.family == "Owl" and plain("Bird of Prey") then return true end
     for _, zone in ipairs(entry.also or {}) do
