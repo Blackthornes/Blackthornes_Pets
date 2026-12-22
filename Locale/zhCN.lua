@@ -217,11 +217,10 @@ L["Taming it teaches nothing new."] = "驯服它学不到新技能。"
 L["Taming it teaches"] = "驯服它能学到"
 L["(known)"] = "（已会）"
 L["(not known)"] = "（未会）"
-L["No beast matches. Untick a box or clear the search."] =
-    "没有符合的野兽。取消一个勾选，或清空搜索。"
-L["No beast matches. Turn off a switch or clear the search."] =
-    "没有符合的野兽。关掉一个开关，或清空搜索。"
+L["No beast matches. Turn off a filter or clear the search."] =
+    "没有符合的野兽。关掉一个筛选，或清空搜索。"
 L["%d beasts"] = "%d只野兽"
+L["%d of %d beasts"] = "%d / %d 只野兽"
 L["open the Pet Compendium: every beast you can tame"] =
     "打开宠物图鉴：所有你能驯服的野兽"
 
@@ -695,6 +694,7 @@ L["%s Rank %d costs 1 point. You have %d."] = "%s 等级%d需要1点。你有%d�
 L["%s Rank %d costs %s."] = "%s 等级%d需要%s。"
 L["%s in %s teaches it."] = "%s（%s）可以教。"
 L["A %s in %s teaches it."] = "%s（%s）可以教。"
+L["An %s in %s teaches it."] = "%s（%s）可以教。"
 L["Open Beast Training to teach it."] = "打开野兽训练来教它。"
 L["%s Rank %d is ready to learn."] = "%s 等级%d可以学了。"
 L["%s has everything for level %d."] = "%s已经有%d级的所有技能。"
@@ -721,6 +721,7 @@ L["1 skill to find"] = "还有 1 个技能可找"
 L["%d skills to find"] = "还有 %d 个技能可找"
 L["Show Them"] = "显示"
 L["Has every skill for its level"] = "已学会该等级的全部技能"
+L["Next skill at level %d"] = "%d级时可学下一个技能"
 L["%d of 1 stable slot used. Visit a stable master to swap pets."] = "已用 %d / 1 个兽栏位。去找兽栏管理员来更换宠物。"
 L["%d of %d stable slots used. Visit a stable master to swap pets."] = "已用 %d / %d 个兽栏位。去找兽栏管理员来更换宠物。"
 L["Call it out once to see its skills."] = "召唤它一次即可看到它的技能。"

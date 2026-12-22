@@ -1224,8 +1224,9 @@ function UI:ShowSkills(plan, trainer, top)
     local foot = trainer ~= nil and not tiled
     self.skillFoot:SetShown(foot)
     if foot then
-        self.skillTrainer:SetText(demon and L.Format("Demon trainer: %s", ("%s, %s"):format(trainer.name or "", trainer.zone))
-            or L.Format("Pet trainer: %s", ("%s, %s"):format(trainer.name, trainer.zone)))
+        local shownZone = ns.Waypoints and ns.Waypoints.ShowZone(trainer.zone) or trainer.zone
+        self.skillTrainer:SetText(demon and L.Format("Demon trainer: %s", ("%s, %s"):format(trainer.name or "", shownZone))
+            or L.Format("Pet trainer: %s", ("%s, %s"):format(trainer.name, shownZone)))
         self.skillFoot:ClearAllPoints()
         self.skillFoot:SetPoint("TOPLEFT", card, "TOPLEFT", 1, y - 2)
         self.skillFoot:SetPoint("TOPRIGHT", card, "TOPRIGHT", -1, y - 2)
@@ -1292,9 +1293,11 @@ end
 --------------------------------------------------------------------------------
 
 local TILE_ICON = 44
-local TILE_PITCH = 58
-local TILE_GEM = 5
-local TILE_GEM_STEP = 7
+-- Ten ranks have to fit in a tile with room to spare, or one skill's marks
+-- run into the next one's.
+local TILE_PITCH = 64
+local TILE_GEM = 4
+local TILE_GEM_STEP = 5
 local TILE_ROW_GAP = 10
 local TILE_NAME_LINES = 24
 local SWITCH_WIDTH = 52
@@ -1579,14 +1582,18 @@ end
 
 --- Lay the tiles out from `y`, as many a row as fit, or hide them when
 --- `list` is nil. A long name wraps under its tile. Returns where the card
---- goes on.
+--- goes on. The plan is the same table until something in it changes
+--- (PetSkills:Current), so tiles already laid out from it are left alone.
 function UI:ShowTiles(list, y)
     local card = self.skillsCard
     if not list then
+        self.tilesLaid = nil
         for _, tile in ipairs(self.tiles) do tile:Hide() end
         return y
     end
     local perRow = math.max(1, math.floor(self.fullWidth / TILE_PITCH))
+    local laid = self.tilesLaid
+    if laid and laid.list == list and laid.y == y and laid.perRow == perRow then return laid.ends end
     local rowTall, at = 0, y - 6
     for index, data in ipairs(list) do
         local tile = self.tiles[index]
@@ -1612,7 +1619,9 @@ function UI:ShowTiles(list, y)
         tile:Show()
     end
     for i = #list + 1, #self.tiles do self.tiles[i]:Hide() end
-    return at - rowTall - 4
+    local ends = at - rowTall - 4
+    self.tilesLaid = { list = list, y = y, perRow = perRow, ends = ends }
+    return ends
 end
 
 --- The words under a hunter's skills: "Skills to Find: Dash, Prowl". Nil
@@ -1734,8 +1743,8 @@ end
 --- A click on a beast skill: the Compendium, searching for that skill.
 function UI:ShowBeastsFor(name)
     local window = ns.CompendiumUI
-    if not (window and window.ShowSearch) then return end
-    window:ShowSearch(UI.SkillName(name))
+    if not (window and window.ShowSkill) then return end
+    window:ShowSkill(UI.SkillName(name))
 end
 
 --- The Feed buttons: the food card's, and the Next Step line's over that
@@ -2456,6 +2465,7 @@ function UI:Show()
     if ns.PetsTabs and ns.PetsTabs:Route("pet") then return end
     self:Build()
     if not self.frame:IsShown() then
+        self.tilesLaid = nil
         -- Opened from another tab, it takes that tab's place and does not
         -- open again with a flourish: it is the same window.
         local how = ns.PetsTabs and ns.PetsTabs:Take(self)

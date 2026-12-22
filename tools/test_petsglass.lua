@@ -55,8 +55,7 @@ for _, glass in ipairs({ true, false }) do
     UI.empty.Set = function(self, text, ...) said = text return realSet(self, text, ...) end
     UI.searchText = "zzzz no such beast zzzz"
     UI:Refresh()
-    local want = glass and L["No beast matches. Turn off a switch or clear the search."]
-        or L["No beast matches. Untick a box or clear the search."]
+    local want = L["No beast matches. Turn off a filter or clear the search."]
     check(look .. ": the empty list names what the filters are", said == want, tostring(said))
     UI.empty.Set = realSet
     UI.searchText = nil

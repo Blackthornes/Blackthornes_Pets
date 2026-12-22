@@ -293,6 +293,13 @@ end
 function MyPetsUI.FindText(found)
     if not found then return L["Call it out once to see its skills."], "muted", false end
     local count = #(found.now or {})
+    if count == 0 and (found.have or 0) < (found.of or 0) then
+        -- Not one to tame now, but not every one it could have: one you can
+        -- teach it, else the level the next beast can be tamed at.
+        if (found.teach or 0) > 0 then return L["Open Beast Training to teach it."], "muted", false end
+        local soon = found.later and found.later[1]
+        if soon and soon.level then return L.Format("Next skill at level %d", soon.level), "muted", false end
+    end
     if count == 0 then return L["Has every skill for its level"], "good", false end
     if count == 1 then return L["1 skill to find"], "accent", true end
     return L.Format("%d skills to find", count), "accent", true

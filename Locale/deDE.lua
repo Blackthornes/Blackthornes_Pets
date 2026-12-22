@@ -218,11 +218,10 @@ L["Taming it teaches nothing new."] = "Es zu zähmen lehrt nichts Neues."
 L["Taming it teaches"] = "Es zu zähmen lehrt"
 L["(known)"] = "(bekannt)"
 L["(not known)"] = "(nicht bekannt)"
-L["No beast matches. Untick a box or clear the search."] =
-    "Kein Wildtier passt. Nimm einen Haken weg oder leere die Suche."
-L["No beast matches. Turn off a switch or clear the search."] =
+L["No beast matches. Turn off a filter or clear the search."] =
     "Kein Wildtier passt. Schalte einen Filter aus oder leere die Suche."
 L["%d beasts"] = "%d Wildtiere"
+L["%d of %d beasts"] = "%d von %d Wildtieren"
 L["open the Pet Compendium: every beast you can tame"] =
     "öffnet das Begleiterkompendium: jedes Wildtier, das du zähmen kannst"
 
@@ -696,6 +695,7 @@ L["%s Rank %d costs 1 point. You have %d."] = "%s Rang %d kostet 1 Punkt. Du has
 L["%s Rank %d costs %s."] = "%s Rang %d kostet %s."
 L["%s in %s teaches it."] = "%s in %s bringt es bei."
 L["A %s in %s teaches it."] = "Ein %s in %s bringt es bei."
+L["An %s in %s teaches it."] = "Ein %s in %s bringt es bei."
 L["Open Beast Training to teach it."] = "Öffne die Tierausbildung, um es beizubringen."
 L["%s Rank %d is ready to learn."] = "%s Rang %d kann jetzt gelernt werden."
 L["%s has everything for level %d."] = "%s hat alles für Stufe %d."
@@ -722,6 +722,7 @@ L["1 skill to find"] = "1 Fähigkeit zu finden"
 L["%d skills to find"] = "%d Fähigkeiten zu finden"
 L["Show Them"] = "Zeig sie mir"
 L["Has every skill for its level"] = "Hat jede Fähigkeit für seine Stufe"
+L["Next skill at level %d"] = "Nächste Fähigkeit ab Stufe %d"
 L["%d of 1 stable slot used. Visit a stable master to swap pets."] = "%d von 1 Stallplatz belegt. Geh zu einem Stallmeister, um Begleiter zu tauschen."
 L["%d of %d stable slots used. Visit a stable master to swap pets."] = "%d von %d Stallplätzen belegt. Geh zu einem Stallmeister, um Begleiter zu tauschen."
 L["Call it out once to see its skills."] = "Ruf ihn einmal herbei, um seine Fähigkeiten zu sehen."

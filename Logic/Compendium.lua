@@ -49,6 +49,12 @@ local function Family(family)
     return nil
 end
 
+--- A zone as the player's game names it (Logic/Waypoints.lua).
+local function ShownZone(zone)
+    return ns.Waypoints and ns.Waypoints.ShowZone and ns.Waypoints.ShowZone(zone) or zone
+end
+Compendium.ShownZone = ShownZone
+
 --- A zone name to compare by: lower case, without a leading "The", since
 --- Forever's map says "The Wailing Caverns" where Classic's data says
 --- "Wailing Caverns".
@@ -281,10 +287,12 @@ function Compendium:Matches(entry, text)
     text = Lower(text)
     if text == "" then return true end
     local plain = function(value) return Lower(value):find(text, 1, true) ~= nil end
-    if plain(entry.name) or plain(entry.family) or plain(entry.zone) then return true end
+    -- A zone by the data's English name, or by the player's own.
+    local zoned = function(zone) return plain(zone) or plain(ShownZone(zone)) end
+    if plain(entry.name) or plain(entry.family) or zoned(entry.zone) then return true end
     if entry.family == "Owl" and plain("Bird of Prey") then return true end
     for _, zone in ipairs(entry.also or {}) do
-        if plain(zone) then return true end
+        if zoned(zone) then return true end
     end
     -- A skill by the data's English name, or by the name its tags show on
     -- the player's client.
@@ -307,7 +315,10 @@ local SORTS = {
         return nil
     end,
     zone = function(a, b)
-        if (a.zone or "") ~= (b.zone or "") then return (a.zone or "~") < (b.zone or "~") end
+        -- A to Z by the name shown.
+        if (a.zone or "") ~= (b.zone or "") then
+            return (ShownZone(a.zone) or "~") < (ShownZone(b.zone) or "~")
+        end
         return nil
     end,
     -- Fastest first across every family (a player wanted the quickest pets
@@ -405,9 +416,10 @@ function Compendium.InstanceText(kind) return INSTANCE_WORDS[kind] or kind end
 --- "Duskwood 32.6, 25.8", "Wailing Caverns (dungeon)" or just the zone.
 function Compendium.PlaceText(entry)
     if not entry.zone then return "" end
-    if entry.x and entry.y then return ("%s %.1f, %.1f"):format(entry.zone, entry.x, entry.y) end
-    if entry.instance then return ("%s (%s)"):format(entry.zone, Compendium.InstanceText(entry.instance)) end
-    return entry.zone
+    local zone = ShownZone(entry.zone)
+    if entry.x and entry.y then return ("%s %.1f, %.1f"):format(zone, entry.x, entry.y) end
+    if entry.instance then return ("%s (%s)"):format(zone, Compendium.InstanceText(entry.instance)) end
+    return zone
 end
 
 local WHY = {

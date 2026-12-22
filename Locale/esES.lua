@@ -218,11 +218,10 @@ L["Taming it teaches nothing new."] = "Domesticarla no enseña nada nuevo."
 L["Taming it teaches"] = "Domesticarla enseña"
 L["(known)"] = "(conocida)"
 L["(not known)"] = "(no conocida)"
-L["No beast matches. Untick a box or clear the search."] =
-    "Ninguna bestia coincide. Desmarca una casilla o borra la búsqueda."
-L["No beast matches. Turn off a switch or clear the search."] =
-    "Ninguna bestia coincide. Apaga un interruptor o borra la búsqueda."
+L["No beast matches. Turn off a filter or clear the search."] =
+    "Ninguna bestia coincide. Apaga un filtro o borra la búsqueda."
 L["%d beasts"] = "%d bestias"
+L["%d of %d beasts"] = "%d de %d bestias"
 L["open the Pet Compendium: every beast you can tame"] =
     "abre el Compendio de mascotas: todas las bestias que puedes domesticar"
 
@@ -696,6 +695,7 @@ L["%s Rank %d costs 1 point. You have %d."] = "%s rango %d cuesta 1 punto. Tiene
 L["%s Rank %d costs %s."] = "%s rango %d cuesta %s."
 L["%s in %s teaches it."] = "%s, en %s, lo enseña."
 L["A %s in %s teaches it."] = "Un %s, en %s, lo enseña."
+L["An %s in %s teaches it."] = "Un %s, en %s, lo enseña."
 L["Open Beast Training to teach it."] = "Abre Adiestramiento de bestias para enseñarlo."
 L["%s Rank %d is ready to learn."] = "%s rango %d ya se puede aprender."
 L["%s has everything for level %d."] = "%s tiene todo para el nivel %d."
@@ -722,6 +722,7 @@ L["1 skill to find"] = "1 habilidad por encontrar"
 L["%d skills to find"] = "%d habilidades por encontrar"
 L["Show Them"] = "Verlas"
 L["Has every skill for its level"] = "Tiene todas las habilidades de su nivel"
+L["Next skill at level %d"] = "Próxima habilidad al nivel %d"
 L["%d of 1 stable slot used. Visit a stable master to swap pets."] = "%d de 1 espacio del establo usado. Ve a un maestro de establos para cambiar de mascota."
 L["%d of %d stable slots used. Visit a stable master to swap pets."] = "%d de %d espacios del establo usados. Ve a un maestro de establos para cambiar de mascota."
 L["Call it out once to see its skills."] = "Llámala una vez para ver sus habilidades."

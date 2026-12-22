@@ -218,11 +218,10 @@ L["Taming it teaches nothing new."] = "Если приручить его, ни�
 L["Taming it teaches"] = "Если приручить, научит"
 L["(known)"] = "(знаешь)"
 L["(not known)"] = "(не знаешь)"
-L["No beast matches. Untick a box or clear the search."] =
-    "Ни один зверь не подходит. Сними галочку или очисти поиск."
-L["No beast matches. Turn off a switch or clear the search."] =
-    "Ни один зверь не подходит. Выключи переключатель или очисти поиск."
+L["No beast matches. Turn off a filter or clear the search."] =
+    "Ни один зверь не подходит. Выключи фильтр или очисти поиск."
 L["%d beasts"] = "Зверей: %d"
+L["%d of %d beasts"] = "Зверей: %d из %d"
 L["open the Pet Compendium: every beast you can tame"] =
     "открыть атлас питомцев: все звери, которых можно приручить"
 
@@ -696,6 +695,7 @@ L["%s Rank %d costs 1 point. You have %d."] = "%s, ранг %d, стоит 1 о�
 L["%s Rank %d costs %s."] = "%s, ранг %d, стоит %s."
 L["%s in %s teaches it."] = "Учит: %s (%s)."
 L["A %s in %s teaches it."] = "Учит: %s (%s)."
+L["An %s in %s teaches it."] = "Учит: %s (%s)."
 L["Open Beast Training to teach it."] = "Открой дрессировку, чтобы обучить."
 L["%s Rank %d is ready to learn."] = "%s, ранг %d, можно выучить."
 L["%s has everything for level %d."] = "У питомца %s есть всё для уровня %d."
@@ -722,6 +722,7 @@ L["1 skill to find"] = "1 навык для поиска"
 L["%d skills to find"] = "Навыков для поиска: %d"
 L["Show Them"] = "Показать"
 L["Has every skill for its level"] = "Знает все навыки для своего уровня"
+L["Next skill at level %d"] = "Следующий навык с уровня %d"
 L["%d of 1 stable slot used. Visit a stable master to swap pets."] = "Занято мест в стойле: %d из 1. Чтобы сменить питомца, зайди к смотрителю стойл."
 L["%d of %d stable slots used. Visit a stable master to swap pets."] = "Занято мест в стойле: %d из %d. Чтобы сменить питомца, зайди к смотрителю стойл."
 L["Call it out once to see its skills."] = "Призови его один раз, чтобы увидеть его навыки."

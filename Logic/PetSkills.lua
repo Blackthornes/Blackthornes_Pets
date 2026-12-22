@@ -348,10 +348,28 @@ function PetSkills.GridRow(name, skill, ranks, have, best, level)
     return row
 end
 
+--- What the pet is, in one string, to tell when a kept list is out of date.
+local function PetKey(known, level, family)
+    local parts = {}
+    for name, rank in pairs(known) do parts[#parts + 1] = name .. rank end
+    table.sort(parts)
+    return table.concat(parts, ",") .. "|" .. tostring(level) .. "|" .. tostring(family)
+end
+
 --- The plan for the pet out now, or nil for a pet that is not a hunter's.
+--- Kept until the pet, its skills or its level change, or the hunter learns a
+--- spell (Forget): the Pet tab asks on every redraw, and in a fight that is
+--- several times a second. The same table comes back while nothing changed,
+--- so read it, never write to it.
 function PetSkills:Current()
     if not (PetSkills.IsHunter() and Read(_G.UnitExists, "pet")) then return nil end
-    return self:Plan(self:Known(), PetSkills.PetLevel(), PetSkills.FamilyID())
+    local known, level, family = self:Known(), PetSkills.PetLevel(), PetSkills.FamilyID()
+    local key = PetKey(known, level, family)
+    local kept = self.planKept
+    if kept and kept.key == key then return kept.plan end
+    local plan = self:Plan(known, level, family)
+    self.planKept = { key = key, plan = plan }
+    return plan
 end
 
 --------------------------------------------------------------------------------
@@ -413,6 +431,10 @@ end
 -- How many zones away a beast on another continent counts as, or one whose
 -- zone the routes do not know.
 PetSkills.FAR = 50
+
+-- How many zones nearer a rare or an elite has to be to win over an ordinary
+-- beast: a rare may not be up, and an elite is hard to tame alone.
+PetSkills.RANK_ZONES = 3
 
 local beastIndex, beastIndexOf
 
@@ -484,9 +506,9 @@ end
 
 --- The closest beast that teaches a rank, or nil. One whose own family can
 --- learn the skill comes first, then one the hunter can tame now, then one
---- on the map (not only inside a dungeon), then the fewest zones away, then
---- the lowest level. `here` is the zone you are in, `hunterLevel` your
---- level.
+--- on the map (not only inside a dungeon), then the fewest zones away (a
+--- rare or an elite counts as RANK_ZONES further), then the lowest level.
+--- `here` is the zone you are in, `hunterLevel` your level.
 function PetSkills:ClosestBeast(name, rank, here, hunterLevel)
     local list = PetSkills.BeastIndex()[name .. "#" .. tostring(rank)]
     if not list then return nil end
@@ -496,7 +518,7 @@ function PetSkills:ClosestBeast(name, rank, here, hunterLevel)
         local odd = PetSkills.BeastCan(skill, entry) and 0 or 1
         local tame = (hunterLevel and entry.min and entry.min > hunterLevel) and 1 or 0
         local inside = (entry.x and entry.y) and 0 or 1
-        local away = PetSkills.ZonesAway(here, entry.zone)
+        local away = PetSkills.ZonesAway(here, entry.zone) + (entry.rank and PetSkills.RANK_ZONES or 0)
         local key = { odd, tame, inside, away, entry.min or 999, entry.name or "" }
         local better = not bestKey
         if bestKey then
@@ -517,22 +539,26 @@ end
 ---   { now = { { name, rank, beast } },          -- a beast you can tame now
 ---     later = { { name, rank, level, beast } }, -- a pet or hunter level away
 ---     done = { { name, rank } },                -- what the pet has of them
+---     teach = N,                                -- skills you can teach it now
 ---     have = N, of = M }                        -- ranks for its level
 --- `have` of `of` counts every rank up to the best for the pet's level: a pet
---- with Bite 3 where Bite 4 is ready has 3 of 4. A rank the hunter has
---- already learned is taught from Beast Training (the Skills card), so it is
---- not one to find.
+--- with Bite 3 where Bite 4 is ready has 3 of 4. A rank no known beast
+--- teaches is not counted, since it could never be found. A rank the hunter
+--- has already learned is taught from Beast Training (the Skills card), so it
+--- is not one to find. When the best rank's beast is above the hunter's
+--- level, the best lower rank with a beast to tame now is listed too.
 function PetSkills:ToFind(known, level, family, hunterLevel, here)
-    local out = { now = {}, later = {}, done = {}, have = 0, of = 0 }
+    local out = { now = {}, later = {}, done = {}, teach = 0, have = 0, of = 0 }
     level = level or 0
     hunterLevel = hunterLevel or level
+    local taught = PetSkills.BeastIndex()
     for name, skill in pairs(Data().SKILLS) do
         local have = known[name] or 0
         if have > 0 or PetSkills.FamilyCan(skill, family) then
             local best, nextRank
             for _, rank in ipairs(Ranks(skill)) do
                 local row = skill[rank]
-                if not row.trainer and not row.free then
+                if not row.trainer and not row.free and taught[name .. "#" .. rank] then
                     if row.level <= level then
                         best = rank
                         out.of = out.of + 1
@@ -544,12 +570,19 @@ function PetSkills:ToFind(known, level, family, hunterLevel, here)
             end
             if best or nextRank then
                 if have > 0 and best then out.done[#out.done + 1] = { name = name, rank = have } end
-                if best and have < best and not HunterKnows(name, best) then
-                    local beast = self:ClosestBeast(name, best, here, hunterLevel)
+                -- From the best rank for its level down to the first one the
+                -- hunter can teach or tame a beast for now.
+                for rank = best or 0, have + 1, -1 do
+                    if HunterKnows(name, rank) then
+                        out.teach = out.teach + 1
+                        break
+                    end
+                    local beast = self:ClosestBeast(name, rank, here, hunterLevel)
                     if beast and not (beast.min and beast.min > hunterLevel) then
-                        out.now[#out.now + 1] = { name = name, rank = best, beast = beast }
-                    elseif beast then
-                        out.later[#out.later + 1] = { name = name, rank = best, level = beast.min, beast = beast }
+                        out.now[#out.now + 1] = { name = name, rank = rank, beast = beast }
+                        break
+                    elseif beast and rank == best then
+                        out.later[#out.later + 1] = { name = name, rank = rank, level = beast.min, beast = beast }
                     end
                 end
                 if nextRank and (have > 0 or best) and not HunterKnows(name, nextRank) then
@@ -587,11 +620,7 @@ function PetSkills:CurrentToFind()
     local hunterLevel = Read(_G.UnitLevel, "player")
     hunterLevel = type(hunterLevel) == "number" and hunterLevel or nil
     local known, level, family, here = self:Known(), PetSkills.PetLevel(), PetSkills.FamilyID(), PetSkills.ZoneHere()
-    local parts = {}
-    for name, rank in pairs(known) do parts[#parts + 1] = name .. rank end
-    table.sort(parts)
-    local key = table.concat(parts, ",") .. "|" .. tostring(level) .. "|" .. tostring(family) .. "|"
-        .. tostring(hunterLevel) .. "|" .. tostring(here)
+    local key = PetKey(known, level, family) .. "|" .. tostring(hunterLevel) .. "|" .. tostring(here)
     local kept = self.toFindKept
     local entries = ns.Compendium and ns.Compendium.entries
     if kept and kept.key == key and kept.entries == entries and entries then return kept.found end
@@ -601,9 +630,10 @@ function PetSkills:CurrentToFind()
 end
 
 --- A spell learned (a skill from taming, or Beast Training read again):
---- the kept list is worked out afresh next time.
+--- the kept lists are worked out afresh next time.
 function PetSkills:Forget()
     self.toFindKept = nil
+    self.planKept = nil
 end
 
 function PetSkills:OnEnable()

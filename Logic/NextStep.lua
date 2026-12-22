@@ -34,18 +34,32 @@ local function Shown(name)
     return ns.Taming and ns.Taming.ShownName and ns.Taming:ShownName(name) or name
 end
 
---- "A Coyote Packleader in Westfall teaches it." A rare goes by its name
---- alone.
+-- A zone as the player's game names it (Logic/Waypoints.lua).
+local function ShownZone(zone)
+    return ns.Waypoints and ns.Waypoints.ShowZone and ns.Waypoints.ShowZone(zone) or zone
+end
+
+--- Is there only one of it in the world? A rare, a beast with one spawn, or
+--- an elite a Forever source gives one spot for.
+local function OnlyOne(beast)
+    if beast.rank == "rare" or beast.rank == "rareelite" then return true end
+    if beast.spawns then return beast.spawns <= 1 end
+    return beast.rank == "elite" and beast.x ~= nil
+end
+
+--- "A Coyote Packleader in Westfall teaches it.", "An Elder Gray Bear in
+--- ...". One of a kind goes by its name alone.
 function NextStep.BeastLine(beast)
-    local rare = beast.rank == "rare" or beast.rank == "rareelite"
-    if rare then return L.Format("%s in %s teaches it.", beast.name, beast.zone or "") end
-    return L.Format("A %s in %s teaches it.", beast.name, beast.zone or "")
+    local name, zone = beast.name or "", ShownZone(beast.zone) or ""
+    if OnlyOne(beast) then return L.Format("%s in %s teaches it.", name, zone) end
+    if name:find("^[AEIOU]") then return L.Format("An %s in %s teaches it.", name, zone) end
+    return L.Format("A %s in %s teaches it.", name, zone)
 end
 
 --- The trainer line: "Karrina Mekenda in Stormwind City teaches it."
 local function TrainerLine(trainer)
     if not (trainer and trainer.name and trainer.zone) then return nil end
-    return L.Format("%s in %s teaches it.", trainer.name, trainer.zone)
+    return L.Format("%s in %s teaches it.", trainer.name, ShownZone(trainer.zone))
 end
 
 --- Work the line out. `input`:

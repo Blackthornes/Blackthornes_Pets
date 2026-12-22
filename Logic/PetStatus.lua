@@ -341,9 +341,16 @@ function PetStatus:Alert(message)
     return shown
 end
 
+--- Is a fight on? `fightStarting` is set for the moment one starts, when the
+--- client does not call it a lockdown yet.
+function PetStatus:Fighting()
+    return self.fightStarting == true or Call("InCombatLockdown") == true
+end
+
 --- Look at the pet and warn once when it has dropped below the line. It does
 --- not repeat while the pet stays there, and warns again only after the pet
---- has been fed back above it, or has dropped a further level.
+--- has been fed back above it, or has dropped a further level. A pet can't be
+--- fed in a fight, so there it holds its word and looks again after.
 function PetStatus:CheckFeed(status)
     if not (ns.db and ns.db.feedWarning) then return false end
     status = status or self:Read()
@@ -360,6 +367,7 @@ function PetStatus:CheckFeed(status)
         return false
     end
     if self.warnedAt and self.warnedAt <= level then return false end
+    if self:Fighting() then return false end
 
     self.warnedAt = level
     local name = status.name or L["Your pet"]
@@ -408,7 +416,18 @@ end
 local function OnPetEvent(self, event, unit)
     if unit and unit ~= "pet" and unit ~= "player" then return end
     -- A fight starting is read at once, before the game locks the buttons.
-    if event == "PLAYER_REGEN_DISABLED" then return self:Update() end
+    if event == "PLAYER_REGEN_DISABLED" then
+        self.fightStarting = true
+        self:Update()
+        self.fightStarting = nil
+        return
+    end
+    -- The fight is over: say now what it held back. Food:Update draws the
+    -- windows again, so this only looks.
+    if event == "PLAYER_REGEN_ENABLED" then
+        self:CheckFeed()
+        return
+    end
     self:UpdateSoon()
 end
 
@@ -416,7 +435,7 @@ function PetStatus:OnEnable()
     -- Any of these may be unknown to Forever; ns.RegisterEvent shrugs that off.
     for _, event in ipairs({
         "UNIT_PET", "UNIT_HAPPINESS", "PET_UI_UPDATE", "UNIT_PET_EXPERIENCE",
-        "UNIT_LEVEL", "PLAYER_REGEN_DISABLED",
+        "UNIT_LEVEL", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
     }) do
         -- The UNIT_ ones only for the player and the pet: UNIT_LEVEL fires
         -- for every unit around, each one only to be dropped.

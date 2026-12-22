@@ -83,7 +83,7 @@ end
 --- What the waypoint is called: "Mangy Wolf  6-7: Elwynn Forest".
 function TomTomLink.Title(state)
     if type(state.trip) == "table" and state.trip.line then return state.trip.line end
-    local place = state.target.zone or "?"
+    local place = ns.Waypoints and ns.Waypoints.ShowZone(state.target.zone) or state.target.zone or "?"
     local name = state.name
     if type(name) == "string" and name ~= "" then return name .. ": " .. place end
     return place

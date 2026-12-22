@@ -668,6 +668,7 @@ function Strip:HideAll()
         if self.frame then
             self.frame.background:SetColorTexture(ns.Theme.Unpack("panel", self.REST_ALPHA))
             ns.Theme.SetBorderColor(self.frame, "border", 0.9)
+            if rawget(self.frame, "glass") then self.frame.glass:SetAlpha(self.GLASS_REST) end
             if self.frame.close then self.frame.close:Hide() end
         end
     end
