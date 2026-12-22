@@ -68,7 +68,7 @@ Cleft Scorpid|Uldaman
 Cliff Lurker|Loch Modan|46.9|75.4|13|14
 Cloud Serpent|Thousand Needles|37.7|53.9|25|26
 Corrupted Bloodtalon Scythemaw|Durotar|42.2|19.6|10|11
-Corrupted Dreadmaw Crocolisk|The Barrens|64.3|7.4|11|12
+Corrupted Dreadmaw Crocolisk|Durotar|36.9|18.6|11|12
 Corrupted Mottled Boar|Durotar|42.8|22.7|10|11
 Corrupted Scorpid|Durotar|35|28.7|10|11
 Corrupted Surf Crawler|Durotar|59.6|22.3|10|11
