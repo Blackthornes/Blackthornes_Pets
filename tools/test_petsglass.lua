@@ -1,6 +1,6 @@
 -- Pets' own parts of the glass look (UI/GlassLook.lua decides it is on):
 --   1. The Compendium's Teaches column is plain words, never tags, and the
---      empty list names switches; the house look keeps tags and boxes.
+--      empty list says "filter"; the house look keeps tags.
 --   2. All Beasts | Skills to Find is one two-part pick, the picked half
 --      with the glass gold tint.
 --   3. The Pet Strip, which stands on the game's pet frame, gets a glass

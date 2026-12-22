@@ -1556,15 +1556,16 @@ local function CreateTile(card)
 end
 
 --- Fill one tile from a skill's data.
+--- A tile's icon (false when the game has none yet) and its name.
 local function TileFace(data)
-    return ns.PetSkills and ns.PetSkills.Icon(data.name, math.max(data.have or 0, 1)) or nil, UI.SkillName(data.name)
+    return ns.PetSkills and ns.PetSkills.Icon(data.name, math.max(data.have or 0, 1)) or false, UI.SkillName(data.name)
 end
 
 local function FillTile(tile, data)
     tile.data = data
     tile.beast = not data.demon and UI.IsBeastSkill(data.name) and data.name or nil
     tile.face, tile.said = TileFace(data)
-    tile.icon:SetTexture(tile.face)
+    tile.icon:SetTexture(tile.face or nil)
     tile.name:SetText(tile.said)
     local ranks = data.ranks or {}
     local span = #ranks * TILE_GEM_STEP - (TILE_GEM_STEP - TILE_GEM)

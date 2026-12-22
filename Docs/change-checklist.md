@@ -219,6 +219,13 @@ Why: Each fix checked only its own screen, so the next one was missed: the
   "Skills to Find:" line, the list rows' hovers and /bpet tamed were still
   English after two passes (2026-12-14).
 
+## A zone's name on screen
+Lines: \.zone\b
+Check: A zone a player reads goes through `Waypoints.ShowZone`; the English
+  name stays only as a key.
+Why: The Compendium, the arrow and Next Step showed English zone names to
+  players of the other five languages (2026-12-22).
+
 ## A setting on the All Addons pages
 Lines: OneSettings\.WriteAll\(|SETTING_KEYS|Shared\.CHOICES
 Check: A choice Pets keeps in its own save is in `SettingsUI.SETTING_KEYS`,
