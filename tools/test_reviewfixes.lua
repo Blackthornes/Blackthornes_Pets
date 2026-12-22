@@ -159,6 +159,15 @@ suite.check("a fight just starting counts as one", #alerts == 1, #alerts)
 suite.check("and does not stick", PetStatus:CheckFeed() == true and #alerts == 2, #alerts)
 pet.happiness = 3
 PetStatus:Update()
+pet.happiness = 2
+local realUpdate = PetStatus.Update
+PetStatus.Update = function() error("as the fight begins") end
+pcall(Fire, "PLAYER_REGEN_DISABLED")
+PetStatus.Update = realUpdate
+Fire("PLAYER_REGEN_ENABLED")
+suite.check("an error as the fight begins does not keep it quiet after", #alerts == 3, #alerts)
+pet.happiness = 3
+PetStatus:Update()
 PetStatus.Alert = realAlert
 
 --------------------------------------------------------------------------------

@@ -425,6 +425,8 @@ local function OnPetEvent(self, event, unit)
     -- The fight is over: say now what it held back. Food:Update draws the
     -- windows again, so this only looks.
     if event == "PLAYER_REGEN_ENABLED" then
+        -- Left on when something above raised as the fight began.
+        self.fightStarting = nil
         self:CheckFeed()
         return
     end

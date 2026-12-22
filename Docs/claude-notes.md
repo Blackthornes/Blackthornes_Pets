@@ -2819,7 +2819,7 @@ The owner approved the mockups and the new words. Shared files copied as they ar
 
 Pets' own parts, all only in glass:
 - **Tabs on top** (`UI/PetsTabs.lua`): the window names itself "Pets" in its corner (`PetsTabs.DressOptions`), and Pet, My Pets, Compendium and Settings run along the top as words past it (`PetsTabs.Clear`), inside the one window too. Windows start their own contents `PetsTabs.Band()` lower (the Compendium's header and Skills to Find). The house look keeps the hanging tabs.
-- **Compendium:** Teaches is plain words at the size of the other columns (the hover still lists the skills); headings are Title Case; All Beasts | Skills to Find is a two-part pick with the glass gold tint on the picked half; an empty list says "No beast matches. Turn off a switch or clear the search." (the house look keeps the "Untick a box" line, since it still has boxes).
+- **Compendium:** Teaches is plain words at the size of the other columns (the hover still lists the skills); headings are Title Case; All Beasts | Skills to Find is a two-part pick with the glass gold tint on the picked half; an empty list says "No beast matches. Turn off a filter or clear the search." in every look (one line since 2026-12-22).
 - **Pet Strip:** a glass body of its own (`Glass.Body`), see-through at rest (`GLASS_REST`), whole under the mouse; its experience bar is cut into ten parts.
 - **Pet tab:** the stall's light is neutral, and the experience bar's fifths are dark cuts.
 - Tested in `tools/test_petsglass.lua` (glass and house) and `tools/test_glassdefault.lua`.
