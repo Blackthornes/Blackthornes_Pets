@@ -4,6 +4,23 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.29.7
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** The next skill points at an ordinary beast first, and at a rare or an elite only when no ordinary beast is close.
+- **Fix.** When a skill's best rank is out of reach, the best rank you can tame now is listed too.
+- **Fix.** Skill Ranks counts only ranks a known beast teaches. My Pets says "Next skill at level 41" when there is nothing to tame yet.
+- **Fix.** The rank marks under a skill stay under its own icon.
+- **Fix.** The feed warning waits for the fight to end.
+- **Fix.** Zone names show in your game's language in the Compendium, Next Step and the arrow.
+- **Fix.** A click on a skill turns off old Compendium filters first. A search shows how many beasts match.
+- **Fix.** The Pet XP bar's hover opens above the bar when there is no room below it.
+- **Fix.** The Pet Strip goes see-through again after it was put away.
+- **Fix.** A beast there is only one of goes by its name.
+- **Fix.** The Pet tab redraws faster, and Pets uses less memory.
+- **Fix.** In the glass look, notes that float at the top of the screen, like "Shadowpaw is content. Feed it.", have a dark back.
+
 ## 1.29.6
 
 For WoW: Forever (interface 16001). Restart the game fully after updating.
