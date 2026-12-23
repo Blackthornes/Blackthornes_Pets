@@ -91,7 +91,7 @@ Dart|Dustwallow Marsh|46.7|17.7|38|38
 Deadly Cleft Scorpid|Uldaman
 Deadmire|Dustwallow Marsh|47|59.4|45|45
 Death Flayer|Durotar|35.8|50.8|11|11
-Deathlash Scorpid|Burning Steppes|58.4|29.8|54|55
+Deathlash Scorpid|Burning Steppes|74.2|66.8|54|55
 Deathstrike Tarantula|Swamp of Sorrows|67.5|69.2|40|41
 Deepmoss Creeper|Stonetalon Mountains|53.1|75.5|16|17
 Deepmoss Venomspitter|Stonetalon Mountains|52.5|74.7|17|18
@@ -108,7 +108,7 @@ Deviate Stinglash|The Wailing Caverns|52.4|55.2|16|17
 Deviate Venomwing|Wailing Caverns
 Dire Condor|Redridge Mountains|40.1|75.5|18|19
 Dire Mottled Boar|Durotar|55.7|70.7|6|7
-Diseased Black Bear|Western Plaguelands|33|55.7|51|52
+Diseased Black Bear|Western Plaguelands|33.5|64.1|51|52
 Diseased Grizzly|Western Plaguelands|56.3|60.4|55|56
 Diseased Wolf|Western Plaguelands|44.1|48.7|53|54
 Dishu|The Barrens|51.4|20.6|13|13
@@ -228,6 +228,7 @@ Juvenile Snow Leopard|Dun Morogh|38.1|60.3|5|6
 King Bangalash|Stranglethorn Vale|38|35.5|43|43
 Kolkar Packhound|The Barrens|53.1|42|13|13
 Kraul Bat|Razorfen Kraul
+Krellack|Silithus|65.2|30.1|56|56
 Kresh|Wailing Caverns
 Kurzen War Panther|Stranglethorn Vale|45.4|9.5|32|33
 Kurzen War Tiger|Stranglethorn Vale|45.4|9.5|32|33
@@ -365,7 +366,7 @@ Silvermane Wolf|The Hinterlands|35.8|63|43|44
 Sin'Dall|Stranglethorn Vale|32|17.5|37|37
 Skittering Crustacean|Blackfathom Deeps
 Skymane Gorilla|Stranglethorn Vale|38.8|80.5|50|50
-Slavering Ember Worg|Burning Steppes|58.5|29.7|53|53
+Slavering Ember Worg|Burning Steppes|59.4|59.4|53|54
 Slavering Worg|Shadowfang Keep
 Small Crag Boar|Dun Morogh|22.7|71.6|3|3
 Snapjaw|Alterac Mountains|31.2|37|30|31
