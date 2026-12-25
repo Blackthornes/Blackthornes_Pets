@@ -19,7 +19,6 @@ local function Client()
     _G.UnitExists = function(unit) return unit ~= "pet" or pet.exists end
     _G.UnitName = function(unit) return unit == "pet" and pet.name or "Me" end
     _G.UnitLevel = function(unit) return unit == "pet" and pet.level or hunterLevel end
-    _G.HasPetUI = function() return true end
     _G.InCombatLockdown = function() return fight end
     _G.GetPetExperience = function() return 500, 1000 end
     _G.IsPlayerSpell = function(id) return knows[id] == true end
@@ -317,5 +316,4 @@ suite.check("and one in English still does", C:Matches(cat, "thousand need"))
 suite.check("the entry keeps the English name other code looks up", cat.zone == "Thousand Needles")
 
 for _, key in ipairs(GLOBALS) do _G[key] = saved[key] end
-env.Load()
 suite.done()

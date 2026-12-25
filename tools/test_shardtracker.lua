@@ -150,7 +150,7 @@ _G.GetTime = nil
 known[17951] = true
 slots = Tracker:Slots()
 suite.check("Firestone joins once learned", Keys(slots) == "shards,health,fire,soul", Keys(slots))
-suite.check("no Firestone is empty", slots[3].count == 0 and slots[3].empty and not slots[3].held)
+suite.check("no Firestone is empty", slots[3].count == 0 and slots[3].empty)
 
 -- Spellstone once Create Spellstone is learned, after the Firestone (the
 -- owner's warlock had one and no slot for it, 2026-11-19).

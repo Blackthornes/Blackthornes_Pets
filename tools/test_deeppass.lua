@@ -189,14 +189,7 @@ suite.check("nor Width and Height", ns.PetXPBar:Width() == width and ns.PetXPBar
 
 -- A pick bar's choices are buttons of their own.
 local size = ns.ShardTracker:Size()
-local picked = 0
-for _, choice in ipairs(env.Descendants(rows["Size:"].control)) do
-    local ok, click = pcall(choice.GetScript, choice, "OnClick")
-    if ok and click then
-        picked = picked + 1
-        click(choice, "LeftButton")
-    end
-end
+local picked = ClickChoices("Size:")
 suite.check("Shard Tracker off: Size's choices do nothing", picked >= 3 and ns.ShardTracker:Size() == size,
     picked .. " " .. tostring(ns.ShardTracker:Size()))
 

@@ -25,24 +25,17 @@ Never edit the output by hand: rerun the tool.
 
 import argparse
 import collections
-import csv
 import re
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_compendium import tables, load_spawn_db, spots_of, central, lua_string, num  # noqa: E402
+from make_pet_food import read_csv
 
 BEAST_TRAINING = 261     # the hunter's Beast Training skill line
 PET_GENERAL = 270        # pet spells every family can learn
 LEARN_PET_SPELL = 36     # the spell effect that teaches the pet a spell
 PATCH = 10               # creature_template rows up to patch 1.12
 LAST_BUILD = 5875        # Classic 1.12.1
-
-
-def read_csv(folder, name):
-    with open(folder / (name + ".csv"), encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
 
 
 def rank_of(text):

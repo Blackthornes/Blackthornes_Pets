@@ -85,7 +85,6 @@ suite.check("seen again, it is back", #MyPets:List() == 2)
 
 -- A pet first seen out, before the stable, takes its number later.
 GUID = "Player-1-0000BEEF"
-_G.UnitGUID = function(unit) return unit == "player" and GUID or nil end
 MyPets:ReadOut()
 local alt = ns.db.myPets[GUID]
 suite.check("another character has its own record", alt and alt ~= record and alt.pets["p:Cat:Cat"] ~= nil)
@@ -177,7 +176,6 @@ end
 
 -- No pets yet: the empty line.
 GUID = "Player-1-0000F00D"
-_G.UnitGUID = function(unit) return unit == "player" and GUID or nil end
 _G.UnitExists = function() return false end
 Tabs:Open("mypets")
 suite.check("no pets says how to see them", Window.empty:IsShown()

@@ -18,18 +18,9 @@ local MyPets = ns.NewModule("MyPets")
 
 --- A value the game hides (a secret one, in a dungeon) as nil: touching one
 --- raises, and none may reach the save.
-local function Plain(value)
-    local plain = ns.PetStatus and ns.PetStatus.Plain
-    if not plain then return nil end
-    return plain(value)
-end
+local function Plain(value) return ns.PetStatus.Plain(value) end
 
-local function Read(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b, c = pcall(fn, ...)
-    if not ok then return nil end
-    return Plain(a), Plain(b), Plain(c)
-end
+local Read = ns.PetStatus.Try
 
 local function Text(value)
     value = Plain(value)
@@ -52,8 +43,7 @@ end
 function MyPets.Key()
     local guid = Read(_G.UnitGUID, "player")
     if type(guid) ~= "string" then return nil end
-    local ok, readable = pcall(function() return guid:match("^Player%-") ~= nil end)
-    return ok and readable and guid or nil
+    return guid:match("^Player%-") and guid or nil
 end
 
 --- This character's saved record { pets = {}, slots }, made when `make`.
@@ -293,8 +283,7 @@ function MyPets:ReadOut()
     pet.loyalty = status.loyalty or pet.loyalty
     pet.foods = status.foods or pet.foods
     pet.speed = stats.speed or pet.speed
-    local ok, known = pcall(PetSkills.Known, PetSkills)
-    if ok and type(known) == "table" then pet.known = known end
+    pet.known = PetSkills:Known()
     pet.seen = Now()
     self:Changed()
     return true
@@ -366,15 +355,10 @@ end
 function MyPets:ReadOutSoon()
     if self.pending then return end
     self.pending = true
-    local function Go()
+    C_Timer.After(0.5, function()
         MyPets.pending = nil
         MyPets:ReadOut()
-    end
-    if _G.C_Timer and _G.C_Timer.After then
-        _G.C_Timer.After(0.5, Go)
-    else
-        Go()
-    end
+    end)
 end
 
 function MyPets:OnEnable()

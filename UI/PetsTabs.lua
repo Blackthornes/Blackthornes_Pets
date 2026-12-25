@@ -44,6 +44,29 @@ function PetsTabs.OnTop()
     return Glass ~= nil and type(Glass.On) == "function" and Glass.On() == true
 end
 
+--- How far in from the right edge a window's version sits: clear of the
+--- size grip in the corner in the glass look (UI/GlassLook.lua).
+function PetsTabs.VersionInset()
+    local Glass = ns.GlassLook
+    local room = Glass and type(Glass.GripRoom) == "function" and Glass.GripRoom() or 0
+    return math.max(18, room)
+end
+
+--- The rule under a window's header row: gold, bright at the left and
+--- fading out to the right. In glass a faint etched line; the open tab's
+--- gold line is the one accent.
+function PetsTabs.HeaderRule(header)
+    local rule = header:CreateTexture(nil, "ARTWORK")
+    rule:SetPoint("BOTTOMLEFT")
+    rule:SetPoint("BOTTOMRIGHT")
+    rule:SetHeight(1)
+    if PetsTabs.OnTop() then
+        rule:SetColorTexture(1, 1, 1, 0.08)
+    else
+        ns.Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
+    end
+end
+
 --- How far down a window's own contents start: the band the tabs use in
 --- glass, else nothing.
 function PetsTabs.Band()
@@ -132,14 +155,10 @@ function PetsTabs:Attach(window, key)
     if not (ok and type(width) == "number" and width > 0) then width = 400 end
     if PetsTabs.OnTop() then
         -- Glass: words along the top, Settings last in the row.
-        local tabs = {}
-        for i, tab in ipairs(PetsTabs.Tabs()) do
-            tabs[i] = { key = tab.key, text = tab.text }
-        end
         local Glass = ns.GlassLook
         local gems = Glass and type(Glass.GemRoom) == "function" and Glass.GemRoom(frame) or 0
         local room = width - PetsTabs.Clear() - gems - PetsTabs.RIGHT_ROOM
-        local strip = Widgets.CreateTabStrip(frame, tabs, function(picked)
+        local strip = Widgets.CreateTabStrip(frame, PetsTabs.Tabs(), function(picked)
             PetsTabs:Open(picked)
         end, { width = math.max(200, room) })
         strip:SetPoint("TOPLEFT", frame, "TOPLEFT", PetsTabs.Clear(), PetsTabs.TOP_Y)

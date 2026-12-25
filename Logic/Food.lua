@@ -74,7 +74,6 @@ function Food:EffectLabel(key)
     for _, effect in ipairs(EFFECTS) do
         if effect.key == key then return effect.label end
     end
-    return L["refused"]
 end
 
 --------------------------------------------------------------------------------
@@ -322,6 +321,7 @@ local function Now()
     local ok, now = pcall(GetTime)
     return ok and tonumber(now) or nil
 end
+function Food.Now() return Now() or 0 end
 
 local BUFF_TRIES = 5
 local BUFF_WAIT = 30
@@ -380,7 +380,6 @@ function Food:Inspect(bag, slot, info, status, eats)
         return nil, L.Format("%s, which it doesn't eat", ns.PetFood.Label(diet)), name, level
     end
     local effect = self:Effect(level, status.level)
-    if effect == "refused" then return nil, L["too low level"], name, level end
     local buff, unsure, guessed = self:IsBuffFood(itemID)
     if unsure or guessed then RequestItem(itemID) end
     if buff and NeverBuffFood() then return nil, L["buff food, which you've chosen not to feed"], name, level end
@@ -536,25 +535,25 @@ function Food.KeepPlan(stacks, keep)
     return plan
 end
 
+--- The icon of an item, by its ID, or nil.
+function Food.ItemIcon(itemID)
+    if not itemID then return nil end
+    if C_Item and C_Item.GetItemIconByID then
+        local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
+        if ok and icon then return icon end
+    end
+    if type(GetItemIcon) == "function" then
+        local ok, icon = pcall(GetItemIcon, itemID)
+        if ok and icon then return icon end
+    end
+    return nil
+end
+
 --- How many pieces of food the pet will eat, all stacks together.
 function Food:Count(stacks)
     local total = 0
     for _, stack in ipairs(stacks) do total = total + stack.count end
     return total
-end
-
---- "Tough Jerky (full), 34 in bags" or "None in your bags", for the window.
-function Food:Summary(stacks)
-    if #stacks == 0 then
-        return ("|c%s%s|r"):format(ns.COLORS.bad, L["None in your bags"])
-    end
-    local best = stacks[1]
-    local total = self:Count(stacks)
-    local text = L.Format("%s (%s), %d in bags", Food.ShownName(best), self:EffectLabel(best.effect), total)
-    if total < LOW_FOOD then
-        text = text .. (", |c%s%s|r"):format(ns.COLORS.warn, L["running low"])
-    end
-    return text
 end
 
 --------------------------------------------------------------------------------
@@ -601,17 +600,6 @@ end
 -- Feed Pet's spell ID, for its name in the client's language.
 local FEED_PET = 6991
 
---- Feed Pet's name as this client spells it.
-function Food:FeedSpellName()
-    local fn = C_Spell and C_Spell.GetSpellName
-    if type(fn) == "function" then
-        local ok, name = pcall(fn, FEED_PET)
-        name = ok and Plain(name)
-        if type(name) == "string" and name ~= "" then return name end
-    end
-    return "Feed Pet"
-end
-
 --- The macro the Feed button runs for a stack: cast Feed Pet, then use the
 --- food, which is how the classic client takes the food Feed Pet asks for.
 --- It stops first when Feed Pet cannot be cast (no pet, a dead one, a
@@ -619,7 +607,7 @@ end
 function Food:FeedMacro(stack)
     if not stack then return nil end
     return ("/stopmacro [nopet][@pet,dead][combat]\n/cast %s\n/use %d %d"):format(
-        self:FeedSpellName(), stack.bag, stack.slot)
+        ns.Stones.SpellName(FEED_PET) or "Feed Pet", stack.bag, stack.slot)
 end
 
 --------------------------------------------------------------------------------
@@ -634,16 +622,6 @@ end
 Food.FEED_EFFECT = 1539
 Food.EAT_SECONDS = 20
 
---- The effect's name as this client spells it, or nil.
-function Food:EffectName()
-    local fn = C_Spell and C_Spell.GetSpellName
-    if type(fn) ~= "function" then return nil end
-    local ok, name = pcall(fn, self.FEED_EFFECT)
-    name = ok and Plain(name)
-    if type(name) == "string" and name ~= "" then return name end
-    return nil
-end
-
 --- Whether an aura's spell ID and name are Feed Pet Effect's.
 local function IsEffect(spellID, name, effectName)
     if spellID == Food.FEED_EFFECT then return true end
@@ -654,7 +632,7 @@ end
 --- or nil when the aura gives none. Read in a pcall: a secret value in an
 --- instance raises when compared, and then nothing is found.
 function Food:ReadEffect()
-    local effectName = self:EffectName()
+    local effectName = ns.Stones.SpellName(self.FEED_EFFECT)
     local ok, found, ends = pcall(function()
         local byIndex = C_UnitAuras and C_UnitAuras.GetAuraDataByIndex
         if type(byIndex) == "function" then
@@ -684,14 +662,6 @@ function Food:ReadEffect()
     return true, ends
 end
 
-local function Now()
-    if type(GetTime) == "function" then
-        local ok, now = pcall(GetTime)
-        if ok and type(now) == "number" then return now end
-    end
-    return 0
-end
-
 --- Whole seconds left on the pet's Feed Pet Effect, at least 1, or nil when
 --- the pet is not eating (or the client won't say). An aura with no end is
 --- counted from when it was first seen.
@@ -701,7 +671,7 @@ function Food:Eating()
         self.eatSeen = nil
         return nil
     end
-    local now = Now()
+    local now = Now() or 0
     if not ends then
         self.eatSeen = self.eatSeen or now
         ends = self.eatSeen + self.EAT_SECONDS
@@ -859,10 +829,6 @@ local RETRY_EVERY, RETRIES = 2, 15
 --- A later loading screen starts the wait again, and only the newest wait
 --- counts.
 function Food:Settle()
-    if not (C_Timer and C_Timer.After) then
-        self.bagsReady = true
-        return
-    end
     self.bagsReady = false
     self.settleToken = (self.settleToken or 0) + 1
     local token = self.settleToken
@@ -880,7 +846,6 @@ function Food:RetryIncomplete(stacks)
         return
     end
     if self.retryPending or (self.retries or 0) >= RETRIES then return end
-    if not (C_Timer and C_Timer.After) then return end
     self.retries = (self.retries or 0) + 1
     self.retryPending = true
     C_Timer.After(RETRY_EVERY, function()
@@ -902,11 +867,7 @@ function Food:OnEnable()
     local function Auras(_, _, unit)
         if unit == nil or unit == "pet" then Food:EatingChanged() end
     end
-    if ns.RegisterPetEvent then
-        ns.RegisterPetEvent(self, "UNIT_AURA", Auras)
-    else
-        ns.RegisterEvent(self, "UNIT_AURA", Auras)
-    end
+    ns.RegisterPetEvent(self, "UNIT_AURA", Auras)
     -- Logging in or a /reload: wait for the bags again.
     ns.RegisterEvent(self, "PLAYER_ENTERING_WORLD", function(_, _, isLogin, isReload)
         Food:BagsChanged()

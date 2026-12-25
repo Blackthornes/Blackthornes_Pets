@@ -98,14 +98,12 @@ L["Beast %d"] = "野兽 %d"
 
 -- Food
 L["%s, which it doesn't eat"] = "%s，它不吃"
-L["too low level"] = "等级太低"
 L["buff food, which you've chosen not to feed"] = "增益食物，你选了不喂这种"
 L["full"] = "满"
 L["half"] = "一半"
 L["little"] = "很少"
 L["refused"] = "拒绝"
 L["None in your bags"] = "背包里没有"
-L["%s (%s), %d in bags"] = "%s（%s），背包里有%d个"
 L["running low"] = "快没了"
 L["You have no food %s will eat."] = "你没有%s愿意吃的食物。"
 L["your pet"] = "你的宠物"
@@ -124,7 +122,6 @@ L["list the food in your bags and whether your pet will eat it"] =
     "列出背包里的食物，以及你的宠物吃不吃"
 
 -- The pet's status
-L["%s (%d%% damage)"] = "%s（%d%%伤害）"
 L["falling"] = "下降中"
 L["rising"] = "上升中"
 L["%s free (%d total, %d spent)"] = "剩余%s（共%d，已用%d）"
@@ -285,7 +282,6 @@ L["Frost"] = "冰霜"
 L["Shadow"] = "暗影"
 L["Arcane"] = "奥术"
 L["%.2f seconds"] = "%.2f秒"
-L["%d to %d (%.1f a second)"] = "%d到%d（每秒%.1f）"
 L["%d to %d"] = "%d到%d"
 L["%s %d"] = "%s %d"
 L["open the pets window (so does /bpet on its own)"] = "打开宠物窗口（只输入 /bpet 也可以）"
@@ -294,7 +290,6 @@ L["No pet out."] = "没有召唤宠物。"
 -- The minimap button
 L["Click to open"] = "点击打开"
 L["Right-click for settings"] = "右键点击打开设置"
-L["Click for settings"] = "点击打开设置"
 L["Drag to move it round the minimap"] = "拖动可以绕着小地图移动它"
 
 -- Settings
@@ -650,14 +645,7 @@ L["Every Pets setting is back to how it started."] = "Pets 的所有设置都已
 -- The Skills Grid (2026-11-26)
 L["List"] = "列表"
 L["Grid"] = "网格"
-L["Your pet knows it"] = "你的宠物已经会了"
-L["You can get it now"] = "现在就能学"
 L["Needs a higher level"] = "需要更高等级"
-L["Beast Training"] = "野兽训练"
-L["pet trainer"] = "宠物训练师"
-L["Rank %d: %s, %s"] = "等级%d：%s，%s"
-L["Rank %d: %s"] = "等级%d：%s"
-L["Rank %d at level %d"] = "等级%d在%d级"
 
 -- The Beast Sheet (2026-11-26)
 L["Click to see more."] = "点击查看更多。"

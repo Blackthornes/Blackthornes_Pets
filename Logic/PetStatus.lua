@@ -48,6 +48,15 @@ end
 
 PetStatus.Plain = Plain
 
+--- Up to four answers of a client function, with any secret one as nil;
+--- nil when it is missing or raises.
+function PetStatus.Try(fn, ...)
+    if type(fn) ~= "function" then return nil end
+    local ok, a, b, c, d = pcall(fn, ...)
+    if not ok then return nil end
+    return Plain(a), Plain(b), Plain(c), Plain(d)
+end
+
 -- Each path's parts, split once: these are asked many times a fight.
 local paths = {}
 
@@ -91,6 +100,8 @@ local function Call(path, ...)
     return Answer(pcall(fn, ...))
 end
 
+PetStatus.Call = Call
+
 local function Number(value)
     if type(value) == "number" then return value end
     return nil
@@ -119,7 +130,6 @@ function PetStatus:Read()
     if Call("UnitIsDead", "pet") == true then status.dead = true end
     status.family = Text(Call("UnitCreatureFamily", "pet"))
     status.level = Number(Call("UnitLevel", "pet"))
-    status.healthMax = Number(Call("UnitHealthMax", "pet"))
 
     local xp, xpMax = Call("GetPetExperience")
     status.xp, status.xpMax = Number(xp), Number(xpMax)
@@ -218,16 +228,6 @@ local function Colored(colorKey, text)
     return ("|c%s%s|r"):format(ns.COLORS[colorKey] or ns.COLORS.text, text)
 end
 
---- "Unhappy (75% damage)" in its colour, or nil if happiness is unknown.
-function PetStatus:HappinessText(status)
-    local info = status and status.happiness and HAPPINESS[status.happiness]
-    if not info then return nil end
-    local text = info.name
-    if status.damagePercent then
-        text = L.Format("%s (%d%% damage)", text, status.damagePercent)
-    end
-    return Colored(info.color, text)
-end
 
 --- "Rebellious, falling" or nil if loyalty is unknown.
 function PetStatus:LoyaltyText(status)
@@ -285,15 +285,6 @@ end
 function PetStatus:SpeedText(stats)
     if not (stats and stats.speed) then return nil end
     return L.Format("%.2f seconds", stats.speed)
-end
-
---- "41 to 55 (24.0 a second)" or nil.
-function PetStatus:DamageText(stats)
-    if not (stats and stats.damageMin) then return nil end
-    if stats.dps then
-        return L.Format("%d to %d (%.1f a second)", stats.damageMin, stats.damageMax, stats.dps)
-    end
-    return L.Format("%d to %d", stats.damageMin, stats.damageMax)
 end
 
 --- "120" or nil.
@@ -422,16 +413,11 @@ end
 --- UNIT_PET, PET_UI_UPDATE, UNIT_HAPPINESS and more in the same moment.
 function PetStatus:UpdateSoon()
     if self.updateDue then return end
-    if not (C_Timer and type(C_Timer.After) == "function") then return self:Update() end
     self.updateDue = true
-    local ok = pcall(C_Timer.After, 0, function()
+    C_Timer.After(0, function()
         PetStatus.updateDue = nil
         PetStatus:Update()
     end)
-    if not ok then
-        self.updateDue = nil
-        self:Update()
-    end
 end
 
 local function OnPetEvent(self, event, unit)

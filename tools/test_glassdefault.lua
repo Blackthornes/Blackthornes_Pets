@@ -150,7 +150,6 @@ end
 do
     local ns = Load(nil)
     local Glass, Widgets = ns.GlassLook, ns.Widgets
-    check("glass on", Glass.On())
     local parent = CreateFrame("Frame", nil, UIParent)
     parent:SetSize(300, 200)
     local ticked

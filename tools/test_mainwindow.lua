@@ -84,7 +84,7 @@ suite.check("rebellious is the first of six", UI.LoyaltyLevel("Rebellious") == 1
     and UI.LoyaltyLevel("Best Friend") == 6 and UI.LoyaltyLevel("Wobbly") == nil)
 suite.check("experience has the percent",
     rows.experience.value:GetText() == "92 / 1350 (6%)", rows.experience.value:GetText())
-local bar = UI.meters.experience.bar
+local bar = UI.rows.experience.bar
 suite.check("and its bar is that far along", math.abs(bar:Fraction() - 92 / 1350) < 1e-9, bar:Fraction())
 suite.check("the bar is as wide as the stall's words", bar._width == 300 - 44, bar._width)
 suite.check("training points below zero are over",
@@ -149,8 +149,7 @@ suite.check("or loyalty, experience or training",
         and not rows.training.value:IsShown())
 
 -- A secret name is left out rather than breaking the window.
-_G.UnitName = function() return newproxy(true) end
-local secret = UnitName()
+local secret = newproxy(true)
 getmetatable(secret).__tostring = function(self) return self end
 _G.UnitName = function() return secret end
 UI:Refresh()
@@ -158,7 +157,6 @@ suite.check("a secret name reads as your pet",
     UI.nameLabel:GetText() == "Your pet" and rows.pet.value:GetText() == "Level 8 Imp",
     UI.nameLabel:GetText())
 
-_G.UnitExists, _G.UnitName, _G.UnitCreatureFamily, _G.UnitLevel = nil, nil, nil, nil
 _G.GetPetExperience, _G.C_PetInfo = nil, nil
 
 -- The pet in the stall: the game's model, touched only while the tab shows,

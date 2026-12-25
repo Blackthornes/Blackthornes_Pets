@@ -35,7 +35,6 @@ _G.C_Spell.GetSpellTexture = function(spell) return 100000 + spell end
 
 _G.UnitClass = function() return "Hunter", "HUNTER" end
 UI:Show()
-UI.fullWidth = UI.fullWidth or 784
 
 local plan = {
     kind = "pet",
@@ -96,5 +95,4 @@ suite.check("so its name starts at the edge", not rows[1].iconSlot:IsShown() and
     rows[1].label._point[4])
 
 _G.C_Spell.GetSpellTexture = realTexture
-_G.UnitClass = nil
 suite.done()

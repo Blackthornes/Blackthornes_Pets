@@ -71,7 +71,7 @@ _G.C_Item.GetItemCount = function(id) return id == 5509 and healthstones or 0 en
 Stones:Set(true)
 warned = {}
 suite.check("buffs that raise say nothing", Stones:Check() == 0 and #warned == 0, table.concat(warned, " | "))
-suite.check("and nobody knows if it is on someone", Stones:SoulstoneOnSomeone() == nil)
+suite.check("and nobody knows if it is on someone", (Stones:SoulstoneLook()) == nil)
 local hidden = setmetatable({}, { __tostring = function() error("secret value") end })
 _G.issecretvalue = function(value) return value == hidden end
 _G.C_UnitAuras.GetAuraDataByIndex = function(unit, index)
@@ -83,7 +83,7 @@ _G.C_UnitAuras.GetAuraDataByIndex = function(unit, index)
     if unit == "player" and index == 1 then return { spellId = hidden, sourceUnit = hidden } end
     if unit == "party1" and index == 1 then return { spellId = 20762, sourceUnit = "player" } end
 end
-suite.check("one seen among hidden ones still counts", Stones:SoulstoneOnSomeone() == true)
+suite.check("one seen among hidden ones still counts", (Stones:SoulstoneLook()) == true)
 _G.issecretvalue = nil
 _G.C_UnitAuras.GetAuraDataByIndex = function(unit, index)
     local list = buffs[unit] or {}

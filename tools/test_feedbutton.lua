@@ -8,21 +8,10 @@ local ns = env.Load()
 local FeedButton = ns.FeedButton
 local button = FeedButton:Build()
 
-local happiness = 3
-_G.UnitClass = function() return "Hunter", "HUNTER" end
-_G.UnitExists = function() return true end
-_G.UnitName = function() return "Scorpid" end
-_G.UnitLevel = function() return 12 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return happiness, 100, 5 end,
-    GetPetFoodTypes = function() return { "Meat" } end,
-}
-local bags = { [0] = { [3] = { itemID = 117, stackCount = 30 } } }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = { GetItemInfo = function() return "Tough Jerky", nil, 1, 5 end }
+local pet = env.Hunter({ name = "Scorpid", level = 12, diet = { "Meat" },
+    bags = { [0] = { [3] = { itemID = 117, stackCount = 30 } } },
+    items = { [117] = { "Tough Jerky", 5 } } })
+local bags = pet.bags
 
 -- The quest tracker, with its top left corner at 950, 700.
 _G.ObjectiveTrackerFrame = env.Stub({ _shown = true })
@@ -35,7 +24,7 @@ local function Refresh() ns.Food:Update() end
 Refresh()
 suite.check("a happy pet gets no button", not button:IsShown())
 
-happiness = 2
+pet.happiness = 2
 Refresh()
 suite.check("a content pet does, by default", button:IsShown())
 suite.check("it feeds the food", (button:GetAttribute("macrotext") or ""):find("/use 0 3", 1, true),
@@ -54,7 +43,7 @@ suite.check("and the food with how many are carried",
 ns.db.feedWarnOnlyUnhappy = true
 Refresh()
 suite.check("only when unhappy follows the warning's setting", not button:IsShown())
-happiness = 1
+pet.happiness = 1
 Refresh()
 suite.check("and an unhappy pet gets it", button:IsShown())
 ns.db.feedWarnOnlyUnhappy = false
@@ -72,11 +61,11 @@ ObjectiveTrackerFrame._shown = true
 
 -- Combat: left alone, but put away as combat starts.
 _G.InCombatLockdown = function() return true end
-happiness = 3
+pet.happiness = 3
 Refresh()
 suite.check("in combat nothing is changed", button:IsShown())
 _G.InCombatLockdown = nil
-happiness = 1
+pet.happiness = 1
 FeedButton:Update(nil, nil, true)
 suite.check("combat starting puts it away", not button:IsShown())
 Refresh()
@@ -130,8 +119,6 @@ do
     function petFrame:IsVisible() return self.shown end
     function petFrame:GetEffectiveScale() return 1 end
     function petFrame:GetRect() return 40, 600, 120, 50 end
-    local scaled = rawget(UIParent, "GetEffectiveScale")
-    UIParent.GetEffectiveScale = function() return 1 end
     _G.PetFrame = petFrame
 
     suite.check("Free unless picked", not ns.FeedButton:OnPetFrame())
@@ -154,7 +141,6 @@ do
     point, relativeTo, relativePoint, x, y = unpack(button._point)
     suite.check("Free puts it back", ns.charDB.feedButtonPlace == nil and x == 950 and y == 704)
     _G.PetFrame = nil
-    UIParent.GetEffectiveScale = scaled
 end
 
 _G.C_Container, _G.C_Item, _G.C_PetInfo, _G.ObjectiveTrackerFrame = nil, nil, nil, nil

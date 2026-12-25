@@ -25,11 +25,7 @@ local GAP = 4
 -- under the minimap, where the tracker usually starts.
 local FALLBACK_X, FALLBACK_Y = -60, -230
 
-local function InCombat()
-    if type(InCombatLockdown) ~= "function" then return false end
-    local ok, locked = pcall(InCombatLockdown)
-    return ok and locked == true
-end
+local InCombat = ns.InCombat
 
 function FeedButton:Build()
     if self.button then return self.button end
@@ -72,13 +68,11 @@ function FeedButton:Build()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         if FeedButton.eating then
             GameTooltip:AddLine(L.Format("%s is eating", FeedButton.petName or L["Your pet"]))
-            GameTooltip:AddLine(L["Drag to move it. Right-click to put it back."], 0.5, 0.5, 0.5, true)
-            GameTooltip:Show()
-            return
+        else
+            GameTooltip:AddLine(L.Format("Feed %s", ns.Food.ShownName(stack)))
+            GameTooltip:AddLine(L.Format("%s is %s.", FeedButton.petName or L["Your pet"],
+                FeedButton.mood or L["hungry"]), 0.7, 0.7, 0.7)
         end
-        GameTooltip:AddLine(L.Format("Feed %s", ns.Food.ShownName(stack)))
-        GameTooltip:AddLine(L.Format("%s is %s.", FeedButton.petName or L["Your pet"],
-            FeedButton.mood or L["hungry"]), 0.7, 0.7, 0.7)
         GameTooltip:AddLine(L["Drag to move it. Right-click to put it back."], 0.5, 0.5, 0.5, true)
         GameTooltip:Show()
     end)
@@ -253,20 +247,6 @@ function FeedButton:ShowLeft(left)
     button:SetGlowing(false)
 end
 
---- The icon of an item, by its ID, or nil.
-local function ItemIcon(itemID)
-    if not itemID then return nil end
-    if C_Item and C_Item.GetItemIconByID then
-        local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
-        if ok and icon then return icon end
-    end
-    if type(GetItemIcon) == "function" then
-        local ok, icon = pcall(GetItemIcon, itemID)
-        if ok and icon then return icon end
-    end
-    return nil
-end
-
 --- How many of the stack's food the bags hold, over every stack of it.
 function FeedButton.Carried(stack, stacks)
     local total = 0
@@ -283,7 +263,7 @@ function FeedButton:Dress(status, stack, stacks)
     local first = pet and L.Format("Feed %s", pet) or L["Feed"]
     local food = ns.Food.ShownName(stack) or stack.name
     local second = food and L.Format("%s x%d", food, FeedButton.Carried(stack, stacks)) or nil
-    button:SetIcon(ItemIcon(stack.itemID))
+    button:SetIcon(ns.Food.ItemIcon(stack.itemID))
     button:SetLines(first, second)
     button:SetGlowing(true)
 end

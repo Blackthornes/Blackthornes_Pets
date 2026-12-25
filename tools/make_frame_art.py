@@ -64,14 +64,10 @@ def ramp(stops, t):
 
 def over(top, bottom):
     """Paint (r, g, b, a) `top` over `bottom`."""
-    if top is None:
-        return bottom
     if bottom is None:
         return top
     ta, ba = top[3], bottom[3]
     a = ta + ba * (1 - ta)
-    if a <= 0:
-        return (0.0, 0.0, 0.0, 0.0)
     rgb = tuple((top[i] * ta + bottom[i] * ba * (1 - ta)) / a for i in range(3))
     return rgb + (a,)
 
@@ -306,27 +302,6 @@ def emblem():
     render("Emblem", 64, 64, shade)
 
 
-def title_plate():
-    """The plate the window's name sits on: a long hexagon, metal edged, dark
-    inside. The window stretches its middle and keeps its ends."""
-    outer = [(22, 4), (234, 4), (254, 32), (234, 60), (22, 60), (2, 32)]
-    inner = [(23, 7), (233, 7), (250.5, 32), (233, 57), (23, 57), (5.5, 32)]
-
-    def shade(x, y):
-        if not inside(outer, x, y):
-            return None
-        if edge_distance(outer, x, y) < 1.0:
-            return EDGE + (1.0,)
-        if not inside(inner, x, y):
-            return ramp([(0, hexrgb("#f6dc8e")), (0.5, METAL_MID), (1, METAL_LO)], (y - 4) / 56.0) + (1.0,)
-        fill = mix(hexrgb("#1d2230"), hexrgb("#0b0d12"), (y - 7) / 50.0)
-        if edge_distance(inner, x, y) < 1.0:
-            return mix(fill, GOLD, 0.6) + (1.0,)
-        return fill + (1.0,)
-
-    render("TitlePlate", 256, 64, shade)
-
-
 def close_gem():
     """The close button: a red gem in a metal ring with a pale cross on it."""
     c = 32.0
@@ -376,7 +351,6 @@ def main():
     portrait()
     sweep()
     emblem()
-    title_plate()
     close_gem()
     glow()
 

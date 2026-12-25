@@ -30,9 +30,6 @@ ns.Motion = Motion
 
 Motion.tweens = {}
 
---- The Effects setting: Full, Subtle or Off, from most movement to none.
---- Full until the player picks another, so nobody's windows change.
-Motion.LEVELS = { "full", "subtle", "off" }
 
 --- "full", "subtle" or "off", as the player picked it.
 function Motion.Level()
@@ -58,9 +55,6 @@ function Motion.EaseOutBack(p)
     return 1 + (c + 1) * (p - 1) ^ 3 + c * (p - 1) ^ 2
 end
 
-function Motion.Lerp(from, to, p)
-    return from + (to - from) * p
-end
 
 --- Two palette colours mixed, `p` of the way from `a` to `b`.
 function Motion.Mix(a, b, p, alphaA, alphaB)
@@ -250,9 +244,6 @@ local HOVER_TIME = 0.12
 -- for a button built on one of the game's templates (a secure action button,
 -- say, which must then be given no onClick).
 --
--- Titanforged (2026-10-04, as Tradeskills'): every button is raised metal,
--- a dark face in a gold edge with a gold label, lit and glowing under the
--- mouse. The primary one is solid gold, so it stands out at a glance.
 function Widgets.CreateButton(parent, text, onClick, opts)
     opts = opts or {}
 
@@ -379,9 +370,7 @@ function Widgets.CreateButton(parent, text, onClick, opts)
     end)
 
     if onClick then
-        button:SetScript("OnClick", function(self, mouseButton)
-            onClick(self, mouseButton)
-        end)
+        button:SetScript("OnClick", onClick)
     end
 
     function button:SetText(value)
@@ -1305,8 +1294,6 @@ function Widgets.CreateDropdown(parent, options, onSelect, opts)
 
     local menu = Theme.CreatePanel(parent, "panel", "borderLit")
     menu:SetFrameStrata("FULLSCREEN_DIALOG")
-    menu:SetPoint("TOPLEFT", dropdown, "BOTTOMLEFT", 0, -2)
-    menu:SetPoint("TOPRIGHT", dropdown, "BOTTOMRIGHT", 0, -2)
     menu:EnableMouse(true)
     menu:Hide()
     dropdown.menu = menu
@@ -1363,7 +1350,6 @@ function Widgets.CreateDropdown(parent, options, onSelect, opts)
                 local on = option.value == dropdown.selected
                 entry.label:SetTextColor(Theme.Unpack(on and "accent" or "text"))
                 entry.mark:SetShown(on)
-                entry.option = option
                 entry:Show()
             else
                 entry:Hide()
@@ -1448,7 +1434,6 @@ function Widgets.CreateDropdown(parent, options, onSelect, opts)
             if mine and screen and screen > 0 then menu:SetScale(mine / screen) end
         end)
     end
-    dropdown:HookScript("OnHide", function() menu:Hide() end)
 
     function dropdown:Toggle()
         if menu:IsShown() then
@@ -1638,35 +1623,35 @@ function Widgets.ApplySize(frame, percent, low, high)
     pcall(frame.SetScale, frame, size / 100)
 end
 
+--- A small icon in a fine metal frame: the frame and its texture, cropped of
+--- the icon's own edge unless `whole`.
+function Widgets.IconSlot(parent, size, whole)
+    local slot = CreateFrame("Frame", nil, parent)
+    slot:SetSize(size, size)
+    Theme.Fill(slot, "well")
+    Theme.Border(slot, "metal")
+    local icon = slot:CreateTexture(nil, "ARTWORK")
+    icon:SetPoint("TOPLEFT", 1, -1)
+    icon:SetPoint("BOTTOMRIGHT", -1, 1)
+    if not whole and icon.SetTexCoord then icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
+    return slot, icon
+end
+
 --- The grip. `opts`:
 ---   get()            the saved size in percent (nil means 100)
 ---   save(percent)    keep a new size, account wide
----   min, max         bounds in percent (50 and 150 unless given)
 ---   below            how far the window's trim hangs under its bottom edge
----   beside           hang to the right of the corner instead of under it
----   onStart()        before a drag (hide what sits outside the window)
 ---   done(percent)    after a drag or a right-click: save the window's spot,
 ---                    put back what was hidden, dock it again
----   name             "window" or "panel", for the tooltip
--- The grip's tooltip, whole for each window kind so a translation can put
--- its own article and word order round the noun.
 local L = ns.L or setmetatable({ Format = string.format }, { __index = function(_, key) return key end })
-local GRIP_TIPS = {
-    window = L["Drag to make the window bigger or smaller."],
-}
 
 function Widgets.CreateSizeGrip(frame, opts)
     opts = opts or {}
-    local low, high = opts.min or Widgets.SIZE_MIN, opts.max or Widgets.SIZE_MAX
-    local name = opts.name or "window"
+    local low, high = Widgets.SIZE_MIN, Widgets.SIZE_MAX
 
     local grip = Theme.CreatePanel(frame, "panel", "borderLit")
     grip:SetSize(Widgets.SIZE_GRIP, Widgets.SIZE_GRIP)
-    if opts.beside then
-        grip:SetPoint("BOTTOMLEFT", frame, "BOTTOMRIGHT", 3, 0)
-    else
-        grip:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", -6, -((opts.below or 0) + 3))
-    end
+    grip:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", -6, -((opts.below or 0) + 3))
     grip:SetFrameLevel((frame:GetFrameLevel() or 0) + 20)
     grip:EnableMouse(true)
     if Theme.TopSheen then Theme.TopSheen(grip) end
@@ -1690,10 +1675,6 @@ function Widgets.CreateSizeGrip(frame, opts)
         for _, dot in ipairs(dots) do
             dot:SetColorTexture(Theme.Unpack(on and "accentHi" or "accent"))
         end
-    end
-
-    local function Saved()
-        return Widgets.ClampSize(opts.get and opts.get() or 100, low, high)
     end
 
     --- Put the window at `percent` with its top left corner where it is.
@@ -1777,7 +1758,6 @@ function Widgets.CreateSizeGrip(frame, opts)
         frame:ClearAllPoints()
         frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
 
-        if opts.onStart then opts.onStart() end
         self.sizing = true
         self:SetScript("OnUpdate", Track)
     end)
@@ -1788,7 +1768,7 @@ function Widgets.CreateSizeGrip(frame, opts)
         Light(true)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(Widgets.SizeText(ScaleOf(frame) * 100), Theme.Unpack("accentHi"))
-        GameTooltip:AddLine(GRIP_TIPS[name] or GRIP_TIPS.window, 1, 1, 1, true)
+        GameTooltip:AddLine(L["Drag to make the window bigger or smaller."], 1, 1, 1, true)
         GameTooltip:AddLine(L["Right-click to go back to normal size."], 1, 1, 1, true)
         GameTooltip:Show()
     end)
@@ -1797,7 +1777,6 @@ function Widgets.CreateSizeGrip(frame, opts)
         GameTooltip:Hide()
     end)
 
-    grip.Saved = Saved
     return grip
 end
 
@@ -1874,18 +1853,13 @@ local function HangingEdges(button)
     local foot = Edge("BOTTOMLEFT", "BOTTOMRIGHT", nil, 2)
     button.edges = { left, right, foot }
 
-    if Gradient then
-        Gradient(left, "VERTICAL", hi, metalLo)
-        Gradient(right, "VERTICAL", metal, metalLo)
-        Gradient(foot, "HORIZONTAL", metal, hi)
-    else
-        for _, edge in ipairs({ left, right, foot }) do edge:SetColorTexture(Theme.Unpack("metal")) end
-    end
+    Gradient(left, "VERTICAL", hi, metalLo)
+    Gradient(right, "VERTICAL", metal, metalLo)
+    Gradient(foot, "HORIZONTAL", metal, hi)
 end
 
---- A row of tabs, Tradeskills' tab strip. Each tab is { key, text, width };
---- a tab given no width is as wide as its name needs, and opts.width is the
---- room all of them have. opts.hanging hangs them below the strip's top
+--- A row of tabs, Tradeskills' tab strip. Each tab is { key, text, right },
+--- as wide as its name needs, and opts.width is the room all of them have. opts.hanging hangs them below the strip's top
 --- edge, as the game's own windows wear their tabs (Titanforged): anchor the
 --- strip's top to the window's bottom.
 function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
@@ -1949,9 +1923,7 @@ function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
         button.underline:SetColorTexture(Theme.Unpack("muted"))
         button.underline:SetAlpha(0)
 
-        -- A step smaller on a narrow tab given its width, so its name stays
-        -- inside it. Tabs sized to their names are sized below.
-        button.labelSize = tab.width and tab.width < 90 and "small" or "normal"
+        button.labelSize = "normal"
         button.label = Theme.CreateLabel(button, button.labelSize, restKey, "CENTER")
         button.label:SetPoint("CENTER", 0, 0)
         button.label:SetText(tab.text)
@@ -1959,7 +1931,6 @@ function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
         if blizzard and hanging then Look.Tab(button) end
 
         button.key = tab.key
-        button.fixedWidth = tab.width or false
         -- A tab marked right sits flush with the strip's right end (Settings
         -- is always last there, the owner 2026-10-27).
         button.right = tab.right and true or false
@@ -1981,17 +1952,10 @@ function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
         strip.tabs[index] = button
     end
 
-    -- Tabs given no width are as wide as their names, at the full size when
-    -- all of them fit opts.width and a step smaller when not. When a name
-    -- cannot be measured they share the room equally.
-    local sized, room = {}, opts.width
-    for _, button in ipairs(strip.tabs) do
-        if button.fixedWidth then
-            if room then room = room - button.fixedWidth end
-        else
-            sized[#sized + 1] = button
-        end
-    end
+    -- Tabs are as wide as their names, at the full size when all of them fit
+    -- opts.width and a step smaller when not. When a name cannot be measured
+    -- they share the room equally.
+    local sized, room = strip.tabs, opts.width
 
     local widths = {}
     if #sized > 0 then
@@ -2014,7 +1978,7 @@ function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
     local gap = hanging and 3 or 0
     local x = 0
     for _, button in ipairs(strip.tabs) do
-        local width = button.fixedWidth or widths[button]
+        local width = widths[button]
         if hanging then
             button:SetPoint("TOPLEFT", x, 0)
             width = math.max(1, width - gap)
@@ -2063,7 +2027,6 @@ function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
     local ok, level = pcall(strip.GetFrameLevel, strip)
     if ok and type(level) == "number" then layer:SetFrameLevel(level + 3) end
     pcall(layer.EnableMouse, layer, false)
-    strip.lineLayer = layer
 
     local line = layer:CreateTexture(nil, "OVERLAY")
     line:SetHeight(2)
@@ -2119,7 +2082,6 @@ function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)
 
         for _, button in ipairs(self.tabs) do
             local active = button.key == key
-            button.selected = active
             Motion:Stop(button, "hover")
             Motion:SetValue(button, "hover", 0)
             button.hover:SetAlpha(0)

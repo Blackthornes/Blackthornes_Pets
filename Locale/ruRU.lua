@@ -99,14 +99,12 @@ L["Beast %d"] = "Зверь %d"
 
 -- Food
 L["%s, which it doesn't eat"] = "%s, а это питомец не ест"
-L["too low level"] = "слишком низкий уровень"
 L["buff food, which you've chosen not to feed"] = "еда с бонусом, которую ты решил не давать"
 L["full"] = "полностью"
 L["half"] = "наполовину"
 L["little"] = "чуть-чуть"
 L["refused"] = "не ест"
 L["None in your bags"] = "В сумках нет"
-L["%s (%s), %d in bags"] = "%s (%s), в сумках: %d"
 L["running low"] = "заканчивается"
 L["You have no food %s will eat."] = "У тебя нет еды, которую станет есть %s."
 L["your pet"] = "твой питомец"
@@ -125,7 +123,6 @@ L["list the food in your bags and whether your pet will eat it"] =
     "показать еду в сумках и будет ли её есть питомец"
 
 -- The pet's status
-L["%s (%d%% damage)"] = "%s (урон %d%%)"
 L["falling"] = "падает"
 L["rising"] = "растёт"
 L["%s free (%d total, %d spent)"] = "Свободно: %s (всего %d, потрачено %d)"
@@ -286,7 +283,6 @@ L["Frost"] = "Лёд"
 L["Shadow"] = "Тьма"
 L["Arcane"] = "Тайная магия"
 L["%.2f seconds"] = "%.2f сек."
-L["%d to %d (%.1f a second)"] = "от %d до %d (%.1f в секунду)"
 L["%d to %d"] = "от %d до %d"
 L["%s %d"] = "%s %d"
 L["open the pets window (so does /bpet on its own)"] = "открыть окно питомца (так же работает просто /bpet)"
@@ -295,7 +291,6 @@ L["No pet out."] = "Питомец не призван."
 -- The minimap button
 L["Click to open"] = "Щёлкни, чтобы открыть"
 L["Right-click for settings"] = "Правый щелчок: настройки"
-L["Click for settings"] = "Щёлкни, чтобы открыть настройки"
 L["Drag to move it round the minimap"] = "Перетащи, чтобы двигать вокруг миникарты"
 
 -- Settings
@@ -651,14 +646,7 @@ L["Every Pets setting is back to how it started."] = "Все настройки 
 -- The Skills Grid (2026-11-26)
 L["List"] = "Список"
 L["Grid"] = "Сетка"
-L["Your pet knows it"] = "Питомец это умеет"
-L["You can get it now"] = "Можно получить сейчас"
 L["Needs a higher level"] = "Нужен уровень выше"
-L["Beast Training"] = "Дрессировка"
-L["pet trainer"] = "учитель питомцев"
-L["Rank %d: %s, %s"] = "Ранг %d: %s, %s"
-L["Rank %d: %s"] = "Ранг %d: %s"
-L["Rank %d at level %d"] = "Ранг %d на %d-м уровне"
 
 -- The Beast Sheet (2026-11-26)
 L["Click to see more."] = "Щёлкни, чтобы узнать больше."

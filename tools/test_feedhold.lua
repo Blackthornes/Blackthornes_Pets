@@ -12,24 +12,9 @@ local key = ns.FeedKey:Build()
 
 local now = 1000
 _G.GetTime = function() return now end
-_G.UnitClass = function() return "Hunter", "HUNTER" end
-_G.UnitExists = function() return true end
-_G.UnitName = function() return "Scorpid" end
-_G.UnitLevel = function() return 12 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return 2, 100, 5 end,
-    GetPetFoodTypes = function() return { "Meat" } end,
-}
-local bags = { [0] = { [3] = { itemID = 117, stackCount = 30 } } }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = { GetItemInfo = function() return "Tough Jerky", nil, 1, 5 end }
-_G.ObjectiveTrackerFrame = env.Stub({ _shown = true })
-function ObjectiveTrackerFrame:IsVisible() return self._shown end
-function ObjectiveTrackerFrame:GetLeft() return 950 end
-function ObjectiveTrackerFrame:GetTop() return 700 end
+env.Hunter({ name = "Scorpid", level = 12, diet = { "Meat" }, happiness = 2,
+    bags = { [0] = { [3] = { itemID = 117, stackCount = 30 } } },
+    items = { [117] = { "Tough Jerky", 5 } } })
 
 local aura -- nil: no buff; "raise": the call raises
 _G.C_UnitAuras = {

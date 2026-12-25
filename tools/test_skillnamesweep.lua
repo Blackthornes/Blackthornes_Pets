@@ -1,10 +1,7 @@
 -- Skill names on every screen, in the player's language.
 --
 -- The game names each pet and demon skill in the player's language; the data
--- keeps the English name as the key. Three passes found a screen that showed
--- the key: the Next Step line and My Pets hovers (2026-12-08), then the
--- Skills card's "Skills to Find:" line and its rows' hovers (2026-12-14).
--- Each fix was checked on its own screen, so the next screen was missed.
+-- keeps the English name as the key, which must never show.
 --
 -- This suite guards them all at once. The client here names every skill
 -- in capitals with a mark ("BITE~"), every text and hover written while
@@ -46,9 +43,10 @@ for _, demon in pairs(ns.DemonBooksData.DEMONS) do
 end
 
 -- Suites share one Lua state: what is changed here is put back at the end.
+local KEPT = { "GetSpellInfo", "C_PetInfo", "C_StableInfo", "UnitGUID", "UnitCreatureFamily",
+    "UnitAttackSpeed", "GetPetExperience" }
 local kept = {}
-for _, key in ipairs({ "GetSpellInfo", "C_PetInfo", "C_StableInfo", "UnitGUID", "UnitCreatureFamily",
-    "UnitAttackSpeed", "GetPetExperience" }) do
+for _, key in ipairs(KEPT) do
     kept[key] = rawget(_G, key)
 end
 _G.C_Spell = _G.C_Spell or {}
@@ -258,11 +256,7 @@ suite.check("hovers were opened", hovered > 10, hovered)
 suite.check("the client's names showed", shownMarks > 10, shownMarks)
 suite.check("no skill shows its data English name", #leaks == 0, table.concat(leaks, " || "))
 
-for key, value in pairs(kept) do _G[key] = value end
-for _, key in ipairs({ "GetSpellInfo", "C_PetInfo", "C_StableInfo", "UnitGUID", "UnitCreatureFamily",
-    "UnitAttackSpeed", "GetPetExperience" }) do
-    if kept[key] == nil then _G[key] = nil end
-end
+for _, key in ipairs(KEPT) do _G[key] = kept[key] end
 _G.C_Spell.GetSpellName = keptSpellName
 _G.C_Item.GetItemNameByID, _G.C_Item.RequestLoadItemDataByID = keptItemName, keptItemLoad
 Taming.shownNames, Taming.skillNames = nil, nil

@@ -99,14 +99,12 @@ L["Beast %d"] = "Bestia %d"
 
 -- Food
 L["%s, which it doesn't eat"] = "%s, que no come"
-L["too low level"] = "nivel demasiado bajo"
 L["buff food, which you've chosen not to feed"] = "comida con beneficio, que elegiste no darle"
 L["full"] = "mucho"
 L["half"] = "a medias"
 L["little"] = "poco"
 L["refused"] = "la rechaza"
 L["None in your bags"] = "No hay en tus bolsas"
-L["%s (%s), %d in bags"] = "%s (%s), %d en las bolsas"
 L["running low"] = "se acaba"
 L["You have no food %s will eat."] = "No tienes comida que %s quiera comer."
 L["your pet"] = "tu mascota"
@@ -125,7 +123,6 @@ L["list the food in your bags and whether your pet will eat it"] =
     "muestra la comida de tus bolsas y si tu mascota la come"
 
 -- The pet's status
-L["%s (%d%% damage)"] = "%s (%d%% de daño)"
 L["falling"] = "bajando"
 L["rising"] = "subiendo"
 L["%s free (%d total, %d spent)"] = "%s libres (%d en total, %d usados)"
@@ -286,7 +283,6 @@ L["Frost"] = "Escarcha"
 L["Shadow"] = "Sombras"
 L["Arcane"] = "Arcano"
 L["%.2f seconds"] = "%.2f segundos"
-L["%d to %d (%.1f a second)"] = "%d a %d (%.1f por segundo)"
 L["%d to %d"] = "%d a %d"
 L["%s %d"] = "%s %d"
 L["open the pets window (so does /bpet on its own)"] = "abre la ventana de mascotas (también /bpet solo)"
@@ -295,7 +291,6 @@ L["No pet out."] = "No tienes mascota fuera."
 -- The minimap button
 L["Click to open"] = "Haz clic para abrir"
 L["Right-click for settings"] = "Clic derecho para la configuración"
-L["Click for settings"] = "Haz clic para la configuración"
 L["Drag to move it round the minimap"] = "Arrastra para moverlo alrededor del minimapa"
 
 -- Settings
@@ -651,14 +646,7 @@ L["Every Pets setting is back to how it started."] = "Todos los ajustes de Pets 
 -- The Skills Grid (2026-11-26)
 L["List"] = "Lista"
 L["Grid"] = "Cuadrícula"
-L["Your pet knows it"] = "Tu mascota lo sabe"
-L["You can get it now"] = "Puedes conseguirlo ya"
 L["Needs a higher level"] = "Necesita más nivel"
-L["Beast Training"] = "Adiestramiento de bestias"
-L["pet trainer"] = "instructor de mascotas"
-L["Rank %d: %s, %s"] = "Rango %d: %s, %s"
-L["Rank %d: %s"] = "Rango %d: %s"
-L["Rank %d at level %d"] = "Rango %d a nivel %d"
 
 -- The Beast Sheet (2026-11-26)
 L["Click to see more."] = "Haz clic para ver más."

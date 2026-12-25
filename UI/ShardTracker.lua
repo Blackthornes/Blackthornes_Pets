@@ -102,11 +102,6 @@ ShardTracker.KINDS = {
 local GLOW_ART = ([[Interface\AddOns\%s\Media\Frame\Glow.tga]]):format(ADDON)
 local ROUND_ART = [[Interface\CharacterFrame\TempPortraitAlphaMask]]
 
-local function Level()
-    local Motion = ns.Motion
-    return Motion and Motion.Level and Motion.Level() or "full"
-end
-
 local function ItemIcon(kind)
     if C_Item and C_Item.GetItemIconByID then
         local ok, icon = pcall(C_Item.GetItemIconByID, kind.item)
@@ -161,8 +156,7 @@ function ShardTracker:Slots()
     end
     if Stones and Stones.Knows(Stones.FIRE_SPELLS) then
         local count = Stones:FirestoneCount()
-        slots[#slots + 1] = { key = "fire", count = count, empty = count == 0,
-            held = Stones:HeldFirestone() ~= nil }
+        slots[#slots + 1] = { key = "fire", count = count, empty = count == 0 }
     end
     if Stones and Stones.Knows(Stones.SPELL_SPELLS) then
         local count = Stones:SpellstoneCount()
@@ -293,14 +287,7 @@ end
 function ShardTracker:PaintRound()
     local round = self.frame and self.frame.round
     if not round then return end
-    local on = self:SeeThroughOn()
-    local kit = ns.HouseKit
-    if kit and kit.PaintSee then
-        kit.PaintSee(round, on)
-    else
-        round.half:SetVertexColor(ns.Theme.Unpack(on and "accentHi" or "accent"))
-        round.half:SetAlpha(on and 1 or 0.75)
-    end
+    ns.HouseKit.PaintSee(round, self:SeeThroughOn())
 end
 
 --- Thin glass while see-through and the mouse is off the bar; full glass
@@ -429,7 +416,6 @@ function ShardTracker:MakeSlot(index)
     slot:SetScript("OnEnter", function(s) ShardTracker:ShowTooltip(s) end)
     slot:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
 
-    slot.index = index
     frame.slots[index] = slot
     return slot
 end
@@ -521,7 +507,7 @@ function ShardTracker:Paint(slot, data, index)
     slot:SetWidth(self.SlotWidth(words))
 
     -- The halo: violet behind the shard, red when shards run low.
-    local level = Level()
+    local level = ns.Motion.Level()
     if data.key == "shards" then
         local c = data.low and self.RED or self.VIOLET
         slot.halo:SetVertexColor(c[1], c[2], c[3])
@@ -555,7 +541,7 @@ end
 --- A count going up: it grows and settles, with a gold ring.
 function ShardTracker:Pop(slot)
     local Motion = ns.Motion
-    if Level() == "off" or not (Motion and Motion.Run) then return end
+    if ns.Motion.Level() == "off" or not (Motion and Motion.Run) then return end
     Motion:Run(slot.count, "pop", 0.45, function(p)
         ShardTracker:SetCountSize(slot, 1 + 0.35 * math.sin(math.pi * p))
     end, { ease = false, done = function() ShardTracker:SetCountSize(slot, 1) end })
@@ -569,7 +555,7 @@ end
 --- A count going down: it drops a little and comes back.
 function ShardTracker:Dip(slot)
     local Motion = ns.Motion
-    if Level() == "off" or not (Motion and Motion.Run) then return end
+    if ns.Motion.Level() == "off" or not (Motion and Motion.Run) then return end
     Motion:Run(slot.count, "dip", 0.4, function(p)
         ShardTracker:PlaceCount(slot, -4 * math.sin(math.pi * p))
     end, { ease = false, done = function() ShardTracker:PlaceCount(slot, 0) end })
@@ -578,7 +564,7 @@ end
 --- A slot that appeared slides in from below, once.
 function ShardTracker:SlideIn(slot)
     local Motion = ns.Motion
-    if Level() == "off" or not (Motion and Motion.Run) then
+    if ns.Motion.Level() == "off" or not (Motion and Motion.Run) then
         slot:SetAlpha(1)
         return
     end
@@ -636,7 +622,6 @@ function ShardTracker:Refresh()
         self:Place()
         frame:Show()
     end
-    self:Glow()
     self:UpdateButtons()
     self:Tick(slots)
     return true
@@ -664,54 +649,25 @@ function ShardTracker:Tick(slots)
     end)
 end
 
---- The soft glow round it, held still like Kills & Loot's.
-function ShardTracker:Glow()
-    local glow = self.frame and self.frame.glow
-    if glow then glow:Show() end
-end
-
---- One look a moment after a burst of events.
 --- The group's buffs changed. In a raid they change all the time, and a
 --- look reads every member's, so a burst of them waits GROUP_SETTLE seconds
 --- as one. The warlock's own buffs and bags still look at once (Soon).
 ShardTracker.GROUP_SETTLE = 2
 
 function ShardTracker:SoonGroup()
-    if self.groupPending then return end
-    if not (C_Timer and C_Timer.After) then
-        self:Soon()
-        return
-    end
-    self.groupPending = true
-    C_Timer.After(self.GROUP_SETTLE, function()
-        ShardTracker.groupPending = nil
-        ShardTracker:Soon()
-    end)
+    ns.Once(self, "groupPending", self.GROUP_SETTLE, self.Soon)
 end
 
+--- One look a moment after a burst of events.
 function ShardTracker:Soon()
-    if self.pending then return end
-    if not (C_Timer and C_Timer.After) then
-        self:Refresh()
-        return
-    end
-    self.pending = true
-    C_Timer.After(self.SETTLE, function()
-        ShardTracker.pending = nil
-        ShardTracker:Refresh()
-    end)
+    ns.Once(self, "pending", self.SETTLE, self.Refresh)
 end
 
 --------------------------------------------------------------------------------
 -- Clicking a stone
 --------------------------------------------------------------------------------
 
-local function InCombat()
-    if type(InCombatLockdown) ~= "function" then return false end
-    local ok, locked = pcall(InCombatLockdown)
-    return ok and locked == true
-end
-ShardTracker.InCombat = InCombat
+local InCombat = ns.InCombat
 
 -- What /use and /equip are given: the item's name when the client knows
 -- it, else its item string.
@@ -937,10 +893,8 @@ end
 
 function ShardTracker:SetSize(size)
     if not ns.db then return end
-    local fits = false
-    for _, allowed in ipairs(self.SIZES) do if size == allowed then fits = true end end
-    if not fits then size = 100 end
-    ns.db.shardTrackerScale = size ~= 100 and size or nil
+    ns.db.shardTrackerScale = size
+    if self:Size() == 100 then ns.db.shardTrackerScale = nil end
     if self.frame then
         self:ApplyScale()
         self:Place()
@@ -1077,21 +1031,5 @@ function ShardTracker:OnEnable()
     end
 end
 
-ns.RegisterCommand("tracker", L["show your soul shards and stones on screen (on, off, reset)"], function(rest)
-    local word = (rest or ""):lower():match("^%s*(%S*)")
-    if word == "reset" then
-        ShardTracker:Reset()
-        return
-    end
-    local on
-    if word == "on" then
-        on = true
-    elseif word == "off" then
-        on = false
-    else
-        on = not ShardTracker:IsOn()
-    end
-    ShardTracker:Set(on)
-    if ns.SettingsUI and ns.SettingsUI.Refresh then pcall(ns.SettingsUI.Refresh, ns.SettingsUI) end
-    ns.Print(on and L["Shard tracker: on."] or L["Shard tracker: off."])
-end)
+ns.RegisterSwitchCommand("tracker", L["show your soul shards and stones on screen (on, off, reset)"], ShardTracker,
+    L["Shard tracker: on."], L["Shard tracker: off."])

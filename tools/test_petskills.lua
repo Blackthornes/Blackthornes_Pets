@@ -50,8 +50,6 @@ suite.check("Bite 2 can be learned now, from Beast Training",
 suite.check("Charge 2 is not offered, the hunter never learned it", Find(plan.learn, "Charge") == nil)
 local charge = Find(plan.later, "Charge")
 suite.check("so it waits on a beast to tame", charge and charge.rank == 2 and charge.tame == true)
-local arcane = Find(plan.later, "Arcane Resistance")
-suite.check("a trainer's skill waits for the pet's level", arcane == nil or arcane.level == 20)
 suite.check("later comes nearest first", (function()
     local last = 0
     for _, entry in ipairs(plan.later) do

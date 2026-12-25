@@ -69,31 +69,7 @@ local DOT = ([[Interface\AddOns\%s\Media\Arrow\Dot]]):format(ADDON)
 local function InCombat()
     -- Set from combat's start, a moment before the client locks frames.
     if Strip.fighting then return true end
-    if type(InCombatLockdown) ~= "function" then return false end
-    local ok, locked = pcall(InCombatLockdown)
-    return ok and locked == true
-end
-
---- The icon of an item, by its ID, or nil.
-local function ItemIcon(itemID)
-    if not itemID then return nil end
-    if C_Item and C_Item.GetItemIconByID then
-        local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
-        if ok and icon then return icon end
-    end
-    if type(GetItemIcon) == "function" then
-        local ok, icon = pcall(GetItemIcon, itemID)
-        if ok and icon then return icon end
-    end
-    return nil
-end
-
-local function Now()
-    if type(GetTime) == "function" then
-        local ok, now = pcall(GetTime)
-        if ok and type(now) == "number" then return now end
-    end
-    return 0
+    return ns.InCombat()
 end
 
 local function Label(parent, size, colorKey, justify)
@@ -141,7 +117,7 @@ end
 --- sitting; the time from one sitting to the next, for the same pet in this
 --- session, shared by the pieces eaten, teaches how long one piece lasts.
 function Strip:NoteFed(petName)
-    local now = Now()
+    local now = ns.Food.Now()
     local last, lastPet = self.lastFed, self.lastFedPet
     self.lastFed, self.lastFedPet = now, petName
     -- Another piece in the same sitting: counted, nothing learned yet.
@@ -218,8 +194,6 @@ function Strip:Words(status, stacks)
     end
     words.low = total < (ns.Food.LOW_FOOD or 10)
 
-    -- The face's badge shows the level; the bar keeps only the part done.
-    words.xpLevel = ""
     if status.xp and status.xpMax and status.xpMax > 0 then
         words.xpPart = math.max(0, math.min(1, status.xp / status.xpMax))
         words.xpPercent = ("%d%%"):format(math.floor(words.xpPart * 100))
@@ -263,7 +237,6 @@ function Strip:Build()
             rim:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -6, -1)
             rim:SetHeight(1)
             rim:SetColorTexture(Theme.Unpack("accent", 0.75))
-            frame.rim = rim
         end
     end
 
@@ -307,7 +280,6 @@ function Strip:Build()
     frame.food = Label(frame, "small", "text")
     frame.lasts = Label(frame, "small", "text")
 
-    frame.xpLevel = Label(frame, "small", "text")
     frame.xpPercent = Label(frame, "small", "text", "RIGHT")
     local bar = CreateFrame("Frame", nil, frame)
     bar:SetHeight(4)
@@ -445,8 +417,6 @@ function Strip:Layout(words)
     Line(frame.line2)
     x = x + 1 + self.GAP
 
-    frame.xpLevel:ClearAllPoints()
-    frame.xpLevel:SetPoint("TOPLEFT", frame, "TOPLEFT", x, -9)
     frame.xpPercent:ClearAllPoints()
     frame.xpPercent:SetPoint("TOPRIGHT", frame, "TOPLEFT", x + self.XP_WIDTH, -9)
     frame.bar:ClearAllPoints()
@@ -458,7 +428,6 @@ function Strip:Layout(words)
     self.feedX = x
     if feedRoom.feed then x = x + self.FEED_WIDTH + self.PAD end
     if feedRoom.close then x = x + self.CLOSE + self.PAD end
-    self.baseWidth = x
     frame:SetWidth(x)
     self:PlaceFeed()
 end
@@ -514,15 +483,14 @@ function Strip:Paint(words)
         Paint(frame.food, text, color)
         Paint(frame.lasts, words.lasts, words.low and "loss" or "muted")
         frame.lasts:SetShown(words.lasts ~= nil)
-        local icon = ItemIcon(words.foodID)
+        local icon = ns.Food.ItemIcon(words.foodID)
         frame.icon.texture:SetTexture(icon or PAW)
         frame.icon:SetShown(words.foodID ~= nil)
     end
 
-    local xp = words.xpLevel .. "\1" .. tostring(words.xpPercent)
+    local xp = tostring(words.xpPercent)
     if xp ~= self.xpKey then
         self.xpKey = xp
-        frame.xpLevel:SetText(words.xpLevel)
         frame.xpPercent:SetText(words.xpPercent or "")
         frame.bar:SetShown(words.xpPart ~= nil)
         local part = words.xpPart or 0
@@ -663,20 +631,8 @@ end
 function Strip:HideAll()
     self.words = nil
     if self.frame then self.frame:Hide() end
-    if self.hot then
-        self.hot = nil
-        if self.frame then
-            self.frame.background:SetColorTexture(ns.Theme.Unpack("panel", self.REST_ALPHA))
-            ns.Theme.SetBorderColor(self.frame, "border", 0.9)
-            if rawget(self.frame, "glass") then self.frame.glass:SetAlpha(self.GLASS_REST) end
-            if self.frame.close then self.frame.close:Hide() end
-        end
-    end
-    if self.feed and not InCombat() then
-        self.feedKey = nil
-        self.feed:Hide()
-        self.feed:SetAttribute("macrotext", nil)
-    end
+    if self.hot then self:SetHot(false) end
+    self:PlaceFeed()
 end
 
 --- Look again now, with what PetStatus and Food read.
@@ -788,21 +744,5 @@ function Strip:OnEnable()
     end)
 end
 
-ns.RegisterCommand("strip", L["show your pet's mood, food and experience in one strip (on, off, reset)"], function(rest)
-    local word = (rest or ""):lower():match("^%s*(%S*)")
-    if word == "reset" then
-        Strip:Reset()
-        return
-    end
-    local on
-    if word == "on" then
-        on = true
-    elseif word == "off" then
-        on = false
-    else
-        on = not Strip:IsOn()
-    end
-    Strip:Set(on)
-    if ns.SettingsUI and ns.SettingsUI.Refresh then pcall(ns.SettingsUI.Refresh, ns.SettingsUI) end
-    ns.Print(on and L["Pet Strip: on."] or L["Pet Strip: off."])
-end)
+ns.RegisterSwitchCommand("strip", L["show your pet's mood, food and experience in one strip (on, off, reset)"], Strip,
+    L["Pet Strip: on."], L["Pet Strip: off."])

@@ -58,8 +58,6 @@ _G.C_TooltipInfo = {
     end,
 }
 
--- Blood Sausage needs to be in the food list for the test; it is meat.
-ns.PetFood.byName["Blood Sausage"] = ns.PetFood.byName["Blood Sausage"] or "Meat"
 
 local jerky = Butler:Advise(117)
 suite.check("food the pet eats", jerky and jerky.eats == true and jerky.buff == false)

@@ -408,8 +408,7 @@ Soulstone time and Click to Make Stones (the owner said build it from a
 mockup, 2026-11-26, `pets-improve-6-warlock-stones`): while the Soulstone
 is on someone its slot shows the minutes left (`MinutesText`, green, orange
 under `LOW_TIME` 300 s) over "On <whole name>", read from the buff's
-`expirationTime` (`Stones:SoulstoneLeft`; `HasSoulstone` and
-`SoulstoneHolder` now also return the end time). The slot grows to fit the
+`expirationTime` (`Stones:SoulstoneLook`). The slot grows to fit the
 name, never cut, and the slots after it move along. A dungeon hides buffs,
 so there the time can't show and the slot keeps its count. On nobody with
 one in the bags it says "Ready". `ShardTracker:Tick` sets one timer for
@@ -503,7 +502,7 @@ ID, reads all in a pcall, and saves nothing. Tested in
 
 Buffs that can't be read are "not sure", never "no" (2026-11-20): where
 the game raises on a buff read or hides a buff's spell (a dungeon),
-`Stones:HasSoulstone` and `Stones:SoulstoneOnSomeone` answer nil unless a
+`Stones:HasSoulstone` and `Stones:SoulstoneLook` answer nil unless a
 Soulstone was seen, and `Stones:Check` says nothing and leaves `soulTold`
 alone. It used to say "Your Soulstone isn't on anyone." there. Tested in
 `tools/test_stones.lua`.
@@ -1735,7 +1734,7 @@ skill the pet knows or its family can learn (family skills first, then the
 ones every pet can learn, each in name order), one box per rank: solid gold
 the pet knows, a bright gold edge it can get now, dim for later
 (`UI.GRID_LOOK`; gold, not green, yellow and red). The note at the right is
-the next step (`UI.GridNote`): "Rank 3: pet trainer, 15 points", "Rank 4 at
+the next step: "Rank 3: pet trainer, 15 points", "Rank 4 at
 level 30" or "Rank 1: Tame a beast that knows it". A box's hover names the
 rank, how it stands, its pet level, cost and teacher (`UI.GridBoxLines`).
 A key under the grid says what the looks mean. A click on a beast skill opens
@@ -2097,7 +2096,7 @@ waypoint from crazy arrow" leaves our waypoint on its list, so it came back
 at a reload or dungeon: `TomTomLink:Listen` hears TomTom's public
 `ArrowTargetChanged` callback inside a pcall, `ArrowMoved` marks when its
 arrow goes from our waypoint to nothing, and `Take` then forgets the arrow.
-Another waypoint taking TomTom's arrow is not a clearing. This arrow leads to one place (`TomTomLink.LIST = false`), so TomTom clearing it on arrival forgets the arrow too (before, the pill popped up in its place); only a trip stop cleared within `ARRIVED` keeps the pill for the next step.
+Another waypoint taking TomTom's arrow is not a clearing. This arrow leads to one place, so TomTom clearing it on arrival forgets the arrow too (before, the pill popped up in its place); only a trip stop cleared within `ARRIVED` keeps the pill for the next step.
 The close gem cancels what the arrow tracked, not only hides it (the owner,
 2026-11-30): it turns the arrow off and forgets the beast or trainer it tracked (`BeastArrow:Clear`, `arrowBeast` and `arrowPlace`), with the map marker laid with it. Nothing brings it back but the player.
 
@@ -2549,10 +2548,8 @@ The old Settings window and its pages are gone: `UI/SettingsPages.lua`
 Locations helpers, the game's AddOns options entry, the slash commands,
 `WriteShared` and the Join.
 
-- `SettingsUI:Show(pageKey)` opens the one window on Pets' pages (old
-  page names map through `SettingsUI.OLD_PAGES`: `general` is Panels,
-  `all` and `about` open All Addons). `Hide`, `IsShown`, `Toggle` and
-  `ShowAllAddons` ask the one window. `Refresh` calls
+- `SettingsUI:Show()` opens the one window on Pets' pages. `Hide`,
+  `IsShown`, `Toggle` and `ShowAllAddons` ask the one window. `Refresh` calls
   `OneSettings:Refresh()`, which reads the shown page again. The Pets
   window's Settings tab, `/bpet settings` and the gear all land there.
 - The Feed button still hides while Settings is open (`UI.Covered`).

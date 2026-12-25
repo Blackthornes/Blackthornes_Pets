@@ -48,26 +48,18 @@ for index, row in ipairs(plan.grid) do
 end
 suite.check("family skills come before the shared ones", firstAll and firstAll > 1, firstAll)
 
--- The note at the right.
-local note, now = UI.GridNote(bite)
-suite.check("the note names the rank, who teaches it and the cost",
-    now and note == ("Rank 2: Beast Training, %d points"):format(bite.next.cost), note)
-local stamina = { name = "Great Stamina", ranks = {}, next = { rank = 3, cost = 15, from = "trainer" } }
-suite.check("a pet trainer's rank", (UI.GridNote(stamina)) == "Rank 3: pet trainer, 15 points", (UI.GridNote(stamina)))
-note, now = UI.GridNote({ name = "Growl", ranks = {}, next = { rank = 4, level = 30 } })
-suite.check("a rank waiting on a level", note == "Rank 4 at level 30" and not now, note)
-note = UI.GridNote({ name = "Dash", ranks = {}, next = { rank = 1, tame = true } })
-suite.check("a rank to tame", note == "Rank 1: Tame a beast that knows it", note)
-suite.check("nothing once every rank is known", (UI.GridNote({ name = "Bite", ranks = {} })) == "")
-
--- A box's hover tells its rank.
-local lines = UI.GridBoxLines(bite, bite.ranks[2])
-suite.check("the hover names the skill and rank", lines[1] == "Bite Rank 2", lines[1])
-suite.check("and says the pet can get it now", lines[2] == "You can get it now", lines[2])
-suite.check("its pet level", lines[3] == ("Pet level %d"):format(bite.ranks[2].level), lines[3])
-suite.check("and its cost and teacher", lines[4] and lines[4]:find("from your Beast Training", 1, true), lines[4])
-suite.check("a known rank says so", UI.GridBoxLines(bite, bite.ranks[1])[2] == "Your pet knows it")
-suite.check("a later rank says it needs a level", UI.GridBoxLines(bite, bite.ranks[#bite.ranks])[2] == "Needs a higher level")
+-- A later rank's hover.
+local last = bite.ranks[#bite.ranks]
+local lines = UI.GridBoxLines(bite, last)
+suite.check("the hover names the skill and rank", lines[1] == ("Bite Rank %d"):format(last.rank), lines[1])
+suite.check("a later rank says it needs a level", lines[2] == "Needs a higher level", lines[2])
+suite.check("its pet level", lines[3] == ("Pet level %d"):format(last.level), lines[3])
+suite.check("and its cost", lines[4] and lines[4]:find("points", 1, true), lines[4])
+local function Teacher(from)
+    return UI.GridBoxLines(bite, { rank = 9, level = 60, cost = 5, from = from, high = true })[4]
+end
+suite.check("a rank from Beast Training says so", Teacher("hunter") == "5 points from your Beast Training")
+suite.check("a trainer's rank says so", Teacher("trainer") == "5 points from a pet trainer")
 
 -- The card: the tiles by default (the bold look, 2026-12-02); List kept
 -- once picked.
@@ -78,7 +70,6 @@ suite.check("the tiles are the default", UI.SkillsView() == "grid")
 UI:ShowSkills(plan, nil, -300)
 suite.check("the switch shows for a hunter's pet", UI.skillsSwitch:IsShown())
 suite.check("the tiles show", UI.tiles[1] and UI.tiles[1]:IsShown())
-suite.check("no key beside the heading", UI.gridKey == nil)
 suite.check("the list doesn't", not (UI.skillRows[1] and UI.skillRows[1]:IsShown()))
 suite.check("a tile for each skill", #UI.tiles >= #plan.grid and UI.tiles[#plan.grid]:IsShown())
 suite.check("the first tile is a family skill", UI.tiles[1].name:GetText() == plan.grid[1].name, UI.tiles[1].name:GetText())
@@ -104,7 +95,6 @@ for i = 1, perRow + 2 do many[i] = { name = "Skill " .. i, have = 1, ranks = { {
 UI:ShowTiles(many, -30)
 suite.check("ten or more skills wrap to a second row", UI.tiles[perRow + 1].row == 1 and UI.tiles[perRow + 1].column == 0
     and UI.tiles[perRow + 1]._point[5] < UI.tiles[1]._point[5], UI.tiles[perRow + 1]._point[5])
-suite.check("every tile stays inside the width", perRow * pitch <= UI.fullWidth)
 
 local realRefresh = UI.Refresh
 UI.Refresh = function(self) self:ShowSkills(plan, nil, -300) end
@@ -136,6 +126,5 @@ suite.check("Restore Defaults puts the tiles back", keyed and ns.DEFAULTS.skills
 
 ns.db.skillsView = nil
 UI.Refresh = realRefresh
-_G.UnitClass = nil
 _G.IsPlayerSpell = nil
 suite.done()

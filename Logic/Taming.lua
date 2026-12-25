@@ -65,52 +65,21 @@ local function NameNow(name)
     return Taming.OLD_NAMES[name] or name
 end
 
-local function Resolve(path) return ns.PetStatus.Resolve(path) end
-
---- Call a global inside a pcall; nil if it is absent, raises or is secret.
-local function Call(path, ...)
-    local fn = Resolve(path)
-    if not fn then return nil end
-    local ok, a, b, c = pcall(fn, ...)
-    if not ok then return nil end
-    return Plain(a), Plain(b), Plain(c)
-end
+local Resolve, Call = ns.PetStatus.Resolve, ns.PetStatus.Call
 
 --- "Bite (Rank 3)", the way the game writes it.
 function Taming.Label(skill)
     return L.Format("%s (Rank %d)", Taming:ShownName(skill.name), skill.rank)
 end
 
-local spellOf
-
 --- One spell of a skill, by the data's English name: the pet's or demon's
---- spell for its lowest rank in the taming, trainer or grimoire data.
+--- spell for its lowest rank in the data (Logic/PetSkills.lua).
 local function SpellOf(english)
-    if not spellOf then
-        spellOf = {}
-        local function Keep(name, rank, spell)
-            if type(name) ~= "string" or type(rank) ~= "number" or type(spell) ~= "number" then return end
-            local had = spellOf[name]
-            if not had or rank < had.rank then spellOf[name] = { rank = rank, spell = spell } end
-        end
-        for spell, skill in pairs(ns.BeastSkills and ns.BeastSkills.SKILLS or {}) do
-            Keep(skill.name, skill.rank, spell)
-        end
-        for name, ranks in pairs(ns.PetTrainingData and ns.PetTrainingData.SKILLS or {}) do
-            for rank, row in pairs(ranks) do
-                if type(row) == "table" then Keep(name, rank, row.spell or row.teach) end
-            end
-        end
-        for _, demon in pairs(ns.DemonBooksData and ns.DemonBooksData.DEMONS or {}) do
-            for name, ranks in pairs(type(demon) == "table" and demon.skills or {}) do
-                for rank, row in pairs(ranks) do
-                    if type(row) == "table" then Keep(name, rank, row.spell) end
-                end
-            end
-        end
+    local lowest, spell
+    for rank, id in pairs(ns.PetSkills.SkillSpells()[english] or {}) do
+        if type(rank) == "number" and (not lowest or rank < lowest) then lowest, spell = rank, id end
     end
-    local found = spellOf[english]
-    return found and found.spell
+    return spell
 end
 
 --- A skill's name as the player's game writes it ("Beißen" for "Bite" on a
@@ -129,25 +98,18 @@ function Taming:ShownName(english)
     return name
 end
 
-local function Key(name, rank)
-    return name .. "#" .. rank
-end
-
 --------------------------------------------------------------------------------
 -- Beasts
 --------------------------------------------------------------------------------
 
 --- The creature id in a GUID ("Creature-0-1-2-3-3099-000..."), or nil for a
---- player, a pet, a secret GUID or anything else.
-function Taming:NpcID(guid)
+--- player, a pet (unless `pets`), a secret GUID or anything else.
+function Taming:NpcID(guid, pets)
     guid = Plain(guid)
     if type(guid) ~= "string" then return nil end
-    local ok, id = pcall(function()
-        local kind, npc = guid:match("^(%a+)%-[^%-]+%-[^%-]+%-[^%-]+%-[^%-]+%-(%d+)%-")
-        if kind == "Creature" then return tonumber(npc) end
-        return nil
-    end)
-    return ok and id or nil
+    local kind, npc = guid:match("^(%a+)%-[^%-]+%-[^%-]+%-[^%-]+%-[^%-]+%-(%d+)%-")
+    if kind == "Creature" or (pets and kind == "Pet") then return tonumber(npc) end
+    return nil
 end
 
 --- The client's name for each skill, in its own language, to the English
@@ -331,7 +293,7 @@ function Taming:ReadBeastTraining()
         local english = type(name) == "string" and names[name]
         if english and kind ~= "header" then
             local rank = type(subText) == "string" and tonumber(subText:match("(%d+)"))
-            if rank then found[#found + 1] = Key(english, rank) end
+            if rank then found[#found + 1] = english .. "#" .. rank end
         end
     end
     -- An enchanting window, or a pet with nothing learned: not ours to read.

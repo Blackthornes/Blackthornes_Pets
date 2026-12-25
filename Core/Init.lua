@@ -10,7 +10,6 @@ local L = ns.L
 
 _G.BlackthornesPets = ns
 
-ns.ADDON_NAME = ADDON_NAME
 
 local function GetMeta(field)
     if C_AddOns and C_AddOns.GetAddOnMetadata then
@@ -162,22 +161,11 @@ end
 ns.modules = {}
 ns.moduleOrder = {}
 
-local moduleProto = {}
-moduleProto.__index = moduleProto
-
-function moduleProto:RegisterEvent(event, fn)
-    return ns.RegisterEvent(self, event, fn or self[event])
-end
-
-function moduleProto:UnregisterEvent(event)
-    return ns.UnregisterEvent(self, event)
-end
-
 function ns.NewModule(name)
     assert(type(name) == "string", "module name must be a string")
     assert(not ns.modules[name], "duplicate module: " .. name)
 
-    local module = setmetatable({ moduleName = name }, moduleProto)
+    local module = { moduleName = name }
     ns.modules[name] = module
     ns.moduleOrder[#ns.moduleOrder + 1] = module
     ns[name] = module
@@ -284,10 +272,6 @@ function ns.UnregisterEvent(owner, event)
         Filter(event)
     end
     return true
-end
-
-function ns.GetUnknownEvents()
-    return unknownEvents
 end
 
 eventFrame:SetScript("OnEvent", function(_, event, ...)
@@ -408,11 +392,6 @@ local DEFAULTS = {
     skillsView = "grid",
 }
 
--- Per character, because pets are: a hunter's stable and a warlock's demons
--- belong to the one character. Empty until there are pet features to save.
-local CHAR_DEFAULTS = {
-}
-
 local function ApplyDefaults(db, defaults)
     for key, value in pairs(defaults) do
         if db[key] == nil then
@@ -430,7 +409,6 @@ local function LoadSavedVariables()
     end
 
     ApplyDefaults(BlackthornesPetsDB, DEFAULTS)
-    ApplyDefaults(BlackthornesPetsCharDB, CHAR_DEFAULTS)
 
     ns.db = BlackthornesPetsDB
     ns.charDB = BlackthornesPetsCharDB
@@ -440,7 +418,6 @@ ns.LoadSavedVariables = LoadSavedVariables
 
 -- Read-only: a settings page can put window positions back from here.
 ns.DEFAULTS = DEFAULTS
-ns.CHAR_DEFAULTS = CHAR_DEFAULTS
 
 local bootstrap = ns.NewModule("Bootstrap")
 
@@ -494,16 +471,51 @@ function ns.RegisterHiddenCommand(name, fn)
     ns.commands[name] = { fn = fn, hidden = true }
 end
 
+--- What "on", "off" or anything else (a flip) typed after a command makes
+--- of a switch that is `now` on or off.
+function ns.OnOff(rest, now)
+    local word = (rest or ""):lower():match("^%s*(%S*)")
+    if word == "on" then return true end
+    if word == "off" then return false end
+    return not now
+end
+
+--- A command for a piece on screen that is a module with IsOn, Set and
+--- Reset: on, off, reset, or a flip.
+function ns.RegisterSwitchCommand(name, help, module, onText, offText)
+    ns.RegisterCommand(name, help, function(rest)
+        if (rest or ""):lower():match("^%s*(%S*)") == "reset" then
+            module:Reset()
+            return
+        end
+        local on = ns.OnOff(rest, module:IsOn())
+        module:Set(on)
+        if ns.SettingsUI and ns.SettingsUI.Refresh then pcall(ns.SettingsUI.Refresh, ns.SettingsUI) end
+        ns.Print(on and onText or offText)
+    end)
+end
+
+--- Call the method `fn` on `owner` once, `seconds` from now, however often
+--- this is asked in between. `key` is the field that marks it waiting.
+function ns.Once(owner, key, seconds, fn)
+    if owner[key] then return end
+    owner[key] = true
+    C_Timer.After(seconds, function()
+        owner[key] = nil
+        fn(owner)
+    end)
+end
+
+--- Is the game holding secure frames still (a fight)?
+function ns.InCombat()
+    if type(InCombatLockdown) ~= "function" then return false end
+    local ok, locked = pcall(InCombatLockdown)
+    return ok and locked == true
+end
+
 ns.RegisterHiddenCommand("debug", function(rest)
     if not ns.db then return end
-    local word = (rest or ""):lower():match("^%s*(%S*)")
-    if word == "on" then
-        ns.db.debug = true
-    elseif word == "off" then
-        ns.db.debug = false
-    else
-        ns.db.debug = not ns.db.debug
-    end
+    ns.db.debug = ns.OnOff(rest, ns.db.debug)
     ns.Print(ns.db.debug and "debug on" or "debug off")
 end)
 

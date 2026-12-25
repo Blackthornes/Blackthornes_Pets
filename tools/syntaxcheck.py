@@ -8,10 +8,7 @@ Only failures and the count are printed, so a clean run is two lines; pass
 
 The TOC check is here for the same reason. A TOC line naming a file that does
 not exist is not an error in the game either: the file is simply never loaded,
-and whatever was in it is missing with nothing to say so. That happened on
-2026-09-20 -- a stray carriage return left behind by an edit turned
-`Core\Persist.lua` into a name nothing matched, and the whole persistence
-layer stopped loading while every Lua file still compiled perfectly.
+and whatever was in it is missing with nothing to say so.
 
 Requires: python -m pip install --user lupa
 """
@@ -21,12 +18,7 @@ import glob
 import os
 import sys
 
-try:
-    from lupa import lua51 as luamod
-    FLAVOR = "Lua 5.1 (matches WoW)"
-except ImportError:  # pragma: no cover - fallback for older lupa builds
-    import lupa as luamod
-    FLAVOR = "fallback %s" % getattr(luamod, "LUA_VERSION", "unknown")
+from lupa import lua51 as luamod
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -85,7 +77,7 @@ def main() -> int:
         print("no Lua files found under", ROOT)
         return 1
 
-    print("syntax check with %s\n" % FLAVOR)
+    print("syntax check with Lua 5.1 (matches WoW)\n")
 
     failures = 0
     for path in files:

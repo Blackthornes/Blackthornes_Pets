@@ -90,13 +90,6 @@ local function Poke(control)
         end
         return false
     end
-    if rawget(control, "Pick") and rawget(control, "options") then
-        local now = control.GetValue and control:GetValue()
-        for _, option in ipairs(control.options) do
-            if option.value ~= now then control:Pick(option.value) return true end
-        end
-        return false
-    end
     -- A stepper: one step along, or one back at the top.
     if rawget(control, "SetValue") and rawget(control, "GetValue") and not rawget(control, "options")
         and not rawget(control, "SetChecked") and not rawget(control, "Toggle") then
@@ -124,7 +117,7 @@ end
 local written = {}
 local names = {}
 for name in pairs(controls) do
-    if name ~= "restoreDefaults" then names[#names + 1] = name end
+    names[#names + 1] = name
 end
 table.sort(names)
 -- Twice round: a box greyed out until another is ticked takes a click the

@@ -7,9 +7,7 @@
 -- pcall, because Forever hands out secret values in instances that raise when
 -- touched.
 --
--- No pet feature leans on any of these yet. The probe is here so the first
--- one can be built on what the client answers, recorded in
--- docs/FOREVER_API_FINDINGS.md, instead of on a guess.
+-- What the client answered is recorded in docs/FOREVER_API_FINDINGS.md.
 
 local _, ns = ...
 
@@ -229,11 +227,9 @@ function Probe:Run()
     -- The feed hold (2026-11-12): Feed Pet Effect (1539) on the pet after a
     -- feed. Feed the pet, then run the probe within 20 seconds.
     Line("feed effect name", Read("C_Spell.GetSpellName", 1539))
-    Line("feed effect on pet", ns.Food and ns.Food.ReadEffect and (function()
-        local found, ends = ns.Food:ReadEffect()
-        if not found then return "no" end
-        return ends and ("yes, ends at " .. tostring(ends)) or "yes, no end given"
-    end)() or "no Food module")
+    local found, ends = ns.Food:ReadEffect()
+    Line("feed effect on pet", not found and "no"
+        or ends and ("yes, ends at " .. tostring(ends)) or "yes, no end given")
     Line("aura calls", Read("C_UnitAuras.GetAuraDataByIndex", "pet", 1, "HELPFUL"))
 
     -- Which way the taming tooltip can tell a known skill. 17254 is the spell

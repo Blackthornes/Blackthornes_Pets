@@ -38,11 +38,7 @@ function TamingTooltip:IsEnabled()
     return not (ns.db and ns.db.tamingTooltip == false)
 end
 
-local function IsHunter()
-    if type(UnitClass) ~= "function" then return false end
-    local ok, _, class = pcall(UnitClass, "player")
-    return ok and ns.PetStatus.Plain(class) == "HUNTER"
-end
+local IsHunter = ns.PetSkills.IsHunter
 
 --- The GUID of the unit a tooltip shows, however this client offers it.
 function TamingTooltip:GuidFor(tooltip, data)
@@ -162,14 +158,11 @@ end
 
 --- Every hook comes through here, so one odd unit costs its lines and never
 --- a Lua error on hover.
-function TamingTooltip:OnTooltip(tooltip, data, source)
+function TamingTooltip:OnTooltip(tooltip, data)
     local ok, outcome = pcall(self.Decorate, self, tooltip, data)
     if not ok then
         self.writing = false
         return "nounit"
-    end
-    if outcome == "added" then
-        self.fired[source] = (self.fired[source] or 0) + 1
     end
     return outcome
 end
@@ -181,7 +174,7 @@ function TamingTooltip:InstallDataProcessor()
     if type(add) ~= "function" or dataType == nil then return false end
 
     return (pcall(add, dataType, function(tooltip, data)
-        TamingTooltip:OnTooltip(tooltip, data, "TooltipDataProcessor")
+        TamingTooltip:OnTooltip(tooltip, data)
     end))
 end
 
@@ -190,7 +183,7 @@ function TamingTooltip:InstallScriptHooks()
     local hook = Field(tooltip, "HookScript")
     if type(hook) ~= "function" then return false end
     local installed = pcall(hook, tooltip, "OnTooltipSetUnit", function(shown)
-        TamingTooltip:OnTooltip(shown, nil, "OnTooltipSetUnit")
+        TamingTooltip:OnTooltip(shown)
     end)
     pcall(hook, tooltip, "OnTooltipCleared", function(shown)
         TamingTooltip.Forget(shown)
@@ -199,9 +192,6 @@ function TamingTooltip:InstallScriptHooks()
 end
 
 function TamingTooltip:OnEnable()
-    self.fired = {}
-    self.installed = {
-        TooltipDataProcessor = self:InstallDataProcessor(),
-        OnTooltipSetUnit = self:InstallScriptHooks(),
-    }
+    self:InstallDataProcessor()
+    self:InstallScriptHooks()
 end

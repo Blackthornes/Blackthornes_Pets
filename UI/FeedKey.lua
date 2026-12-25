@@ -45,19 +45,9 @@ FeedKey.DISMISS_PET = 2641
 -- until the warlock summons one (kept per character in lastDemon).
 FeedKey.DEMONS = { 688, 697, 712, 713, 691 }
 
-local function InCombat()
-    if type(InCombatLockdown) ~= "function" then return false end
-    local ok, locked = pcall(InCombatLockdown)
-    return ok and locked == true
-end
+local InCombat = ns.InCombat
 
-local function Global(path)
-    local value = _G
-    for part in path:gmatch("[^.]+") do
-        value = type(value) == "table" and value[part] or nil
-    end
-    return type(value) == "function" and value or nil
-end
+local Global = ns.PetStatus.Resolve
 
 --- The spell's name in the client's language, or the English one.
 function FeedKey.SpellName(spellID, english)
@@ -198,6 +188,12 @@ function FeedKey:Macro(status, stacks)
     return table.concat(lines, "\n"), absent, mend ~= nil
 end
 
+--- What a press of the button does, or nothing.
+local function SetMacro(button, macro)
+    button:SetAttribute("type", macro and "macro" or nil)
+    button:SetAttribute("macrotext", macro)
+end
+
 --- Point the button at what the pet needs, or at nothing with the reason
 --- kept for a key press. Out of combat only; whether the pet is dead is
 --- noted in combat too, for the next update.
@@ -208,30 +204,14 @@ function FeedKey:Update(status, stacks)
 
     local macro, absent, mends = self:Macro(status, stacks)
     local why = self:Why(status, stacks)
-    if macro then
-        button:SetAttribute("type", "macro")
-        button:SetAttribute("macrotext", macro)
-    else
-        button:SetAttribute("type", nil)
-        button:SetAttribute("macrotext", nil)
-    end
+    SetMacro(button, macro)
     self.stack = not why and stacks and stacks[1] or nil
     self.absent = absent
     self.mends = mends
     self.isWarlock = status and status.class == "WARLOCK" or false
     self.why = why
 
-    local dismiss = self.dismissButton
-    local dismissMacro = self:DismissMacro(status)
-    if dismiss then
-        if dismissMacro then
-            dismiss:SetAttribute("type", "macro")
-            dismiss:SetAttribute("macrotext", dismissMacro)
-        else
-            dismiss:SetAttribute("type", nil)
-            dismiss:SetAttribute("macrotext", nil)
-        end
-    end
+    SetMacro(self.dismissButton, self:DismissMacro(status))
 end
 
 --- After a key press: nothing to say when the key did something; the game

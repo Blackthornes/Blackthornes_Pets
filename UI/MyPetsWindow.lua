@@ -26,17 +26,8 @@ local Widgets = ns.Widgets
 
 local WIDTH = ns.PetsTabs and ns.PetsTabs.WIDTH or 820
 local HEIGHT = ns.PetsTabs and ns.PetsTabs.HEIGHT or 586
-local PADDING = 18
 
---- How far in from the right edge the version sits: clear of the size grip
---- in the corner in the glass look (UI/GlassLook.lua).
-local function VersionInset()
-    local Glass = ns.GlassLook
-    local room = Glass and type(Glass.GripRoom) == "function" and Glass.GripRoom() or 0
-    return math.max(PADDING, room)
-end
 local HEADER = 44
-local FOOT = 40
 local EDGE_PAD = 11
 -- The slots line in the top line stops short of the gems at the right.
 local GEMS = 116
@@ -83,11 +74,9 @@ function MyPetsUI:Build()
         Theme.Border(frame, "borderLit")
     end
 
-    if ns.FoldWindow then
-        ns.FoldWindow:Add(frame, { key = "MyPets", onToggle = function(folded)
-            if not folded then MyPetsUI:Refresh() end
-        end })
-    end
+    ns.FoldWindow:Add(frame, { key = "MyPets", onToggle = function(folded)
+        if not folded then MyPetsUI:Refresh() end
+    end })
     if ns.SharedWindow and ns.SharedWindow.AddSwap then ns.SharedWindow.AddSwap(frame, "pets") end
 
     frame:SetScript("OnDragStart", function(self) self:StartMoving() end)
@@ -111,7 +100,6 @@ function MyPetsUI:Build()
     frame:HookScript("OnHide", function() if ns.PetsTabs then ns.PetsTabs:Closed(frame) end end)
     frame:HookScript("OnHide", function() if ns.Compendium then ns.Compendium:LetGoSoon() end end)
     frame:HookScript("OnHide", function() MyPetsUI:ReleaseModels() end)
-    if ns.UI and ns.UI.WatchCover then ns.UI:WatchCover(frame) end
 
     -- The stalls fill the tab under the top line, edge to edge.
     local area = CreateFrame("Frame", nil, frame)
@@ -128,11 +116,6 @@ function MyPetsUI:Build()
     empty:SetText(L["Call your pet or open the stable to see your pets here."])
     empty:Hide()
     self.empty = empty
-
-    local version = Theme.CreateLabel(frame, "tiny", "dim", "RIGHT")
-    version:SetPoint("BOTTOMRIGHT", -VersionInset(), 14)
-    version:SetText(ns.VersionLabel and ns.VersionLabel() or "")
-    self.versionLabel = version
 
     -- How many stable slots are used, in the top line at the right:
     -- "Stable: 1 of 2", with the stable master line on its hover.
@@ -155,7 +138,6 @@ function MyPetsUI:Build()
     footerHover:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
     footerHover:Hide()
     self.footerHover = footerHover
-    version:Hide()
 
     frame:Hide()
     return frame
@@ -173,8 +155,8 @@ function MyPetsUI:Card(index)
     local glow = card:CreateTexture(nil, "BACKGROUND", nil, 2)
     glow:SetTexture(MEDIA .. "Glow")
     pcall(glow.SetBlendMode, glow, "ADD")
-    glow:SetVertexColor(Theme.Unpack((ns.GlassLook and type(ns.GlassLook.On) == "function"
-        and ns.GlassLook.On() == true) and "text" or "accent"))
+    local neutral = ns.PetsTabs.OnTop()
+    glow:SetVertexColor(Theme.Unpack(neutral and "text" or "accent"))
     glow:SetSize(260, 240)
     glow:SetPoint("CENTER", card, "TOP", 0, -130)
     card.glow = glow
@@ -182,7 +164,6 @@ function MyPetsUI:Card(index)
     cone:SetPoint("TOP", card, "TOP", 0, 0)
     cone:SetSize(170, 230)
     -- Neutral light in glass, as the Pet tab's stall.
-    local neutral = ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true
     Theme.SetGradientAlpha(cone, "VERTICAL", neutral and "text" or "accent", 0, neutral and 0.09 or 0.14)
     pcall(cone.SetBlendMode, cone, "ADD")
     if cone.SetVertexOffset then
@@ -235,7 +216,6 @@ function MyPetsUI:Card(index)
     tag.label:SetPoint("LEFT")
     card.tag = tag
 
-    card.chipTop = -(WORDS - 30 + 0)
     card.chips = {}
 
     card.find = Theme.CreateLabel(card, "small", "text")
@@ -253,16 +233,10 @@ end
 
 --- A skill's small icon under a stall, its name and rank on the hover.
 local function Chip(card, index)
-    local chip = card.chips[index]
+    local chip, icon = card.chips[index]
     if chip then return chip end
-    chip = CreateFrame("Frame", nil, card)
-    chip:SetSize(ICON, ICON)
-    Theme.Fill(chip, "well")
-    Theme.Border(chip, "metal")
-    chip.icon = chip:CreateTexture(nil, "ARTWORK")
-    chip.icon:SetPoint("TOPLEFT", 1, -1)
-    chip.icon:SetPoint("BOTTOMRIGHT", -1, 1)
-    if chip.icon.SetTexCoord then chip.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
+    chip, icon = Widgets.IconSlot(card, ICON)
+    chip.icon = icon
     chip:EnableMouse(true)
     chip:SetScript("OnEnter", function(self)
         if not (GameTooltip and self.text) then return end
@@ -314,26 +288,20 @@ function MyPetsUI.SlotsText(used, total)
 end
 
 --- Lay a stall's skill icons in one row under its family line, as many as
---- fit. Returns how many show.
+--- fit.
 local function LayChips(card, skills, width)
     local room = width - 32
-    local fit = math.max(0, math.floor((room + 4) / (ICON + 4)))
-    local shown = 0
-    for i, skill in ipairs(skills) do
+    local fit = math.min(#skills, math.max(0, math.floor((room + 4) / (ICON + 4))))
+    for i = 1, fit do
+        local skill = skills[i]
         local chip = Chip(card, i)
         chip.text = L.Format("%s Rank %d", ns.Taming:ShownName(skill.name), skill.rank)
         chip.icon:SetTexture(ns.PetSkills and ns.PetSkills.Icon(skill.name, skill.rank) or nil)
-        if i > fit then
-            chip:Hide()
-        else
-            chip:ClearAllPoints()
-            chip:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 16 + (i - 1) * (ICON + 4), 48)
-            chip:Show()
-            shown = shown + 1
-        end
+        chip:ClearAllPoints()
+        chip:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 16 + (i - 1) * (ICON + 4), 48)
+        chip:Show()
     end
-    for i = #skills + 1, #card.chips do card.chips[i]:Hide() end
-    return shown
+    for i = fit + 1, #card.chips do card.chips[i]:Hide() end
 end
 
 --- Is a pet out now? The save marks the pet that is with you, out or
@@ -452,7 +420,6 @@ function MyPetsUI:Draw()
     local width = self.area:GetWidth()
     if type(width) ~= "number" or width <= 0 then width = WIDTH - 2 * EDGE_PAD end
     local cardWidth = math.floor(width / COLUMNS)
-    self.rowsShown = 1
     local first = (self.offset or 0) + 1
     local index = 0
     for at = first, math.min(#pets, first + COLUMNS - 1) do
@@ -526,12 +493,4 @@ end
 
 function MyPetsUI:Hide()
     if self.frame then self.frame:Hide() end
-end
-
-function MyPetsUI:Toggle()
-    if self.frame and self.frame:IsShown() then
-        self:Hide()
-    else
-        self:Show()
-    end
 end

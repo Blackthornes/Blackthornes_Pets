@@ -7,30 +7,13 @@ local suite = env.NewSuite("reagentbag")
 local ns = env.Load()
 local Food = ns.Food
 
-_G.UnitClass = function() return "Hunter", "HUNTER" end
-_G.UnitExists = function() return true end
-_G.UnitName = function() return "Boar" end
-_G.UnitLevel = function() return 9 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return 3, 125, 5 end,
-    GetPetFoodTypes = function() return { "Meat" } end,
-}
 local ITEMS = { [2287] = { "Haunch of Meat", 15 }, [117] = { "Tough Jerky", 5 } }
 local bags = {
     [0] = { [1] = { itemID = 117, stackCount = 1 } },
     [5] = { [2] = { itemID = 2287, stackCount = 20 } },
     [6] = { [1] = { itemID = 117, stackCount = 40 } },   -- a bank bag
 }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = {
-    GetItemInfo = function(id)
-        local item = ITEMS[id]
-        if item then return item[1], nil, 1, item[2] end
-    end,
-}
+env.Hunter({ name = "Boar", level = 9, diet = { "Meat" }, bags = bags, items = ITEMS })
 local savedEnum = rawget(_G, "Enum")
 
 -- No word of a reagent bag: the backpack and four bags only.
@@ -63,6 +46,5 @@ suite.check("so bank food is not counted", Food:Count(Food:Scan()) == 1)
 
 _G.Enum = savedEnum
 _G.C_Container, _G.C_Item, _G.C_PetInfo = nil, nil, nil
-_G.UnitExists, _G.UnitName, _G.UnitLevel = nil, nil, nil
 
 suite.done()

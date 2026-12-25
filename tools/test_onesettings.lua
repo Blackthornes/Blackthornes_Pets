@@ -139,12 +139,10 @@ for _, page in ipairs(entry.pages or {}) do keys[#keys + 1] = page.key end
 suite.check("Pets lists its three pages", table.concat(keys, " ") == "pet compendium panels", table.concat(keys, " "))
 Window:PickAddon("pets")
 local last = { pet = "Click to Make Stones:", compendium = "Stop Following:", panels = "Pet Compendium:" }
-local onPage = {}
 for _, key in ipairs(keys) do
     Window:ShowPage("pets", key)
     local rows = Labels("pets", key)
     suite.check("the " .. key .. " page builds to its last row", rows[#rows] == last[key], tostring(rows[#rows]))
-    for _, label in ipairs(rows) do onPage[key .. ":" .. label] = true end
 end
 
 -- Step 5: the old pages are gone. The old ways in open the one window on
@@ -153,10 +151,6 @@ suite.check("the old page builder is gone", ns.SettingsUI.pages == nil and ns.Se
 Window:Hide()
 ns.SettingsUI:Show()
 suite.check("Settings opens Pets' pages", ns.SettingsUI:IsShown() and Window.addon == "pets", tostring(Window.addon))
-ns.SettingsUI:Show("general")
-suite.check("the old Windows page opens Panels", Window.addon == "pets" and Window.page == "panels", tostring(Window.page))
-ns.SettingsUI:Show("about")
-suite.check("the old About page opens All Addons", Window.addon == "all", tostring(Window.addon))
 ns.SettingsUI:Hide()
 suite.check("Hide closes it", not ns.SettingsUI:IsShown())
 ns.HandleSlash("settings")

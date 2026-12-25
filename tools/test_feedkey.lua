@@ -9,15 +9,7 @@ local suite = env.NewSuite("feedkey")
 local ns = env.Load()
 local FeedKey = ns.FeedKey
 
--- Remember how the button asks for clicks.
-local create = _G.CreateFrame
-_G.CreateFrame = function(...)
-    local frame = create(...)
-    function frame:RegisterForClicks(...) self._clicks = { ... } end
-    return frame
-end
 local button = FeedKey:Build()
-_G.CreateFrame = create
 
 suite.check("the button has the binding's name", _G.BlackthornesPetsFeedKey == button)
 suite.check("it is never shown", not button:IsShown())
@@ -36,26 +28,13 @@ suite.check("Bindings.xml binds the same click",
     xml:find('name="' .. FeedKey.BINDING .. '"', 1, true)
         and xml:find('category="BINDING_CATEGORY_BLACKTHORNESPETS"', 1, true))
 
-local happiness = 3
-_G.UnitClass = function() return "Hunter", "HUNTER" end
-_G.UnitExists = function() return true end
-_G.UnitName = function() return "Scorpid" end
-_G.UnitLevel = function() return 12 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return happiness, 100, 5 end,
-    GetPetFoodTypes = function() return { "Meat" } end,
-}
-local levels = { [117] = 5, [2287] = 8 }
-local names = { [117] = "Tough Jerky", [2287] = "Haunch of Meat" }
-local bags = { [0] = {
-    [3] = { itemID = 2287, stackCount = 10 },
-    [5] = { itemID = 117, stackCount = 30 },
-} }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = { GetItemInfo = function(id) return names[id], nil, 1, levels[id] end }
+local pet = env.Hunter({ name = "Scorpid", level = 12, diet = { "Meat" },
+    bags = { [0] = {
+        [3] = { itemID = 2287, stackCount = 10 },
+        [5] = { itemID = 117, stackCount = 30 },
+    } },
+    items = { [117] = { "Tough Jerky", 5 }, [2287] = { "Haunch of Meat", 8 } } })
+local bags = pet.bags
 
 local MEND = "\n/cast [@pet,exists,nodead,combat] Mend Pet"
 local function Refresh() ns.Food:Update() end
@@ -152,13 +131,12 @@ suite.check("a Voidwalker summoned is remembered", ns.charDB.lastDemon == 697)
 suite.check("and the key summons it", button:GetAttribute("macrotext") == "/cast [nopet] Summon Voidwalker",
     button:GetAttribute("macrotext"))
 suite.check("other spells are not demons", FeedKey:OnCast(133) == false and ns.charDB.lastDemon == 697)
--- A spell id the client made secret raises when compared: it is no demon,
--- and the cast handler must not raise on it.
-local secretSpell = newproxy(true)
-getmetatable(secretSpell).__tostring = function(self) return self end
-getmetatable(secretSpell).__eq = function() error("secret value") end
+-- A spell id the client made secret is no demon, and is never compared.
+local secretSpell = 688
+_G.issecretvalue = function(value) return value == secretSpell end
 suite.check("a secret spell id is no demon and does not raise",
     select(2, pcall(FeedKey.OnCast, FeedKey, secretSpell)) == false and ns.charDB.lastDemon == 697)
+_G.issecretvalue = nil
 suite.check("a press with no demon out says nothing", Pressed() == "", env.ChatText())
 _G.UnitExists = function() return true end
 ns.PetStatus:Update()

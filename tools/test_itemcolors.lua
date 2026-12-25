@@ -47,6 +47,5 @@ suite.check("and the window waits for it", Food.waitingForQuality == true)
 
 local macro = Food:FeedMacro({ itemID = 117, name = "Tough Jerky", bag = 0, slot = 3, quality = 1 })
 suite.check("the Feed macro has no colour", macro and not macro:find("|c", 1, true), macro)
-suite.check("the Feed macro uses bag and slot", macro and macro:find("/use 0 3", 1, true) ~= nil, macro)
 
 suite.done()

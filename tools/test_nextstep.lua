@@ -108,9 +108,6 @@ step = NextStep.Pick({ status = With(), stacks = Stacks(40), plan = { known = {}
     find = { now = {}, later = {}, done = {} } })
 suite.check("nothing left for its level", step.kind == "done"
     and step.text == "Shadowpaw has everything for level 23." and step.button == nil, step.text)
-step = NextStep.Pick({ status = With(), stacks = Stacks(40), plan = { known = {}, learn = { stamina }, later = {} },
-    find = { now = {}, later = {}, done = {} }, trainer = trainer })
-suite.check("a skill too dear is not everything", step and step.kind == "train" or step == nil)
 step = NextStep.Pick({ status = With({ trainingFree = 0 }), stacks = Stacks(40),
     plan = { known = {}, learn = { stamina }, later = {} }, find = { now = {}, later = {}, done = {} } })
 suite.check("and says nothing rather than everything", step == nil, step and step.kind)

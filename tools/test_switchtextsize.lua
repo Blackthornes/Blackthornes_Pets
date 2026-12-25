@@ -20,11 +20,9 @@ local function Game(early)
     env.sizedFonts = true
     local ns = env.Load()
     local db = ns.db
-    if early then
-        ns.db = nil
-        for _, words in ipairs(early) do ns.Theme.TextWidth("small", words) end
-        ns.db = db
-    end
+    ns.db = nil
+    for _, words in ipairs(early) do ns.Theme.TextWidth("small", words) end
+    ns.db = db
     db.textSize = "larger"
     suite.check("the save's Larger text is read", ns.Theme.TextStep() == 2, ns.Theme.TextStep())
     return ns
@@ -67,9 +65,6 @@ do
     suite.check("measured early: a glass check box's groove starts after its name",
         type(at) == "number" and words > 0 and at >= words, ("%s, needs %s"):format(tostring(at), tostring(words)))
 end
-
--- Pets has no switch or chip with words of its own yet: its Settings rows
--- hold their words on the row.
 
 env.sizedFonts = nil
 suite.done()

@@ -14,22 +14,10 @@ local UI = ns.NewModule("UI")
 local Theme = ns.Theme
 local Widgets = ns.Widgets
 
---- Is the game holding secure frames still (a fight)?
-local function InCombat()
-    if type(InCombatLockdown) ~= "function" then return false end
-    local ok, locked = pcall(InCombatLockdown)
-    return ok and locked == true
-end
+local InCombat = ns.InCombat
 
 local PADDING = 18
 
---- How far in from the right edge the version sits: clear of the size grip
---- in the corner in the glass look (UI/GlassLook.lua).
-local function VersionInset()
-    local Glass = ns.GlassLook
-    local room = Glass and type(Glass.GripRoom) == "function" and Glass.GripRoom() or 0
-    return math.max(PADDING, room)
-end
 -- From the window's top to the gold rule under the header row.
 local HEADER = 44
 -- The metal rim sits on the window's edge and reaches this far inward, with
@@ -47,7 +35,6 @@ local HEIGHT = 430
 -- name, mood, loyalty and experience under it on a dark fade. Right of it,
 -- with no boxes: the Next Step line, the food, how it fights and its skills
 -- as the game's icons. A warlock's demon stands in the stall the same way.
-local GAP = 10
 -- The stall: about a third of the window, the whole height under the top
 -- line.
 local STALL = 300
@@ -99,17 +86,6 @@ function UI.LoyaltyLevel(name)
     if ns.MyPets and ns.MyPets.LoyaltyLevel then return ns.MyPets.LoyaltyLevel(name) end
     return nil
 end
-
--- The status values, by key, and which card each one sits in. `rows` keeps
--- the label and value of every one, so the tests and the food check can read
--- what is shown.
-local FIGHT_ROWS = {
-    { key = "health", label = L["Health:"] },
-    { key = "speed", label = L["Attack Speed:"] },
-    { key = "attackPower", label = L["Attack Power:"] },
-    { key = "armor", label = L["Armor:"] },
-    { key = "resistances", label = L["Resistances:"] },
-}
 
 --------------------------------------------------------------------------------
 -- Construction
@@ -235,7 +211,7 @@ function UI:Build()
     -- The installed version, small and faint in the bottom right corner,
     -- for every class, so a player can see at a glance which one they run.
     local version = Theme.CreateLabel(frame, "tiny", "dim", "RIGHT")
-    version:SetPoint("BOTTOMRIGHT", -VersionInset(), 14)
+    version:SetPoint("BOTTOMRIGHT", -ns.PetsTabs.VersionInset(), 12)
     version:SetText(ns.VersionLabel())
     self.versionLabel = version
 
@@ -251,7 +227,6 @@ end
 --- The header row. The window's name is on the plate across the top edge
 --- and the close gem sits on the top right corner (UI/Titanforged.lua), so
 --- the row holds whose pets these are, clear of the portrait on the left.
---- Settings and the Compendium are tabs below the window now.
 function UI:BuildHeader()
     local frame = self.frame
 
@@ -260,20 +235,9 @@ function UI:BuildHeader()
     header:SetPoint("TOPRIGHT", -EDGE_PAD, -EDGE_PAD)
     header:SetHeight(HEADER - EDGE_PAD)
 
-    -- A gold rule under it, bright at the left and fading out to the right.
-    local rule = header:CreateTexture(nil, "ARTWORK")
-    rule:SetPoint("BOTTOMLEFT")
-    rule:SetPoint("BOTTOMRIGHT")
-    rule:SetHeight(1)
-    if ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true then
-        -- In glass a faint etched line; the open tab's gold line is the one accent.
-        rule:SetColorTexture(1, 1, 1, 0.08)
-    else
-        Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
-    end
+    ns.PetsTabs.HeaderRule(header)
 
-    -- Whose pets these are ("Hunter", "Warlock") is no line of its own any
-    -- more (the unified look, card 4): it shows on the portrait's hover.
+    -- Whose pets these are ("Hunter", "Warlock") shows on the portrait's hover.
     local subtitle = Theme.CreateLabel(header, "small", "muted")
     subtitle:SetPoint("LEFT", header, "LEFT", 48, -4)
     subtitle:Hide()
@@ -290,7 +254,6 @@ function UI:BuildHeader()
         GameTooltip:Show()
     end)
     portrait:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    self.portraitHover = portrait
 end
 
 --------------------------------------------------------------------------------
@@ -302,7 +265,6 @@ local function Bare(text)
     if type(text) ~= "string" then return "" end
     return (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
 end
-UI.Bare = Bare
 
 --- A bar in a dark well: `bar:Set(fraction)` eases its fill there.
 local function CreateBar(parent, colorKey, height)
@@ -324,7 +286,6 @@ local function CreateBar(parent, colorKey, height)
     shine:SetPoint("TOPRIGHT", fill, "TOPRIGHT")
     shine:SetHeight(math.max(math.floor((height or 12) / 2), 1))
     shine:SetColorTexture(1, 1, 1, 0.18)
-    bar.shine = shine
 
     -- Fifths, like the game's own experience bar.
     for i = 1, 4 do
@@ -339,7 +300,6 @@ local function CreateBar(parent, colorKey, height)
         else
             tick:SetColorTexture(1, 1, 1, 0.08)
         end
-        tick.fifth = i
         bar["tick" .. i] = tick
     end
 
@@ -365,13 +325,9 @@ local function CreateBar(parent, colorKey, height)
         target = fraction
         Theme.SetHalo(self, fraction > 0 and 0.25 or 0)
         local from = shown
-        if ns.Motion then
-            ns.Motion:Run(self, "fill", 0.35, function(p)
-                Draw(from + (fraction - from) * p)
-            end)
-        else
-            Draw(fraction)
-        end
+        ns.Motion:Run(self, "fill", 0.35, function(p)
+            Draw(from + (fraction - from) * p)
+        end)
     end
 
     --- Where the bar is going, 0 to 1, or nil before it is first set.
@@ -419,7 +375,6 @@ local function Diamond(parent, size, layer)
     if gem.SetRotation then pcall(gem.SetRotation, gem, math.pi / 4) end
     return gem
 end
-UI.Diamond = Diamond
 
 local MEDIA = ([[Interface\AddOns\%s\Media\Frame\]]):format(ADDON)
 
@@ -432,7 +387,6 @@ local function LightStall(stall)
     local Glass = ns.GlassLook
     local neutral = Glass and type(Glass.On) == "function" and Glass.On() == true
     local lightKey = neutral and "text" or "accent"
-    stall.lightKey = lightKey
 
     -- Darker at the floor, so the pet stands on something.
     local floor = stall:CreateTexture(nil, "BACKGROUND", nil, 1)
@@ -461,7 +415,6 @@ local function LightStall(stall)
         pcall(cone.SetVertexOffset, cone, 1, narrow, 0)
         pcall(cone.SetVertexOffset, cone, 3, -narrow, 0)
     end
-    stall.cone = cone
 
     local shadow = stall:CreateTexture(nil, "BORDER")
     shadow:SetTexture(MEDIA .. "Glow")
@@ -579,7 +532,6 @@ function UI:BuildStall(body)
     mood.dot = dot
     mood.value = Theme.CreateLabel(mood, "normal", "text")
     mood.value:SetPoint("LEFT", dot, "RIGHT", 6, 0)
-    self.meters = { happiness = mood }
     self.rows.happiness = mood
 
     -- Loyalty: six gold diamonds, as many lit as its level, and its word.
@@ -592,7 +544,7 @@ function UI:BuildStall(body)
         loyalty.gems[i] = gem
     end
     loyalty.value = Theme.CreateLabel(loyalty, "small", "muted")
-    self.meters.loyalty, self.rows.loyalty = loyalty, loyalty
+    self.rows.loyalty = loyalty
 
     -- A warlock's soul shards (Logic/SoulShards.lua), where the mood would be.
     self.shardChip = CreateWords(info, "small")
@@ -609,7 +561,7 @@ function UI:BuildStall(body)
     xp.label:SetText(L["Experience:"])
     xp.value = Theme.CreateLabel(xp, "small", "muted")
     xp.value:SetPoint("LEFT", xp.label, "RIGHT", 4, 0)
-    self.meters.experience, self.rows.experience = xp, xp
+    self.rows.experience = xp
 
     -- Training points free, the whole count under the mouse.
     self.trainingChip = CreateWords(info, "small")
@@ -634,14 +586,8 @@ function UI:BuildFood(side)
     line:SetHeight(FOOD_LINE)
     self.foodCard, self.foodLine = line, line
 
-    local slot = CreateFrame("Frame", nil, line)
-    slot:SetSize(32, 32)
+    local slot, icon = Widgets.IconSlot(line, 32, true)
     slot:SetPoint("LEFT", 0, 0)
-    Theme.Fill(slot, "well")
-    Theme.Border(slot, "metal")
-    local icon = slot:CreateTexture(nil, "ARTWORK")
-    icon:SetPoint("TOPLEFT", 1, -1)
-    icon:SetPoint("BOTTOMRIGHT", -1, 1)
     -- The food's quality ring, as every addon's lists draw it.
     if ns.ItemLook then ns.ItemLook.Attach(icon) end
     -- The food on one line; the count sits on the icon, as the game shows
@@ -696,8 +642,6 @@ function UI:BuildFight(side)
     hitCaption:SetText(L["Hit:"])
     self.dpsNumber, self.dpsCaption = dps, dpsCaption
     self.hitNumber, self.hitCaption = hit, hitCaption
-    -- Kept under its old name too: the damage line as a whole.
-    self.rows.damage = { value = hit }
 
     local stats = Theme.CreateLabel(fight, "small", "accent")
     stats:SetWordWrap(true)
@@ -893,7 +837,7 @@ local function SkillHeading(card, left, right)
     local value = Theme.CreateLabel(head, "tiny", "heading", "RIGHT")
     value:SetPoint("RIGHT", -10, -1)
     value:SetText(right)
-    head.left, head.right = name, value
+    head.left = name
     return head
 end
 
@@ -919,15 +863,9 @@ local function CreateSkillRow(card)
     row.value:SetPoint("RIGHT", -10, 0)
     -- The skill's own icon from the game, in a fine metal frame. With no
     -- icon to show, the name starts where the icon would.
-    local slot = CreateFrame("Frame", nil, row)
-    slot:SetSize(SKILL_ICON, SKILL_ICON)
+    local slot
+    slot, row.icon = Widgets.IconSlot(row, SKILL_ICON)
     slot:SetPoint("LEFT", SKILL_TEXT, 0)
-    Theme.Fill(slot, "well")
-    Theme.Border(slot, "metal")
-    row.icon = slot:CreateTexture(nil, "ARTWORK")
-    row.icon:SetPoint("TOPLEFT", 1, -1)
-    row.icon:SetPoint("BOTTOMRIGHT", -1, 1)
-    if row.icon.SetTexCoord then row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
     row.iconSlot = slot
     -- A name too long for its line wraps, and the line grows (ShowSkills).
     row.label = Theme.CreateLabel(row, "normal", "text")
@@ -1008,7 +946,6 @@ function UI:BuildSkills()
     heading.label = Theme.CreateLabel(heading, "large", "accentHi")
     heading.label:SetPoint("LEFT", 0, 0)
     heading.label:SetText(L["Skills"])
-    self.skillsHeading = heading
     self:BuildSkillsSwitch(heading)
     self.tiles = {}
     self.skillHeads = {
@@ -1320,7 +1257,10 @@ end
 --- List and Grid side by side at the right of the card's heading.
 function UI:BuildSkillsSwitch(heading)
     local switch = CreateFrame("Frame", nil, heading)
-    switch:SetSize(SWITCH_WIDTH * 2, SWITCH_HEIGHT)
+    -- Wide enough for the longer word in any language.
+    local widest = math.max(Theme.TextWidth("small", L["List"]), Theme.TextWidth("small", L["Grid"]))
+    local width = math.max(SWITCH_WIDTH, math.ceil(widest) + 20)
+    switch:SetSize(width * 2, SWITCH_HEIGHT)
     switch:SetPoint("RIGHT", heading, "RIGHT", -4, 0)
     Theme.Fill(switch, "well")
     Theme.Border(switch, "borderLit")
@@ -1328,8 +1268,8 @@ function UI:BuildSkillsSwitch(heading)
     switch.buttons = {}
     for index, view in ipairs({ "list", "grid" }) do
         local button = CreateFrame("Button", nil, switch)
-        button:SetSize(SWITCH_WIDTH, SWITCH_HEIGHT)
-        button:SetPoint("LEFT", switch, "LEFT", (index - 1) * SWITCH_WIDTH, 0)
+        button:SetSize(width, SWITCH_HEIGHT)
+        button:SetPoint("LEFT", switch, "LEFT", (index - 1) * width, 0)
         button.background = Theme.Fill(button, "plateBottom")
         button.label = Theme.CreateLabel(button, "small", "muted")
         Theme.PlateLabel(button.label)
@@ -1345,14 +1285,6 @@ function UI:BuildSkillsSwitch(heading)
         button:SetScript("OnClick", function(self) UI:SetSkillsView(self.view) end)
         switch.buttons[view] = button
     end
-    -- Wide enough for the longer word in any language.
-    local widest = math.max(Theme.TextWidth("small", L["List"]), Theme.TextWidth("small", L["Grid"]))
-    local width = math.max(SWITCH_WIDTH, math.ceil(widest) + 20)
-    switch:SetWidth(width * 2)
-    switch.buttons.list:SetWidth(width)
-    switch.buttons.grid:SetWidth(width)
-    switch.buttons.grid:ClearAllPoints()
-    switch.buttons.grid:SetPoint("LEFT", switch, "LEFT", width, 0)
     self.skillsSwitch = switch
 end
 
@@ -1373,11 +1305,7 @@ end
 --- its pet level, its cost and who teaches it.
 function UI.GridBoxLines(row, box)
     local out = { L.Format("%s Rank %d", UI.SkillName(row.name), box.rank) }
-    if box.state == "known" then
-        out[#out + 1] = L["Your pet knows it"]
-    elseif box.state == "now" then
-        out[#out + 1] = L["You can get it now"]
-    elseif box.from == "tame" and not box.high then
+    if box.from == "tame" and not box.high then
         out[#out + 1] = L["Tame a beast that knows it"]
     else
         out[#out + 1] = L["Needs a higher level"]
@@ -1394,24 +1322,6 @@ function UI.GridBoxLines(row, box)
         end
     end
     return out
-end
-
---- The words at the right of a grid line: the next rank and how to get it.
---- Nothing once the pet knows every rank. The second value is true while
---- the step can be taken now.
-function UI.GridNote(row)
-    local step = row.next
-    if not step then return "", false end
-    if step.cost or step.from then
-        local who = step.from == "hunter" and L["Beast Training"] or L["pet trainer"]
-        if step.cost then
-            local cost = step.cost == 1 and L.Format("%d point", step.cost) or L.Format("%d points", step.cost)
-            return L.Format("Rank %d: %s, %s", step.rank, who, cost), true
-        end
-        return L.Format("Rank %d: %s", step.rank, who), true
-    end
-    if step.level then return L.Format("Rank %d at level %d", step.rank, step.level), false end
-    return L.Format("Rank %d: %s", step.rank, L["Tame a beast that knows it"]), false
 end
 
 --- A tile's look by its state: "now" (the next rank can be learned now),
@@ -1513,17 +1423,11 @@ end
 local function CreateTile(card)
     local tile = CreateFrame("Button", nil, card)
     tile:SetSize(TILE_PITCH, TILE_ICON + TILE_GEM_STEP + TILE_NAME_LINES)
-    local slot = CreateFrame("Frame", nil, tile)
-    slot:SetSize(TILE_ICON, TILE_ICON)
+    local slot
+    slot, tile.icon = Widgets.IconSlot(tile, TILE_ICON)
     slot:SetPoint("TOP", tile, "TOP", 0, 0)
-    Theme.Fill(slot, "well")
-    Theme.Border(slot, "metal")
     Theme.Halo(slot, 5, 0, "accentHi")
     tile.slot = slot
-    tile.icon = slot:CreateTexture(nil, "ARTWORK")
-    tile.icon:SetPoint("TOPLEFT", 1, -1)
-    tile.icon:SetPoint("BOTTOMRIGHT", -1, 1)
-    if tile.icon.SetTexCoord then tile.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
     tile.gems = {}
     tile.name = Theme.CreateLabel(tile, "small", "text", "CENTER")
     tile.name:SetPoint("TOP", slot, "BOTTOM", 0, -(TILE_GEM_STEP + 6))
@@ -1556,7 +1460,6 @@ local function CreateTile(card)
     return tile
 end
 
---- Fill one tile from a skill's data.
 --- A tile's icon (false when the game has none yet) and its name.
 local function TileFace(data)
     return ns.PetSkills and ns.PetSkills.Icon(data.name, math.max(data.have or 0, 1)) or false, UI.SkillName(data.name)
@@ -1886,15 +1789,12 @@ function UI:PlaceFeedButton(stack, beforeCombat)
         button:SetPoint("RIGHT", self.foodCard or self.frame, "RIGHT", 0, 0)
         button:SetFrameLevel(self.frame:GetFrameLevel() + 10)
         button:Show()
-        self.feedStack = stack
     else
         button:Hide()
         button:ClearAllPoints()
         button:SetAttribute("macrotext", nil)
-        self.feedStack = nil
         self.feedEating = nil
     end
-    self:PlaceVersion()
 end
 
 --- The Next Step line's Feed button, over the line's right end, or away.
@@ -1927,18 +1827,9 @@ function UI:ShowEatingLeft(left)
     button:SetText(L.Format("Eating (%ds)", left))
 end
 
---- The version stays in the corner, under the cards. The Feed button sits
---- inside the food card now, so it no longer covers it.
-function UI:PlaceVersion()
-    local version = self.versionLabel
-    if not version then return end
-    version:ClearAllPoints()
-    version:SetPoint("BOTTOMRIGHT", self.frame, "BOTTOMRIGHT", -VersionInset(), 12)
-end
-
---- Is the Settings window or the Pet Compendium open? The Feed button sits
---- a layer above every window, so it is put away while either is up, or it
---- would show through them and take their clicks.
+--- Is the Settings window open? The Feed button sits a layer above every
+--- window, so it is put away meanwhile, or it would show through and take
+--- the clicks. The Compendium takes the Pet tab's place, button and all.
 function UI.Covered()
     -- The one Settings window (UI/OneSettings.lua) holds Settings now.
     local One = ns.OneSettings
@@ -1946,18 +1837,11 @@ function UI.Covered()
         local ok, shown = pcall(One.IsShown, One)
         if ok and shown then return true end
     end
-    for _, window in ipairs({ ns.SettingsUI, ns.CompendiumUI }) do
-        local frame = window and rawget(window, "frame")
-        if frame then
-            local ok, shown = pcall(frame.IsShown, frame)
-            if ok and shown then return true end
-        end
-    end
     return false
 end
 
---- Settings and the Compendium tell the pets window when they open or
---- close, so the Feed button goes and comes back with them.
+--- Settings tells the pets window when it opens or closes, so the Feed
+--- button goes and comes back with it.
 function UI:WatchCover(frame)
     if not (frame and frame.HookScript) then return end
     local function Again()
@@ -1980,20 +1864,6 @@ function UI:FeedButtonState()
             self.frame and tostring(self.frame:GetFrameLevel()) or "-")
     end)
     return ok and text or "could not read the Feed button"
-end
-
---- The icon of an item, by its ID, or nil.
-local function ItemIcon(itemID)
-    if not itemID then return nil end
-    if C_Item and C_Item.GetItemIconByID then
-        local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
-        if ok and icon then return icon end
-    end
-    if type(GetItemIcon) == "function" then
-        local ok, icon = pcall(GetItemIcon, itemID)
-        if ok and icon then return icon end
-    end
-    return nil
 end
 
 -- The palette key for each happiness level's colour (PetStatus names them
@@ -2047,7 +1917,7 @@ function UI:ShowStall(status)
     self.trainingChip.detail = PetStatus:TrainingText(status)
     if chip then Place(self.trainingChip, 18) end
 
-    local xp = self.meters.experience
+    local xp = self.rows.experience
     local xpText = PetStatus:ExperienceText(status)
     xp:SetShown(xpText ~= nil)
     xp.value:SetShown(xpText ~= nil)
@@ -2059,7 +1929,7 @@ function UI:ShowStall(status)
     end
 
     -- Mood and loyalty share a line when they fit, else loyalty goes under.
-    local mood = self.meters.happiness
+    local mood = self.rows.happiness
     local info2 = status.happiness and PetStatus.HAPPINESS[status.happiness]
     local moodText
     if info2 then
@@ -2074,7 +1944,7 @@ function UI:ShowStall(status)
     mood.value:SetShown(moodText ~= nil)
     mood.value:SetText(moodText or "")
 
-    local loyalty = self.meters.loyalty
+    local loyalty = self.rows.loyalty
     local loyaltyText = PetStatus:LoyaltyText(status)
     loyalty:SetShown(loyaltyText ~= nil)
     loyalty.value:SetShown(loyaltyText ~= nil)
@@ -2243,7 +2113,7 @@ function UI:ShowFood(status, top)
     self.foodDiet = ns.PetStatus:FoodText(status)
     self.foodIcon:SetShown(best ~= nil)
     if best then
-        local icon = ItemIcon(best.itemID)
+        local icon = ns.Food.ItemIcon(best.itemID)
         if icon then self.foodIcon:SetTexture(icon) end
         if ns.ItemLook then
             ns.ItemLook.SetItem(self.foodIcon, best.itemID)
@@ -2307,16 +2177,15 @@ function UI:ShowFight(stats, top)
     end
 
     local parts = {}
-    for _, spec in ipairs(FIGHT_ROWS) do
-        local value = ({
-            health = PetStatus:HealthText(stats),
-            speed = PetStatus:SpeedText(stats),
-            attackPower = PetStatus:AttackPowerText(stats),
-            armor = PetStatus:ArmorText(stats),
-            resistances = PetStatus:ResistanceText(stats),
-        })[spec.key]
+    for _, row in ipairs({
+        { L["Health:"], PetStatus:HealthText(stats) },
+        { L["Attack Speed:"], PetStatus:SpeedText(stats) },
+        { L["Attack Power:"], PetStatus:AttackPowerText(stats) },
+        { L["Armor:"], PetStatus:ArmorText(stats) },
+        { L["Resistances:"], PetStatus:ResistanceText(stats) },
+    }) do
         -- Each label in gold, its value in white (Label: Value).
-        if value then parts[#parts + 1] = ("%s |c%s%s|r"):format(spec.label, ns.COLORS.text, value) end
+        if row[2] then parts[#parts + 1] = ("%s |c%s%s|r"):format(row[1], ns.COLORS.text, row[2]) end
     end
     local line = self.statLine
     line:SetShown(#parts > 0)
@@ -2380,7 +2249,6 @@ end
 --- The skills under how it fights, past one fine line. The window grows to
 --- fit them, never below its usual height.
 function UI:ShowSkillsUnder(top, plan, trainer)
-    if plan == nil and trainer == nil then plan, trainer = self:SkillPlan() end
     local rule = self.skillsRule
     local skillsHeight = (plan or trainer) and self:ShowSkills(plan, trainer, top - 14) or nil
     if not skillsHeight then
@@ -2519,8 +2387,6 @@ end
 -- The window's key, under Options, Keybindings, AddOns (Bindings.xml).
 -- No key is set for the player. It does what /bpet on its own does, so
 -- with the one window on it opens or closes this addon's tab.
-_G.BINDING_HEADER_BLACKTHORNESPETS = "Blackthornes Pets"
-_G.BINDING_CATEGORY_BLACKTHORNESPETS = _G.BINDING_HEADER_BLACKTHORNESPETS
 _G.BINDING_NAME_BLACKTHORNESPETS_TOGGLE = L["Open or close the window"]
 
 function UI:Toggle()

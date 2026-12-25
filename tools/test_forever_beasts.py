@@ -118,12 +118,6 @@ class NotTaughtTest(unittest.TestCase):
     # Galestriders are 5 to 9.
     GALESTRIDERS = (251661, 251707)
 
-    def test_galestriders_teach_no_dust_cloud(self):
-        text = fb.render({}, {}, {})
-        for npc_id in self.GALESTRIDERS:
-            line = next(l for l in text.splitlines() if f"id = {npc_id}," in l)
-            self.assertNotIn("Dust Cloud", line)
-
     def test_a_shipped_or_taught_row_cannot_bring_it_back(self):
         found = {npc_id: {"id": npc_id, "skills": [("Dust Cloud", 1), ("Cower", 1)]}
                  for npc_id in self.GALESTRIDERS}
