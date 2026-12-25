@@ -113,6 +113,22 @@ point, relativeTo, relativePoint, x, y = unpack(button._point)
 suite.check("above the tracker again", x == 950 and y == 704,
     table.concat({ tostring(x), tostring(y) }, " "))
 
+-- Window Locations: Set Default puts it back too, one pressed in a fight as
+-- the fight ends (it kept its dragged spot, 2026-12-25).
+ns.charDB.feedButtonSpot = { 300, 400 }
+Refresh()
+_G.InCombatLockdown = function() return true end
+ns.SettingsUI:ResetAllWindows()
+suite.check("Set Default forgets its spot", ns.charDB.feedButtonSpot == nil)
+suite.check("but moves no secure button in a fight", button._point[4] == 300, button._point[4])
+_G.InCombatLockdown = nil
+Refresh()
+suite.check("it goes back as the fight ends", button._point[4] == 950 and button._point[5] == 704, button._point[4])
+ns.charDB.feedButtonSpot = { 300, 400 }
+Refresh()
+ns.SettingsUI:ResetAllWindows()
+suite.check("and at once out of one", button._point[4] == 950 and button._point[5] == 704, button._point[4])
+
 -- On Pet Frame.
 do
     local petFrame = { shown = true }

@@ -37,6 +37,9 @@ function SettingsUI:ResetPositions()
     if ns.PetXPBar and ns.PetXPBar.Reset then ns.PetXPBar:Reset(true) end
     if ns.PetStrip and ns.PetStrip.Reset then ns.PetStrip:Reset(true) end
     if ns.ShardTracker and ns.ShardTracker.Reset then ns.ShardTracker:Reset(true) end
+    -- The Feed button's spot goes now; in a fight it moves once that ends.
+    if ns.charDB then ns.charDB.feedButtonSpot = nil end
+    if ns.FeedButton then ns.FeedButton:ResetSpot() end
     if ns.BeastArrowUI and ns.BeastArrowUI.frame then
         ns.BeastArrowUI:ResetPosition()
     else

@@ -463,6 +463,19 @@ ns.CompendiumUI:Hide()
 ns.db.tamedBeasts = nil
 _G.UnitGUID, _G.UnitAttackSpeed, _G.InCombatLockdown = nil, nil, nil
 
+-- No zone given either: the place saved the first time stays whole.
+do
+    _G.UnitExists = function() return true end
+    ns.db.tamedBeasts = { [2850] = { name = "Broken Tooth", level = 37, skills = {}, zone = "Badlands", x = 40, y = 50 } }
+    ns.TameRecord.pending = { npcID = 2850, name = "Broken Tooth", level = 37, at = GetTime and GetTime() or 0 }
+    local again = ns.TameRecord:Capture()
+    suite.check("a second tame with no zone keeps the place", again and again.zone == "Badlands" and again.x == 40
+        and again.y == 50, again and again.zone)
+    _G.UnitExists = nil
+    ns.db.tamedBeasts = nil
+    C:Invalidate()
+end
+
 -- Headings keep room for their words and the sort arrow, and the list stays
 -- as wide as it was.
 do
