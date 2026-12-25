@@ -520,6 +520,24 @@ suite.check("the close gem's chat line names the button as it reads",
     env.ChatText():find("The " .. UI.arrowButton.label:GetText() .. " button", 1, true) ~= nil)
 suite.check("the red gem turns it off", not Arrow.IsOn())
 
+-- The step box of a trip goes with the arrow, however it is turned off (it
+-- stayed on screen until its own gem was clicked, 2026-12-25).
+for how, off in pairs({
+    ["the red gem"] = function() ArrowUI:Close() end,
+    ["/bpet arrow off"] = function() ns.HandleSlash("arrow off") end,
+    ["the Settings switch"] = function() env.Click(beastSwitch) end,
+}) do
+    ns.HandleSlash("arrow on")
+    beastSwitch:SetChecked(true)
+    ns.TravelCard:Update({ mode = "trip", trip = { line = "Take the boat", index = 1, count = 2,
+        plan = { key = "box " .. how, done = 0, cost = 60,
+            steps = { { kind = "boat", to = { name = "Auberdine" } }, { kind = "walk", to = { name = "Fang" } } } } } })
+    suite.check("a trip shows its step box", ns.TravelCard.frame:IsShown())
+    off()
+    suite.check("the arrow is off by " .. how, not Arrow.IsOn())
+    suite.check("the step box goes with it, by " .. how, not ns.TravelCard.frame:IsShown())
+end
+
 -- The dial only moves and closes: no click, no tooltip.
 ns.HandleSlash("arrow on")
 local dial = ArrowUI.frame

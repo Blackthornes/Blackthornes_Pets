@@ -201,6 +201,18 @@ do
     Bar.frame:GetScript("OnDragStop")(Bar.frame)
     suite.check("a drag tried on the pet frame keeps the Free spot",
         ns.db.petXPBarX == 300 and ns.db.petXPBarY == 200, ns.db.petXPBarX)
+    Bar.frame:GetScript("OnMouseUp")(Bar.frame, "RightButton")
+    suite.check("and so does a right-click there (2026-12-25)",
+        ns.db.petXPBarX == 300 and ns.db.petXPBarY == 200, ns.db.petXPBarX)
+    Bar:ShowCard()
+    local tall = Bar.card:GetHeight()
+    suite.check("and its card offers neither", Bar.card.foot:GetText() == "", Bar.card.foot:GetText())
+    Bar:SetPlace(false)
+    Bar:ShowCard()
+    suite.check("Free's card does, and is taller for it",
+        Bar.card.foot:GetText():find("Drag", 1, true) ~= nil and Bar.card:GetHeight() > tall)
+    Bar:HideCard()
+    Bar:SetPlace(true)
     ns.db.petXPBarX, ns.db.petXPBarY = nil, nil
     Bar.frame._left, Bar.frame.GetBottom = nil, nil
     petFrame.rect = { 80, 500, 120, 50 }

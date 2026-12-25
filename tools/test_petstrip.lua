@@ -207,6 +207,17 @@ do
     frame.StartMoving = function() moved = true end
     frame:GetScript("OnDragStart")(frame)
     suite.check("and can't be dragged off it", not moved)
+    -- A drag or right-click there keeps the spot Free remembers (2026-12-25).
+    ns.db.petStripX, ns.db.petStripY = 300, 200
+    local left, bottom = rawget(frame, "GetLeft"), rawget(frame, "GetBottom")
+    frame.GetLeft, frame.GetBottom = function() return 40 end, function() return 552 end
+    frame:GetScript("OnDragStop")(frame)
+    suite.check("a drag tried on the pet frame keeps the Free spot",
+        ns.db.petStripX == 300 and ns.db.petStripY == 200, ns.db.petStripX)
+    frame:GetScript("OnMouseUp")(frame, "RightButton")
+    suite.check("and so does a right-click there", ns.db.petStripX == 300 and ns.db.petStripY == 200, ns.db.petStripX)
+    frame.GetLeft, frame.GetBottom = left, bottom
+    ns.db.petStripX, ns.db.petStripY = nil, nil
 
     Strip:SetPlace(false)
     suite.check("Free is kept", ns.db.petStripPlace == "free")

@@ -469,15 +469,19 @@ end
 -- Visibility
 --------------------------------------------------------------------------------
 
+--- Its first spot: it keeps no place of its own.
+function MyPetsUI:RestorePosition()
+    if not self.frame then return end
+    self.frame:ClearAllPoints()
+    self.frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
+end
+
 function MyPetsUI:Show()
     if ns.PetsTabs and ns.PetsTabs:Route("mypets") then return end
     self:Build()
     if not self.frame:IsShown() then
         local how = ns.PetsTabs and ns.PetsTabs:Take(self)
-        if not how then
-            self.frame:ClearAllPoints()
-            self.frame:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
-        end
+        if not how then self:RestorePosition() end
         self.frame:Show()
         if not how and ns.PetsTabs then ns.PetsTabs:Settle(self.frame) end
         if how ~= "switch" then

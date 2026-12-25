@@ -242,6 +242,13 @@ function TameRecord:Capture()
         return old
     end
 
+    -- Tamed again with no zone given, or there with no position: the place
+    -- saved before stays.
+    local zone, x, y = pending.zone, pending.x, pending.y
+    if old and old.zone and (zone == nil or (zone == old.zone and x == nil)) then
+        zone, x, y = old.zone, old.x, old.y
+    end
+
     local family, familyID = Family()
     local record = {
         name = pending.name,
@@ -252,7 +259,7 @@ function TameRecord:Capture()
         -- The family's name is the client's own words; its ID is the same
         -- in every language, and is what the Pet Compendium goes by.
         family = family, familyID = familyID,
-        zone = pending.zone, x = pending.x, y = pending.y,
+        zone = zone, x = x, y = y,
         -- Seconds between its melee swings, read off the real pet: the
         -- compendium's Speed column trusts it over Classic's number.
         speed = self:PetSpeed(),
