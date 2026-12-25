@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.30.1
+
+**This round of updates is all about making the Blackthornes addons faster and lighter on memory.** Here is what got better.
+
+- Fights: With the Pet tab open, Pets does about 90% less work when your pet's damage, speed or armor changes, and about 65% less when the fight ends.
+- My Pets: It redraws in about 75% less time.
+- Memory: Pets frees up the memory the Compendium's beast list used soon after you close its windows.
+
 ## 1.30.0
 
 - Boats and Skycutters: Take Me There knows more rides: Stormwind Harbor to Auberdine, Menethil Harbor to Southshore and Feathermoon Stronghold to the Forgotten Coast for the Alliance, and Steamwheedle Port to Powderfuse Port for both sides. It also knows the skycutters to Zephras Isle, from Dalaran for the Alliance and from Mulgore for the Horde.
