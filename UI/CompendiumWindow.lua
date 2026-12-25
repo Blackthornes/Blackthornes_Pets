@@ -573,7 +573,10 @@ function CompendiumUI:OnTabSize(_, height)
     self.track:SetHeight(visible * ROW_HEIGHT)
     self.grip:SetHeight(visible * ROW_HEIGHT)
     if self.sheet then self.sheet:SetHeight(visible * ROW_HEIGHT + 6 + 20) end
-    self.offset = math.min(self.offset or 0, math.max(0, #(self.lines or {}) - visible))
+    -- With the list let go, the place is kept: the next Refresh fits it.
+    if self.lines then
+        self.offset = math.min(self.offset or 0, math.max(0, #self.lines - visible))
+    end
     if self.frame:IsShown() then self:Refresh() end
 end
 

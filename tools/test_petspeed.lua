@@ -122,7 +122,10 @@ local held = setmetatable({ first[5] }, { __mode = "v" })
 Shut()
 RunTimers()
 suite.check("closed a while, they are let go", Compendium.entries == nil and Window.lines == nil)
+Window.offset = 300
+ns.PetsTabs:Need("pet", nil, 760)
 Window:Show()
+suite.check("the list opens where it was left", Window.offset == 300, Window.offset)
 suite.check("and the next look has every one again", #Window.lines == shown and Compendium.entries ~= first)
 suite.check("each beast as it was", Compendium.entries[5].name == held[1].name
     and Compendium.entries[5].zone == held[1].zone)
