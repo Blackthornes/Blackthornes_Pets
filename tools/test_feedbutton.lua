@@ -131,6 +131,28 @@ do
     button.StartMoving = function() moved = true end
     button:GetScript("OnDragStart")(button)
     suite.check("and can't be dragged off it", not moved)
+    -- A drag or right-click there keeps the spot Free remembers (2026-12-25).
+    ns.charDB.feedButtonSpot = { 300, 400 }
+    button._left, button._bottom = 77, 88
+    button:GetScript("OnDragStop")(button)
+    local free = ns.charDB.feedButtonSpot
+    suite.check("a drag tried on the pet frame keeps the Free spot", free[1] == 300 and free[2] == 400, free[1])
+    button:GetScript("OnMouseUp")(button, "RightButton")
+    suite.check("and so does a right-click there", ns.charDB.feedButtonSpot == free)
+    local tip = env.Tooltip()
+    local realTip = rawget(_G, "GameTooltip")
+    _G.GameTooltip = tip
+    button:GetScript("OnEnter")(button)
+    local said = table.concat(tip._lines, "\n")
+    suite.check("the hover names the food", said:find("Tough Jerky", 1, true) ~= nil, said)
+    suite.check("and offers no drag there", not said:find("Drag", 1, true), said)
+    ns.FeedButton:SetPlace(false)
+    tip._lines = {}
+    button:GetScript("OnEnter")(button)
+    suite.check("Free still does", table.concat(tip._lines, "\n"):find("Drag to move it", 1, true) ~= nil)
+    _G.GameTooltip = realTip
+    ns.FeedButton:SetPlace(true)
+    ns.charDB.feedButtonSpot = nil
     petFrame.shown = false
     Refresh()
     point, relativeTo, relativePoint, x, y = unpack(button._point)

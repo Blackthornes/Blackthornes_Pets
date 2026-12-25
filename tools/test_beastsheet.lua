@@ -94,6 +94,47 @@ suite.check("a sort with the sheet open keeps Family and Where off the list",
 suite.check("and the headings the list keeps still show",
     Column("name"):IsShown() and Column("level"):IsShown() and Column("skills"):IsShown())
 
+-- A taller window adds rows: they keep to the narrow list too (their Family
+-- and Where lay over Level and Teaches, 2026-12-25).
+do
+    local before = #UI.allRows
+    ns.PetsTabs:Need("pet", nil, UI.frame:GetHeight() + 4 * 34)
+    suite.check("a taller window adds rows", #UI.allRows == before + 4, #UI.allRows)
+    local out
+    for index, added in ipairs(UI.allRows) do
+        if added.family:IsShown() or added.zone:IsShown() then out = out or index end
+    end
+    suite.check("no row shows Family or Where beside the sheet", out == nil, out)
+    suite.check("and Teaches sits where the others have it",
+        UI.allRows[before + 1].skills._point[4] == UI.allRows[1].skills._point[4])
+    ns.PetsTabs:Need("pet", nil, nil)
+end
+
+-- A level-up with the sheet open: its Level line is written again (it said
+-- "at level 21" in red at level 25, 2026-12-25).
+do
+    local later = { id = fang.id, name = "Later", family = "Wolf", min = 21, max = 21, speed = 2, zone = fang.zone }
+    UI:OpenSheet(later)
+    suite.check("too high yet", sheet.level.value:GetText() == "You can tame it at level 21", sheet.level.value:GetText())
+    _G.UnitLevel = function() return 25 end
+    local get = C.Get
+    C.Get = function(self, id) if id == later.id then return later end return get(self, id) end
+    UI:Refresh()
+    C.Get = get
+    suite.check("after the level-up it can be tamed now", sheet.level.value:GetText() == "You can tame it now",
+        sheet.level.value:GetText())
+    _G.UnitLevel = function() return 20 end
+    -- A new tame builds the list again: the sheet and its lit row follow.
+    UI:ShowSearch(fang.name)
+    UI:OpenSheet(C:Get(471))
+    C:Invalidate()
+    UI:Refresh()
+    local lit = 0
+    for _, shown in ipairs(UI.rows) do if shown:IsShown() and shown.stripe:IsShown() then lit = lit + 1 end end
+    suite.check("the sheet's beast is the new list's own", UI.picked == C:Get(471))
+    suite.check("and its row stays lit", lit == 1, lit)
+end
+
 -- Closing.
 sheet.close:GetScript("OnClick")(sheet.close)
 suite.check("the red gem closes it", not sheet:IsShown() and UI.picked == nil)

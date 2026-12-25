@@ -137,6 +137,20 @@ fang = C:Get(471)
 suite.check("a beast you tamed is marked yours", fang.forever == "mine")
 suite.check("where you tamed it wins", fang.x == 63 and fang.max == 11)
 suite.check("and what it taught you is the list", #C:Skills(fang) == 2)
+-- A tame the game gave no position for keeps the spot known in that zone
+-- (it was lost, 2026-12-25); one in another zone has no spot to show.
+ns.db.tamedBeasts = nil
+C:Invalidate()
+local spotX, spotY, spotZone = C:Get(471).x, C:Get(471).y, C:Get(471).zone
+suite.check("Mother Fang has a known spot", spotX ~= nil and spotY ~= nil)
+ns.db.tamedBeasts = { [471] = { name = "Mother Fang", level = 11, zone = spotZone, skills = {} } }
+C:Invalidate()
+suite.check("tamed there with no position, the spot stays", C:Get(471).x == spotX and C:Get(471).y == spotY,
+    C:Get(471).x)
+ns.db.tamedBeasts = { [471] = { name = "Mother Fang", level = 11, zone = "Westfall", skills = {} } }
+C:Invalidate()
+suite.check("tamed elsewhere with no position, only the zone is known",
+    C:Get(471).zone == "Westfall" and C:Get(471).x == nil and C:Get(471).y == nil)
 ns.db.tamedBeasts = { [999001] = { name = "Strange Fox", level = 7, family = "Fox", zone = "Zephras Isle",
     skills = {} } }
 C:Invalidate()
@@ -234,6 +248,21 @@ local lastKnown = down[#down]
 for i = #down, 1, -1 do if down[i].min then lastKnown = down[i] break end end
 suite.check("and the other way round", down[1].min >= lastKnown.min)
 suite.check("a beast with no level known goes last", down[#down].min == nil or down[1].min ~= nil)
+
+-- Beasts that share a name stand lowest level first, whichever way round
+-- (they came in no set order, 2026-12-25).
+for _, descending in ipairs({ false, true }) do
+    local last, wrong, pairsSeen = nil, nil, 0
+    for _, entry in ipairs(C:List({ sort = "name", descending = descending })) do
+        if last and last.name == entry.name then
+            pairsSeen = pairsSeen + 1
+            if (last.min or 999) > (entry.min or 999) then wrong = wrong or entry.name end
+        end
+        last = entry
+    end
+    suite.check("some beasts share a name", pairsSeen > 0, pairsSeen)
+    suite.check("the lower level comes first" .. (descending and ", Z to A too" or ""), wrong == nil, wrong)
+end
 
 -- Words.
 suite.check("a level range reads 5-6", C.LevelText({ min = 5, max = 6 }) == "5-6")

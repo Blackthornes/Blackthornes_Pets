@@ -273,7 +273,7 @@ function Bar:Build()
         Bar:SaveSpot()
     end)
     frame:SetScript("OnMouseUp", function(_, mouse)
-        if mouse == "RightButton" then Bar:Reset(true) end
+        if mouse == "RightButton" and not Bar:OnPetFrame() then Bar:Reset(true) end
     end)
     frame:SetScript("OnEnter", function() Bar:ShowCard() end)
     frame:SetScript("OnLeave", function() Bar:HideCard() end)

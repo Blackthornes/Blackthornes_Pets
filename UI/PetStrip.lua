@@ -320,10 +320,12 @@ function Strip:Build()
     frame:SetScript("OnDragStop", function(f)
         f:StopMovingOrSizing()
         if f.SetUserPlaced then pcall(f.SetUserPlaced, f, false) end
+        -- On the pet frame it never moved: the Free spot stays as saved.
+        if Strip:OnPetFrame() then return end
         Strip:SaveSpot()
     end)
     frame:SetScript("OnMouseUp", function(_, mouse)
-        if mouse == "RightButton" then Strip:Reset(true) end
+        if mouse == "RightButton" and not Strip:OnPetFrame() then Strip:Reset(true) end
     end)
     frame:SetScript("OnEnter", function() Strip:SetHot(true) end)
     frame:SetScript("OnLeave", function() Strip:LeaveSoon() end)

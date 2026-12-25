@@ -145,8 +145,7 @@ suite.check("a demon has no food line", not UI.foodCard:IsShown())
 suite.check("so how it fights moves up", UI.fightCard._point[5] == -(UI.nextExtra or 0), UI.fightCard._point[5])
 suite.check("and has no mood", not rows.happiness.value:IsShown())
 suite.check("or loyalty, experience or training",
-    not rows.loyalty.value:IsShown() and not rows.experience.value:IsShown()
-        and not rows.training.value:IsShown())
+    not rows.loyalty:IsShown() and not rows.experience:IsShown() and not UI.trainingChip:IsShown())
 
 -- A secret name is left out rather than breaking the window.
 local secret = newproxy(true)

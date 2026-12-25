@@ -270,3 +270,27 @@ Check: A guessed length (a ship's loop, a respawn) is never run forward for
   sign for its ship) is checked against where the thing itself is.
 Why: A zeppelin's loop was guessed at 270 seconds for 356, so its wait was
   wrong within the hour and sent a player the long way round (2026-12-23).
+
+## A piece with an On Pet Frame place
+Lines: OnPetFrame
+Check: While it sits on the pet frame, a drag and a right-click leave the
+  saved Free spot alone, and its hover offers neither. Do the same in the
+  Feed button, the Pet Strip and the Pet XP bar.
+Why: The fix of 2026-12-01 reached the XP bar's drag only. The strip and the
+  Feed button still saved the pet frame's place over the Free spot
+  (2026-12-25).
+
+## A place saved in two keys
+Lines: SavePosition|windowLeft|windowTop
+Check: Whatever a drag saves, Set Default (`SettingsUI:ResetPositions`)
+  clears, every key of it, and an open window moves at once.
+Why: Set Default cleared the shared place, and each window opened at its own
+  older one (2026-12-25).
+
+## A list's columns, or a sheet beside it
+Lines: BuildRow|LayColumns|FillSheet
+Check: Grow the window with the Beast Sheet open, and draw the list again
+  after a level-up: new rows keep the narrow columns and the sheet's words
+  change with the list.
+Why: New rows laid Family and Where over Level and Teaches, and the sheet
+  kept an old level (2026-12-25).

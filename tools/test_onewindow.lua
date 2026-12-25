@@ -106,6 +106,19 @@ ns.db.windowLeft, ns.db.windowTop = 5, 600
 SettingsUI:ResetPositions()
 suite.check("Set Default keeps Pets in the one window", Tabs:Hosted()
     and UI.frame:GetParent() == hub.frame.area)
+-- Window Size changed in Settings while Pets is inside: the page stays laid
+-- over the area (it was pinned to the screen, 2026-12-25).
+UI.frame.GetLeft, UI.frame.GetTop = function() return 300 end, function() return 700 end
+UI.frame:ClearAllPoints()
+UI.frame:SetAllPoints(hub.frame.area)
+local cleared = 0
+local realClear = UI.frame.ClearAllPoints
+UI.frame.ClearAllPoints = function(self) cleared = cleared + 1; return realClear(self) end
+Tabs:SetScale(120)
+UI.frame.ClearAllPoints, UI.frame.GetLeft, UI.frame.GetTop = nil, nil, nil
+suite.check("a new Window Size leaves the page in the one window", cleared == 0 and Tabs:Hosted(), cleared)
+suite.check("and is kept for Pets' own window", ns.db.windowScale == 120)
+ns.db.windowScale = nil
 suite.check("Set Default forgets the tabs' own place", ns.db.windowLeft == nil and ns.db.windowTop == nil)
 
 _G.BlackthornesWindow = nil

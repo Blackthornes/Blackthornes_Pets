@@ -124,8 +124,9 @@ local function Stub(fields)
     function frame:RegisterEvent(event) self._events[event] = true end
     function frame:UnregisterEvent(event) self._events[event] = nil end
 
-    function frame:CreateTexture() return Stub() end
-    function frame:CreateFontString() return Stub() end
+    -- Both start shown, as in the game.
+    function frame:CreateTexture() return Stub({ _shown = true }) end
+    function frame:CreateFontString() return Stub({ _shown = true }) end
 
     function frame:SetMinMaxValues(low, high) self._min, self._max = low, high end
     function frame:SetValue(value) self._value = value end

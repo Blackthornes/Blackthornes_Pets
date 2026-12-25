@@ -252,6 +252,8 @@ end
 function PetsTabs:SetScale(percent)
     if not ns.db then return end
     ns.db[PetsTabs.SCALE_KEY] = tonumber(percent)
+    -- Inside the one window the pages fill its area: LayOut sizes them.
+    if self.area then return end
     for _, tab in ipairs(PetsTabs.Tabs()) do
         local frame = FrameOf(Owner(tab.key))
         if frame then
@@ -341,6 +343,16 @@ function PetsTabs:Settle(frame)
     if not left then return end
     PetsTabs.PlaceAt(frame, left, top)
     if ns.db then ns.db.windowLeft, ns.db.windowTop = left, top end
+end
+
+--- Set Default forgot every place: the tab open now goes back to its first
+--- spot at once, or the next tab would open where it still stood.
+function PetsTabs:ToFirstSpot()
+    if self.area or ns.InCombat() then return end
+    local _, window = self:Current()
+    if not (window and window.RestorePosition) then return end
+    window:RestorePosition()
+    self:Settle(FrameOf(window))
 end
 
 -- True while one tab hides to make way for another.

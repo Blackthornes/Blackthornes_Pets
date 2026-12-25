@@ -201,6 +201,9 @@ do
     Bar.frame:GetScript("OnDragStop")(Bar.frame)
     suite.check("a drag tried on the pet frame keeps the Free spot",
         ns.db.petXPBarX == 300 and ns.db.petXPBarY == 200, ns.db.petXPBarX)
+    Bar.frame:GetScript("OnMouseUp")(Bar.frame, "RightButton")
+    suite.check("and so does a right-click there (2026-12-25)",
+        ns.db.petXPBarX == 300 and ns.db.petXPBarY == 200, ns.db.petXPBarX)
     ns.db.petXPBarX, ns.db.petXPBarY = nil, nil
     Bar.frame._left, Bar.frame.GetBottom = nil, nil
     petFrame.rect = { 80, 500, 120, 50 }

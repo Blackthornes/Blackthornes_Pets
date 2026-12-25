@@ -76,7 +76,10 @@ local function Overlay(entry, spot, why)
         spot = levels
     end
     if spot.zone then
-        entry.zone, entry.x, entry.y = spot.zone, spot.x, spot.y
+        -- A tame with no position keeps the spot known in that same zone.
+        local same = entry.zone ~= nil and ZoneKey(entry.zone) == ZoneKey(spot.zone)
+        if not (same and spot.x == nil) then entry.x, entry.y = spot.x, spot.y end
+        entry.zone = spot.zone
         entry.instance = nil
     end
     if spot.min then entry.min = spot.min end
@@ -314,7 +317,10 @@ end
 local RANK_ORDER = { rareelite = 1, rare = 2, elite = 3 }
 
 local SORTS = {
-    name = function(a, b) return a.name < b.name end,
+    -- Nil for a tie, as in each of these: List puts the lower level first.
+    name = function(a, b)
+        if a.name ~= b.name then return a.name < b.name end
+    end,
     family = function(a, b)
         if (a.family or "") ~= (b.family or "") then return (a.family or "~") < (b.family or "~") end
     end,
