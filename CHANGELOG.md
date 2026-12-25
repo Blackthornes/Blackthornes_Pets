@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.30.1
+
+**This round of updates is all about making the Blackthornes addons faster and lighter on memory.** Here is what got better.
+
+For WoW: Forever (interface 16001). Restart the game fully after updating.
+
+- **Fights:** With the Pet tab open, Pets does about 90% less work when your pet's damage, speed or armor changes, and about 65% less when the fight ends.
+- **My Pets:** It redraws in about 75% less time.
+- **Memory:** Pets frees up the memory the Compendium's beast list used soon after you close its windows.
+
 ## 1.30.0
 
 For WoW: Forever (interface 16001). `/reload` is enough after updating.
