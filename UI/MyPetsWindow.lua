@@ -109,6 +109,7 @@ function MyPetsUI:Build()
     self.frame = frame
     if ns.PetsTabs then ns.PetsTabs:Attach(self, "mypets") end
     frame:HookScript("OnHide", function() if ns.PetsTabs then ns.PetsTabs:Closed(frame) end end)
+    frame:HookScript("OnHide", function() if ns.Compendium then ns.Compendium:LetGoSoon() end end)
     frame:HookScript("OnHide", function() MyPetsUI:ReleaseModels() end)
     if ns.UI and ns.UI.WatchCover then ns.UI:WatchCover(frame) end
 

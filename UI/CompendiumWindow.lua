@@ -241,6 +241,7 @@ function CompendiumUI:Build()
     if ns.PetsTabs then ns.PetsTabs:Attach(self, "compendium") end
     -- Inside the one window, it closes with this one.
     frame:HookScript("OnHide", function() if ns.PetsTabs then ns.PetsTabs:Closed(frame) end end)
+    frame:HookScript("OnHide", function() if ns.Compendium then ns.Compendium:LetGoSoon() end end)
     -- The pets window puts its Feed button away while this is open.
     if ns.UI and ns.UI.WatchCover then ns.UI:WatchCover(frame) end
     self:BuildHeader()
@@ -572,7 +573,10 @@ function CompendiumUI:OnTabSize(_, height)
     self.track:SetHeight(visible * ROW_HEIGHT)
     self.grip:SetHeight(visible * ROW_HEIGHT)
     if self.sheet then self.sheet:SetHeight(visible * ROW_HEIGHT + 6 + 20) end
-    self.offset = math.min(self.offset or 0, math.max(0, #(self.lines or {}) - visible))
+    -- With the list let go, the place is kept: the next Refresh fits it.
+    if self.lines then
+        self.offset = math.min(self.offset or 0, math.max(0, #self.lines - visible))
+    end
     if self.frame:IsShown() then self:Refresh() end
 end
 

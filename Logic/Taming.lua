@@ -49,20 +49,23 @@ do
     end
 end
 
+-- Hundreds of beasts teach the same few skills, so beasts with the same list
+-- share one table.
+do
+    local beasts, shared = ns.BeastSkills and ns.BeastSkills.BEASTS or {}, {}
+    for npcID, list in pairs(beasts) do
+        local key = table.concat(list, ",")
+        shared[key] = shared[key] or list
+        beasts[npcID] = shared[key]
+    end
+end
+
 --- A skill's name as the data has it now, for one saved under Classic's.
 local function NameNow(name)
     return Taming.OLD_NAMES[name] or name
 end
 
-local function Resolve(path)
-    local value = _G
-    for part in path:gmatch("[^.]+") do
-        if type(value) ~= "table" then return nil end
-        value = value[part]
-    end
-    if type(value) == "function" then return value end
-    return nil
-end
+local function Resolve(path) return ns.PetStatus.Resolve(path) end
 
 --- Call a global inside a pcall; nil if it is absent, raises or is secret.
 local function Call(path, ...)

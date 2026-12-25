@@ -201,6 +201,7 @@ function UI:Build()
     if ns.PetsTabs then ns.PetsTabs:Attach(self, "pet") end
     -- Inside the one window, it closes with this one.
     frame:HookScript("OnHide", function() if ns.PetsTabs then ns.PetsTabs:Closed(frame) end end)
+    frame:HookScript("OnHide", function() if ns.Compendium then ns.Compendium:LetGoSoon() end end)
     self:BuildHeader()
 
     -- With no pet out: a faint gold paw (the house emblem, our own art) and
@@ -1828,11 +1829,11 @@ local STAT_SETTLE = 0.2
 function UI:WatchStats()
     local function Soon()
         if not (UI.frame and UI.frame:IsShown()) or UI.statsPending then return end
-        if not (C_Timer and C_Timer.After) then return pcall(UI.Refresh, UI) end
+        if not (C_Timer and C_Timer.After) then return pcall(UI.RefreshFight, UI) end
         UI.statsPending = true
         C_Timer.After(STAT_SETTLE, function()
             UI.statsPending = nil
-            pcall(UI.Refresh, UI)
+            pcall(UI.RefreshFight, UI)
         end)
     end
     for _, event in ipairs({
@@ -1843,6 +1844,15 @@ function UI:WatchStats()
             if unit == nil or unit == "pet" then Soon() end
         end)
     end
+end
+
+--- Draw only how the pet fights again, where it stands. The rest of the tab
+--- is laid out again only when that part grew or shrank.
+function UI:RefreshFight()
+    if not (self.frame and self.frame:IsShown()) then return end
+    local laid = self.fightLaid
+    if not laid then return self:Refresh() end
+    if self:ShowFight(ns.PetStatus:ReadStats(), laid.top) ~= laid.height then self:Refresh() end
 end
 
 --- Point the Feed button at a stack of food and put it over the window, or,
@@ -2336,6 +2346,7 @@ function UI:ShowStatus(status)
         self:ReleaseModel()
         self:PlaceFeedButton(nil)
         self:SetPetHeight(HEIGHT)
+        self.fightLaid = nil
         return
     end
 
@@ -2359,6 +2370,7 @@ function UI:ShowStatus(status)
     end
 
     local fightHeight = self:ShowFight(ns.PetStatus:ReadStats(), y)
+    self.fightLaid = { top = y, height = fightHeight }
     if fightHeight > 0 then y = y - fightHeight - 14 end
 
     self:ShowSkillsUnder(y, plan, trainer)
