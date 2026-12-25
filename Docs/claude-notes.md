@@ -502,7 +502,7 @@ ID, reads all in a pcall, and saves nothing. Tested in
 
 Buffs that can't be read are "not sure", never "no" (2026-11-20): where
 the game raises on a buff read or hides a buff's spell (a dungeon),
-`Stones:HasSoulstone` and `Stones:SoulstoneOnSomeone` answer nil unless a
+`Stones:HasSoulstone` and `Stones:SoulstoneLook` answer nil unless a
 Soulstone was seen, and `Stones:Check` says nothing and leaves `soulTold`
 alone. It used to say "Your Soulstone isn't on anyone." there. Tested in
 `tools/test_stones.lua`.

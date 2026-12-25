@@ -10,7 +10,7 @@ local suite = env.NewSuite("german")
 local ns = env.Load()
 local Food, PetFood = ns.Food, ns.PetFood
 
--- The diet words.
+-- Food is known by its ID.
 suite.check("food is known by ID", PetFood.DietOf(117) == "Meat")
 suite.check("whatever the client calls it", PetFood.DietOf(117, "Zähes Stockfleisch") == "Meat")
 suite.check("and by English name when it has no ID", PetFood.DietOf(nil, "Bat Wing") == "Meat")

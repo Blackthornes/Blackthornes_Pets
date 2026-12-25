@@ -1858,9 +1858,8 @@ local function HangingEdges(button)
     Gradient(foot, "HORIZONTAL", metal, hi)
 end
 
---- A row of tabs, Tradeskills' tab strip. Each tab is { key, text, width };
---- a tab given no width is as wide as its name needs, and opts.width is the
---- room all of them have. opts.hanging hangs them below the strip's top
+--- A row of tabs, Tradeskills' tab strip. Each tab is { key, text, right },
+--- as wide as its name needs, and opts.width is the room all of them have. opts.hanging hangs them below the strip's top
 --- edge, as the game's own windows wear their tabs (Titanforged): anchor the
 --- strip's top to the window's bottom.
 function Widgets.CreateTabStrip(parent, tabs, onSelect, opts)

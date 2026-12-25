@@ -18,7 +18,6 @@ suite.check("45 below still does little", Food:Effect(5, 50) == "low")
 suite.check("food above the pet is fine", Food:Effect(25, 9) == "full")
 suite.check("an unknown level counts as full", Food:Effect(nil, 9) == "full")
 
--- A hunter with a level 9 boar that eats everything.
 -- Bags: item ID -> name and level, and what is in each slot.
 local ITEMS = {
     [117] = { "Tough Jerky", 5 },
@@ -32,6 +31,7 @@ local bags = {
     [1] = { [2] = { itemID = 4536, stackCount = 20 }, [5] = { itemID = 2589, stackCount = 10 } },
     [2] = { [1] = { itemID = 4540, stackCount = 2 } },
 }
+-- A hunter with a level 9 boar that eats all but fruit.
 local pet = env.Hunter({ name = "Boar", level = 9, diet = { "Meat", "Fish", "Bread" }, bags = bags, items = ITEMS })
 
 local stacks = Food:Scan()

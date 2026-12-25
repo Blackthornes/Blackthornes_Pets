@@ -1827,9 +1827,9 @@ function UI:ShowEatingLeft(left)
     button:SetText(L.Format("Eating (%ds)", left))
 end
 
---- Is the Settings window or the Pet Compendium open? The Feed button sits
---- a layer above every window, so it is put away while either is up, or it
---- would show through them and take their clicks.
+--- Is the Settings window open? The Feed button sits a layer above every
+--- window, so it is put away meanwhile, or it would show through and take
+--- the clicks. The Compendium takes the Pet tab's place, button and all.
 function UI.Covered()
     -- The one Settings window (UI/OneSettings.lua) holds Settings now.
     local One = ns.OneSettings
@@ -1840,8 +1840,8 @@ function UI.Covered()
     return false
 end
 
---- Settings and the Compendium tell the pets window when they open or
---- close, so the Feed button goes and comes back with them.
+--- Settings tells the pets window when it opens or closes, so the Feed
+--- button goes and comes back with it.
 function UI:WatchCover(frame)
     if not (frame and frame.HookScript) then return end
     local function Again()

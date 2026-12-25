@@ -62,7 +62,7 @@ local instanceZones = {}
 -- Which reason to show when a beast has more than one.
 local WHY_RANK = { seen = 1, found = 2, tamed = 3, mine = 4 }
 
---- Lay a Forever spot over an entry, keeping what Classic said beside it.
+--- Lay a Forever spot over an entry.
 --- A spot inside a dungeon or raid keeps Classic's place: beasts seen in
 --- The Wailing Caverns also live in the cave outside it, in The Barrens,
 --- where they can be pinned. Its levels and speed still count.

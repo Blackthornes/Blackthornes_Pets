@@ -139,7 +139,7 @@ function Bar:Words(read)
     return words
 end
 
---- The hover card's lines: { header, rows = { { left, sub, right } }, foot }.
+--- The hover card's lines: { header, rows = { { left, right } }, foot }.
 function Bar:CardLines(read)
     local PetXP = ns.PetXP
     local s = PetXP:Session(read)

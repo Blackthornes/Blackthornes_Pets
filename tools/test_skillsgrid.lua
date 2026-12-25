@@ -54,7 +54,12 @@ local lines = UI.GridBoxLines(bite, last)
 suite.check("the hover names the skill and rank", lines[1] == ("Bite Rank %d"):format(last.rank), lines[1])
 suite.check("a later rank says it needs a level", lines[2] == "Needs a higher level", lines[2])
 suite.check("its pet level", lines[3] == ("Pet level %d"):format(last.level), lines[3])
-suite.check("and its cost and teacher", lines[4] and lines[4]:find("points", 1, true), lines[4])
+suite.check("and its cost", lines[4] and lines[4]:find("points", 1, true), lines[4])
+local function Teacher(from)
+    return UI.GridBoxLines(bite, { rank = 9, level = 60, cost = 5, from = from, high = true })[4]
+end
+suite.check("a rank from Beast Training says so", Teacher("hunter") == "5 points from your Beast Training")
+suite.check("a trainer's rank says so", Teacher("trainer") == "5 points from a pet trainer")
 
 -- The card: the tiles by default (the bold look, 2026-12-02); List kept
 -- once picked.
