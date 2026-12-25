@@ -30,15 +30,6 @@ suite.check("spaces around the word are fine", PetFood.Diet(" Viande ") == "Meat
 suite.check("a word it does not know is nil", PetFood.Diet("Xyzzy") == nil)
 
 -- The report: a level 11 wolf on a French client, meat in the bags.
-_G.UnitClass = function() return "Chasseur", "HUNTER" end
-_G.UnitExists = function(unit) return unit == "pet" end
-_G.UnitName = function() return "Loup" end
-_G.UnitLevel = function() return 11 end
-local diet = { "Viande" }
-_G.C_PetInfo = {
-    GetPetHappiness = function() return 3, 125, 5 end,
-    GetPetFoodTypes = function() return diet end,
-}
 local ITEMS = {
     [2287] = { "Cuissot", 15 },
     [117] = { "Bœuf séché coriace", 5 },
@@ -49,16 +40,7 @@ local bags = {
     [0] = { [1] = { itemID = 2287, stackCount = 7 }, [2] = { itemID = 117, stackCount = 12 } },
     [1] = { [1] = { itemID = 4536, stackCount = 20 } },
 }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = {
-    GetItemInfo = function(id)
-        local item = ITEMS[id]
-        if item then return item[1], nil, 1, item[2] end
-    end,
-}
+local pet = env.Hunter({ name = "Loup", level = 11, diet = { "Viande" }, bags = bags, items = ITEMS })
 local BUFF_TEXT = {
     frFR = "Utiliser : Rend 294 points de vie en 21 sec. Si vous passez au moins 10 secondes à manger, vous serez bien nourri et gagnerez 6 en endurance et en esprit pendant 15 min.",
     esES = "Uso: Restaura 294 p. de salud durante 21 s. Si pasas al menos 10 s comiendo, estarás bien alimentado y ganarás 6 de aguante y espíritu durante 15 min.",
@@ -89,9 +71,7 @@ suite.check("Butler hears it eats the haunch", meat and meat.eats == true and me
 
 -- The same wolf in every other language.
 for other, words in pairs(WORDS) do
-    diet = { words[1] }
-    Food.kept = nil
-    Food:BagsChanged()
+    pet.diet = { words[1] }
     local found = Food:Scan()
     suite.check(other .. " wolf finds the meat", #found == 2, #found)
 end

@@ -19,15 +19,6 @@ suite.check("food above the pet is fine", Food:Effect(25, 9) == "full")
 suite.check("an unknown level counts as full", Food:Effect(nil, 9) == "full")
 
 -- A hunter with a level 9 boar that eats everything.
-_G.UnitClass = function() return "Hunter", "HUNTER" end
-_G.UnitExists = function() return true end
-_G.UnitName = function() return "Boar" end
-_G.UnitLevel = function() return 9 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return 3, 125, 5 end,
-    GetPetFoodTypes = function() return { "Meat", "Fish", "Bread" } end,
-}
-
 -- Bags: item ID -> name and level, and what is in each slot.
 local ITEMS = {
     [117] = { "Tough Jerky", 5 },
@@ -41,16 +32,7 @@ local bags = {
     [1] = { [2] = { itemID = 4536, stackCount = 20 }, [5] = { itemID = 2589, stackCount = 10 } },
     [2] = { [1] = { itemID = 4540, stackCount = 2 } },
 }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = {
-    GetItemInfo = function(id)
-        local item = ITEMS[id]
-        if item then return item[1], nil, 1, item[2] end
-    end,
-}
+local pet = env.Hunter({ name = "Boar", level = 9, diet = { "Meat", "Fish", "Bread" }, bags = bags, items = ITEMS })
 
 local stacks = Food:Scan()
 suite.check("finds the three foods it eats", #stacks == 3, #stacks)
@@ -63,13 +45,6 @@ suite.check("fruit it will not eat is left out", (function()
     for _, stack in ipairs(stacks) do if stack.name == "Shiny Red Apple" then return false end end
     return true
 end)())
-
--- The window's line.
-local summary = Food:Summary(stacks)
-suite.check("the summary names the best food and the count",
-    summary:find("Tough Jerky (full), 9 in bags", 1, true), summary)
-suite.check("and says it is running low", summary:find("running low", 1, true), summary)
-suite.check("no food at all says so", Food:Summary({}):find("None in your bags", 1, true))
 
 -- The Feed button's macro.
 _G.C_Spell = { GetSpellName = function(id) return id == 6991 and "Feed Pet" or nil end }
@@ -92,20 +67,16 @@ _G.UnitLevel = function() return 9 end
 -- A level 50 cat with only level 5 fish in its bags. The game feeds it, so
 -- the fish is found and there is no "no food" pop-up.
 do
-    local savedBags = {}
-    for bag, slots in pairs(bags) do savedBags[bag] = slots end
-    for bag in pairs(savedBags) do bags[bag] = nil end
     ITEMS[6291] = { "Raw Brilliant Smallfish", 5 }
     ITEMS[6303] = { "Raw Slitherskin Mackerel", 5 }
-    bags[0] = { [1] = { itemID = 6291, stackCount = 12 }, [2] = { itemID = 6303, stackCount = 8 } }
+    pet.bags = { [0] = { [1] = { itemID = 6291, stackCount = 12 }, [2] = { itemID = 6303, stackCount = 8 } } }
     _G.UnitLevel = function() return 50 end
     _G.UnitName = function() return "Cat" end
     _G.C_PetInfo.GetPetFoodTypes = function() return { "Meat", "Fish" } end
     stacks = Food:Scan()
     suite.check("a level 50 cat finds its level 5 fish", #stacks == 2, #stacks)
     suite.check("and counts every fish", Food:Count(stacks) == 20, Food:Count(stacks))
-    for bag in pairs(bags) do bags[bag] = nil end
-    for bag, slots in pairs(savedBags) do bags[bag] = slots end
+    pet.bags = bags
     _G.UnitLevel = function() return 9 end
     _G.UnitName = function() return "Boar" end
     _G.C_PetInfo.GetPetFoodTypes = function() return { "Meat", "Fish", "Bread" } end
@@ -241,14 +212,7 @@ suite.check("combat starting takes it away", not UI.feedButton:IsShown())
 UI:Refresh()
 suite.check("the Feed button sits at the right of the food line",
     select(2, UI.feedButton:GetPoint(1)) == UI.foodCard and UI.feedButton:GetPoint(1) == "RIGHT")
-suite.check("so the version stays in the corner",
-    select(2, UI.versionLabel:GetPoint(1)) == UI.frame)
--- The test frames do not run OnShow and OnHide themselves.
-local function Fire(window, script)
-    local frame = window.frame
-    local fn = frame:GetScript(script)
-    if fn then fn(frame) end
-end
+suite.check("so the version stays in the corner", UI.versionLabel._point[1] == "BOTTOMRIGHT")
 -- The one Settings window covers the Pet tab: the Feed button goes while
 -- it is open and comes back after.
 ns.SettingsUI:Show()
@@ -257,7 +221,7 @@ ns.SettingsUI:Hide()
 UI:Refresh()
 suite.check("and it comes back once Settings closes", UI.feedButton:IsShown())
 ns.CompendiumUI:Show()
-Fire(ns.UI, "OnHide")
+ns.UI.frame:GetScript("OnHide")(ns.UI.frame)
 suite.check("so does the Compendium", not UI.feedButton:IsShown())
 ns.PetsTabs:Open("pet")
 UI:Refresh()
@@ -319,7 +283,7 @@ _G.C_Item = {
     end,
 }
 Food.buffKnown = nil
-bags = {
+pet.bags = {
     [0] = { [1] = { itemID = 3662, stackCount = 5 }, [2] = { itemID = 2287, stackCount = 2 } },
     [1] = { [1] = { itemID = 117, stackCount = 3 } },
 }
@@ -332,7 +296,7 @@ local reads = tooltipReads
 Food:Scan()
 suite.check("each food's tooltip is read once a session", tooltipReads == reads, tooltipReads - reads)
 
-bags[0][2], bags[1] = nil, nil
+pet.bags[0][2], pet.bags[1] = nil, nil
 stacks = Food:Scan()
 suite.check("with nothing else, buff food is fed", #stacks == 1 and stacks[1].name == "Crocolisk Steak")
 
@@ -356,7 +320,7 @@ suite.check("and is not kept", Food.buffKnown[3662] == nil)
 -- A scan with such a food is not kept, so the tooltip is read again once it
 -- loads rather than a minute later.
 Food.buffKnown, Food.buffTries = nil, nil
-bags = { [0] = { [1] = { itemID = 3662, stackCount = 5 } } }
+pet.bags = { [0] = { [1] = { itemID = 3662, stackCount = 5 } } }
 Food:BagsChanged()
 stacks = Food:Scan()
 suite.check("a scan waiting on a tooltip is not kept", Food.kept == nil)
@@ -379,8 +343,7 @@ Food.buffKnown, Food.buffTries, Food.buffGuessed, Food.buffFirst = nil, nil, nil
 
 -- Food the client has not said about yet sorts after food known to be
 -- plain, even when it would feed the pet better (eggs before bear meat).
-TOOLTIPS[3662] = { "Crocolisk Steak" }
-bags = { [0] = { [1] = { itemID = 3662, stackCount = 5 }, [2] = { itemID = 117, stackCount = 3 } } }
+pet.bags = { [0] = { [1] = { itemID = 3662, stackCount = 5 }, [2] = { itemID = 117, stackCount = 3 } } }
 Food:BagsChanged()
 stacks = Food:Scan()
 suite.check("food not read yet goes after known plain food",

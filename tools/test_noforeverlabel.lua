@@ -28,20 +28,18 @@ toc:close()
 
 local found, read = {}, 0
 for _, file in ipairs(files) do
-    local handle = io.open(lfs_cwd .. "/" .. file, "r")
-    if handle then
-        read = read + 1
-        local n = 0
-        for line in handle:lines() do
-            n = n + 1
-            local code = line:gsub("^%s*%-%-.*$", "")
-            if (code:find('"[^"]*Forever[^"]*"') or code:find("'[^']*Forever[^']*'"))
-                and not Allowed(file, line) then
-                found[#found + 1] = file .. ":" .. n
-            end
+    local handle = assert(io.open(lfs_cwd .. "/" .. file, "r"))
+    read = read + 1
+    local n = 0
+    for line in handle:lines() do
+        n = n + 1
+        local code = line:gsub("^%s*%-%-.*$", "")
+        if (code:find('"[^"]*Forever[^"]*"') or code:find("'[^']*Forever[^']*'"))
+            and not Allowed(file, line) then
+            found[#found + 1] = file .. ":" .. n
         end
-        handle:close()
     end
+    handle:close()
 end
 
 print("noforeverlabel: " .. read .. " files read")

@@ -48,8 +48,8 @@ suite.check("two pets to start", Names() == "Boar (out), Shadow", Names())
 
 -- Away from the stable the lists answer nothing.
 atStable = false
-_G.C_StableInfo.GetActivePetList = function() return nil end
-_G.C_StableInfo.GetStabledPetList = function() return nil end
+local wasStabled = stabledList
+activeList, stabledList = nil, nil
 
 -- The Boar is let go and a Wolf tamed for its Bite.
 out, known = { name = "Wolf", family = "Wolf", id = 1 }, { Bite = 3 }
@@ -76,9 +76,7 @@ suite.check("under one record", kept == 1, kept)
 atStable = true
 local fang = { familyName = "Wolf", icon = 3, level = 20, loyaltyName = "Submissive", name = "Fang",
     petNumber = 33, slotID = 1 }
-activeList = { fang }
-_G.C_StableInfo.GetActivePetList = function() return activeList end
-_G.C_StableInfo.GetStabledPetList = function() return stabledList end
+activeList, stabledList = { fang }, wasStabled
 MyPets:ReadStable()
 suite.check("the stable gives it its number", record.pets.n33 ~= nil and Names() == "Fang (out), Shadow", Names())
 atStable = false

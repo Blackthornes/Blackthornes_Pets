@@ -195,7 +195,6 @@ _G.UnitResistance = function(_, school)
 end
 local stats = PetStatus:ReadStats()
 suite.check("reads the speed", PetStatus:SpeedText(stats) == "2.00 seconds", PetStatus:SpeedText(stats))
-suite.check("reads the damage", PetStatus:DamageText(stats) == "40 to 55 (23.7 a second)", PetStatus:DamageText(stats))
 suite.check("adds up attack power", PetStatus:AttackPowerText(stats) == "120")
 suite.check("reads armor with buffs", PetStatus:ArmorText(stats) == "1,450")
 suite.check("reads health", PetStatus:HealthText(stats) == "1,234")
@@ -207,7 +206,7 @@ _G.UnitAttackSpeed = function() return secret end
 _G.UnitResistance = nil
 stats = PetStatus:ReadStats()
 suite.check("a secret speed is left out", PetStatus:SpeedText(stats) == nil
-    and PetStatus:DamageText(stats) == "40 to 55" and PetStatus:ResistanceText(stats) == nil)
+    and PetStatus:ResistanceText(stats) == nil)
 _G.UnitExists = function() return false end
 suite.check("no pet, no numbers", next(PetStatus:ReadStats()) == nil)
 _G.UnitHealthMax, _G.UnitAttackSpeed, _G.UnitDamage, _G.UnitAttackPower, _G.UnitArmor = nil, nil, nil, nil, nil

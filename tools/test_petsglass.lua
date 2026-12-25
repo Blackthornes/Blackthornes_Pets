@@ -64,21 +64,19 @@ for _, glass in ipairs({ true, false }) do
     -- 2. The view pick.
     local switch = UI.viewSwitch
     check(look .. ": the view pick is there", switch ~= nil)
-    if switch then
-        local Glass = ns.GlassLook
-        local realPaint = Glass.PaintPicked
-        local painted = {}
-        Glass.PaintPicked = function(fill, label) painted[#painted + 1] = fill end
-        switch:Pick("find")
-        if glass then
-            check(look .. ": only the picked half gets the gold tint",
-                #painted == 1 and painted[1] == switch.buttons.find.background, #painted)
-        else
-            check(look .. ": the house plate, no glass tint", #painted == 0, #painted)
-        end
-        Glass.PaintPicked = realPaint
-        switch:Pick("all")
+    local Glass = ns.GlassLook
+    local realPaint = Glass.PaintPicked
+    local painted = {}
+    Glass.PaintPicked = function(fill, label) painted[#painted + 1] = fill end
+    switch:Pick("find")
+    if glass then
+        check(look .. ": only the picked half gets the gold tint",
+            #painted == 1 and painted[1] == switch.buttons.find.background, #painted)
+    else
+        check(look .. ": the house plate, no glass tint", #painted == 0, #painted)
     end
+    Glass.PaintPicked = realPaint
+    switch:Pick("all")
 
     -- 3. The Pet Strip.
     local Strip = ns.PetStrip
@@ -108,15 +106,13 @@ for _, glass in ipairs({ true, false }) do
     ns.CompendiumUI:Show()
     local strip = rawget(ns.CompendiumUI, "tabStrip")
     check(look .. ": the Compendium has its tabs", strip ~= nil)
-    if strip then
-        local point = strip._point or {}
-        if glass then
-            check(look .. ": along the window's top", rawget(strip, "onTop") == true and point[3] == "TOPLEFT",
-                tostring(point[3]))
-        else
-            check(look .. ": hanging below", rawget(strip, "onTop") == nil and point[3] == "BOTTOMLEFT",
-                tostring(point[3]))
-        end
+    local point = strip._point or {}
+    if glass then
+        check(look .. ": along the window's top", rawget(strip, "onTop") == true and point[3] == "TOPLEFT",
+            tostring(point[3]))
+    else
+        check(look .. ": hanging below", rawget(strip, "onTop") == nil and point[3] == "BOTTOMLEFT",
+            tostring(point[3]))
     end
     check(look .. ": the header starts below the tabs' band",
         ns.PetsTabs.Band() == (glass and ns.PetsTabs.TOP_BAND or 0))

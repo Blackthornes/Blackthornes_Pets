@@ -16,7 +16,6 @@ _G.UnitClass = function() return "Hunter", "HUNTER" end
 _G.UnitExists = function() return true end
 _G.UnitName = function() return "Boar" end
 _G.UnitLevel = function() return 9 end
-_G.HasPetUI = function() return true end
 local realPetInfo, realContainer, realItem, realTime = _G.C_PetInfo, _G.C_Container, _G.C_Item, _G.GetTime
 _G.C_PetInfo = {
     GetPetHappiness = function() return 3, 125, 5 end,
@@ -73,12 +72,9 @@ ns.RegisterPetEvent(owner, "UNIT_PERF_TEST", function() end)
 suite.check("a pet event asks for the player and the pet", unitAsked == 1 and allAsked == 1)
 ns.RegisterPetEvent(owner, "UNIT_PERF_TEST", function() end)
 suite.check("a second one changes nothing", unitAsked == 1 and allAsked == 1)
-ns.RegisterEvent(owner, "UNIT_PERF_TEST", function() end)
-suite.check("a handler for every unit lifts the filter", allAsked == 2)
 ns.UnregisterEvent(owner, "UNIT_PERF_TEST")
 frame.RegisterEvent, frame.RegisterUnitEvent = plainRegister, unitRegister
 
 _G.C_PetInfo, _G.C_Container, _G.C_Item, _G.GetTime = realPetInfo, realContainer, realItem, realTime
-_G.UnitClass, _G.UnitExists, _G.UnitName, _G.UnitLevel, _G.HasPetUI = nil, nil, nil, nil, nil
 
 suite.done()

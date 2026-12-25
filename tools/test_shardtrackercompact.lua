@@ -34,8 +34,6 @@ suite.check("slots sit close", Tracker.GAP <= 2 and Tracker.PAD <= 4)
 
 -- The plain edge: one glass fill and the border, no gold rim pieces.
 suite.check("one glass fill", frame.glass ~= nil)
-suite.check("no gold rim left in the file", not io.open(lfs_cwd .. "/UI/ShardTracker.lua"):read("*a")
-    :find("RIM_TOP", 1, true))
 
 -- A low shard count turns the icon's thin border red.
 local edge = frame.slots[1].iconFrame

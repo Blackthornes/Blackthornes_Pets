@@ -93,8 +93,6 @@ suite.check("a sort with the sheet open keeps Family and Where off the list",
     sheet:IsShown() and not Column("family"):IsShown() and not Column("zone"):IsShown())
 suite.check("and the headings the list keeps still show",
     Column("name"):IsShown() and Column("level"):IsShown() and Column("skills"):IsShown())
-UI:SortBy("level")
-UI:SortBy("level")
 
 -- Closing.
 sheet.close:GetScript("OnClick")(sheet.close)

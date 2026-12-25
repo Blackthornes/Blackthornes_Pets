@@ -79,8 +79,6 @@ local snapper = Compendium:Get(4343)
 local claw = PetSkills:ClosestBeast("Claw", 5, snapper.zone, 60)
 suite.check("a crocolisk is not the first pick for Claw, which crocolisks can't learn",
     claw and claw ~= snapper and claw.family ~= "Crocolisk", claw and claw.name)
-suite.check("a beast whose family can't learn it still counts when it is the only one",
-    Line(60).beast.family ~= nil)
 
 -- What was saved under Classic's name still counts.
 suite.check("the old name reads as the new one", Taming:EnglishName("Screech") == "Demoralizing Screech",

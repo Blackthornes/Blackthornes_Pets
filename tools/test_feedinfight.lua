@@ -15,24 +15,10 @@ _G.InCombatLockdown = function() return fighting end
 --- A hunter with a hungry pet and food for it. env.Load clears the client,
 --- so each load sets it again.
 local function Client()
-    _G.UnitClass = function() return "Hunter", "HUNTER" end
-    _G.UnitExists = function(unit) return unit == "pet" end
-    _G.UnitName = function(unit) return unit == "pet" and "Shadowpaw" or "Me" end
-    _G.UnitLevel = function() return 23 end
-    _G.C_PetInfo = {
-        GetPetHappiness = function() return 2, 100, 5 end,
-        GetPetFoodTypes = function() return { "Meat" } end,
-        GetPetTrainingPoints = function() return 0, 0 end,
-    }
-    local bags = { [0] = { [3] = { itemID = 3173, stackCount = 47 } } }
-    _G.C_Container = {
-        GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-        GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-    }
-    _G.C_Item = {
-        GetItemInfo = function() return "Haunch of Meat", nil, 1, 25 end,
-        GetItemIconByID = function() return 133970 end,
-    }
+    env.Hunter({ name = "Shadowpaw", level = 23, diet = { "Meat" }, happiness = 2,
+        bags = { [0] = { [3] = { itemID = 3173, stackCount = 47 } } },
+        items = { [3173] = { "Haunch of Meat", 25 } } })
+    _G.C_PetInfo.GetPetTrainingPoints = function() return 0, 0 end
 end
 Client()
 ns.Food:Update()

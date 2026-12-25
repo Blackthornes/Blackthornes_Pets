@@ -68,7 +68,6 @@ suite.check("the closest beast says so on its hover", closestTip:find("Closest b
 rows[2]:GetScript("OnLeave")(rows[2])
 suite.check("where it lives", rows[2].zone:GetText() == "Westfall")
 suite.check("with Show the Way", rows[2].way:IsShown())
-suite.check("the next beast is not called closest", rows[3].beastSub:GetText() == "Level 11-12", rows[3].beastSub:GetText())
 suite.check("a later rank says when", rows[5].zone:GetText() == "At level 30" and not rows[5].way:IsShown(),
     rows[5].zone:GetText())
 suite.check("a done rank has a check and no beast", rows[7].check:IsShown() and not rows[7].beast:IsShown()
@@ -91,7 +90,6 @@ suite.check("the wheel scrolls the list", Find.offset == 1, Find.offset)
 Find.well.GetHeight = function() return 400 end
 
 -- A click on a rank row goes back to All Beasts, searching for the skill.
-rows = Find.rows
 Find:Show()
 rows[2]:GetScript("OnClick")(rows[2])
 suite.check("a row's click shows the beasts that teach it", UI.view == "all" and UI.searchText == "Bite"

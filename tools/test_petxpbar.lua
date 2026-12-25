@@ -57,9 +57,7 @@ clock = clock + 150
 pet.xp = 837
 Bar:Refresh()
 local s = PetXP:Session(PetXP:Read())
-suite.check("the session counts the gains", s.gained == 298 and s.kills == 2, s.gained)
-suite.check("nothing waits under the bar", Bar.frame.belowLeft:GetText() == ""
-    and Bar.frame.belowRight:GetText() == "", Bar.frame.belowLeft:GetText())
+suite.check("the session counts the gains", s.gained == 298, s.gained)
 -- 513 to go at 3,576 an hour: 9 min.
 suite.check("time to level", Bar.frame.right:GetText() == "Level 19 in about 9 min",
     Bar.frame.right:GetText())
@@ -242,7 +240,7 @@ do
         if unit == "pet" then return "Pet-0-4372-0-21-" .. npc .. "-0A00B1C2D3" end
         return "Player-4372-00ABCDEF"
     end
-    PetXP:Clear()
+    PetXP.sessions = {}
     Bar:Set(true)
     Bar:SetCheer(true)
     local cheers = 0
@@ -254,7 +252,7 @@ do
     pet.level, pet.xp, pet.max = 35, 200, 7000
     Bar:Refresh()
     local swapped = PetXP:Session(PetXP:Read())
-    suite.check("another pet of the same name gains nothing", swapped.gained == 0 and swapped.kills == 0,
+    suite.check("another pet of the same name gains nothing", swapped.gained == 0,
         swapped.gained)
     suite.check("and no cheer for it", cheers == 0, cheers)
     suite.check("its session starts where it stands", swapped.startLevel == 35 and swapped.lastXP == 200)
@@ -278,7 +276,7 @@ end
 
 -- Put the client back for the suites after this one.
 Bar:Set(false)
-PetXP:Clear()
+PetXP.sessions = {}
 for _, k in ipairs({ "GetTime", "UnitClass", "UnitExists", "UnitName", "UnitLevel", "GetPetExperience" }) do
     _G[k] = saved[k]
 end

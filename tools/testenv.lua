@@ -60,7 +60,6 @@ local function Stub(fields)
 
     function frame:SetScript(script, fn) self._scripts[script] = fn end
     function frame:RegisterForClicks(...) self._clicks = { ... } end
-    function frame:RegisterForDrag(button) self._drag = button end
     -- Children, in the order made or moved in, as the game's GetChildren
     -- gives them.
     function frame:SetParent(parent)
@@ -149,6 +148,19 @@ env.Stub = Stub
 -- Client
 --------------------------------------------------------------------------------
 
+--- A tooltip that keeps its lines; the two sides of a double one are
+--- joined with " || ".
+function env.Tooltip()
+    return Stub({
+        _lines = {},
+        SetOwner = function(self) self._lines = {} end,
+        AddLine = function(self, text) self._lines[#self._lines + 1] = text end,
+        AddDoubleLine = function(self, left, right) self._lines[#self._lines + 1] = left .. " || " .. right end,
+        NumLines = function(self) return #self._lines end,
+        ClearLines = function(self) self._lines = {} end,
+    })
+end
+
 function env.InstallClient()
     env.chat = {}
 
@@ -164,17 +176,8 @@ function env.InstallClient()
     _G.Minimap = Stub({ _width = 140, _cx = 500, _cy = 500 })
     _G.GetCursorPosition = function() return 600, 500 end
 
-    local function Tooltip()
-        return Stub({
-            _lines = {},
-            SetOwner = function(self) self._lines = {} end,
-            AddLine = function(self, text) self._lines[#self._lines + 1] = text end,
-            NumLines = function(self) return #self._lines end,
-            ClearLines = function(self) self._lines = {} end,
-        })
-    end
-    _G.GameTooltip = Tooltip()
-    _G.ItemRefTooltip = Tooltip()
+    _G.GameTooltip = env.Tooltip()
+    _G.ItemRefTooltip = env.Tooltip()
 
     -- Timers run straight away: a test has nothing to wait for.
     _G.C_Timer = {
@@ -217,6 +220,32 @@ function env.InstallClient()
     _G.GetPetHappiness = nil
     -- English unless a suite asks for another language (env.Load).
     _G.GetLocale = nil
+end
+
+--- A hunter whose pet is out, with food in the bags: `pet` holds name,
+--- level, diet, bags (bag to slot to item) and items (item ID to name and
+--- level). It is read live, so a test changes a field and looks again.
+function env.Hunter(pet)
+    _G.UnitClass = function() return "Hunter", "HUNTER" end
+    _G.UnitExists = function(unit) return unit == "pet" end
+    _G.UnitName = function(unit) return unit == "pet" and pet.name or "Me" end
+    _G.UnitLevel = function() return pet.level end
+    _G.C_PetInfo = {
+        GetPetHappiness = function() return pet.happiness or 3, 100, 5 end,
+        GetPetFoodTypes = function() return pet.diet end,
+    }
+    _G.C_Container = {
+        GetContainerNumSlots = function(bag) return pet.bags[bag] and 16 or 0 end,
+        GetContainerItemInfo = function(bag, slot) return pet.bags[bag] and pet.bags[bag][slot] end,
+    }
+    _G.C_Item = {
+        GetItemInfo = function(id)
+            local item = pet.items[id]
+            if item then return item[1], nil, 1, item[2] end
+        end,
+        GetItemIconByID = function() return 133970 end,
+    }
+    return pet
 end
 
 --------------------------------------------------------------------------------
@@ -265,7 +294,6 @@ function env.Load(locale)
     if ns.SharedChoices and type(ns.SharedChoices.board) == "table" then
         ns.SharedChoices.board.glassCard = true
     end
-    env.ns = ns
     return ns
 end
 
@@ -295,7 +323,6 @@ function env.NewSuite(name)
 
     return suite
 end
-
 
 --- The one Settings window's rows on one of this addon's pages, opened
 --- and read as the player sees them: a list of { label, frame } in order,

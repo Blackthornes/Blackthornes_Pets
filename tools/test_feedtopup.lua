@@ -18,28 +18,12 @@ for _, key in ipairs(KEPT_NAMES) do kept[key] = rawget(_G, key) end
 Strip:OnEnable()
 
 local clock = 1000
-local happiness = 1
 local eatingUntil = nil
 _G.GetTime = function() return clock end
-_G.UnitClass = function() return "Hunter", "HUNTER" end
-_G.UnitExists = function(unit) return unit == "pet" end
-_G.UnitName = function(unit) return unit == "pet" and "Shadowpaw" or "Me" end
-_G.UnitLevel = function(unit) return unit == "pet" and 23 or 25 end
+local pet = env.Hunter({ name = "Shadowpaw", level = 23, diet = { "Meat" }, happiness = 1,
+    bags = { [0] = { [3] = { itemID = 3173, stackCount = 47 } } },
+    items = { [3173] = { "Haunch of Meat", 25 } } })
 _G.GetPetExperience = function() return 100, 8400 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return happiness, 100, 5 end,
-    GetPetFoodTypes = function() return { "Meat" } end,
-}
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bag == 0 and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot)
-        if bag == 0 and slot == 3 then return { itemID = 3173, stackCount = 47 } end
-    end,
-}
-_G.C_Item = {
-    GetItemInfo = function() return "Haunch of Meat", nil, 1, 25 end,
-    GetItemIconByID = function() return 133970 end,
-}
 -- The pet's auras, as the game hands them: Feed Pet Effect while it eats.
 _G.C_UnitAuras = {
     GetAuraDataByIndex = function(unit, i)
@@ -53,8 +37,6 @@ ns.db.petStrip = true
 ns.charDB.petFeedGap = nil
 ns.Food:Update()
 local frame = Strip.frame
-frame.GetLeft = function() return 100 end
-frame.GetBottom = function() return 500 end
 
 -- One sitting: four pieces, each pressed 10 s after the last one ends.
 local function Sitting(pieces)
@@ -63,7 +45,7 @@ local function Sitting(pieces)
         ns.Food:EatingChanged()
         clock = clock + 20
         ns.Food:EatingChanged()
-        happiness = math.min(3, happiness + 1)
+        pet.happiness = math.min(3, pet.happiness + 1)
         Strip:Refresh()
         clock = clock + 10
     end
@@ -80,7 +62,7 @@ suite.check("so the strip says nothing yet", not frame.lasts:IsShown() or frame.
 -- sittings, each an hour apart and four pieces long: 15 minutes a piece.
 local function Hungry(began)
     clock = began + 60 * 60
-    happiness = 1
+    pet.happiness = 1
 end
 local began = clock - 4 * 30
 for _ = 1, 3 do

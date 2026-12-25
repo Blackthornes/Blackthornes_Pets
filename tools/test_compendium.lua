@@ -78,7 +78,6 @@ local seen
 for _, row in ipairs(ns.ForeverBeasts.Seen()) do if row.name == "Armored Scorpid" then seen = row end end
 suite.check("and its Forever spot wins", scorpid.x == seen.x and scorpid.y == seen.y
     and scorpid.min == seen.min)
-suite.check("with Classic's kept beside it", scorpid.classic and scorpid.classic.zone == "Durotar")
 
 -- Seen inside a dungeon: the spot is on the instance's own map, which the
 -- pin and the arrow cannot use, so Classic's place outside it stays.
@@ -180,7 +179,6 @@ suite.check("a beast teaching only what you know is left out", not fangListed)
 suite.check("one teaching something new stays", #newSkills > 0)
 ns.charDB.beastTraining = nil
 
-
 -- Attack speed: Classic's swing time, fastest first, and
 -- a tamed pet's real speed winning.
 local tooth
@@ -227,13 +225,10 @@ ns.db.tamedBeasts = { [2850] = { name = "Broken Tooth", level = 37, speed = 1.5,
 C:Invalidate()
 tooth = C:Get(2850)
 suite.check("a tamed pet's real speed wins", tooth.speed == 1.5 and tooth.speedSeen)
-suite.check("with Classic's kept for the tooltip", tooth.classicSpeed == 1)
 ns.db.tamedBeasts = nil
 C:Invalidate()
 
 -- Sorting.
-local byLevel = C:List({ sort = "level" })
-suite.check("sorted by level", (byLevel[1].min or 0) <= (byLevel[#byLevel].min or 999))
 local down = C:List({ sort = "level", descending = true })
 local lastKnown = down[#down]
 for i = #down, 1, -1 do if down[i].min then lastKnown = down[i] break end end

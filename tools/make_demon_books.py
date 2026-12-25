@@ -20,27 +20,19 @@ Never edit the output by hand: rerun the tool.
 
 import argparse
 import collections
-import csv
 import re
 from pathlib import Path
+
+from make_pet_food import lua_string, read_csv
 
 LEARN_PET_SPELL = 36     # the spell effect that teaches the pet a spell
 STARTS_WITH = "2"        # SkillLineAbility.AcquireMethod: the demon has it from the start
 DEMONS = ("Imp", "Voidwalker", "Succubus", "Incubus", "Felhunter")
 
 
-def read_csv(folder, name):
-    with open(folder / (name + ".csv"), encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
-
-
 def rank_of(text):
     m = re.search(r"(\d+)", text or "")
     return int(m.group(1)) if m else 1
-
-
-def lua_string(text):
-    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 def main():

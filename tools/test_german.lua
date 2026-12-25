@@ -11,11 +11,6 @@ local ns = env.Load()
 local Food, PetFood = ns.Food, ns.PetFood
 
 -- The diet words.
-suite.check("Fleisch is meat", PetFood.Diet("Fleisch") == "Meat")
-suite.check("Käse is cheese", PetFood.Diet("Käse") == "Cheese")
-suite.check("Obst is fruit", PetFood.Diet("Obst") == "Fruit")
-suite.check("English is still English", PetFood.Diet("Fish") == "Fish")
-suite.check("a word it does not know is nil", PetFood.Diet("Xyzzy") == nil)
 suite.check("food is known by ID", PetFood.DietOf(117) == "Meat")
 suite.check("whatever the client calls it", PetFood.DietOf(117, "Zähes Stockfleisch") == "Meat")
 suite.check("and by English name when it has no ID", PetFood.DietOf(nil, "Bat Wing") == "Meat")
@@ -29,14 +24,6 @@ suite.check("every food but one carries its ID", (function()
 end)())
 
 -- A hunter with a level 9 boar on a German client.
-_G.UnitClass = function() return "Jäger", "HUNTER" end
-_G.UnitExists = function(unit) return unit == "pet" end
-_G.UnitName = function() return "Eber" end
-_G.UnitLevel = function() return 9 end
-_G.C_PetInfo = {
-    GetPetHappiness = function() return 3, 125, 5 end,
-    GetPetFoodTypes = function() return { "Fleisch", "Fisch", "Brot" } end,
-}
 local ITEMS = {
     [117] = { "Zähes Stockfleisch", 5 },
     [2287] = { "Fleischschenkel", 15 },
@@ -49,16 +36,7 @@ local bags = {
     [1] = { [2] = { itemID = 4536, stackCount = 20 }, [4] = { itemID = 21072, stackCount = 2 } },
     [2] = { [1] = { itemID = 4540, stackCount = 2 } },
 }
-_G.C_Container = {
-    GetContainerNumSlots = function(bag) return bags[bag] and 16 or 0 end,
-    GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
-}
-_G.C_Item = {
-    GetItemInfo = function(id)
-        local item = ITEMS[id]
-        if item then return item[1], nil, 1, item[2] end
-    end,
-}
+env.Hunter({ name = "Eber", level = 9, diet = { "Fleisch", "Fisch", "Brot" }, bags = bags, items = ITEMS })
 _G.C_TooltipInfo = {
     GetItemByID = function(id)
         local text = id == 21072

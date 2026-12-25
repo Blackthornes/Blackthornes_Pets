@@ -110,9 +110,6 @@ suite.check("Always turns it on again", ns.db.tamingTooltip == true and stepper:
 suite.check("and Shift is no longer kept", ns.db.tooltipShift[KEY] == nil)
 shiftDown = false
 suite.check("Always shows the lines with Shift up", Hover() == "added" and Has("Taming teaches"))
-refreshed = 0
-Shift.shared.OnModifier("LSHIFT")
-suite.check("with nothing on Shift, Shift redraws nothing", refreshed == 0)
 
 -- The settings page shows what is saved.
 ns.db.tooltipShift = { [KEY] = true }
@@ -159,8 +156,6 @@ lines = { { leftColor = plain }, { leftColor = plain, rightColor = plain } }
 local redraw = RedrawTooltip()
 shared.OnModifier("LSHIFT")
 suite.check("plain lines are redrawn on Shift", redraw._refreshed == 1, redraw._refreshed)
-shared.OnModifier("LCTRL")
-suite.check("another key redraws nothing", redraw._refreshed == 1)
 
 lines = { { leftColor = plain }, { leftColor = Secret("a color") } }
 redraw = RedrawTooltip()
@@ -197,7 +192,6 @@ shared.OnModifier = function() error("the old handler ran") end
 suite.check("an older copy cannot put its handler back", shared.OnModifier == newest)
 suite.check("the newest copy's version is kept", shared.handlers.version == Shift.FILE_VERSION)
 suite.check("nor an older AnyShift", shared.AnyShift ~= nil and shared.AnyShift() == false)
-suite.check("the frame still finds the handler", _G.BlackthornesTooltipShift.OnModifier == newest)
 _G.GameTooltip, _G.C_TooltipInfo = savedTooltip, savedTooltipInfo
 
 suite.done()

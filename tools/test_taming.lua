@@ -88,17 +88,10 @@ suite.check("and forgets nothing", Taming:Knows(charge) == true)
 _G.GetNumCrafts, _G.GetCraftInfo = nil, nil
 
 -- The tooltip.
-local function Tooltip()
-    local tip = env.Stub({ _lines = {} })
-    tip.AddLine = function(self, text) self._lines[#self._lines + 1] = text end
-    tip.AddDoubleLine = function(self, left, right) self._lines[#self._lines + 1] = left .. " || " .. right end
-    tip.NumLines = function(self) return #self._lines end
-    return tip
-end
 
 ns = env.Load()
 Taming, Tip = ns.Taming, ns.TamingTooltip
-local tip = Tooltip()
+local tip = env.Tooltip()
 _G.GameTooltip = tip
 local unitClass = "HUNTER"
 _G.UnitClass = function() return "Hunter", unitClass end
@@ -140,9 +133,7 @@ suite.check("no hint while the client can tell", not text:find("Beast Training",
 
 suite.check("two skills get a line each", Hover(pairNpc) == "added" and #tip._lines == 3, #tip._lines)
 
-tip._lines = {}
-Tip.Forget(tip)
-Tip:OnTooltip(tip, { guid = guid:gsub("%-4%-", "-3099-") }, "test")
+Hover(3099)
 local count = #tip._lines
 suite.check("the same beast is not added twice",
     Tip:OnTooltip(tip, { guid = guid:gsub("%-4%-", "-3099-") }, "test") == "duplicate" and #tip._lines == count)
@@ -165,7 +156,7 @@ suite.check("nothing when turned off in settings", Hover(3099) == "quiet")
 ns.db.tamingTooltip = true
 
 suite.check("another tooltip is left alone",
-    Tip:OnTooltip(Tooltip(), { guid = "Creature-0-1-2-3-3099-01" }, "test") == "quiet")
+    Tip:OnTooltip(env.Tooltip(), { guid = "Creature-0-1-2-3-3099-01" }, "test") == "quiet")
 
 -- No GUID in the data: ask the tooltip for its unit.
 _G.UnitGUID = function(unit) if unit == "mouseover" then return "Creature-0-1-2-3-3099-01" end end

@@ -50,6 +50,7 @@ import sys
 from lupa import lua51
 
 import beast_lines
+from make_compendium import lua_string, num
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(ROOT, "Data", "ForeverBeasts.lua")
@@ -295,15 +296,6 @@ NOT_TAUGHT = {
 }
 
 
-def lua_string(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def num(x):
-    x = round(float(x), 1)
-    return str(int(x)) if x == int(x) else str(x)
-
-
 def new_lua():
     lua = lua51.LuaRuntime(unpack_returned_tuples=True)
     return lua
@@ -377,8 +369,6 @@ def tamed_from(lua, path):
 
 
 def shipped_tamed(lua):
-    if not os.path.exists(OUTPUT):
-        return {}
     lua.execute("ns = {}")
     run_file(lua, OUTPUT)
     store = lua.eval("ns.ForeverBeasts and ns.ForeverBeasts.TAMED")
@@ -393,8 +383,6 @@ def shipped_tamed(lua):
 
 
 def shipped_seen(lua):
-    if not os.path.exists(OUTPUT):
-        return {}
     lua.execute("ns = {}")
     run_file(lua, os.path.join(ROOT, "Data", "Compendium.lua"))
     run_file(lua, OUTPUT)
@@ -411,8 +399,6 @@ def shipped_found(lua):
     """creature id -> FOUND row, for rows in the shipped file that are not
     typed above (added by `--taught`), and the skills such rows added to
     typed ones."""
-    if not os.path.exists(OUTPUT):
-        return {}
     lua.execute("ns = {}")
     run_file(lua, OUTPUT)
     store = lua.eval("ns.ForeverBeasts and ns.ForeverBeasts.Found()")
@@ -420,8 +406,6 @@ def shipped_found(lua):
     out = {}
     for i in (store or {}):
         r = store[i]
-        if not r.id:
-            continue
         skills = [(r.skills[j].name, int(r.skills[j].rank)) for j in (r.skills or {})]
         npc_id = int(r.id)
         if npc_id in typed:
@@ -659,9 +643,7 @@ def render(seen, tamed, found=None):
     w("-- A function, so the rows take memory only while the beast list is built.")
     w("function ForeverBeasts.Found() return {")
     for f in rows:
-        parts = []
-        if f.get("id"):
-            parts.append(f"id = {f['id']}")
+        parts = [f"id = {f['id']}"]
         parts.append(f"name = {lua_string(f['name'])}")
         if f.get("family"):
             parts.append(f"family = {lua_string(f['family'])}")

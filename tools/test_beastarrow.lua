@@ -123,7 +123,6 @@ UI:CloseSheet()
 row.entry = fang -- the list drew again as the sheet closed
 pinned = nil
 shift = true
-pinned = nil
 row:GetScript("OnClick")(row)
 shift = false
 C.Pin = savedPin
