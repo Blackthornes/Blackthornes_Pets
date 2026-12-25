@@ -6,9 +6,8 @@ error and no hint, so this runs before every deploy.
 Only failures and the count are printed, so a clean run is two lines; pass
 --verbose to list every file.
 
-The TOC check is here for the same reason. A TOC line naming a file that does
-not exist is not an error in the game either: the file is simply never loaded,
-and whatever was in it is missing with nothing to say so.
+The TOC check is here for the same reason: a TOC line naming a missing file is
+no error in the game, the file is just never loaded.
 
 Requires: python -m pip install --user lupa
 """
