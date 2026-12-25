@@ -171,7 +171,8 @@ function Bar:CardLines(read)
     return {
         header = L.Format("%s, Level %d", name, read.level),
         rows = rows,
-        foot = L["Drag it anywhere. Right-click puts it back."],
+        -- On the pet frame it does neither.
+        foot = not self:OnPetFrame() and L["Drag it anywhere. Right-click puts it back."] or nil,
     }
 end
 
@@ -448,12 +449,13 @@ function Bar:ShowCard()
     end
     for index = #lines.rows + 1, #card.rows do card.rows[index]:Hide() end
     card.foot:SetWidth(width - 20)
-    card.foot:SetText(lines.foot)
+    card.foot:SetText(lines.foot or "")
     card.foot:ClearAllPoints()
     card.foot:SetPoint("TOPLEFT", card, "TOPLEFT", 10, y - 6)
     local footH = (card.foot.GetStringHeight and card.foot:GetStringHeight()) or 12
     if type(footH) ~= "number" then footH = 12 end
-    card:SetHeight(-y + footH + 14)
+    -- With no foot the card ends a pixel under its last row, as at its sides.
+    card:SetHeight(lines.foot and -y + footH + 14 or -y + 1)
     card:ClearAllPoints()
     if self:RoomBelow(card) then
         card:SetPoint("TOP", self.frame, "BOTTOM", 0, -6)

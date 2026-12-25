@@ -348,7 +348,7 @@ end
 --- Set Default forgot every place: the tab open now goes back to its first
 --- spot at once, or the next tab would open where it still stood.
 function PetsTabs:ToFirstSpot()
-    if self.area or ns.InCombat() then return end
+    if self.area then return end
     local _, window = self:Current()
     if not (window and window.RestorePosition) then return end
     window:RestorePosition()

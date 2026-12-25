@@ -446,6 +446,18 @@ local kept = ns.TameRecord:Capture()
 suite.check("a longer old record is kept", kept and #kept.skills == 2)
 suite.check("but learns the speed it lacked", kept and kept.speed == 1.5)
 suite.check("which the open window shows", UI.lines[1] and UI.lines[1].speedSeen == true)
+
+-- Tamed again in the same zone with no position given: the spot saved the
+-- first time is kept (2026-12-25). In another zone it is not that spot.
+for zone, kept in pairs({ ["Badlands"] = true, ["Durotar"] = false }) do
+    ns.db.tamedBeasts = { [2850] = { name = "Broken Tooth", level = 37, skills = {}, zone = "Badlands", x = 40, y = 50 } }
+    ns.TameRecord.pending = { npcID = 2850, name = "Broken Tooth", level = 37, zone = zone,
+        at = GetTime and GetTime() or 0 }
+    local again = ns.TameRecord:Capture()
+    suite.check("a second tame is written: " .. zone, again and again.zone == zone)
+    suite.check((kept and "the saved spot stays: " or "no old spot: ") .. zone,
+        again.x == (kept and 40 or nil) and again.y == (kept and 50 or nil), again.x)
+end
 _G.UnitExists, _G.GetPetActionInfo = nil, nil
 ns.CompendiumUI:Hide()
 ns.db.tamedBeasts = nil

@@ -143,6 +143,16 @@ for key, y in pairs(FIRST) do
         at[1] == "CENTER" and at[4] == 0 and at[5] == y, table.concat({ tostring(at[1]), tostring(at[4]), tostring(at[5]) }, " "))
     Tabs:Close()
 end
+
+-- Pressed in a fight: the window holds no secure button, so it moves then too.
+_G.InCombatLockdown = function() return true end
+Tabs:Open("pet")
+ns.Motion:FinishAll()
+Dragged(ns.UI)
+ns.SettingsUI:ResetAllWindows()
+suite.check("it goes back in a fight as well", ns.UI.frame:GetPoint(1) == "CENTER", ns.UI.frame:GetPoint(1))
+Tabs:Close()
+_G.InCombatLockdown = nil
 suite.check("and the list's own choices stay", ns.db.compendium.sort == "level")
 ns.db.compendium.sort = nil
 
