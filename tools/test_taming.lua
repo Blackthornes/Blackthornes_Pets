@@ -176,6 +176,16 @@ ns.HandleSlash("taming")
 text = env.ChatText()
 suite.check("/bpet taming lists what is known", text:find("pet skills known (1): Charge (Rank 1)", 1, true), text)
 suite.check("and says Beast Training has not been read", text:find("haven't opened Beast Training", 1, true), text)
+
+-- What a pet trainer teaches, or every pet starts with, is listed too (only
+-- what taming teaches was, 2026-12-25). Knowing a rank means the lower ones.
+_G.IsPlayerSpell = nil
+ns.charDB.beastTraining = { readAt = 1, known = { ["Growl#2"] = true, ["Bite#1"] = true, ["Natural Armor#1"] = true } }
+suite.check("trainer skills are in the list, each once, by name",
+    table.concat(Taming:KnownList(), ", ")
+        == "Bite (Rank 1), Growl (Rank 1), Growl (Rank 2), Natural Armor (Rank 1)",
+    table.concat(Taming:KnownList(), ", "))
+ns.charDB.beastTraining = nil
 _G.IsPlayerSpell, _G.UnitClass = nil, nil
 
 suite.done()

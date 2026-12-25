@@ -113,4 +113,47 @@ suite.check("one scale for every tab", math.abs(ns.CompendiumUI.frame:GetScale()
 ns.db.windowScale = nil
 Tabs:Close()
 
+-- Window Locations: Set Default. Each window also keeps its own last place,
+-- written by the same drag, and opened there again (2026-12-25).
+local function Dragged(window)
+    window.frame:ClearAllPoints()
+    window.frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 77, -88)
+    window:SavePosition()
+end
+local FIRST = { pet = 40, compendium = 20 }
+local OWN = { pet = function() return ns.db end, compendium = function() return ns.db.compendium end }
+ns.db.compendium.sort = "level"
+for key, y in pairs(FIRST) do
+    Tabs:Open(key)
+    ns.Motion:FinishAll()
+    Dragged(Tabs.Owner(key))
+    suite.check("a drag is kept: " .. key, OWN[key]().x == 77)
+    Tabs:Close()
+    ns.SettingsUI:ResetAllWindows()
+    Tabs:Open(key)
+    ns.Motion:FinishAll()
+    local at = { Tabs.Owner(key).frame:GetPoint(1) }
+    suite.check("Set Default opens it in its first spot: " .. key,
+        at[1] == "CENTER" and at[4] == 0 and at[5] == y, table.concat({ tostring(at[1]), tostring(at[4]), tostring(at[5]) }, " "))
+    -- Open as it is pressed: it moves at once, so the next tab opens there.
+    Dragged(Tabs.Owner(key))
+    ns.SettingsUI:ResetAllWindows()
+    at = { Tabs.Owner(key).frame:GetPoint(1) }
+    suite.check("an open window goes back at once: " .. key,
+        at[1] == "CENTER" and at[4] == 0 and at[5] == y, table.concat({ tostring(at[1]), tostring(at[4]), tostring(at[5]) }, " "))
+    Tabs:Close()
+end
+
+-- Pressed in a fight: the window holds no secure button, so it moves then too.
+_G.InCombatLockdown = function() return true end
+Tabs:Open("pet")
+ns.Motion:FinishAll()
+Dragged(ns.UI)
+ns.SettingsUI:ResetAllWindows()
+suite.check("it goes back in a fight as well", ns.UI.frame:GetPoint(1) == "CENTER", ns.UI.frame:GetPoint(1))
+Tabs:Close()
+_G.InCombatLockdown = nil
+suite.check("and the list's own choices stay", ns.db.compendium.sort == "level")
+ns.db.compendium.sort = nil
+
 suite.done()

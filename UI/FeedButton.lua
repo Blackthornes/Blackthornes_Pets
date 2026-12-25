@@ -57,10 +57,12 @@ function FeedButton:Build()
         -- the only one kept.
         local setUserPlaced = self.SetUserPlaced
         if setUserPlaced then setUserPlaced(self, false) end
+        -- On the pet frame it never moved: the Free spot stays as saved.
+        if FeedButton:OnPetFrame() then return end
         FeedButton:SaveSpot()
     end)
     button:HookScript("OnMouseUp", function(_, mouse)
-        if mouse == "RightButton" then FeedButton:ResetSpot() end
+        if mouse == "RightButton" and not FeedButton:OnPetFrame() then FeedButton:ResetSpot() end
     end)
     button:HookScript("OnEnter", function(self)
         local stack = FeedButton.stack
@@ -73,7 +75,9 @@ function FeedButton:Build()
             GameTooltip:AddLine(L.Format("%s is %s.", FeedButton.petName or L["Your pet"],
                 FeedButton.mood or L["hungry"]), 0.7, 0.7, 0.7)
         end
-        GameTooltip:AddLine(L["Drag to move it. Right-click to put it back."], 0.5, 0.5, 0.5, true)
+        if not FeedButton:OnPetFrame() then
+            GameTooltip:AddLine(L["Drag to move it. Right-click to put it back."], 0.5, 0.5, 0.5, true)
+        end
         GameTooltip:Show()
     end)
     button:HookScript("OnLeave", function()

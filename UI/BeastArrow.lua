@@ -580,6 +580,8 @@ function ArrowUI:Refresh()
         if self.driver then self.driver:Hide() end
         ArrowUI.Wins(false)
         ns.Polestar:Clear()
+        -- The step box is a frame of its own: a trip's stays up unless told.
+        if ns.TravelCard then ns.TravelCard:Hide() end
         if self.frame then self.frame:Hide() end
         return
     end

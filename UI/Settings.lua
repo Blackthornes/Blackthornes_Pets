@@ -25,11 +25,21 @@ function SettingsUI:ResetPositions()
     ns.db.settingsY = nil
     -- The place every tab opens at goes too, so the next one starts there.
     ns.db.windowLeft, ns.db.windowTop = nil, nil
+    -- Without it a tab opens at its own last place, so those go as well.
+    ns.db.point, ns.db.relativePoint, ns.db.x, ns.db.y = nil, nil, nil, nil
+    local list = ns.db.compendium
+    if type(list) == "table" then
+        list.point, list.relativePoint, list.x, list.y = nil, nil, nil, nil
+    end
+    if ns.PetsTabs then ns.PetsTabs:ToFirstSpot() end
     -- The Pet XP bar and the Shard Tracker too: this is their one button
     -- now ("Bar Place:" and "Tracker Place:" were rows of their own).
     if ns.PetXPBar and ns.PetXPBar.Reset then ns.PetXPBar:Reset(true) end
     if ns.PetStrip and ns.PetStrip.Reset then ns.PetStrip:Reset(true) end
     if ns.ShardTracker and ns.ShardTracker.Reset then ns.ShardTracker:Reset(true) end
+    -- The Feed button's spot goes now; in a fight it moves once that ends.
+    if ns.charDB then ns.charDB.feedButtonSpot = nil end
+    if ns.FeedButton then ns.FeedButton:ResetSpot() end
     if ns.BeastArrowUI and ns.BeastArrowUI.frame then
         ns.BeastArrowUI:ResetPosition()
     else

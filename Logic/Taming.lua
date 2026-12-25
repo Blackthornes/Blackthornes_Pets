@@ -322,12 +322,13 @@ end
 
 --- Every skill the hunter is known to have, "Bite (Rank 1)" style, sorted.
 function Taming:KnownList()
-    local seen, out = {}, {}
-    for _, skill in pairs(ns.BeastSkills.SKILLS) do
-        local label = Taming.Label(skill)
-        if not seen[label] and self:Knows(skill) then
-            seen[label] = true
-            out[#out + 1] = label
+    local out = {}
+    -- Ranks has the skills taming teaches, a pet trainer's and the ones every
+    -- pet starts with.
+    for name, ranks in pairs(self:Ranks()) do
+        for rank, teach in pairs(ranks) do
+            local skill = { name = name, rank = rank, teach = teach }
+            if self:Knows(skill) then out[#out + 1] = Taming.Label(skill) end
         end
     end
     table.sort(out)

@@ -546,7 +546,11 @@ function CompendiumUI:OnTabSize(_, height)
     self.well:SetHeight(visible * ROW_HEIGHT + 6)
     self.track:SetHeight(visible * ROW_HEIGHT)
     self.grip:SetHeight(visible * ROW_HEIGHT)
-    if self.sheet then self.sheet:SetHeight(visible * ROW_HEIGHT + 6 + 20) end
+    if self.sheet then
+        self.sheet:SetHeight(visible * ROW_HEIGHT + 6 + 20)
+        -- A row just made shows every column until it is laid out.
+        if self.sheet:IsShown() then self:LayColumns(true) end
+    end
     -- With the list let go, the place is kept: the next Refresh fits it.
     if self.lines then
         self.offset = math.min(self.offset or 0, math.max(0, #self.lines - visible))
@@ -1503,6 +1507,12 @@ function CompendiumUI:Refresh()
     self.lines = ns.Compendium:List(self:Filter())
     local most = math.max(0, #self.lines - self.visible)
     self.offset = math.min(self.offset or 0, most)
+    -- The open Beast Sheet too: a level-up or a new tame changes its words.
+    -- A tame builds the list again, so its beast is looked up afresh.
+    if self.picked and self.sheet:IsShown() then
+        self.picked = self.picked.id and ns.Compendium:Get(self.picked.id) or self.picked
+        self:FillSheet(self.picked)
+    end
     self:Draw()
 
     local shown, total = #self.lines, #ns.Compendium:All()
