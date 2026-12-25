@@ -34,30 +34,7 @@ BeastArrow.ARRIVED = ARRIVED
 -- distance are redone every time the dial draws.
 BeastArrow.REFRESH = 2
 
--- Map types, as the client numbers them (Enum.UIMapType).
-local CONTINENT = 2
-
-local function Read(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local result = { pcall(fn, ...) }
-    if not result[1] then return nil end
-    return unpack(result, 2)
-end
-
-local function Plain(value)
-    local ok, copy = pcall(function()
-        if type(value) == "string" and value ~= "" then return value .. "" end
-    end)
-    return ok and copy or nil
-end
-
-local function Number(value)
-    local ok, copy = pcall(function()
-        local number = tonumber(value)
-        if number and number == number then return number + 0 end
-    end)
-    return ok and copy or nil
-end
+local Read, Plain, Number = ns.Waypoints.Read, ns.Waypoints.Plain, ns.Waypoints.Number
 
 local function Map() return type(_G.C_Map) == "table" and _G.C_Map or nil end
 
@@ -86,10 +63,8 @@ function BeastArrow:SetOn(on)
     if not on then ClearMarker(self) end
     if on and ns.BeastArrowUI and ns.BeastArrowUI.Claim then ns.BeastArrowUI:Claim() end
     self:Changed()
-    for _, name in ipairs({ "CompendiumUI", "SettingsUI" }) do
-        local module = ns[name]
-        if module and module.OnBeastArrowChanged then pcall(module.OnBeastArrowChanged, module) end
-    end
+    ns.CompendiumUI:OnBeastArrowChanged()
+    ns.SettingsUI:OnBeastArrowChanged()
 end
 
 --- The pill showed "You're there" a moment (UI/BeastArrow.lua): the arrow
@@ -206,18 +181,6 @@ end
 -- Where the player is
 --------------------------------------------------------------------------------
 
-local function MapInfo(mapID)
-    local map = Map()
-    if not (map and mapID) then return nil end
-    local info = Read(map.GetMapInfo, mapID)
-    if type(info) ~= "table" then return nil end
-    local ok, name, kind, parent = pcall(function()
-        return info.name, info.mapType, info.parentMapID
-    end)
-    if not ok then return nil end
-    return { name = Plain(name), mapType = Number(kind), parent = Number(parent) }
-end
-
 --- A point on a map as world coordinates: continent, north, west (yards).
 --- Nil when the client will not say.
 function BeastArrow.WorldPos(mapID, x, y)
@@ -285,11 +248,8 @@ function BeastArrow:Here()
     local position = Read(map.GetPlayerMapPosition, mapID, "player")
     if position == nil then return nil end
     local ok, x, y = pcall(function()
-        if type(position) == "table" and position.GetXY then
-            local px, py = position:GetXY()
-            return px + 0, py + 0
-        end
-        return position + 0, nil
+        local px, py = position:GetXY()
+        return px + 0, py + 0
     end)
     if not ok or not x or not y or (x == 0 and y == 0) then return nil end
 
@@ -308,18 +268,6 @@ function BeastArrow.Inside()
         return type(_G.IsInInstance) == "function" and _G.IsInInstance() and true or false
     end)
     return ok and inside or false
-end
-
---- The continent map the map `mapID` sits on, or nil.
-function BeastArrow.ContinentOf(mapID)
-    for _ = 1, 8 do
-        local info = MapInfo(mapID)
-        if not info then return nil end
-        if info.mapType == CONTINENT then return mapID end
-        if not info.parent or info.parent <= 0 then return nil end
-        mapID = info.parent
-    end
-    return nil
 end
 
 --------------------------------------------------------------------------------
@@ -426,9 +374,7 @@ function BeastArrow:Target(entry, here)
 end
 
 --- A zone as the player's game names it.
-local function ShownZone(zone)
-    return ns.Waypoints and ns.Waypoints.ShowZone and ns.Waypoints.ShowZone(zone) or zone
-end
+local ShownZone = ns.Waypoints.ShowZone
 
 --- The note under the place: where the spot comes from, or why there is
 --- none.
@@ -507,7 +453,6 @@ function BeastArrow:State(clock)
     local facing = BeastArrow.Facing()
     state.yards, state.bearing = yards, bearing
     state.turn = BeastArrow.Turn(bearing, facing)
-    state.facing = facing ~= nil
 
     if not target.area and yards <= ARRIVED then
         state.mode = "arrived"
@@ -536,7 +481,6 @@ function BeastArrow:TripState(state, trip, here)
         state.yards, state.bearing = yards, bearing
         local facing = BeastArrow.Facing()
         state.turn = BeastArrow.Turn(bearing, facing)
-        state.facing = facing ~= nil
         state.mode = "point"
         local point = ns.Travel.MapPos(trip.continent, trip.north, trip.west)
         if point then point.mx, point.my = point.x, point.y end
@@ -664,14 +608,7 @@ ns.TravelHost = {
         local ok, guid = pcall(function() return _G.UnitGUID and _G.UnitGUID("player") end)
         return ok and type(guid) == "string" and guid or nil
     end,
-    ZoneOf = function(zone)
-        local name = zone
-        if type(zone) == "string" and ns.Waypoints and ns.Waypoints.DataZone then
-            local ok, english = pcall(ns.Waypoints.DataZone, ns.Waypoints, zone)
-            if ok and type(english) == "string" then name = english end
-        end
-        return ns.Travel.Defaults.ZoneOf(name)
-    end,
+    ZoneOf = function(zone) return ns.Travel.Defaults.ZoneOf(ns.Waypoints:DataZone(zone)) end,
     Here = function() return BeastArrow:Here() end,
     InInstance = function() return BeastArrow.Inside() end,
     Key = function(target)

@@ -322,7 +322,6 @@ local function Eats(foods)
 end
 
 ns.PetFood = {
-    DIET_WORDS = DIET_WORDS,
     byID = byID,
     byName = byName,
     Diet = Diet,

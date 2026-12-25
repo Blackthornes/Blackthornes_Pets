@@ -37,19 +37,6 @@ Bar.GOLD = { 0.97, 0.84, 0.48 }
 
 local GLOW_ART = ([[Interface\AddOns\%s\Media\Frame\Glow.tga]]):format(ADDON)
 
-local function Level()
-    local Motion = ns.Motion
-    return Motion and Motion.Level and Motion.Level() or "full"
-end
-
-local function Gradient(texture, bottom, top)
-    if ns.Plaque and ns.Plaque.Gradient then
-        ns.Plaque.Gradient(texture, bottom, top)
-    else
-        texture:SetColorTexture(top[1], top[2], top[3], top[4] or 1)
-    end
-end
-
 --- 1350 as "1,350".
 function Bar.Number(n)
     n = math.floor((n or 0) + 0.5)
@@ -124,7 +111,7 @@ local function NameOf(read)
 end
 
 --- Everything the bar and its card say, worked out once a look.
---- { left, right, belowLeft, belowRight, onBar, fraction, mark }
+--- { left, right, onBar, fraction, mark }
 function Bar:Words(read)
     local PetXP = ns.PetXP
     local s = PetXP:Session(read)
@@ -212,21 +199,17 @@ function Bar:Build()
 
     frame.left = Label(frame, "small", "LEFT")
     frame.right = Label(frame, "small", "RIGHT")
-    frame.belowLeft = Label(frame, "tiny", "LEFT")
-    frame.belowRight = Label(frame, "tiny", "RIGHT")
     frame.name = Label(frame, "small", "LEFT")
     frame.name:SetTextColor(unpack(self.GOLD))
-    frame.belowLeft:SetTextColor(Theme.Unpack("muted"))
-    frame.belowRight:SetTextColor(Theme.Unpack("muted"))
 
     -- The bar: a dark well in a gold rim with a soft halo.
     local bar = CreateFrame("Frame", nil, frame)
     frame.bar = bar
-    local C = ns.Plaque or { RIM_TOP = { 0.98, 0.89, 0.60 }, RIM_WAIST = { 0.54, 0.35, 0.09 } }
+    local C = ns.Plaque
     local rim = bar:CreateTexture(nil, "BACKGROUND", nil, 1)
     rim:SetPoint("TOPLEFT", -2, 2)
     rim:SetPoint("BOTTOMRIGHT", 2, -2)
-    Gradient(rim, C.RIM_WAIST, C.RIM_TOP)
+    ns.Plaque.Gradient(rim, C.RIM_WAIST, C.RIM_TOP)
     local well = bar:CreateTexture(nil, "BACKGROUND", nil, 2)
     well:SetAllPoints(bar)
     well:SetColorTexture(Theme.Unpack("well", 0.95))
@@ -240,7 +223,7 @@ function Bar:Build()
     local fill = bar:CreateTexture(nil, "BORDER", nil, 1)
     fill:SetPoint("TOPLEFT")
     fill:SetPoint("BOTTOMLEFT")
-    Gradient(fill, { 0.70, 0.50, 0.15, 1 }, { 0.97, 0.84, 0.48, 1 })
+    ns.Plaque.Gradient(fill, { 0.70, 0.50, 0.15, 1 }, { 0.97, 0.84, 0.48, 1 })
     bar.fill = fill
     local sheen = bar:CreateTexture(nil, "BORDER", nil, 2)
     sheen:SetPoint("TOPLEFT", fill, "TOPLEFT")
@@ -329,11 +312,7 @@ function Bar:Layout()
     frame.left:SetPoint("LEFT", frame.name, "RIGHT", 8, 0)
     frame.right:ClearAllPoints()
     frame.right:SetPoint("BOTTOMRIGHT", bar, "TOPRIGHT", 0, 3)
-    frame.belowLeft:ClearAllPoints()
-    frame.belowLeft:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -4)
-    frame.belowRight:ClearAllPoints()
-    frame.belowRight:SetPoint("TOPRIGHT", bar, "BOTTOMRIGHT", 0, -4)
-    for _, key in ipairs({ "name", "left", "right", "belowLeft", "belowRight" }) do
+    for _, key in ipairs({ "name", "left", "right" }) do
         frame[key]:SetShown(words)
     end
     bar.text:SetShown(self:WordsFit())
@@ -361,8 +340,6 @@ function Bar:Paint(read)
     frame.left:SetText(words.left or "")
     frame.left:SetTextColor(ns.Theme.Unpack(read.capped and "muted" or "text"))
     frame.right:SetText(words.right or "")
-    frame.belowLeft:SetText(words.belowLeft or "")
-    frame.belowRight:SetText(words.belowRight or "")
     self:FitWords()
     if self.card and self.card:IsShown() then self:ShowCard() end
 end
@@ -379,8 +356,7 @@ function Bar:FitWords()
         local TW = ns.Theme.TextWidth
         local above = TW("small", frame.name:GetText()) + 8 + TW("small", frame.left:GetText())
             + 12 + TW("small", frame.right:GetText())
-        local below = TW("tiny", frame.belowLeft:GetText()) + 12 + TW("tiny", frame.belowRight:GetText())
-        local need = math.ceil(math.max(above, below))
+        local need = math.ceil(above)
         if need > self:Width() then grown = need end
     end
     if grown == self.wordsWidth then return end
@@ -415,12 +391,10 @@ function Bar:BuildCard()
     card.header = Label(head, "normal", "LEFT")
     card.header:SetPoint("LEFT", 10, 0)
     card.header:SetTextColor(unpack(self.GOLD))
-    card.head = head
     card.rows = {}
     card.foot = Label(card, "tiny", "LEFT")
     card.foot:SetTextColor(Theme.Unpack("dim"))
     pcall(card.foot.SetWordWrap, card.foot, true)
-    card.foot:SetWidth(self.CARD_WIDTH - 20)
     card:Hide()
     self.card = card
     return card
@@ -440,8 +414,6 @@ function Bar:CardRow(index)
     line:SetHeight(1)
     line:SetColorTexture(Theme.Unpack("border", 0.6))
     row.left = Label(row, "small", "LEFT")
-    row.sub = Label(row, "tiny", "LEFT")
-    row.sub:SetTextColor(Theme.Unpack("muted"))
     row.right = Label(row, "small", "RIGHT")
     row.right:SetTextColor(unpack(self.GOLD))
     row.right:SetPoint("RIGHT", -10, 0)
@@ -458,8 +430,7 @@ function Bar:ShowCard()
     local TW = ns.Theme.TextWidth
     local width = math.max(self.CARD_WIDTH, TW("normal", lines.header) + 24)
     for _, r in ipairs(lines.rows) do
-        local leftW = math.max(TW("small", r.left), TW("tiny", r.sub or ""))
-        width = math.max(width, leftW + TW("small", r.right or "") + 36)
+        width = math.max(width, TW("small", r.left) + TW("small", r.right or "") + 36)
     end
     card:SetWidth(width)
     local y = -27
@@ -469,16 +440,8 @@ function Bar:ShowCard()
         row:SetPoint("TOPLEFT", card, "TOPLEFT", 1, y)
         row:SetPoint("TOPRIGHT", card, "TOPRIGHT", -1, y)
         row.left:ClearAllPoints()
-        row.sub:ClearAllPoints()
-        if r.sub then
-            row.left:SetPoint("TOPLEFT", 10, -4)
-            row.sub:SetPoint("TOPLEFT", row.left, "BOTTOMLEFT", 0, -2)
-        else
-            row.left:SetPoint("LEFT", 10, 0)
-        end
+        row.left:SetPoint("LEFT", 10, 0)
         row.left:SetText(r.left)
-        row.sub:SetText(r.sub or "")
-        row.sub:SetShown(r.sub ~= nil)
         row.right:SetText(r.right or "")
         row:Show()
         y = y - self.CARD_ROW
@@ -561,7 +524,7 @@ function Bar:Cheer(read, took)
     cheer:Show()
     self.cheerAt = (GetTime and GetTime()) or 0
     local Motion = ns.Motion
-    local level = Level()
+    local level = ns.Motion.Level()
     if level ~= "off" and Motion and Motion.Run then
         local rise = level == "full" and 10 or 0
         Motion:Run(cheer, "in", 0.35, function(p)
@@ -574,7 +537,7 @@ function Bar:Cheer(read, took)
     if C_Timer and C_Timer.After then
         C_Timer.After(self.CHEER_HOLD, function()
             if Bar.cheerAt ~= stamp then return end
-            if Level() ~= "off" and Motion and Motion.Run then
+            if ns.Motion.Level() ~= "off" and Motion and Motion.Run then
                 Motion:Run(cheer, "out", 0.6, function(p) cheer:SetAlpha(1 - p) end,
                     { done = function() cheer:Hide() end })
             else
@@ -613,18 +576,7 @@ function Bar:Refresh()
     return true
 end
 
-function Bar:Soon()
-    if self.pending then return end
-    if not (C_Timer and C_Timer.After) then
-        self:Refresh()
-        return
-    end
-    self.pending = true
-    C_Timer.After(self.SETTLE, function()
-        Bar.pending = nil
-        Bar:Refresh()
-    end)
-end
+function Bar:Soon() ns.Once(self, "pending", self.SETTLE, self.Refresh) end
 
 --------------------------------------------------------------------------------
 -- Place
@@ -746,21 +698,5 @@ function Bar:OnEnable()
     end
 end
 
-ns.RegisterCommand("xpbar", L["show your pet's XP on screen (on, off, reset)"], function(rest)
-    local word = (rest or ""):lower():match("^%s*(%S*)")
-    if word == "reset" then
-        Bar:Reset()
-        return
-    end
-    local on
-    if word == "on" then
-        on = true
-    elseif word == "off" then
-        on = false
-    else
-        on = not Bar:IsOn()
-    end
-    Bar:Set(on)
-    if ns.SettingsUI and ns.SettingsUI.Refresh then pcall(ns.SettingsUI.Refresh, ns.SettingsUI) end
-    ns.Print(on and L["Pet XP bar: on."] or L["Pet XP bar: off."])
-end)
+ns.RegisterSwitchCommand("xpbar", L["show your pet's XP on screen (on, off, reset)"], Bar,
+    L["Pet XP bar: on."], L["Pet XP bar: off."])

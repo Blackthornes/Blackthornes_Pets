@@ -102,11 +102,6 @@ end
 --- arrival clearing is closer than this); farther, the player removed it.
 TomTomLink.ARRIVED = 40
 
---- False here: the arrow leads to one place, so TomTom clearing it on
---- arrival means you are there and the arrow is forgotten. Only a stop on
---- a trip cleared within ARRIVED keeps the pill, for the next step.
-TomTomLink.LIST = false
-
 --- Give TomTom the place for `state`. True when TomTom shows it, so the
 --- dial can stay hidden; false (and no waypoint of ours left) otherwise.
 --- A second true means the player put our waypoint away in TomTom
@@ -134,9 +129,10 @@ function TomTomLink:Take(state)
         -- dial shows the last steps, with its arrival check, until the
         -- place changes. Farther off, the player removed it: the arrow is
         -- forgotten, not brought back as the dial (every arrow can be put
-        -- away, the owner 2026-11-29).
+        -- away, the owner 2026-11-29). Only a stop on a trip cleared within
+        -- ARRIVED keeps the pill, for the next step.
         self.uid, self.key, self.refused = nil, nil, key
-        if type(state.trip) ~= "table" and not TomTomLink.LIST then return false, true end
+        if type(state.trip) ~= "table" then return false, true end
         local yards = tonumber(state.yards)
         return false, not (yards and yards <= TomTomLink.ARRIVED)
     end

@@ -20,13 +20,6 @@ local Compendium = ns.NewModule("Compendium")
 
 local function Plain(value) return ns.PetStatus.Plain(value) end
 
-local function Call(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b = pcall(fn, ...)
-    if not ok then return nil end
-    return Plain(a), Plain(b)
-end
-
 -- Forever's (and later clients') names for a Classic family.
 local FAMILY_NAMES = { ["Bird of Prey"] = "Owl" }
 
@@ -50,9 +43,7 @@ local function Family(family)
 end
 
 --- A zone as the player's game names it (Logic/Waypoints.lua).
-local function ShownZone(zone)
-    return ns.Waypoints and ns.Waypoints.ShowZone and ns.Waypoints.ShowZone(zone) or zone
-end
+local ShownZone = ns.Waypoints.ShowZone
 Compendium.ShownZone = ShownZone
 
 --- A zone name to compare by: lower case, without a leading "The", since
@@ -84,11 +75,6 @@ local function Overlay(entry, spot, why)
         end
         spot = levels
     end
-    if spot.zone and spot.zone ~= entry.zone or spot.x then
-        entry.classic = entry.classic or {
-            zone = entry.zone, x = entry.x, y = entry.y, min = entry.min, max = entry.max,
-        }
-    end
     if spot.zone then
         entry.zone, entry.x, entry.y = spot.zone, spot.x, spot.y
         entry.instance = nil
@@ -101,7 +87,6 @@ local function Overlay(entry, spot, why)
     end
     -- A speed read off a real tamed pet beats Classic's number.
     if type(spot.speed) == "number" and spot.speed > 0 then
-        if entry.classicSpeed == nil and not entry.speedSeen then entry.classicSpeed = entry.speed end
         entry.speed, entry.speedSeen = spot.speed, true
     end
     -- The strongest reason wins: your own tame, then a shipped tame, then a
@@ -279,7 +264,7 @@ end
 
 --- The hunter's level, or nil when it cannot be read.
 function Compendium:PlayerLevel()
-    local level = Call(_G.UnitLevel, "player")
+    local level = ns.PetStatus.Try(_G.UnitLevel, "player")
     if type(level) == "number" and level > 0 then return level end
     return nil
 end
@@ -332,33 +317,27 @@ local SORTS = {
     name = function(a, b) return a.name < b.name end,
     family = function(a, b)
         if (a.family or "") ~= (b.family or "") then return (a.family or "~") < (b.family or "~") end
-        return nil
     end,
     level = function(a, b)
         if (a.min or 999) ~= (b.min or 999) then return (a.min or 999) < (b.min or 999) end
-        return nil
     end,
     zone = function(a, b)
         -- A to Z by the name shown.
         if (a.zone or "") ~= (b.zone or "") then
             return (ShownZone(a.zone) or "~") < (ShownZone(b.zone) or "~")
         end
-        return nil
     end,
     -- Fastest first across every family (a player wanted the quickest pets
     -- at the top); beasts as fast as each other stay together by family.
     speed = function(a, b)
         if a.speed ~= b.speed then return a.speed < b.speed end
         if (a.family or "~") ~= (b.family or "~") then return (a.family or "~") < (b.family or "~") end
-        return nil
     end,
     rank = function(a, b)
         local ra, rb = RANK_ORDER[a.rank] or 9, RANK_ORDER[b.rank] or 9
         if ra ~= rb then return ra < rb end
-        return nil
     end,
 }
-Compendium.SORT_KEYS = { "name", "family", "level", "zone", "rank", "speed" }
 
 --- The beasts that pass `filter`, sorted.
 -- filter: family (a name or nil), text, tameNow, raresOnly, newSkills,
@@ -458,7 +437,6 @@ function Compendium.ForeverText(entry) return entry.forever and WHY[entry.foreve
 -- Map
 --------------------------------------------------------------------------------
 
---- Put the game's map pin on where the beast lives.
 --- Show a beast on the map: our own marker always (Forever turns the
 --- game's pin down), and the beast arrow when the game took no pin.
 function Compendium:Pin(entry)

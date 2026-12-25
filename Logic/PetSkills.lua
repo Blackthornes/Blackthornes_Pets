@@ -24,12 +24,7 @@ PetSkills.LATER_MOST = 4
 
 local function Plain(value) return ns.PetStatus.Plain(value) end
 
-local function Read(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b, c, d = pcall(fn, ...)
-    if not ok then return nil end
-    return Plain(a), Plain(b), Plain(c), Plain(d)
-end
+local Read = ns.PetStatus.Try
 
 local function Data() return ns.PetTrainingData end
 
@@ -137,6 +132,7 @@ local function SkillSpells()
     end
     return skillSpells
 end
+PetSkills.SkillSpells = SkillSpells
 
 --- The client's icon for a spell (a file number or a path), or nil when it
 --- will not say. Asked once a spell: an answer is kept for the session.
@@ -218,12 +214,9 @@ function PetSkills:Known()
     for _, spell in ipairs(SpellBook()) do
         Note(SkillOf(spell[1], spell[2], spell[3]))
     end
-    if ns.TameRecord and ns.TameRecord.PetSkills then
-        local ok, bar = pcall(ns.TameRecord.PetSkills, ns.TameRecord)
-        for _, skill in ipairs(ok and bar or {}) do
-            local name, rank = SkillOf(skill.spell, skill.name, nil)
-            Note(name, rank and math.max(rank, skill.rank or 1))
-        end
+    for _, skill in ipairs(ns.TameRecord:PetSkills() or {}) do
+        local name, rank = SkillOf(skill.spell, skill.name, nil)
+        Note(name, rank and math.max(rank, skill.rank or 1))
     end
     return known
 end
@@ -240,10 +233,10 @@ local function Ranks(skill)
     table.sort(ranks)
     return ranks
 end
+PetSkills.Ranks = Ranks
 
 local function HunterKnows(name, rank)
-    local ok, knows = pcall(ns.Taming.Knows, ns.Taming, { name = name, rank = rank })
-    return ok and knows == true
+    return ns.Taming:Knows({ name = name, rank = rank }) == true
 end
 
 --- Work out the three lists from what the pet knows, its level and family:
@@ -445,8 +438,7 @@ function PetSkills.BeastIndex()
     if beastIndex and beastIndexOf == entries then return beastIndex end
     beastIndex = {}
     for _, entry in ipairs(entries or {}) do
-        local ok, skills = pcall(Compendium.Skills, Compendium, entry)
-        for _, skill in ipairs(ok and skills or {}) do
+        for _, skill in ipairs(Compendium:Skills(entry) or {}) do
             local name = ns.Taming:EnglishName(skill.name)
             local key = tostring(name) .. "#" .. tostring(skill.rank)
             local list = beastIndex[key]
@@ -471,11 +463,7 @@ end
 function PetSkills.ZoneHere()
     local zone = Read(_G.GetRealZoneText)
     if type(zone) ~= "string" or zone == "" then return nil end
-    if ns.Waypoints and ns.Waypoints.DataZone then
-        local ok, english = pcall(ns.Waypoints.DataZone, ns.Waypoints, zone)
-        if ok and type(english) == "string" then zone = english end
-    end
-    return zone
+    return ns.Waypoints:DataZone(zone)
 end
 
 --- How many zones lie between two, walking the zone borders Guide Me uses

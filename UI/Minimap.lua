@@ -1,11 +1,10 @@
 -- Blackthornes Pets -- UI/Minimap.lua
 -- The minimap button.
 --
--- Equipment's, which is Farmer's, which is Tradeskills', so the four behave
--- the same: drag it round the ring, click it to open, right-click for
--- settings. The orbit radius comes from the minimap's real size rather than
--- an assumed one, because a fixed radius only clears the ring on a default
--- 140px minimap.
+-- Drag it round the ring, click it to open, right-click for settings. The
+-- orbit radius comes from the minimap's real size rather than an assumed
+-- one, because a fixed radius only clears the ring on a default 140px
+-- minimap.
 --
 -- A left-click opens the pets window, a right-click the settings.
 
@@ -21,17 +20,8 @@ local Theme = ns.Theme
 local DEFAULT_ANGLE = math.rad(260)
 local ICON = [[Interface\Icons\Ability_Hunter_BeastTaming]]
 
---- What a left-click does: the main window once there is one, the settings
---- page until then.
-function MinimapButton:Open()
-    if ns.PetsTabs then
-        ns.PetsTabs:Toggle()
-    elseif ns.UI and ns.UI.Toggle then
-        ns.UI:Toggle()
-    elseif ns.SettingsUI then
-        ns.SettingsUI:Toggle()
-    end
-end
+--- What a left-click does.
+function MinimapButton:Open() ns.PetsTabs:Toggle() end
 
 function MinimapButton:Build()
     if self.button or not Minimap then return self.button end
@@ -102,7 +92,6 @@ function MinimapButton:Build()
     button:RegisterForDrag("LeftButton")
 
     button:SetScript("OnDragStart", function(self)
-        self.dragging = true
         self:SetScript("OnUpdate", function()
             local mx, my = Minimap:GetCenter()
             local cx, cy = GetCursorPosition()
@@ -118,7 +107,6 @@ function MinimapButton:Build()
     end)
 
     button:SetScript("OnDragStop", function(self)
-        self.dragging = false
         self:SetScript("OnUpdate", nil)
     end)
 
@@ -137,12 +125,8 @@ function MinimapButton:Build()
         -- Which version is installed, so a player can say when reporting.
         GameTooltip:AddLine(ns.VersionLabel(), 0.5, 0.5, 0.5)
 
-        if ns.UI and ns.UI.Toggle then
-            GameTooltip:AddLine(L["Click to open"], 0.7, 0.7, 0.7)
-            GameTooltip:AddLine(L["Right-click for settings"], 0.7, 0.7, 0.7)
-        else
-            GameTooltip:AddLine(L["Click for settings"], 0.7, 0.7, 0.7)
-        end
+        GameTooltip:AddLine(L["Click to open"], 0.7, 0.7, 0.7)
+        GameTooltip:AddLine(L["Right-click for settings"], 0.7, 0.7, 0.7)
         GameTooltip:AddLine(L["Drag to move it round the minimap"], 0.5, 0.5, 0.5)
         GameTooltip:Show()
     end)
@@ -176,18 +160,16 @@ function MinimapButton:JoinShared()
         db = function() return ns.db end,
     })
     -- And for the one Blackthornes window (UI/SharedWindow.lua).
-    if ns.SharedWindow then
-        ns.SharedWindow:Join({
-            key = "pets", order = 4, name = "Pets", icon = ICON,
-            open = function() MinimapButton:Open() end,
-            settings = function() if ns.SettingsUI then ns.SettingsUI:Toggle() end end,
-            -- The settings every Blackthornes addon shares (the rail's gear).
-            allAddons = function() if ns.SettingsUI then ns.SettingsUI:ShowAllAddons() end end,
-            db = function() return ns.db end,
-            -- The Pet, Compendium and Settings tabs show in it (UI/PetsTabs.lua).
-            host = ns.PetsTabs and ns.PetsTabs.host or nil,
-        })
-    end
+    ns.SharedWindow:Join({
+        key = "pets", order = 4, name = "Pets", icon = ICON,
+        open = function() MinimapButton:Open() end,
+        settings = function() if ns.SettingsUI then ns.SettingsUI:Toggle() end end,
+        -- The settings every Blackthornes addon shares (the rail's gear).
+        allAddons = function() if ns.SettingsUI then ns.SettingsUI:ShowAllAddons() end end,
+        db = function() return ns.db end,
+        -- The Pet, Compendium and Settings tabs show in it (UI/PetsTabs.lua).
+        host = ns.PetsTabs and ns.PetsTabs.host or nil,
+    })
 end
 
 --- Re-seat the button at its stored angle, using the current radius.

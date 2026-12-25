@@ -140,15 +140,9 @@ function TameRecord:Where()
     return zone, x, y
 end
 
---- The creature id in the pet's GUID ("Pet-0-1-2-3-4512-...", or a
---- "Creature-" one), or nil when the client does not say.
-local function PetNpcID()
-    local guid = Call(_G.UnitGUID, "pet")
-    if type(guid) ~= "string" then return nil end
-    local kind, npc = guid:match("^(%a+)%-[^%-]+%-[^%-]+%-[^%-]+%-[^%-]+%-(%d+)%-")
-    if kind == "Pet" or kind == "Creature" then return tonumber(npc) end
-    return nil
-end
+--- The creature id of the pet that is out, or nil when the client does not
+--- say.
+local function PetNpcID() return ns.Taming:NpcID(Call(_G.UnitGUID, "pet"), true) end
 
 --- Is the pet that is out the beast being tamed? A tame that failed leaves
 --- `pending` behind, and the hunter's old pet called back within the minute
@@ -306,11 +300,7 @@ function TameRecord:OnPet(_, unit)
     if unit and unit ~= "player" then return end
     local after = self.pending and function() TameRecord:Capture() end
         or function() TameRecord:NoteSpeed() end
-    if C_Timer and C_Timer.After then
-        C_Timer.After(SETTLE, after)
-    else
-        after()
-    end
+    C_Timer.After(SETTLE, after)
 end
 
 function TameRecord:OnEnable()

@@ -40,12 +40,7 @@ DemonSkills.READ_AFTER = 0.3
 
 local function Plain(value) return ns.PetStatus.Plain(value) end
 
-local function Read(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b, c, d = pcall(fn, ...)
-    if not ok then return nil end
-    return Plain(a), Plain(b), Plain(c), Plain(d)
-end
+local Read = ns.PetStatus.Try
 
 local function Data() return ns.DemonBooksData end
 
@@ -186,12 +181,7 @@ end
 -- The plan
 --------------------------------------------------------------------------------
 
-local function Ranks(skill)
-    local ranks = {}
-    for rank in pairs(skill) do ranks[#ranks + 1] = rank end
-    table.sort(ranks)
-    return ranks
-end
+local Ranks = ns.PetSkills.Ranks
 
 --- What a grimoire costs: the price a demon trainer asked, else the data's.
 function DemonSkills.Price(row)
@@ -374,11 +364,7 @@ end
 
 function DemonSkills:OnMerchant()
     if not DemonSkills.IsWarlock() then return end
-    if _G.C_Timer and _G.C_Timer.After then
-        _G.C_Timer.After(DemonSkills.READ_AFTER, function() DemonSkills:ReadMerchant() end)
-    else
-        self:ReadMerchant()
-    end
+    C_Timer.After(DemonSkills.READ_AFTER, function() DemonSkills:ReadMerchant() end)
 end
 
 function DemonSkills:OnEnable()

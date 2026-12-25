@@ -1,8 +1,8 @@
 -- Blackthornes Pets: its own pages in the one Settings window
 -- (UI/OneSettings.lua, step 4 of the build the owner said yes to,
 -- 2026-12-04). Words from the Pets word table. Every row writes the saved
--- key the old Settings page writes; no key was renamed. The old pages stay
--- until step 5. UI/Settings.lua joins with these pages.
+-- key the old Settings page writes; no key was renamed.
+-- UI/Settings.lua joins with these pages.
 
 local _, ns = ...
 local L = ns.L or setmetatable({ Format = string.format }, { __index = function(_, key) return key end })
@@ -81,7 +81,6 @@ local function Spot(kit, onFrame, setPlace, shown)
         { text = L["On Pet Frame"], value = 1 }, { text = L["Free"], value = 2 },
     }, function() return onFrame() and 1 or 2 end, function(value) setPlace(value == 1) end)
     kit:OnSync(function() Grey(row, control, not shown()) end)
-    return row
 end
 
 --------------------------------------------------------------------------------

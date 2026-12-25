@@ -34,9 +34,13 @@ local function Plain(value)
 end
 
 local function Number(value)
-    local ok, copy = pcall(function() return tonumber(value) end)
+    local ok, copy = pcall(function()
+        local number = tonumber(value)
+        if number and number == number then return number + 0 end
+    end)
     return ok and copy or nil
 end
+Waypoints.Read, Waypoints.Plain, Waypoints.Number = Read, Plain, Number
 
 local function Map() return type(_G.C_Map) == "table" and _G.C_Map or nil end
 
@@ -94,21 +98,8 @@ function Waypoints.English()
     return locale == nil or locale:sub(1, 2) == "en"
 end
 
--- [map ID] = the data's name, and the names the data knows, built once.
-local namesByMap, knownNames
-
-local function Known(name)
-    if not knownNames then
-        knownNames = {}
-        for zone in pairs(Waypoints.ZONE_MAPS) do knownNames[zone] = true end
-        local dungeons = ns.Sources and ns.Sources.DUNGEONS
-        for _, dungeon in pairs(type(dungeons) == "table" and dungeons or {}) do
-            if type(dungeon[1]) == "string" then knownNames[dungeon[1]] = true end
-            if type(dungeon[4]) == "string" then knownNames[dungeon[4]] = true end
-        end
-    end
-    return knownNames[name] == true
-end
+-- [map ID] = the data's name, built once.
+local namesByMap
 
 local function NameOfMap(mapID)
     if not namesByMap then
@@ -189,12 +180,12 @@ local translated = {}
 
 --- The data's name for a zone the client names in its own language
 --- (GetRealZoneText, a map's name). `mapID` is the map it names, when the
---- caller has it; else the character's dungeon, or the map they are on and
---- the maps it sits in. On an English client, or for a name the data
+--- caller has it; else the map the character is on and the maps it sits
+--- in. On an English client, or for a name the data
 --- already knows, the name as given.
 function Waypoints:DataZone(name, mapID)
     if type(name) ~= "string" or name == "" then return name end
-    if Known(name) or Waypoints.English() then return name end
+    if Waypoints.ZONE_MAPS[name] or Waypoints.English() then return name end
     local key = mapID and (name .. "|" .. mapID) or name
     if translated[key] then return translated[key] end
 
@@ -203,22 +194,8 @@ function Waypoints:DataZone(name, mapID)
         -- That very map: a spot on a cave's own map is not one on its zone's.
         found = NameOfMap(mapID)
     else
-        -- Inside a dungeon: the instance's own ID, which the data's
-        -- dungeons are keyed by ("389" Ragefire Chasm).
-        local ok, kind, instanceID = pcall(function()
-            local values = { _G.GetInstanceInfo() }
-            return values[2], values[8]
-        end)
-        local dungeons = ns.Sources and ns.Sources.DUNGEONS
-        kind = ok and Plain(kind) or nil
-        if kind and kind ~= "none" and type(dungeons) == "table" and Number(instanceID) then
-            local dungeon = dungeons[tostring(Number(instanceID))]
-            found = dungeon and dungeon[1]
-        end
-        if not found then
-            local map = Map()
-            found = self:DataNameOfMap(map and Number(Read(map.GetBestMapForUnit, "player")))
-        end
+        local map = Map()
+        found = self:DataNameOfMap(map and Number(Read(map.GetBestMapForUnit, "player")))
     end
     if found then translated[key] = found end
     return found or name

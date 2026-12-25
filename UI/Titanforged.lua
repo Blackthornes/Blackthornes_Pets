@@ -10,8 +10,7 @@
 -- The straight edges are colour gradients, so they stay sharp at any size;
 -- the shapes are Media/Frame/*.tga, drawn by tools/make_frame_art.py. The
 -- movement follows Motion.Level (UI/Widgets.lua): Subtle keeps the
--- portrait's light and drops the glint, Off keeps both still. Pets has no
--- Window effects setting yet, so it is always Full here.
+-- portrait's light and drops the glint, Off keeps both still.
 --
 -- Tradeskills' file, shared with Blackthornes Farmer and Equipment: each
 -- copies it, the art and the tool, and changes only the emblem the tool
@@ -90,7 +89,6 @@ end
 --- One side of the rim: a black hairline at the window's edge, the metal
 --- band, a black line inside it and a thin gold light inside that.
 local function Side(frame, side)
-    local bands = {}
 
     local function Band(offset, thickness, sublevel)
         local band = frame:CreateTexture(nil, "BORDER", nil, sublevel)
@@ -105,7 +103,6 @@ local function Side(frame, side)
             band:SetPoint("BOTTOM" .. side, x, offset)
             band:SetWidth(thickness)
         end
-        bands[#bands + 1] = band
         return band
     end
 
@@ -125,7 +122,6 @@ local function Side(frame, side)
     Band(RIM, 1, 3):SetColorTexture(EDGE[1], EDGE[2], EDGE[3], 1)
     Band(RIM + 1, 1, 4):SetColorTexture(LIGHT[1], LIGHT[2], LIGHT[3], 0.45)
 
-    return bands
 end
 
 -- Each corner is the top left piece turned by its texture coordinates:

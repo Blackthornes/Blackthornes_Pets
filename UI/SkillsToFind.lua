@@ -1,8 +1,9 @@
 -- Blackthornes Pets -- UI/SkillsToFind.lua
 -- Skills to Find, the Compendium tab's second view (the owner said build it
 -- from a mockup, 2026-11-26): a short to-do list of each skill rank the pet
--- out lacks (or a stabled pet, from My Pets' Show Them, as last seen), the closest beast that teaches it and Show the Way, then the
--- ranks that come later and what it has. "All Beasts" and "Skills to Find"
+-- out lacks (or a stabled pet, from My Pets' Show Them, as last seen), the
+-- closest beast that teaches it and Show the Way, then the ranks that come
+-- later and what it has. "All Beasts" and "Skills to Find"
 -- switch between the two at the top left of the Compendium.
 --
 -- Logic/PetSkills.lua works the list out (`PetSkills:CurrentToFind`, kept
@@ -256,12 +257,7 @@ function SkillsToFindUI.Lines(found)
     Section("now", L["You Can Tame These Now"], found.now or {})
     Section("later", L["Later"], found.later or {})
     Section("done", L["Done"], found.done or {})
-    for _, line in ipairs(lines) do
-        if line.section == "now" then
-            line.first = true
-            break
-        end
-    end
+    if #(found.now or {}) > 0 then lines[2].first = true end
     return lines
 end
 

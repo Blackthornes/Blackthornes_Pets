@@ -6,10 +6,9 @@
 -- It wears the whole house frame, like the pets window: the paw in the
 -- portrait, the name on the plate and the close gem. Above the list is the
 -- option bar (the family chooser, the search, then the tick boxes), and the
--- list's headings sort it. A click on a beast pins it on the map; a
--- Shift-click points the beast arrow at it (UI/BeastArrow.lua), and the
--- Arrow button by Settings shows or hides that arrow. The
--- choices are kept, account wide, in BlackthornesPetsDB.compendium.
+-- list's headings sort it. A click on a beast opens its sheet; a Shift-click
+-- points the beast arrow at it (UI/BeastArrow.lua). The choices are kept,
+-- account wide, in BlackthornesPetsDB.compendium.
 
 local _, ns = ...
 local L = ns.L
@@ -23,13 +22,6 @@ local WIDTH = ns.PetsTabs and ns.PetsTabs.WIDTH or 820
 local HEIGHT = ns.PetsTabs and ns.PetsTabs.HEIGHT or 586
 local PADDING = 18
 
---- How far in from the right edge the version sits: clear of the size grip
---- in the corner in the glass look (UI/GlassLook.lua).
-local function VersionInset()
-    local Glass = ns.GlassLook
-    local room = Glass and type(Glass.GripRoom) == "function" and Glass.GripRoom() or 0
-    return math.max(PADDING, room)
-end
 local EDGE_PAD = 11
 local HEADER = 44
 
@@ -242,8 +234,6 @@ function CompendiumUI:Build()
     -- Inside the one window, it closes with this one.
     frame:HookScript("OnHide", function() if ns.PetsTabs then ns.PetsTabs:Closed(frame) end end)
     frame:HookScript("OnHide", function() if ns.Compendium then ns.Compendium:LetGoSoon() end end)
-    -- The pets window puts its Feed button away while this is open.
-    if ns.UI and ns.UI.WatchCover then ns.UI:WatchCover(frame) end
     self:BuildHeader()
     self:BuildBar()
     self:BuildHeadings()
@@ -257,7 +247,7 @@ function CompendiumUI:Build()
     -- the version small and faint on the right. What a click does is the
     -- last line of each beast's hover.
     local version = Theme.CreateLabel(frame, "tiny", "dim", "RIGHT")
-    version:SetPoint("BOTTOMRIGHT", -VersionInset(), 14)
+    version:SetPoint("BOTTOMRIGHT", -ns.PetsTabs.VersionInset(), 14)
     version:SetText(ns.VersionLabel and ns.VersionLabel() or "")
     self.versionLabel = version
 
@@ -277,22 +267,11 @@ function CompendiumUI:BuildHeader()
     header:SetPoint("TOPRIGHT", -EDGE_PAD, -(EDGE_PAD + Band()))
     header:SetHeight(HEADER - EDGE_PAD)
 
-    local rule = header:CreateTexture(nil, "ARTWORK")
-    rule:SetPoint("BOTTOMLEFT")
-    rule:SetPoint("BOTTOMRIGHT")
-    rule:SetHeight(1)
-    if ns.GlassLook and type(ns.GlassLook.On) == "function" and ns.GlassLook.On() == true then
-        -- In glass a faint etched line; the open tab's gold line is the one accent.
-        rule:SetColorTexture(1, 1, 1, 0.08)
-    else
-        Theme.SetGradientAlpha(rule, "HORIZONTAL", "accent", 0.6, 0.05)
-    end
+    ns.PetsTabs.HeaderRule(header)
 
-    -- The house header (the owner, 2026-10-29): the search on the left past
-    -- the portrait, which reaches 48 pixels into the window, then the family
-    -- drop-down. What the old line under the plate said is on the hovers.
-    -- All Beasts | Skills to Find (the owner said build it from a mockup,
-    -- 2026-11-26): the second view is UI/SkillsToFind.lua.
+    -- The search on the left past the portrait, which reaches 48 pixels into
+    -- the window, then the family drop-down.
+    -- All Beasts | Skills to Find: the second view is UI/SkillsToFind.lua.
     -- In glass the header sits below the tabs, clear of the corner.
     local startX = Band() > 0 and (PADDING - EDGE_PAD) or 48
     local searchX = startX
@@ -311,9 +290,8 @@ function CompendiumUI:BuildHeader()
     search:SetWidth(260)
     self.search = search
 
-    -- A drop-down of every family (a player asked, the owner agreed
-    -- 2026-10-11; it was a stepper that went one family at a time), wide
-    -- enough for the longest name in either language.
+    -- A drop-down of every family, wide enough for the longest name in
+    -- either language.
     local options = self:FamilyOptions()
     local family = Widgets.CreateDropdown(header, options, function(value)
         CompendiumUI:Options().family = value or nil
@@ -383,8 +361,7 @@ function CompendiumUI:BuildBar()
     self.ticks = {}
     local previous
     for _, spec in ipairs(ticks) do
-        -- Chips, as every row that picks several things (they were
-        -- check boxes).
+        -- Chips, as every row that picks several things.
         local box = (Widgets.CreateToggleChip or Widgets.CreateCheckbox)(frame, spec.text, function(checked)
             CompendiumUI:Options()[spec.key] = checked
             CompendiumUI.offset = 0
@@ -451,10 +428,7 @@ end
 function CompendiumUI:BuildHeadings()
     local frame = self.frame
     self.headings = {}
-    if not self.columnsFitted then
-        self.columnsFitted = true
-        CompendiumUI.FitColumns(COLUMNS, function(text) return Theme.TextWidth("tiny", text) end)
-    end
+    CompendiumUI.FitColumns(COLUMNS, function(text) return Theme.TextWidth("tiny", text) end)
     for _, column in ipairs(COLUMNS) do
         local heading = CreateFrame("Button", nil, frame)
         heading:SetSize(column.width, 18)
@@ -639,10 +613,7 @@ end
 --- Is the glass look on (UI/GlassLook.lua)? There the Teaches column is
 --- plain words, not tags (the row's hover still lists what taming
 --- teaches), and the filters are switches.
-function CompendiumUI.InGlass()
-    local Glass = ns.GlassLook
-    return Glass ~= nil and type(Glass.On) == "function" and Glass.On() == true
-end
+CompendiumUI.InGlass = ns.PetsTabs.OnTop
 
 --- Lay a row's skill tags out in the Teaches column, left to right, on up
 --- to TAG_LINES lines. Returns false when they do not fit, and the row
@@ -741,15 +712,9 @@ function CompendiumUI:BuildRow(index)
     row.wash:Hide()
 
     -- The family's icon in a fine metal frame, the beast's name past it.
-    local slot = CreateFrame("Frame", nil, row)
-    slot:SetSize(FAMILY_ICON_SIZE, FAMILY_ICON_SIZE)
+    local slot
+    slot, row.familyIcon = Widgets.IconSlot(row, FAMILY_ICON_SIZE)
     slot:SetPoint("LEFT", row, "LEFT", COLUMNS[1].x, 0)
-    Theme.Fill(slot, "well")
-    Theme.Border(slot, "metal")
-    row.familyIcon = slot:CreateTexture(nil, "ARTWORK")
-    row.familyIcon:SetPoint("TOPLEFT", 1, -1)
-    row.familyIcon:SetPoint("BOTTOMRIGHT", -1, 1)
-    if row.familyIcon.SetTexCoord then row.familyIcon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
     row.name = Cell(row, COLUMNS[1], "small", "text", NAME_INDENT)
     row.family = Cell(row, COLUMNS[2], "small", "text")
     row.level = Cell(row, COLUMNS[3], "small", "text")
@@ -832,19 +797,6 @@ function CompendiumUI:ZoneText(entry)
     return Compendium().ShownZone(entry.zone)
 end
 
---- "1.2" in green when quicker than usual, amber when slower, with "tamed"
---- under it when the number was read off a real pet.
-function CompendiumUI:SpeedCell(entry)
-    local text = Compendium().SpeedText(entry)
-    if not text then return Colored("dim", "-") end
-    if entry.speed < USUAL_SPEED then
-        text = Colored("good", text)
-    elseif entry.speed > USUAL_SPEED then
-        text = Colored("warn", text)
-    end
-    return text
-end
-
 function CompendiumUI:FillRow(row, entry, level)
     row.entry = entry
     if not entry then
@@ -857,7 +809,7 @@ function CompendiumUI:FillRow(row, entry, level)
     local levelText = Compendium().LevelText(entry)
     if Compendium():CanTame(entry, level) == false then levelText = Colored("loss", levelText) end
     row.level:SetText(levelText)
-    row.speed:SetText(self:SpeedCell(entry))
+    row.speed:SetText(CompendiumUI.SpeedWords(entry))
     row.zone:SetText(self:ZoneText(entry))
     -- The family's icon is set only when the family changes: the list
     -- redraws as it scrolls.
@@ -918,12 +870,7 @@ function CompendiumUI:ShowTooltip(row)
     kind[#kind + 1] = entry.family or L["Family not known yet"]
     GameTooltip:AddLine(table.concat(kind, " "), 1, 1, 1)
     if entry.diet then
-        -- The data's diet words ("Meat, Fish") as players read them.
-        local words = {}
-        for word in entry.diet:gmatch("[^,]+") do
-            words[#words + 1] = ns.PetFood.Label((word:gsub("^%s+", ""):gsub("%s+$", "")))
-        end
-        GameTooltip:AddLine(L.Format("Eats %s", table.concat(words, ", ")), 0.9, 0.9, 0.9, true)
+        GameTooltip:AddLine(L.Format("Eats %s", CompendiumUI.DietWords(entry)), 0.9, 0.9, 0.9, true)
     end
 
     local levelText = C.LevelText(entry)
@@ -1093,15 +1040,9 @@ function CompendiumUI:BuildSheet()
     local inner = SHEET_WIDTH - SHEET_PAD * 2
 
     -- The family's icon, the beast's name and what it is.
-    local slot = CreateFrame("Frame", nil, sheet)
-    slot:SetSize(SHEET_ICON, SHEET_ICON)
+    local slot
+    slot, sheet.icon = Widgets.IconSlot(sheet, SHEET_ICON)
     slot:SetPoint("TOPLEFT", SHEET_PAD, -SHEET_PAD)
-    Theme.Fill(slot, "well")
-    Theme.Border(slot, "metal")
-    sheet.icon = slot:CreateTexture(nil, "ARTWORK")
-    sheet.icon:SetPoint("TOPLEFT", 1, -1)
-    sheet.icon:SetPoint("BOTTOMRIGHT", -1, 1)
-    if sheet.icon.SetTexCoord then sheet.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
     sheet.name = Theme.CreateLabel(sheet, "large", "accentHi")
     sheet.name:SetPoint("TOPLEFT", slot, "TOPRIGHT", 10, -2)
     sheet.name:SetWidth(inner - SHEET_ICON - 10 - 24)
@@ -1112,13 +1053,8 @@ function CompendiumUI:BuildSheet()
     sheet.kind:SetWordWrap(true)
 
     -- The red close gem (the X) in its top right corner.
-    local close
-    if ns.Titanforged and ns.Titanforged.CloseGem then
-        close = ns.Titanforged.CloseGem(sheet, function() CompendiumUI:CloseSheet() end)
-        close:SetSize(20, 20)
-    else
-        close = Widgets.CreateButton(sheet, "X", function() CompendiumUI:CloseSheet() end, { width = 20, height = 20 })
-    end
+    local close = ns.Titanforged.CloseGem(sheet, function() CompendiumUI:CloseSheet() end)
+    close:SetSize(20, 20)
     close:ClearAllPoints()
     close:SetPoint("TOPRIGHT", sheet, "TOPRIGHT", -8, -8)
     sheet.close = close
@@ -1375,7 +1311,6 @@ function CompendiumUI:FillSheet(entry)
         button:SetAlpha(where and 1 or 0.45)
         button:EnableMouse(where)
     end
-    sheet.bottom = y - 24
 end
 
 --------------------------------------------------------------------------------

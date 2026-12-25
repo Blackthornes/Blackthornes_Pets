@@ -42,12 +42,7 @@ end
 --- (the owner, 2026-11-12): the one window, its docked spots, the small
 --- windows and each addon's own. Settings and data stay the same.
 function SettingsUI:ResetAllWindows()
-    local shared = ns.SharedWindow
-    if shared and shared.ResetAllSpots then
-        shared.ResetAllSpots()
-    else
-        SettingsUI:ResetPositions()
-    end
+    ns.SharedWindow.ResetAllSpots()
     ns.Print(L["Every window is back in its first spot."])
 end
 
@@ -95,10 +90,7 @@ function SettingsUI:RestoreDefaults()
         db[key] = value
     end
     if type(ns.charDB) == "table" then
-        local charDefaults = ns.CHAR_DEFAULTS or {}
-        for _, key in ipairs(SettingsUI.CHAR_SETTING_KEYS) do
-            ns.charDB[key] = charDefaults[key]
-        end
+        for _, key in ipairs(SettingsUI.CHAR_SETTING_KEYS) do ns.charDB[key] = nil end
     end
 
     -- Said after the reload, once. The one Settings window's Set Default
@@ -133,9 +125,6 @@ function SettingsUI.PetClass()
     return nil
 end
 
--- Old page keys a caller may still name, and where they went.
-SettingsUI.OLD_PAGES = { general = "panels", all = "all", about = "all" }
-
 --- Read the rows showing again, after something changed a setting.
 function SettingsUI:Refresh()
     if ns.OneSettings and ns.OneSettings.Refresh then ns.OneSettings:Refresh() end
@@ -149,15 +138,10 @@ function SettingsUI:OnBeastArrowChanged()
     self:Refresh()
 end
 
---- Open the one Settings window on Pets, on `pageKey` when given.
-function SettingsUI:Show(pageKey)
+--- Open the one Settings window on Pets.
+function SettingsUI:Show()
     if not ns.OneSettings then return end
-    local key = pageKey and (SettingsUI.OLD_PAGES[pageKey] or pageKey) or nil
-    if key == "all" then
-        ns.OneSettings:Open("all")
-    else
-        ns.OneSettings:Open("pets", key)
-    end
+    ns.OneSettings:Open("pets")
     -- The Feed button sits a layer above every window: it goes while the
     -- window is open (UI/MainWindow.lua).
     local frame = ns.OneSettings:Frame()
@@ -223,7 +207,6 @@ function SettingsUI:RegisterGameOptions()
         SettingsUI:Show()
     end, { width = wide, height = 24 })
     open:SetPoint("LEFT", label, "RIGHT", 12, 0)
-    self.optionsOpen = open
 
     self.optionsPanel = panel
 
@@ -233,7 +216,6 @@ function SettingsUI:RegisterGameOptions()
         registered = pcall(function()
             local category = Settings.RegisterCanvasLayoutCategory(panel, TITLE)
             Settings.RegisterAddOnCategory(category)
-            SettingsUI.optionsCategory = category
         end)
     end
 
@@ -272,7 +254,6 @@ function SettingsUI:SetMuteSounds(on)
         ns.db.muteSounds = on
         ns.db.muteSoundsAt = at
     end
-    if self.Refresh and self.frame and self.frame:IsShown() then pcall(self.Refresh, self) end
 end
 
 ns.RegisterCommand("mute", L["turn every Blackthornes sound off or back on (on/off)"], function(arg)
@@ -295,6 +276,8 @@ ns.commands.config = ns.commands.settings
 --------------------------------------------------------------------------------
 
 if ns.SharedChoices then
+    local TRAVEL = { arrowRoute = "SetOn", arrowTeleports = "SetTeleports", arrowDanger = "SetDanger",
+        arrowTrail = "SetTrail", arrowCorpse = "SetCorpse" }
     local function WriteShared(choice, value)
         if not ns.db then return end
         if choice == "textSize" then
@@ -307,16 +290,8 @@ if ns.SharedChoices then
             if ns.TomTom then ns.TomTom:SetOn(value and true or false) end
         elseif choice == "arrowBy" then
             if ns.Polestar then ns.Polestar:SetBy(value) end
-        elseif choice == "arrowRoute" then
-            if ns.Travel then ns.Travel:SetOn(value and true or false) end
-        elseif choice == "arrowTeleports" then
-            if ns.Travel and ns.Travel.SetTeleports then ns.Travel:SetTeleports(value and true or false) end
-        elseif choice == "arrowDanger" then
-            if ns.Travel and ns.Travel.SetDanger then ns.Travel:SetDanger(value and true or false) end
-        elseif choice == "arrowTrail" then
-            if ns.Travel and ns.Travel.SetTrail then ns.Travel:SetTrail(value and true or false) end
-        elseif choice == "arrowCorpse" then
-            if ns.Travel and ns.Travel.SetCorpse then ns.Travel:SetCorpse(value and true or false) end
+        elseif TRAVEL[choice] then
+            ns.Travel[TRAVEL[choice]](ns.Travel, value and true or false)
         elseif choice == "arrowSize" then
             if ns.BeastArrowUI then ns.BeastArrowUI:SetSize(value) end
         elseif choice == "muteSounds" then

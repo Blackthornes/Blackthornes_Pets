@@ -99,14 +99,12 @@ L["Beast %d"] = "Wildtier %d"
 
 -- Food
 L["%s, which it doesn't eat"] = "%s, das es nicht frisst"
-L["too low level"] = "zu niedrige Stufe"
 L["buff food, which you've chosen not to feed"] = "Buff-Essen, das du nicht verfüttern willst"
 L["full"] = "voll"
 L["half"] = "halb"
 L["little"] = "wenig"
 L["refused"] = "verweigert"
 L["None in your bags"] = "Keins in deinen Taschen"
-L["%s (%s), %d in bags"] = "%s (%s), %d in den Taschen"
 L["running low"] = "wird knapp"
 L["You have no food %s will eat."] = "Du hast kein Futter, das %s frisst."
 L["your pet"] = "dein Begleiter"
@@ -125,7 +123,6 @@ L["list the food in your bags and whether your pet will eat it"] =
     "zeigt das Futter in deinen Taschen und ob dein Begleiter es frisst"
 
 -- The pet's status
-L["%s (%d%% damage)"] = "%s (%d%% Schaden)"
 L["falling"] = "sinkt"
 L["rising"] = "steigt"
 L["%s free (%d total, %d spent)"] = "%s frei (%d insgesamt, %d ausgegeben)"
@@ -286,7 +283,6 @@ L["Frost"] = "Frost"
 L["Shadow"] = "Schatten"
 L["Arcane"] = "Arkan"
 L["%.2f seconds"] = "%.2f Sekunden"
-L["%d to %d (%.1f a second)"] = "%d bis %d (%.1f pro Sekunde)"
 L["%d to %d"] = "%d bis %d"
 L["%s %d"] = "%s %d"
 L["open the pets window (so does /bpet on its own)"] = "öffnet das Begleiterfenster (wie /bpet allein)"
@@ -295,7 +291,6 @@ L["No pet out."] = "Kein Begleiter draußen."
 -- The minimap button
 L["Click to open"] = "Klicken zum Öffnen"
 L["Right-click for settings"] = "Rechtsklick für die Einstellungen"
-L["Click for settings"] = "Klicken für die Einstellungen"
 L["Drag to move it round the minimap"] = "Ziehen verschiebt ihn um die Minikarte"
 
 -- Settings
@@ -651,14 +646,7 @@ L["Every Pets setting is back to how it started."] = "Alle Pets-Einstellungen si
 -- The Skills Grid (2026-11-26)
 L["List"] = "Liste"
 L["Grid"] = "Raster"
-L["Your pet knows it"] = "Dein Begleiter kann es"
-L["You can get it now"] = "Du kannst es jetzt bekommen"
 L["Needs a higher level"] = "Braucht eine höhere Stufe"
-L["Beast Training"] = "Tierausbildung"
-L["pet trainer"] = "Tierausbilder"
-L["Rank %d: %s, %s"] = "Rang %d: %s, %s"
-L["Rank %d: %s"] = "Rang %d: %s"
-L["Rank %d at level %d"] = "Rang %d ab Stufe %d"
 
 -- The Beast Sheet (2026-11-26)
 L["Click to see more."] = "Klicken zeigt mehr."

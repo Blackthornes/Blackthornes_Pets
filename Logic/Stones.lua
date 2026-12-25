@@ -68,19 +68,9 @@ end
 
 --- Is there a Healthstone in the bags? nil when the client won't say.
 function Stones:HasHealthstone()
-    local fn = (C_Item and C_Item.GetItemCount) or _G.GetItemCount
-    if type(fn) ~= "function" then return nil end
-    local read = false
-    for _, id in ipairs(self.HEALTHSTONES) do
-        local ok, count = pcall(fn, id)
-        count = ok and Plain(count) or nil
-        if type(count) == "number" then
-            read = true
-            if count > 0 then return true end
-        end
-    end
-    if read then return false end
-    return nil
+    local count = self:HealthstoneCount()
+    if count == nil then return nil end
+    return count > 0
 end
 
 --- How many of these items the bags hold in all, or nil when the client
@@ -244,19 +234,8 @@ end
 --- The unit that carries the warlock's Soulstone, or nil. Its buff's end
 --- time comes second when the game shows it.
 function Stones:SoulstoneHolder()
-    for _, unit in ipairs(self.Units()) do
-        local has, ends = self:HasSoulstone(unit)
-        if has then return unit, ends end
-    end
-    return nil
-end
-
---- Seconds left on the Soulstone, or nil when it is on nobody or the game
---- hides its time (a dungeon hides buffs).
-function Stones:SoulstoneLeft()
-    local unit, ends = self:SoulstoneHolder()
-    if not unit then return nil end
-    return Stones.LeftOf(ends)
+    local _, unit, ends = self:SoulstoneLook()
+    return unit, ends
 end
 
 --- Seconds left until `ends` (GetTime's clock), or nil when the game gave
@@ -270,12 +249,6 @@ function Stones.LeftOf(ends)
     local left = ends - now
     if left <= 0 then return nil end
     return left
-end
-
---- Is the Soulstone on anyone? True, false, or nil when it was seen on
---- nobody and someone's buffs could not be read.
-function Stones:SoulstoneOnSomeone()
-    return (self:SoulstoneLook())
 end
 
 --- One walk over the group for the Soulstone: true with the unit that has
@@ -343,7 +316,7 @@ function Stones:Check()
         end
     end
     if self.Knows(self.SOUL_SPELLS) then
-        local onSomeone = self:SoulstoneOnSomeone()
+        local onSomeone = self:SoulstoneLook()
         if onSomeone then
             self.soulTold = nil
         elseif onSomeone == nil then
@@ -360,10 +333,6 @@ end
 --- A fight ended: look a moment later.
 function Stones:FightOver()
     if not self:IsOn() then return end
-    if not (C_Timer and C_Timer.After) then
-        self:Check()
-        return
-    end
     self.token = (self.token or 0) + 1
     local token = self.token
     C_Timer.After(self.AFTER, function()
@@ -384,15 +353,7 @@ function Stones:OnEnable()
 end
 
 ns.RegisterCommand("stones", L["remind you after a fight when your Healthstone or Soulstone is missing (on, off)"], function(rest)
-    local word = (rest or ""):lower():match("^%s*(%S*)")
-    local on
-    if word == "on" then
-        on = true
-    elseif word == "off" then
-        on = false
-    else
-        on = not Stones:IsOn()
-    end
+    local on = ns.OnOff(rest, Stones:IsOn())
     Stones:Set(on)
     ns.Print(on and L["Stone reminder: on."] or L["Stone reminder: off."])
 end)

@@ -15,18 +15,7 @@ local PetXP = ns.NewModule("PetXP")
 -- seconds in does not read as a huge rate.
 PetXP.MIN_SECONDS = 60
 
-local function Plain(value)
-    local P = ns.PetStatus and ns.PetStatus.Plain
-    if P then return P(value) end
-    return value
-end
-
-local function Call(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b = pcall(fn, ...)
-    if not ok then return nil end
-    return Plain(a), Plain(b)
-end
+local Call = ns.PetStatus.Try
 
 local function Num(value)
     if type(value) == "number" then return value end
@@ -35,15 +24,6 @@ end
 
 local function Now()
     return (type(GetTime) == "function" and GetTime()) or 0
-end
-
--- The creature the pet is, from its GUID, or nil when the game won't say.
-local function NpcID()
-    local guid = Call(_G.UnitGUID, "pet")
-    if type(guid) ~= "string" then return nil end
-    local kind, npc = guid:match("^(%a+)%-[^%-]+%-[^%-]+%-[^%-]+%-[^%-]+%-(%d+)%-")
-    if kind == "Pet" or kind == "Creature" then return tonumber(npc) end
-    return nil
 end
 
 --- The pet's XP now, or nil when there is no hunter pet that earns any.
@@ -60,7 +40,7 @@ function PetXP:Read()
     local level = Num(Call(UnitLevel, "pet")) or 0
     local playerLevel = Num(Call(UnitLevel, "player")) or level
     return {
-        name = name, level = level, xp = xp, max = max, npcID = NpcID(),
+        name = name, level = level, xp = xp, max = max, npcID = ns.Taming:NpcID(Call(_G.UnitGUID, "pet"), true),
         playerLevel = playerLevel,
         capped = playerLevel > 0 and level >= playerLevel,
     }
@@ -71,10 +51,6 @@ end
 --------------------------------------------------------------------------------
 
 PetXP.sessions = {}
-
-local function KeyOf(read)
-    return read.name or "?"
-end
 
 -- Is this read another pet than the session's? Two pets can share a name.
 -- A different creature settles it; so does a level that is lower, or more
@@ -87,12 +63,12 @@ end
 --- The session for this pet, made when first seen, and made afresh when
 --- another pet of the same name is out.
 function PetXP:Session(read)
-    local key = KeyOf(read)
+    local key = read.name or "?"
     local s = self.sessions[key]
     if not s or AnotherPet(s, read) then
         s = {
             started = Now(), startFraction = read.xp / read.max,
-            startLevel = read.level, gained = 0, kills = 0, lastGain = nil,
+            startLevel = read.level, gained = 0, lastGain = nil,
             lastXP = read.xp, lastLevel = read.level, lastMax = read.max,
             levelStarted = nil, npcID = read.npcID,
         }
@@ -120,7 +96,6 @@ function PetXP:Update(read)
     end
     if gain > 0 then
         s.gained = s.gained + gain
-        s.kills = s.kills + 1
         s.lastGain = gain
     end
     s.lastXP, s.lastLevel, s.lastMax = read.xp, read.level, read.max
@@ -165,7 +140,3 @@ function PetXP.Minutes(seconds)
     return math.max(1, math.floor((seconds or 0) / 60 + 0.5))
 end
 
---- Forget every session (tests).
-function PetXP:Clear()
-    self.sessions = {}
-end
