@@ -8,7 +8,7 @@
 --   1. Classic (Data/Compendium.lua): every tameable beast of patch 1.12.
 --   2. Forever, shipped (Data/ForeverBeasts.lua): where beasts were seen on
 --      Forever (SEEN, by name), beasts tamed there (TAMED, by creature id)
---      and new beasts a Forever source names (FOUND).
+--      and new beasts a Forever source names (Found).
 --   3. This account's own tames (Logic/TameRecord.lua, `tamedBeasts`).
 --
 -- A field nothing knows stays empty; nothing here guesses.
@@ -156,7 +156,7 @@ function Compendium:All()
     end
 
     -- New beasts a Forever source names.
-    for _, found in ipairs(forever.FOUND or {}) do
+    for _, found in ipairs(forever.Found and forever.Found() or {}) do
         -- By id when the source gives one: Forever reuses Classic names for
         -- new creatures (a second Galestrider, a Greater Tarantula of its own).
         local entry
@@ -209,6 +209,34 @@ end
 --- Forget the built list, so the next look takes in a new tame.
 function Compendium:Invalidate()
     self.entries, self.byID = nil, nil
+end
+
+-- How long the list is kept once every Pets window has closed, in seconds.
+Compendium.KEEP = 60
+
+--- Is a Pets window open, or the Beast Sheet left on a beast? The windows
+--- hold beasts from the list, so it stays for them.
+local function InUse()
+    for _, window in ipairs({ ns.UI or false, ns.CompendiumUI or false, ns.MyPetsUI or false }) do
+        local frame = window and window.frame
+        if frame and frame:IsShown() then return true end
+    end
+    return ns.CompendiumUI ~= nil and ns.CompendiumUI.picked ~= nil
+end
+
+--- A Pets window closed: let the beast list go a little later, unless one is
+--- open again by then. The next look builds it again.
+function Compendium:LetGoSoon()
+    if self.letGoDue or not self.entries then return end
+    if not (C_Timer and type(C_Timer.After) == "function") then return end
+    self.letGoDue = true
+    C_Timer.After(Compendium.KEEP, function()
+        Compendium.letGoDue = nil
+        if InUse() then return end
+        Compendium:Invalidate()
+        if ns.PetSkills then ns.PetSkills.DropBeasts() end
+        if ns.CompendiumUI then ns.CompendiumUI.lines = nil end
+    end)
 end
 
 function Compendium:Get(id)

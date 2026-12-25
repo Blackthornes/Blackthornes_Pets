@@ -461,6 +461,12 @@ function PetSkills.BeastIndex()
     return beastIndex
 end
 
+--- Let go of what was laid out from the Compendium's list, when that goes.
+function PetSkills.DropBeasts()
+    beastIndex, beastIndexOf = nil, nil
+    PetSkills.toFindKept = nil
+end
+
 --- The zone you are in, by the data's English name, or nil.
 function PetSkills.ZoneHere()
     local zone = Read(_G.GetRealZoneText)
@@ -474,6 +480,10 @@ end
 
 --- How many zones lie between two, walking the zone borders Guide Me uses
 --- (Logic/Travel.lua). FAR for another continent or a zone it does not know.
+---
+--- The answers from the last zone asked about are kept: one list asks the way
+--- to the same few zones many times over, and the borders never change.
+local awayFrom, awayTo
 function PetSkills.ZonesAway(from, to)
     if not (from and to) then return PetSkills.FAR end
     local Travel = ns.Travel
@@ -481,9 +491,14 @@ function PetSkills.ZonesAway(from, to)
     local a = zoneOf and zoneOf(from) or from
     local b = zoneOf and zoneOf(to) or to
     if a == b then return 0 end
-    local path = Travel and Travel.ZonePath and Travel.ZonePath(a, b)
-    if path then return #path - 1 end
-    return PetSkills.FAR
+    if awayFrom ~= a then awayFrom, awayTo = a, {} end
+    local away = awayTo[b]
+    if not away then
+        local path = Travel and Travel.ZonePath and Travel.ZonePath(a, b)
+        away = path and #path - 1 or PetSkills.FAR
+        awayTo[b] = away
+    end
+    return away
 end
 
 local familyOfName
@@ -513,15 +528,17 @@ function PetSkills:ClosestBeast(name, rank, here, hunterLevel)
     local list = PetSkills.BeastIndex()[name .. "#" .. tostring(rank)]
     if not list then return nil end
     local skill = Data().SKILLS[name]
-    local best, bestKey
+    local best
+    -- Two tables, the best so far and the one looked at, used in turn.
+    local bestKey, key = {}, {}
     for _, entry in ipairs(list) do
         local odd = PetSkills.BeastCan(skill, entry) and 0 or 1
         local tame = (hunterLevel and entry.min and entry.min > hunterLevel) and 1 or 0
         local inside = (entry.x and entry.y) and 0 or 1
         local away = PetSkills.ZonesAway(here, entry.zone) + (entry.rank and PetSkills.RANK_ZONES or 0)
-        local key = { odd, tame, inside, away, entry.min or 999, entry.name or "" }
-        local better = not bestKey
-        if bestKey then
+        key[1], key[2], key[3], key[4], key[5], key[6] = odd, tame, inside, away, entry.min or 999, entry.name or ""
+        local better = not best
+        if best then
             for i = 1, #key do
                 if key[i] ~= bestKey[i] then
                     better = key[i] < bestKey[i]
@@ -529,7 +546,7 @@ function PetSkills:ClosestBeast(name, rank, here, hunterLevel)
                 end
             end
         end
-        if better then best, bestKey = entry, key end
+        if better then best, bestKey, key = entry, key, bestKey end
     end
     return best
 end

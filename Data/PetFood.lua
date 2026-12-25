@@ -290,6 +290,8 @@ if forever then
         byID[itemID] = food[1]
         if food[2] and not byName[food[2]] then byName[food[2]] = food[1] end
     end
+    -- Laid in: the list itself is not needed again.
+    ns.ForeverPetFood = nil
 end
 
 local lowerWords = {}
@@ -320,7 +322,6 @@ local function Eats(foods)
 end
 
 ns.PetFood = {
-    DIETS = DIETS,
     DIET_WORDS = DIET_WORDS,
     byID = byID,
     byName = byName,

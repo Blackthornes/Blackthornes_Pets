@@ -40,11 +40,12 @@ suite.check("with its lists", #bear.also == 2 and bear.also[2] == "Dun Morogh"
     and #bear.respawn == 2 and bear.respawn[1] == 60 and bear.respawn[2] == 90)
 suite.check("a short line leaves the rest out", wolf.max == 2 and wolf.rank == nil and wolf.zone == nil and wolf.also == nil)
 suite.check("each read gives new rows", data.Beasts()[1] ~= data.Beasts()[1])
-suite.check("no list of tables is held from login", data.BEASTS == nil and ns.ForeverBeasts.SEEN == nil)
+suite.check("no list of tables is held from login", data.BEASTS == nil and ns.ForeverBeasts.SEEN == nil
+    and ns.ForeverBeasts.FOUND == nil)
 
 local dupe
 ids = {}
-for _, found in ipairs(ns.ForeverBeasts.FOUND) do
+for _, found in ipairs(ns.ForeverBeasts.Found()) do
     suite.check("no Forever find names a website", found.source == nil, found.name)
     if found.id then
         if ids[found.id] then dupe = found.id end

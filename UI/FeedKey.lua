@@ -297,14 +297,11 @@ end
 function FeedKey:OnEnable()
     self:Build()
     -- The pet dying is noted at once, so the key revives rather than calls
-    -- once its body is gone; the fight ending re-arms the key.
+    -- once its body is gone; the fight ending re-arms the key (Food:Update).
     ns.RegisterPetEvent(self, "UNIT_HEALTH", function(_, _, unit)
         if ns.PetStatus.Plain(unit) == "pet" and PetIsDead() then FeedKey.petDead = true end
     end)
     ns.RegisterPetEvent(self, "UNIT_SPELLCAST_SUCCEEDED", function(_, _, unit, _, spellID)
         if ns.PetStatus.Plain(unit) == "player" then FeedKey:OnCast(spellID) end
-    end)
-    ns.RegisterEvent(self, "PLAYER_REGEN_ENABLED", function()
-        if ns.PetStatus then ns.PetStatus:Update() end
     end)
 end

@@ -5,7 +5,13 @@ local env = dofile(lfs_cwd .. "/tools/testenv.lua")
 local suite = env.NewSuite("foreverpetfood")
 
 local ns = env.Load()
-local PetFood, Forever = ns.PetFood, ns.ForeverPetFood
+local PetFood = ns.PetFood
+suite.check("the client's list is let go once it is laid in", ns.ForeverPetFood == nil and PetFood.DIETS == nil)
+
+-- Read again here, to compare with.
+local read = {}
+assert(loadfile(lfs_cwd .. "/Data/ForeverPetFood.lua"))("Blackthornes_Pets", read)
+local Forever = read.ForeverPetFood
 
 suite.check("the client's list is loaded", type(Forever) == "table" and type(Forever.FOOD) == "table")
 

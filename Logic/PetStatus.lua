@@ -48,14 +48,39 @@ end
 
 PetStatus.Plain = Plain
 
+-- Each path's parts, split once: these are asked many times a fight.
+local paths = {}
+
+--- The function at a path ("C_PetInfo.GetPetLoyalty") now, or nil. The parts
+--- are kept, never the function, since another addon may put its own there.
 local function Resolve(path)
+    local parts = paths[path]
+    if not parts then
+        parts = {}
+        for part in path:gmatch("[^.]+") do parts[#parts + 1] = part end
+        paths[path] = parts
+    end
     local value = _G
-    for part in path:gmatch("[^.]+") do
+    for i = 1, #parts do
         if type(value) ~= "table" then return nil end
-        value = value[part]
+        value = value[parts[i]]
     end
     if type(value) == "function" then return value end
     return nil
+end
+
+PetStatus.Resolve = Resolve
+
+--- `count` values with any secret ones turned to nil, making no table.
+local function AllPlain(count, value, ...)
+    if count < 1 then return end
+    if count == 1 then return Plain(value) end
+    return Plain(value), AllPlain(count - 1, ...)
+end
+
+local function Answer(ok, ...)
+    if not ok then return end
+    return AllPlain(select("#", ...), ...)
 end
 
 --- Call a global or a dotted C_ function inside a pcall. Returns its values
@@ -63,11 +88,7 @@ end
 local function Call(path, ...)
     local fn = Resolve(path)
     if not fn then return end
-    local results = { pcall(fn, ...) }
-    if not results[1] then return end
-    local out = {}
-    for i = 2, table.maxn(results) do out[i - 1] = Plain(results[i]) end
-    return unpack(out, 1, table.maxn(results) - 1)
+    return Answer(pcall(fn, ...))
 end
 
 local function Number(value)

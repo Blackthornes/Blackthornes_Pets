@@ -3093,6 +3093,29 @@ Ten faults and two savings from a review of the whole addon. Tested in
   `window`, not `glass`: the glass look draws `glass` see-through. The bug
   pattern check `see-through-card` keeps it so.
 
+## Pets speed savings (2026-12-25)
+
+Each is guarded by `tools/test_petspeed.lua`.
+
+- **Client calls.** `PetStatus.Resolve` keeps a path's parts, never the
+  function, and `Call` makes no tables. `Logic/Taming.lua` uses it too.
+- **A pet's changed numbers** (the stat events) redraw only how it fights
+  (`UI:RefreshFight`). The whole tab is laid out again only when that part
+  grows or shrinks.
+- **A fight's end** redraws the Pet tab once: `Food:Update` tells the feed
+  key too, so the key has no handler of its own for it.
+- **The Compendium's beasts** (about 700 KB) are let go 60 seconds after the
+  last Pets window closes (`Compendium:LetGoSoon`), and built again on the
+  next look, in a few milliseconds. Anything new that keeps entries or a
+  list made from them while its window is shut must let go there too
+  (`PetSkills.DropBeasts`).
+- **Data at rest.** `ForeverBeasts.Found()` is a function, so its rows are
+  made only while the beast list is built. `ns.ForeverPetFood` is dropped
+  once `Data/PetFood.lua` has laid it in. Beasts that teach the same skills
+  share one list, so never write to a list in `BeastSkills.BEASTS`.
+- **Zones away.** `PetSkills.ZonesAway` keeps the answers from the last zone
+  asked about.
+
 ## Shared speed savings (2026-12-25)
 
 Shared, the same in all five: `Logic/Travel.lua` (FILE_VERSION 12),
