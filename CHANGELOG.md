@@ -4,6 +4,23 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 1.30.2
+
+For WoW: Forever (interface 16001). `/reload` is enough after updating.
+
+- **Fix.** Closing the beast arrow on a trip closes its step box too.
+- **Fix.** Window Locations: Set Default puts the Pets windows and the Feed button back in their first spots.
+- **Fix.** With the Beast Sheet open, the list's Family and Where no longer cover Level and Teaches.
+- **Fix.** The Beast Sheet changes when you level up or tame a new pet.
+- **Fix.** A beast tamed where the game gives no position keeps the spot already known for it.
+- **Fix.** Changing Window Size keeps Pets inside the one window.
+- **Fix.** Beasts that share a name are listed lowest level first.
+- **Fix.** `/bpet taming` also lists the skills a pet trainer teaches or a pet starts with.
+- **Fix.** On the pet frame, a drag or a right-click no longer moves the spot you saved for the Feed button, the Pet Strip or the Pet XP bar.
+- **Fix.** Find a Setting leaves out Colors: when your Window Style hides it.
+- **Fix.** Floating panels close the gap when the step box moves off their shelf.
+- **Fix.** What's New uses the font you picked.
+
 ## 1.30.1
 
 **This round of updates is all about making the Blackthornes addons faster and lighter on memory.** Here is what got better.

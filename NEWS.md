@@ -23,6 +23,22 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.30.2
+
+Fixes and changes:
+- Closing the beast arrow on a trip closes its step box too.
+- Window Locations: Set Default puts the Pets windows and the Feed button back in their first spots.
+- With the Beast Sheet open, the list's Family and Where no longer cover Level and Teaches.
+- The Beast Sheet changes when you level up or tame a new pet.
+- A beast tamed where the game gives no position keeps the spot already known for it.
+- Changing Window Size keeps Pets inside the one window.
+- Beasts that share a name are listed lowest level first.
+- `/bpet taming` also lists the skills a pet trainer teaches or a pet starts with.
+- On the pet frame, a drag or a right-click no longer moves the spot you saved for the Feed button, the Pet Strip or the Pet XP bar.
+- Find a Setting leaves out Colors: when your Window Style hides it.
+- Floating panels close the gap when the step box moves off their shelf.
+- What's New uses the font you picked.
+
 ## 1.30.1
 
 **This round of updates is all about making the Blackthornes addons faster and lighter on memory.** Here is what got better.
