@@ -9,7 +9,7 @@ the top; a release is refused if its version has no section here.
 For WoW: Forever (interface 16001). Restart the game fully after updating.
 
 - **Show All on Map:** A new button in the Compendium, next to Beast Arrow. It opens the map of the zone you're in, with a pin on every beast on your list that has a known spot there. The pins follow your filters and your search.
-- **Pins:** Hover over a pin to see each beast's name, its level and the skills it teaches. Beasts close together share one pin with a count. A blue ring means a rare is there.
+- **Pins:** Hover over a pin to see each beast's name, its level and the skills it teaches. Beasts close together share one pin with a count. A pale blue ring means a rare is there.
 - **Taking them off:** Click Take Off Map, or the X on the map.
 
 ## 1.30.2

@@ -8,7 +8,7 @@ ns.WHATS_NEW = {
     { version = "1.31.0", lines = {
         "Show All on Map is a new button in the Compendium, next to Beast Arrow. It puts a pin on your map for every beast on your list with a known spot in the zone you're in.",
         "The pins follow your filters and your search.",
-        "Hover over a pin to see each beast's level and the skills it teaches. A blue ring means a rare is there.",
+        "Hover over a pin to see each beast's level and the skills it teaches. A pale blue ring means a rare is there.",
         "Click Take Off Map, or the X on the map, to clear the pins.",
     } },
     { version = "1.30.1", lines = {
