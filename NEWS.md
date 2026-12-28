@@ -23,6 +23,13 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 1.31.0
+
+- Show All on Map is a new button in the Compendium, next to Beast Arrow. It puts a pin on your map for every beast on your list with a known spot in the zone you're in.
+- The pins follow your filters and your search.
+- Hover over a pin to see each beast's level and the skills it teaches. A pale blue ring means a rare is there.
+- Click Take Off Map, or the X on the map, to clear the pins.
+
 ## 1.30.2
 
 Fixes and changes:
