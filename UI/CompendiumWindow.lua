@@ -321,6 +321,8 @@ function CompendiumUI:BuildArrowButton(parent, anchorY)
     arrow:HookScript("OnLeave", function() GameTooltip:Hide() end)
     self.arrowButton = arrow
     self:OnBeastArrowChanged()
+    -- Show All on Map, left of it (UI/BeastPins.lua).
+    if ns.BeastPins then self.allButton = ns.BeastPins:BuildButton(parent, arrow) end
 end
 
 --- The beast arrow turned on or off: relight its button.
@@ -390,7 +392,33 @@ function CompendiumUI:BuildBar()
     end
 
     self:BuildArrowButton(frame, top)
+    self:FitBar(top)
     self.barBottom = top - 18 - BAR_GAP
+end
+
+--- The filter row's chips grow from the left and its buttons from the right.
+--- Where they would meet (French at a larger text size), the whole row is
+--- drawn a little smaller, so nothing covers anything.
+function CompendiumUI:FitBar(top)
+    local need, pieces = -CHIP_GAP, {}
+    for _, box in pairs(self.ticks) do
+        need = need + box:GetWidth() + CHIP_GAP
+        pieces[#pieces + 1] = box
+    end
+    for _, button in ipairs({ self.arrowButton, self.allButton }) do
+        need = need + button:GetWidth() + 8
+        pieces[#pieces + 1] = button
+    end
+    local scale = math.min(1, (WIDTH - 2 * PADDING) / need)
+    self.barScale = scale
+    if scale == 1 then return end
+    for _, piece in ipairs(pieces) do piece:SetScale(scale) end
+    -- The two ends are placed from the window, in their own units.
+    local first = self.ticks.tameNow
+    first:ClearAllPoints()
+    first:SetPoint("TOPLEFT", self.frame, "TOPLEFT", PADDING / scale, (top - 1) / scale)
+    self.arrowButton:ClearAllPoints()
+    self.arrowButton:SetPoint("TOPRIGHT", self.frame, "TOPRIGHT", -PADDING / scale, top / scale)
 end
 
 --- Give each column room for its heading and sort arrow: "VELOCIDAD" and
@@ -1463,6 +1491,7 @@ end
 --- Everything the All Beasts view shows, which Skills to Find puts away.
 function CompendiumUI:AllBeastsParts()
     local parts = { self.search, self.familyDropdown, self.well, self.grip, self.arrowButton }
+    if self.allButton then parts[#parts + 1] = self.allButton end
     for _, box in pairs(self.ticks or {}) do parts[#parts + 1] = box end
     for _, heading in ipairs(self.headings or {}) do parts[#parts + 1] = heading end
     return parts
@@ -1487,7 +1516,11 @@ function CompendiumUI:ShowView(key, search, pet)
 end
 
 function CompendiumUI:Refresh()
-    if not (self.frame and self.frame:IsShown()) then return end
+    if not (self.frame and self.frame:IsShown()) then
+        -- Shut, but its beasts may be on the map: a level-up, a new tame.
+        if ns.BeastPins then ns.BeastPins:ListChanged() end
+        return
+    end
     local finding = self.view == "find" and ns.SkillsToFindUI ~= nil
     for _, part in ipairs(self:AllBeastsParts()) do
         -- A heading the Beast Sheet moved off the list stays off it.
@@ -1497,6 +1530,8 @@ function CompendiumUI:Refresh()
     if finding then
         for _, row in ipairs(self.allRows or {}) do row:Hide() end
         self.empty:Hide()
+        -- The list is not drawn, but its beasts may be on the map.
+        if ns.BeastPins then ns.BeastPins:ListChanged() end
         ns.SkillsToFindUI:Show()
         self.footer:SetText(ns.SkillsToFindUI.hint or "")
         return
@@ -1505,6 +1540,7 @@ function CompendiumUI:Refresh()
     self:SyncControls()
 
     self.lines = ns.Compendium:List(self:Filter())
+    if ns.BeastPins then ns.BeastPins:ListChanged(self.lines) end
     local most = math.max(0, #self.lines - self.visible)
     self.offset = math.min(self.offset or 0, most)
     -- The open Beast Sheet too: a level-up or a new tame changes its words.
