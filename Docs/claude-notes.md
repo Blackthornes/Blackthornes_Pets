@@ -3159,3 +3159,6 @@ nothing saved. Tested in `tools/test_beastpins.lua`.
   a click on one still reaches the map.
 - **Left out on purpose:** pins for a zone you are not in, and a click on a
   pin to aim the Beast Arrow.
+- **The filter row always fits.** `CompendiumUI:FitBar` draws the whole row
+  a little smaller where the chips and the two buttons would meet (French at
+  Large and Larger text).

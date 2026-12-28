@@ -445,8 +445,11 @@ end
 function BeastPins:BuildButton(parent, beside)
     local show, off = L["Show All on Map"], L["Take Off Map"]
     local width = math.max(Theme.TextWidth("small", show), Theme.TextWidth("small", off)) + 24
-    local button = ns.Widgets.CreateButton(parent, show, function() BeastPins:Toggle() end,
-        { width = width, height = 20 })
+    local button = ns.Widgets.CreateButton(parent, show, function(self)
+        BeastPins:Toggle()
+        -- The mouse is still on it: its hover changes with its label.
+        BeastPins:ShowButtonTooltip(self)
+    end, { width = width, height = 20 })
     button:SetPoint("RIGHT", beside, "LEFT", -8, 0)
     button:SetLabelColor("gilt")
     -- Dim, it still says why under the mouse.

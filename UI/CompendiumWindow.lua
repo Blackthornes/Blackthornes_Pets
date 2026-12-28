@@ -392,7 +392,33 @@ function CompendiumUI:BuildBar()
     end
 
     self:BuildArrowButton(frame, top)
+    self:FitBar(top)
     self.barBottom = top - 18 - BAR_GAP
+end
+
+--- The filter row's chips grow from the left and its buttons from the right.
+--- Where they would meet (French at a larger text size), the whole row is
+--- drawn a little smaller, so nothing covers anything.
+function CompendiumUI:FitBar(top)
+    local need, pieces = -CHIP_GAP, {}
+    for _, box in pairs(self.ticks) do
+        need = need + box:GetWidth() + CHIP_GAP
+        pieces[#pieces + 1] = box
+    end
+    for _, button in ipairs({ self.arrowButton, self.allButton }) do
+        need = need + button:GetWidth() + 8
+        pieces[#pieces + 1] = button
+    end
+    local scale = math.min(1, (WIDTH - 2 * PADDING) / need)
+    self.barScale = scale
+    if scale == 1 then return end
+    for _, piece in ipairs(pieces) do piece:SetScale(scale) end
+    -- The two ends are placed from the window, in their own units.
+    local first = self.ticks.tameNow
+    first:ClearAllPoints()
+    first:SetPoint("TOPLEFT", self.frame, "TOPLEFT", PADDING / scale, (top - 1) / scale)
+    self.arrowButton:ClearAllPoints()
+    self.arrowButton:SetPoint("TOPRIGHT", self.frame, "TOPRIGHT", -PADDING / scale, top / scale)
 end
 
 --- Give each column room for its heading and sort arrow: "VELOCIDAD" and
@@ -1504,6 +1530,8 @@ function CompendiumUI:Refresh()
     if finding then
         for _, row in ipairs(self.allRows or {}) do row:Hide() end
         self.empty:Hide()
+        -- The list is not drawn, but its beasts may be on the map.
+        if ns.BeastPins then ns.BeastPins:ListChanged() end
         ns.SkillsToFindUI:Show()
         self.footer:SetText(ns.SkillsToFindUI.hint or "")
         return

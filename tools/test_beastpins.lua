@@ -97,6 +97,7 @@ suite.check("the hover counts them and names the zone",
 button:GetScript("OnClick")(button)
 suite.check("the map opens on the zone", opened == 1413, opened)
 suite.check("the button now takes them off", button.label:GetText() == "Take Off Map")
+suite.check("and its hover is gone", not GameTooltip:IsShown())
 Look()
 suite.check("nothing is drawn while the map is shut", #Up() == 0)
 WorldMapFrame._shown = true
@@ -191,6 +192,16 @@ level = 60
 UI:Refresh()
 Look()
 suite.check("a level-up is followed with the window shut", OnPins() > few, few .. " to " .. OnPins())
+-- And with the window open on Skills to Find.
+UI:Show()
+UI:ShowView("find")
+level = 1
+UI:Refresh()
+Look()
+suite.check("or open on Skills to Find", OnPins() == few, OnPins())
+level = 60
+UI:ShowView("all")
+UI:Hide()
 UI:Options().tameNow = nil
 UI:Refresh()
 
@@ -273,5 +284,24 @@ suite.check("a German client finds its zone", place and place.zone == "The Barre
 de.BeastPins:Recount(de.Compendium:All())
 de.BeastPins:ShowButtonTooltip({})
 suite.check("and reads its German name", tip[1] and tip[1]:find("Brachland", 1, true) ~= nil, tip[1])
+
+
+-- The filter row never runs into the buttons, in any language or text size.
+env.sizedFonts = true
+for _, locale in ipairs({ "enUS", "deDE", "frFR", "esES", "ruRU", "zhCN" }) do
+    for _, step in ipairs({ 0, 1, 2 }) do
+        local one = env.Load(locale)
+        _G.C_Map = nil
+        -- As wide as the game's font runs: wider than half its size a letter.
+        one.Theme.TextStep = function() return step + 1 end
+        one.CompendiumUI:Build()
+        local ui = one.CompendiumUI
+        local wide = 3 * 6 + 2 * 8 + ui.arrowButton:GetWidth() + ui.allButton:GetWidth()
+        for _, box in pairs(ui.ticks) do wide = wide + box:GetWidth() end
+        suite.check(("%s fits at step %d"):format(locale, step), wide * ui.barScale <= 820 - 36 + 0.01, wide)
+        suite.check(("%s is not shrunk too far"):format(locale), ui.barScale > 0.8, ui.barScale)
+    end
+end
+env.sizedFonts = nil
 
 suite.done()
