@@ -3132,3 +3132,30 @@ Shared, the same in all five: `Logic/Travel.lua` (FILE_VERSION 13),
   passes through `Glass.LiftColor` and `Glass.LiftText`. The small functions
   they run inside a pcall are now made once, when the file loads. One redraw
   of Pets' Pet tab leaves 90 KB to clean up instead of 142 KB (fake game).
+
+## Show All on Map (2026-12-28)
+
+`UI/BeastPins.lua`: a button left of Beast Arrow in the Compendium (All
+Beasts only) puts a pin on every beast of the filtered list that has a known
+spot in the zone you are in, and opens that zone's map. Session only,
+nothing saved. Tested in `tools/test_beastpins.lua`.
+
+- **Which zone.** `BeastPins.Here` starts at the player's map and asks the
+  maps around it (a cave sits in its zone), by the data's zone name
+  (`Waypoints:DataZone`), then takes `Waypoints:MapFor`. Inside an instance
+  only its own map counts. No match: the button is dim and its hover says so.
+- **When it counts again.** `CompendiumUI:Refresh` calls `ListChanged` with
+  the list, or with none while the window is shut; then the count waits until
+  the map is looked at. A driver looks at the map five times a second, only
+  while the pins are up, and lays pins again only when the map, its zoom or
+  size, or the beasts changed.
+- **Frame level.** The world map keeps a level for each kind of pin
+  (`GetPinFrameLevelsManager`). `BeastPins.Level` sits one over the zone
+  highlight, which is over the explored parts and quest areas and under
+  flight points, quests and your arrow. A kind the map does not know gives a
+  level under the explored parts, so both kinds are asked. The canvas's own
+  level plus 3 stands in on a map that won't say.
+- **The mouse.** Pins take the hover only (`SetMouseClickEnabled` false), so
+  a click on one still reaches the map.
+- **Left out on purpose:** pins for a zone you are not in, and a click on a
+  pin to aim the Beast Arrow.

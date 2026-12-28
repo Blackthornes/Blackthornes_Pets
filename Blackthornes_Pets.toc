@@ -86,6 +86,7 @@ UI\PetStrip.lua
 UI\FeedKey.lua
 UI\TamingTooltip.lua
 UI\SkillsToFind.lua
+UI\BeastPins.lua
 UI\CompendiumWindow.lua
 UI\MyPetsWindow.lua
 UI\BeastArrow.lua

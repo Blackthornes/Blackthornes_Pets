@@ -827,3 +827,11 @@ L["%s:"] = "%s:"
 L["about 1 minute"] = "un minuto más o menos"
 L["about %d minutes"] = "unos %d minutos"
 L["%s, %s"] = "%s, %s"
+
+-- Show All on Map in the Compendium (2026-12-28)
+L["Show All on Map"] = "Todas en el mapa"
+L["Take Off Map"] = "Quitar del mapa"
+L["1 beast"] = "1 bestia"
+L["Puts %d beasts from this list on your %s map."] = "Pone %d bestias de esta lista en tu mapa: %s."
+L["Puts 1 beast from this list on your %s map."] = "Pone 1 bestia de esta lista en tu mapa: %s."
+L["No beast on this list has a known spot here."] = "Ninguna bestia de esta lista tiene un lugar conocido aquí."

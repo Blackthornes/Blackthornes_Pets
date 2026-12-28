@@ -127,6 +127,7 @@ local function Info(mapID)
     if not ok then return nil end
     return Plain(name), Number(parent)
 end
+Waypoints.Info = Info
 
 --- A zone or instance the data names in English, as the player's game names
 --- it. An English client, and a name the game won't give, get it as it is.

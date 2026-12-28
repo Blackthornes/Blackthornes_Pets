@@ -321,6 +321,8 @@ function CompendiumUI:BuildArrowButton(parent, anchorY)
     arrow:HookScript("OnLeave", function() GameTooltip:Hide() end)
     self.arrowButton = arrow
     self:OnBeastArrowChanged()
+    -- Show All on Map, left of it (UI/BeastPins.lua).
+    if ns.BeastPins then self.allButton = ns.BeastPins:BuildButton(parent, arrow) end
 end
 
 --- The beast arrow turned on or off: relight its button.
@@ -1463,6 +1465,7 @@ end
 --- Everything the All Beasts view shows, which Skills to Find puts away.
 function CompendiumUI:AllBeastsParts()
     local parts = { self.search, self.familyDropdown, self.well, self.grip, self.arrowButton }
+    if self.allButton then parts[#parts + 1] = self.allButton end
     for _, box in pairs(self.ticks or {}) do parts[#parts + 1] = box end
     for _, heading in ipairs(self.headings or {}) do parts[#parts + 1] = heading end
     return parts
@@ -1487,7 +1490,11 @@ function CompendiumUI:ShowView(key, search, pet)
 end
 
 function CompendiumUI:Refresh()
-    if not (self.frame and self.frame:IsShown()) then return end
+    if not (self.frame and self.frame:IsShown()) then
+        -- Shut, but its beasts may be on the map: a level-up, a new tame.
+        if ns.BeastPins then ns.BeastPins:ListChanged() end
+        return
+    end
     local finding = self.view == "find" and ns.SkillsToFindUI ~= nil
     for _, part in ipairs(self:AllBeastsParts()) do
         -- A heading the Beast Sheet moved off the list stays off it.
@@ -1505,6 +1512,7 @@ function CompendiumUI:Refresh()
     self:SyncControls()
 
     self.lines = ns.Compendium:List(self:Filter())
+    if ns.BeastPins then ns.BeastPins:ListChanged(self.lines) end
     local most = math.max(0, #self.lines - self.visible)
     self.offset = math.min(self.offset or 0, most)
     -- The open Beast Sheet too: a level-up or a new tame changes its words.
